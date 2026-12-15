@@ -37,6 +37,8 @@ namespace Sweep.Player
         private float kickOffset;
         private float kickVelocity;
 
+        public float AimBlend { get; set; }
+
         private void Awake()
         {
             restPosition = transform.localPosition;
@@ -65,15 +67,16 @@ namespace Sweep.Player
             kickVelocity += force * deltaTime;
             kickOffset += kickVelocity * deltaTime;
 
+            float steady = 1f - AimBlend * 0.85f;
             Vector3 position = restPosition
-                + bob
+                + bob * steady
                 + sprintPosition * sprintBlend
-                + crouchPosition * crouchBlend
-                + Vector3.up * kickOffset;
+                + crouchPosition * crouchBlend * steady
+                + Vector3.up * kickOffset * steady;
 
             Quaternion rotation = restRotation
                 * Quaternion.Euler(sprintRotation * sprintBlend)
-                * Quaternion.Euler(sway.y, sway.x, tilt + sway.x * 0.5f);
+                * Quaternion.Euler(sway.y * steady, sway.x * steady, (tilt + sway.x * 0.5f) * steady);
 
             transform.localPosition = position;
             transform.localRotation = rotation;

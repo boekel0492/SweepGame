@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a2286580b2572b4db2d5223ffc5c80d, type: 3}
+  m_Name: WeaponDatabase
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.WeaponDatabase
+  Weapons:
+  - {fileID: 11400000, guid: 0dad0467abbb6aa4fb5c0561840c2238, type: 2}
+  - {fileID: 11400000, guid: ac254b2d41e008444bd46ada468aedee, type: 2}
+  - {fileID: 11400000, guid: 39851cb35a2674146a39c19ba552c60e, type: 2}
+  HitMarkerSound: {fileID: 8300000, guid: f676d142ab736644cb104572cb1e7b2d, type: 3}
+  PickupSound: {fileID: 8300000, guid: c43dfc9485030914e94503a4d0962c0a, type: 3}
+  ImpactSound: {fileID: 8300000, guid: 47347d9eccce81b4a83df5df1810ea18, type: 3}
+  TracerMaterial: {fileID: 2100000, guid: fb133de04c0dfdf4f8d25b10b981cad7, type: 2}
+  ParticleMaterial: {fileID: 2100000, guid: 7c1ff9d245215b34caabd347bcb5fb91, type: 2}
+  AmmoBoxMaterial: {fileID: 2100000, guid: de1e28daad7fa4940909456cb60a6d46, type: 2}

@@ -29,6 +29,8 @@ namespace Sweep.Player
         private float sprintBlend;
         private float landingOffset;
         private float landingVelocity;
+        private float aimBlend;
+        private float aimHorizontalFov = 70f;
 
         public float Pitch => pitch;
         public float Yaw => yaw;
@@ -58,7 +60,8 @@ namespace Sweep.Player
 
         public void Tick(Vector2 lookDelta, float eyeHeight, bool sprinting, float deltaTime)
         {
-            float scale = DegreesPerCount * sensitivity;
+            float zoom = Mathf.Lerp(1f, aimHorizontalFov / Mathf.Max(1f, baseHorizontalFov), aimBlend);
+            float scale = DegreesPerCount * sensitivity * zoom;
             yaw += lookDelta.x * scale * multiplierX;
             pitch -= lookDelta.y * scale * multiplierY * (invert ? -1f : 1f);
             pitch = Mathf.Clamp(pitch, -maxPitch, maxPitch);
@@ -72,8 +75,22 @@ namespace Sweep.Player
             cameraPivot.localPosition = new Vector3(0f, eyeHeight + landingOffset, 0f);
 
             sprintBlend = Mathf.MoveTowards(sprintBlend, sprinting ? 1f : 0f, deltaTime * 4f);
-            float targetFov = ToVertical(baseHorizontalFov + sprintFovBoost * sprintBlend);
-            playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFov, 1f - Mathf.Exp(-fovSmoothing * deltaTime));
+            float hipFov = baseHorizontalFov + sprintFovBoost * sprintBlend;
+            float targetFov = ToVertical(Mathf.Lerp(hipFov, aimHorizontalFov, aimBlend));
+            float smoothing = aimBlend > 0.01f ? fovSmoothing * 2.5f : fovSmoothing;
+            playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, targetFov, 1f - Mathf.Exp(-smoothing * deltaTime));
+        }
+
+        public void SetAim(float blend, float horizontalFov)
+        {
+            aimBlend = Mathf.Clamp01(blend);
+            aimHorizontalFov = Mathf.Clamp(horizontalFov, 5f, 120f);
+        }
+
+        public void AddRecoil(float up, float sideways)
+        {
+            pitch = Mathf.Clamp(pitch - up, -maxPitch, maxPitch);
+            yaw += sideways;
         }
 
         public void AddLandingImpact(float fallSpeed)

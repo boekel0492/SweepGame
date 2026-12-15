@@ -1,0 +1,108 @@
+using UnityEngine;
+
+namespace Sweep.Combat
+{
+    public enum WeaponSlot
+    {
+        Primary = 1,
+        Secondary = 2
+    }
+
+    public enum FireMode
+    {
+        Automatic,
+        SemiAutomatic,
+        BoltAction
+    }
+
+    public enum AmmoType
+    {
+        None = 0,
+        Rifle762 = 1,
+        Pistol9mm = 2,
+        Sniper308 = 3
+    }
+
+    [CreateAssetMenu(fileName = "Weapon", menuName = "Sweep/Weapon Definition")]
+    public sealed class WeaponDefinition : ScriptableObject
+    {
+        [Header("Algemeen")]
+        public byte Id;
+        public string DisplayName = "Wapen";
+        public WeaponSlot Slot = WeaponSlot.Primary;
+        public AmmoType Ammo = AmmoType.Rifle762;
+
+        [Header("Vuren")]
+        public FireMode Mode = FireMode.Automatic;
+        public float RoundsPerMinute = 600f;
+        public int MagazineSize = 30;
+        public float ReloadTime = 2.4f;
+
+        [Header("Ballistiek")]
+        public float MuzzleVelocity = 715f;
+        public float Drag = 0.05f;
+        public float MaxLifetime = 3f;
+
+        [Header("Schade")]
+        public float Damage = 34f;
+        public float HeadMultiplier = 2.5f;
+        public float LimbMultiplier = 0.65f;
+
+        [Header("Nauwkeurigheid (graden)")]
+        public float HipSpread = 2.5f;
+        public float AimSpread = 0.3f;
+        public float MoveSpreadBonus = 1.5f;
+
+        [Header("Terugslag (graden)")]
+        public float RecoilPitch = 1.2f;
+        public float RecoilYaw = 0.45f;
+        public float RecoilKick = 0.05f;
+
+        [Header("Richten")]
+        public float AimHorizontalFov = 70f;
+        public bool Scoped;
+        public float AimDistance = 0.16f;
+
+        [Header("Visueel")]
+        public GameObject VisualPrefab;
+        public Vector3 HipPosition = new Vector3(0.14f, -0.175f, 0.23f);
+
+        [Header("Handen (wapen-ruimte: X rechts, Y omhoog, Z vooruit)")]
+        public AnimationClip HoldPose;
+        public Vector3 PoseGripOffset;
+        public Vector3 PoseRotationOffset;
+        public bool PoseFromRightHand;
+        public Vector3 AimOffset;
+        public Vector3 PoseHipRotation = new Vector3(9f, 11f, -3f);
+        public float BodyYaw = 30f;
+        public float ShoulderDrop = 0.15f;
+        [Range(0.5f, 1f)] public float ArmReach = 0.9f;
+        public Vector3 RightWristOffset = new Vector3(0.03f, 0.02f, -0.08f);
+        public Vector3 RightFingers = new Vector3(-0.25f, -0.45f, 0.85f);
+        public Vector3 RightThumbSide = new Vector3(0f, 1f, 0.35f);
+        [Range(0f, 1f)] public float RightCurl = 0.85f;
+        public Vector3 LeftWristOffset = new Vector3(-0.04f, -0.05f, -0.05f);
+        public Vector3 LeftFingers = new Vector3(0.55f, 0.35f, 0.75f);
+        public Vector3 LeftThumbSide = new Vector3(0.3f, 0.2f, 1f);
+        [Range(0f, 1f)] public float LeftCurl = 0.75f;
+
+        [Header("Geluid")]
+        public AudioClip FireSound;
+        public AudioClip ReloadSound;
+        public AudioClip CycleSound;
+        public AudioClip DrySound;
+
+        public float FireInterval => 60f / Mathf.Max(1f, RoundsPerMinute);
+
+        public static string AmmoName(AmmoType type)
+        {
+            switch (type)
+            {
+                case AmmoType.Rifle762: return "7.62 munitie";
+                case AmmoType.Pistol9mm: return "9mm munitie";
+                case AmmoType.Sniper308: return ".308 munitie";
+                default: return "munitie";
+            }
+        }
+    }
+}

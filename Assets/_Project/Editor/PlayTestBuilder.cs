@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Sweep.Combat;
 using Sweep.Player;
 using Sweep.UI.PlayTest;
 using Unity.Netcode;
@@ -43,6 +44,7 @@ namespace Sweep.EditorTools
         private const string AnimationDir = CharacterDir + "/Animations";
         private const string CharacterControllerPath = CharacterDir + "/Survivor.controller";
         private const string ViewmodelControllerPath = CharacterDir + "/ViewmodelArms.controller";
+        private const string CorpsePath = Root + "/Prefabs/Network/Corpse.prefab";
         private static RuntimeAnimatorController viewmodelController;
         private const float CharacterHeight = 1.8f;
 
@@ -68,9 +70,11 @@ namespace Sweep.EditorTools
             EnsureFolder(SceneDir);
 
             int viewmodelLayer = EnsureLayer(ViewmodelLayerName);
-            if (viewmodelLayer < 0)
+            int playerLayer = EnsureLayer("Player");
+            int interactLayer = EnsureLayer("Interact");
+            if (viewmodelLayer < 0 || playerLayer < 0 || interactLayer < 0)
             {
-                Debug.LogError("[Sweep] Geen vrije layer gevonden voor Viewmodel.");
+                Debug.LogError("[Sweep] Geen vrije layers gevonden voor Viewmodel/Player/Interact.");
                 return;
             }
 
@@ -82,8 +86,10 @@ namespace Sweep.EditorTools
             EnsureFolder(AnimationDir);
             SetupCharacterMaterials();
             RuntimeAnimatorController characterController = SetupCharacterModel(movement);
-            GameObject prefab = BuildPlayerPrefab(movement, footsteps, viewmodelLayer, characterController);
-            BuildScene(prefab);
+            WeaponBuilder.Result weapons = WeaponBuilder.Build(interactLayer);
+            GameObject corpse = BuildCorpsePrefab(characterController, interactLayer);
+            GameObject prefab = BuildPlayerPrefab(movement, footsteps, viewmodelLayer, playerLayer, characterController, weapons);
+            BuildScene(prefab, weapons, corpse);
             AddToBuildSettings();
 
             AssetDatabase.SaveAssets();
@@ -249,9 +255,10 @@ namespace Sweep.EditorTools
             return library;
         }
 
-        private static GameObject BuildPlayerPrefab(PlayerMovementSettings movement, FootstepLibrary footsteps, int viewmodelLayer, RuntimeAnimatorController characterController)
+        private static GameObject BuildPlayerPrefab(PlayerMovementSettings movement, FootstepLibrary footsteps, int viewmodelLayer, int playerLayer, RuntimeAnimatorController characterController, WeaponBuilder.Result weapons)
         {
             GameObject root = new GameObject("Player");
+            root.layer = playerLayer;
             root.AddComponent<NetworkObject>();
             CharacterController controller = root.AddComponent<CharacterController>();
             controller.height = movement.StandingHeight;
@@ -272,8 +279,18 @@ namespace Sweep.EditorTools
             CharacterBodyAnimator bodyAnimator = root.AddComponent<CharacterBodyAnimator>();
             PlayerController playerController = root.AddComponent<PlayerController>();
             root.AddComponent<PlayerIdentity>();
+            PlayerHealth playerHealth = root.AddComponent<PlayerHealth>();
+            PlayerWeapons playerWeapons = root.AddComponent<PlayerWeapons>();
+            root.AddComponent<PlayerInteraction>();
+
+            GameObject weaponAudioObject = new GameObject("WeaponAudio");
+            weaponAudioObject.transform.SetParent(root.transform, false);
+            weaponAudioObject.transform.localPosition = new Vector3(0f, 1.5f, 0f);
+            AudioSource weaponAudio = weaponAudioObject.AddComponent<AudioSource>();
+            weaponAudio.playOnAwake = false;
 
             Transform body = BuildBody(root.transform, bodyAnimator, characterController);
+            BodyWeapon bodyWeapon = BuildBodyWeapon(body, weapons);
 
             Transform pivot = new GameObject("CameraPivot").transform;
             pivot.SetParent(root.transform, false);
@@ -303,7 +320,7 @@ namespace Sweep.EditorTools
             overlayData.renderShadows = false;
             baseData.cameraStack.Add(viewmodelCamera);
 
-            ViewmodelAnimator viewmodel = BuildViewmodel(cameraObject.transform, viewmodelLayer);
+            ViewmodelAnimator viewmodel = BuildViewmodel(cameraObject.transform, viewmodelLayer, weapons, out ViewmodelWeapon viewmodelWeapon);
 
             SetReference(motor, "settings", movement);
             SetReference(look, "cameraPivot", pivot);
@@ -315,6 +332,11 @@ namespace Sweep.EditorTools
             SetReference(playerController, "bodyRoot", body);
             SetReference(playerController, "cameraRoot", cameraObject);
             SetReference(playerController, "footstepSource", audioSource);
+            SetReference(playerWeapons, "viewmodel", viewmodelWeapon);
+            SetReference(playerWeapons, "bodyWeapon", bodyWeapon);
+            SetReference(playerWeapons, "audioSource", weaponAudio);
+            SetReference(playerHealth, "bodyRoot", body.gameObject);
+            SetReference(playerHealth, "viewmodelRoot", viewmodel.gameObject);
             cameraObject.SetActive(false);
 
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
@@ -610,12 +632,30 @@ namespace Sweep.EditorTools
             AssetDatabase.DeleteAsset(ViewmodelControllerPath);
             AnimatorController armsController = AnimatorController.CreateAnimatorControllerAtPath(ViewmodelControllerPath);
             AnimatorControllerLayer[] armsLayers = armsController.layers;
-            armsLayers[0].iKPass = true;
+            armsLayers[0].iKPass = false;
             armsController.layers = armsLayers;
             AnimatorStateMachine armsMachine = armsController.layers[0].stateMachine;
             AnimatorState holdState = armsMachine.AddState("Hold");
             holdState.motion = hold;
             armsMachine.defaultState = holdState;
+            foreach (AnimationClip pose in new[] { MixamoPoses.Rifle(), MixamoPoses.Pistol() })
+            {
+                if (pose != null)
+                {
+                    AnimatorState poseState = armsMachine.AddState(pose.name);
+                    poseState.motion = pose;
+                }
+            }
+
+            armsController.AddLayer("Grip");
+            AnimatorControllerLayer[] gripLayers = armsController.layers;
+            gripLayers[1].avatarMask = CreateFingerMask(AnimationDir + "/Fingers.mask");
+            gripLayers[1].defaultWeight = 1f;
+            gripLayers[1].blendingMode = AnimatorLayerBlendingMode.Override;
+            armsController.layers = gripLayers;
+            AnimatorState gripState = armsController.layers[1].stateMachine.AddState("Grip");
+            gripState.motion = CreateGripClip(AnimationDir + "/HandGrip.anim");
+
             EditorUtility.SetDirty(armsController);
             viewmodelController = armsController;
 
@@ -652,8 +692,69 @@ namespace Sweep.EditorTools
 
             state.speedParameter = "Direction";
             state.speedParameterActive = true;
+            AnimatorControllerLayer[] bodyLayers = controller.layers;
+            bodyLayers[0].iKPass = true;
+            controller.layers = bodyLayers;
             EditorUtility.SetDirty(controller);
             return controller;
+        }
+
+        private static AvatarMask CreateFingerMask(string path)
+        {
+            AvatarMask mask = new AvatarMask();
+            for (int i = 0; i < (int)AvatarMaskBodyPart.LastBodyPart; i++)
+            {
+                AvatarMaskBodyPart part = (AvatarMaskBodyPart)i;
+                mask.SetHumanoidBodyPartActive(part, part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers);
+            }
+
+            AssetDatabase.DeleteAsset(path);
+            AssetDatabase.CreateAsset(mask, path);
+            return mask;
+        }
+
+        private static AnimationClip CreateGripClip(string path)
+        {
+            AnimationClip clip = new AnimationClip();
+            foreach (string side in new[] { "Left", "Right" })
+            {
+                bool right = side == "Right";
+                foreach (string finger in new[] { "Thumb", "Index", "Middle", "Ring", "Little" })
+                {
+                    for (int joint = 1; joint <= 3; joint++)
+                    {
+                        float value;
+                        if (finger == "Thumb")
+                        {
+                            value = joint == 1 ? 0.2f : -0.4f;
+                        }
+                        else if (finger == "Index")
+                        {
+                            value = right ? -0.55f : -0.7f;
+                        }
+                        else
+                        {
+                            value = -0.75f;
+                        }
+
+                        GripCurve(clip, side + "Hand." + finger + "." + joint + " Stretched", value);
+                    }
+
+                    GripCurve(clip, side + "Hand." + finger + ".Spread", finger == "Thumb" ? 0.3f : 0f);
+                }
+            }
+
+            AnimationClipSettings settings = AnimationUtility.GetAnimationClipSettings(clip);
+            settings.loopTime = true;
+            AnimationUtility.SetAnimationClipSettings(clip, settings);
+            AssetDatabase.DeleteAsset(path);
+            AssetDatabase.CreateAsset(clip, path);
+            return clip;
+        }
+
+        private static void GripCurve(AnimationClip clip, string property, float value)
+        {
+            AnimationUtility.SetEditorCurve(clip, EditorCurveBinding.FloatCurve("", typeof(Animator), property), AnimationCurve.Constant(0f, 1f, value));
         }
 
         private sealed class Gait
@@ -914,24 +1015,32 @@ namespace Sweep.EditorTools
             }
         }
 
-        private static ViewmodelAnimator BuildViewmodel(Transform cameraTransform, int layer)
+        private static ViewmodelAnimator BuildViewmodel(Transform cameraTransform, int layer, WeaponBuilder.Result weapons, out ViewmodelWeapon viewmodelWeapon)
         {
             GameObject root = new GameObject("Viewmodel");
             root.transform.SetParent(cameraTransform, false);
             ViewmodelAnimator animator = root.AddComponent<ViewmodelAnimator>();
 
-            Part("RifleBody", PrimitiveType.Cube, root.transform, new Vector3(0.12f, -0.08f, 0.55f), new Vector3(0.05f, 0.07f, 0.8f), "Rifle");
-            Part("RifleStock", PrimitiveType.Cube, root.transform, new Vector3(0.12f, -0.1f, 0.12f), new Vector3(0.045f, 0.09f, 0.16f), "Rifle");
-            Part("RifleMagazine", PrimitiveType.Cube, root.transform, new Vector3(0.12f, -0.16f, 0.5f), new Vector3(0.035f, 0.12f, 0.06f), "Rifle");
-            Part("RifleGrip", PrimitiveType.Cube, root.transform, new Vector3(0.12f, -0.14f, 0.3f), new Vector3(0.035f, 0.09f, 0.045f), "Rifle");
-            Part("RifleBarrel", PrimitiveType.Cube, root.transform, new Vector3(0.12f, -0.065f, 1.05f), new Vector3(0.02f, 0.02f, 0.25f), "Rifle");
-            Part("RifleSight", PrimitiveType.Cube, root.transform, new Vector3(0.12f, -0.035f, 0.45f), new Vector3(0.02f, 0.025f, 0.08f), "Rifle");
+            GameObject holder = new GameObject("WeaponHolder");
+            holder.transform.SetParent(root.transform, false);
+            viewmodelWeapon = holder.AddComponent<ViewmodelWeapon>();
+            List<Object> definitions = new List<Object>();
+            List<Object> visuals = new List<Object>();
+            foreach (WeaponDefinition weapon in weapons.Weapons)
+            {
+                GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(weapon.VisualPrefab);
+                instance.transform.SetParent(holder.transform, false);
+                instance.SetActive(false);
+                definitions.Add(weapon);
+                visuals.Add(instance.GetComponent<WeaponVisual>());
+            }
 
-            Transform rightTarget = Pivot("RightHandTarget", root.transform, new Vector3(0.14f, -0.175f, 0.23f));
-            Transform leftTarget = Pivot("LeftHandTarget", root.transform, new Vector3(0.07f, -0.14f, 0.46f));
-            Transform rightHint = Pivot("RightElbowHint", root.transform, new Vector3(0.4f, -0.45f, 0f));
-            Transform leftHint = Pivot("LeftElbowHint", root.transform, new Vector3(-0.25f, -0.45f, 0.2f));
-            BuildViewmodelArms(root.transform, rightTarget, leftTarget, rightHint, leftHint);
+            WeaponVisual first = visuals.Count > 0 ? (WeaponVisual)visuals[0] : null;
+            ViewmodelArms arms = BuildViewmodelArms(root.transform, first != null ? first.GripRight : null, first != null ? first.GripLeft : null);
+
+            WeaponBuilder.SetArray(viewmodelWeapon, "definitions", definitions);
+            WeaponBuilder.SetArray(viewmodelWeapon, "visuals", visuals);
+            SetReference(viewmodelWeapon, "arms", arms);
 
             foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
             {
@@ -947,12 +1056,93 @@ namespace Sweep.EditorTools
             return animator;
         }
 
-        private static void BuildViewmodelArms(Transform parent, Transform rightTarget, Transform leftTarget, Transform rightHint, Transform leftHint)
+        private static BodyWeapon BuildBodyWeapon(Transform body, WeaponBuilder.Result weapons)
+        {
+            GameObject pivot = new GameObject("WeaponPivot");
+            pivot.transform.SetParent(body, false);
+            pivot.transform.localPosition = new Vector3(0f, 1.42f, 0f);
+            BodyWeapon bodyWeapon = pivot.AddComponent<BodyWeapon>();
+
+            List<Object> definitions = new List<Object>();
+            List<Object> visuals = new List<Object>();
+            foreach (WeaponDefinition weapon in weapons.Weapons)
+            {
+                GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(weapon.VisualPrefab);
+                instance.transform.SetParent(pivot.transform, false);
+                instance.SetActive(false);
+                definitions.Add(weapon);
+                visuals.Add(instance.GetComponent<WeaponVisual>());
+            }
+
+            WeaponBuilder.SetArray(bodyWeapon, "definitions", definitions);
+            WeaponBuilder.SetArray(bodyWeapon, "visuals", visuals);
+
+            Animator animator = body.GetComponentInChildren<Animator>(true);
+            if (animator != null)
+            {
+                BodyWeaponIK ik = animator.gameObject.AddComponent<BodyWeaponIK>();
+                SetReference(ik, "animator", animator);
+                SetReference(ik, "weapon", bodyWeapon);
+            }
+
+            return bodyWeapon;
+        }
+
+        private static GameObject BuildCorpsePrefab(RuntimeAnimatorController controller, int interactLayer)
+        {
+            EnsureFolder(Root + "/Prefabs/Network");
+            GameObject root = new GameObject("Corpse");
+            root.layer = interactLayer;
+            root.AddComponent<Unity.Netcode.NetworkObject>();
+            BoxCollider trigger = root.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.center = new Vector3(0f, 0.25f, -0.8f);
+            trigger.size = new Vector3(0.9f, 0.5f, 2f);
+            root.AddComponent<Corpse>();
+
+            Transform body = new GameObject("Body").transform;
+            body.SetParent(root.transform, false);
+            GameObject modelAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterModelPath);
+            if (modelAsset != null)
+            {
+                GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(modelAsset);
+                model.transform.SetParent(body, false);
+                foreach (SkinnedMeshRenderer skinned in model.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                {
+                    skinned.updateWhenOffscreen = true;
+                    if (skinned.name == "TearLine" || skinned.name == "EyeOcclusion")
+                    {
+                        skinned.enabled = false;
+                    }
+                }
+
+                FitModel(model.transform, body);
+                Animator animator = model.GetComponent<Animator>();
+                if (animator == null)
+                {
+                    animator = model.AddComponent<Animator>();
+                }
+
+                animator.runtimeAnimatorController = controller;
+                animator.applyRootMotion = false;
+                animator.cullingMode = AnimatorCullingMode.CullCompletely;
+
+                body.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+                Bounds bounds = GetBounds(model.transform);
+                body.position += Vector3.up * (0.02f - bounds.min.y);
+            }
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, CorpsePath);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        private static ViewmodelArms BuildViewmodelArms(Transform parent, Transform rightTarget, Transform leftTarget)
         {
             GameObject modelAsset = AssetDatabase.LoadAssetAtPath<GameObject>(CharacterModelPath);
             if (modelAsset == null || viewmodelController == null)
             {
-                return;
+                return null;
             }
 
             GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(modelAsset);
@@ -1002,17 +1192,7 @@ namespace Sweep.EditorTools
             SetReference(arms, "animator", animator);
             SetReference(arms, "rightTarget", rightTarget);
             SetReference(arms, "leftTarget", leftTarget);
-            SetReference(arms, "rightHint", rightHint);
-            SetReference(arms, "leftHint", leftHint);
-
-        }
-
-        private static Transform Pivot(string name, Transform parent, Vector3 localPosition)
-        {
-            Transform pivot = new GameObject(name).transform;
-            pivot.SetParent(parent, false);
-            pivot.localPosition = localPosition;
-            return pivot;
+            return arms;
         }
 
         private static void Limb(string name, Transform parent, Vector3 from, Vector3 to, float thickness, string material)
@@ -1048,7 +1228,7 @@ namespace Sweep.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void BuildScene(GameObject playerPrefab)
+        private static void BuildScene(GameObject playerPrefab, WeaponBuilder.Result weapons, GameObject corpsePrefab)
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
@@ -1083,6 +1263,8 @@ namespace Sweep.EditorTools
                 points[i] = SpawnPoint(spawns, "SpawnPoint_" + (i + 1), new Vector3(Mathf.Sin(angle) * 4f, 0.1f, -8f + Mathf.Cos(angle) * 4f));
             }
 
+            BuildLoot(weapons, corpsePrefab);
+
             GameObject networkObject = new GameObject("NetworkManager");
             NetworkManager networkManager = networkObject.AddComponent<NetworkManager>();
             UnityTransport transport = networkObject.AddComponent<UnityTransport>();
@@ -1109,6 +1291,7 @@ namespace Sweep.EditorTools
                 pointsProperty.GetArrayElementAtIndex(i).objectReferenceValue = points[i];
             }
             serializedNetwork.ApplyModifiedPropertiesWithoutUndo();
+            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab });
 
             GameObject hudObject = new GameObject("HUD");
             UIDocument document = hudObject.AddComponent<UIDocument>();
@@ -1117,6 +1300,47 @@ namespace Sweep.EditorTools
             hudObject.AddComponent<PlayTestHud>();
 
             EditorSceneManager.SaveScene(scene, ScenePath);
+        }
+
+        private static void BuildLoot(WeaponBuilder.Result weapons, GameObject corpsePrefab)
+        {
+            GameObject lootObject = new GameObject("WorldLoot");
+            WorldLoot loot = lootObject.AddComponent<WorldLoot>();
+            SetReference(loot, "pickupPrefab", weapons.PickupPrefab);
+            SetReference(loot, "corpsePrefab", corpsePrefab);
+
+            WeaponDefinition ak = weapons.Weapons.Find(w => w.name == "AK47");
+            WeaponDefinition pistol = weapons.Weapons.Find(w => w.name == "Pistol");
+            WeaponDefinition sniper = weapons.Weapons.Find(w => w.name == "Sniper");
+
+            LootPoint(loot.transform, "AK47_1", new Vector3(-4f, 0f, -2f), ak, AmmoType.None, 30);
+            LootPoint(loot.transform, "AK47_2", new Vector3(4f, 0f, -2f), ak, AmmoType.None, 30);
+            LootPoint(loot.transform, "AK47_3", new Vector3(-1.5f, 0.1f, 28f), ak, AmmoType.None, 30);
+            LootPoint(loot.transform, "AK47_4", new Vector3(20f, 0.05f, 20f), ak, AmmoType.None, 30);
+            LootPoint(loot.transform, "Pistol_1", new Vector3(-2f, 0f, -3f), pistol, AmmoType.None, 12);
+            LootPoint(loot.transform, "Pistol_2", new Vector3(2f, 0f, -3f), pistol, AmmoType.None, 12);
+            LootPoint(loot.transform, "Pistol_3", new Vector3(14f, 0.05f, 10f), pistol, AmmoType.None, 12);
+            LootPoint(loot.transform, "Sniper_1", new Vector3(-10f, 1.8f, 16.5f), sniper, AmmoType.None, 5);
+            LootPoint(loot.transform, "Sniper_2", new Vector3(2f, 0.1f, 32f), sniper, AmmoType.None, 5);
+            LootPoint(loot.transform, "Ammo_Rifle_1", new Vector3(-4f, 0f, 0f), null, AmmoType.Rifle762, 60);
+            LootPoint(loot.transform, "Ammo_Rifle_2", new Vector3(4f, 0f, 0f), null, AmmoType.Rifle762, 60);
+            LootPoint(loot.transform, "Ammo_Rifle_3", new Vector3(1.5f, 0.1f, 28f), null, AmmoType.Rifle762, 60);
+            LootPoint(loot.transform, "Ammo_Pistol_1", new Vector3(0f, 0f, 0f), null, AmmoType.Pistol9mm, 36);
+            LootPoint(loot.transform, "Ammo_Sniper_1", new Vector3(-9f, 1.8f, 17.5f), null, AmmoType.Sniper308, 10);
+            LootPoint(loot.transform, "Ammo_Sniper_2", new Vector3(3f, 0.1f, 33f), null, AmmoType.Sniper308, 10);
+        }
+
+        private static void LootPoint(Transform parent, string name, Vector3 position, WeaponDefinition weapon, AmmoType ammo, int amount)
+        {
+            GameObject point = new GameObject("Loot_" + name);
+            point.transform.SetParent(parent, false);
+            point.transform.position = position;
+            point.transform.rotation = Quaternion.Euler(0f, (name.GetHashCode() & 0xff) * 1.4f, 0f);
+            LootSpawnPoint spawn = point.AddComponent<LootSpawnPoint>();
+            spawn.Weapon = weapon;
+            spawn.Ammo = ammo;
+            spawn.Amount = amount;
+            spawn.RespawnSeconds = weapon != null ? 90f : 60f;
         }
 
         private static void BuildTerrain(Transform world)
