@@ -1,0 +1,54 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/SweepTheme.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <Style src="../Styles/Gameplay.uss" />
+    <ui:VisualElement name="root" class="sweep-root hud-root" picking-mode="Ignore">
+        <ui:VisualElement class="hud-crosshair" picking-mode="Ignore" />
+        <ui:VisualElement class="hud-hints" picking-mode="Ignore">
+            <ui:Label text="PLAY-TEST" class="t-eyebrow hud-hints__title" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label name="hint-move" text="W A S D" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Lopen" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label name="hint-sprint" text="LEFTSHIFT" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Sprinten" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label name="hint-crouch" text="C" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Hurken" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label name="hint-jump" text="SPACE" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Springen" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="TAB" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Spelers" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="ESC" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Menu" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="players" class="hud-players" picking-mode="Ignore">
+            <ui:VisualElement class="hud-players__header" picking-mode="Ignore">
+                <ui:Label text="SPELERS" class="t-eyebrow" picking-mode="Ignore" />
+                <ui:Label name="players-count" text="" class="hud-players__count" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="players-list" class="hud-players__list" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="pause" class="dialog-backdrop dialog-backdrop--hidden">
+            <ui:VisualElement class="dialog">
+                <ui:Label text="PAUZE" class="t-eyebrow" />
+                <ui:Label text="Sweep Play-test" class="hud-pause__title" />
+                <ui:Label text="Je bent nog steeds in de wereld. Klik op Verder om door te spelen." class="t-body hud-pause__text" />
+                <ui:Label name="server-code" text="" class="hud-pause__code" />
+                <ui:VisualElement class="row hud-pause__buttons">
+                    <ui:Button name="resume" text="VERDER" class="btn btn--primary hud-pause__button" />
+                    <ui:Button name="leave" text="SERVER VERLATEN" class="btn btn--ghost hud-pause__button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

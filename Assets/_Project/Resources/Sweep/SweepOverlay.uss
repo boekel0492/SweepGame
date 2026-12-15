@@ -1,0 +1,2 @@
+/* Used by code-built overlays (FPS counter). */
+.fw-bold { -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }

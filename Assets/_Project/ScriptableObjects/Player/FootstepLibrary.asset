@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b91c6a83e26ec30469737b11cf918ddf, type: 3}
+  m_Name: FootstepLibrary
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Player.FootstepLibrary
+  FallbackSurface: 2
+  Entries:
+  - Surface: 1
+    Clips:
+    - {fileID: 8300000, guid: f4d82e390466f014d8d4aabe74771650, type: 3}
+    - {fileID: 8300000, guid: 086a99e38bb105c41a3623f1d8be79b7, type: 3}
+    - {fileID: 8300000, guid: 10dd1e121df45614d9c5f55cf9e71f69, type: 3}
+    - {fileID: 8300000, guid: 79372c2ec28041a48b7c5c21a172503e, type: 3}
+    Volume: 0.6
+  - Surface: 2
+    Clips:
+    - {fileID: 8300000, guid: 8f3c880ad6ae61b4d9e20584095cf9f0, type: 3}
+    - {fileID: 8300000, guid: 1d2024b52a6c3484cb1789f55712c872, type: 3}
+    - {fileID: 8300000, guid: 145fbf581cef832479804464c88dab37, type: 3}
+    - {fileID: 8300000, guid: 9549eecd4afffbb44b5bfa8af1d7fc99, type: 3}
+    Volume: 0.6
+  - Surface: 3
+    Clips:
+    - {fileID: 8300000, guid: d7f8a1923d127d34c930477096ea71c3, type: 3}
+    - {fileID: 8300000, guid: 95ce7eeeba9e93248b905794af602e64, type: 3}
+    - {fileID: 8300000, guid: 3f3635a07c7d558498def6b5a741eef4, type: 3}
+    - {fileID: 8300000, guid: 8cf9ae13f91c725418d5dce44c7851b0, type: 3}
+    Volume: 0.6
+  - Surface: 4
+    Clips:
+    - {fileID: 8300000, guid: 957408c11d0567c409a2685c8cab914b, type: 3}
+    - {fileID: 8300000, guid: 50e3494b72dfff84cbc8f5914f8a0eef, type: 3}
+    - {fileID: 8300000, guid: 856b126d29ce1714bb172ac1ae8f89f9, type: 3}
+    - {fileID: 8300000, guid: 9de89312d58155d4ba43e8a19ded0405, type: 3}
+    Volume: 0.6
+  - Surface: 5
+    Clips:
+    - {fileID: 8300000, guid: be00fc412174f654ab8a203f26b965f1, type: 3}
+    - {fileID: 8300000, guid: 2f048385426d4c04d9de3e99b46aac75, type: 3}
+    - {fileID: 8300000, guid: 9d119d9cf9a3b7a49a9e0a48c27f0176, type: 3}
+    - {fileID: 8300000, guid: aae5e23afa377bf4eb7eeb65aef52e7a, type: 3}
+    Volume: 0.6
+  - Surface: 6
+    Clips:
+    - {fileID: 8300000, guid: de88f36242490c646b1b86d0f7082374, type: 3}
+    - {fileID: 8300000, guid: 8cb6154f969c90b40a68d5d9c9bec4f0, type: 3}
+    - {fileID: 8300000, guid: 76548d236650d634298495a312d090dc, type: 3}
+    - {fileID: 8300000, guid: fee92599400507549a88af62455316e2, type: 3}
+    Volume: 0.5

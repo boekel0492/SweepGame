@@ -1,0 +1,22 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/SweepTheme.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="root" class="sweep-root">
+        <ui:VisualElement class="bg-scene startup__dim" picking-mode="Ignore" />
+        <ui:VisualElement class="overlay-vignette" picking-mode="Ignore" />
+        <ui:VisualElement class="startup__center" picking-mode="Ignore">
+            <ui:VisualElement name="logo" class="startup__logo startup__logo--enter" picking-mode="Ignore" />
+            <ui:VisualElement name="loader" class="startup__loader startup__fade startup__fade--enter" picking-mode="Ignore">
+                <ui:VisualElement class="startup__bar" picking-mode="Ignore">
+                    <ui:VisualElement name="bar-runner" class="startup__bar-runner" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="status" text="INITIALIZING" class="startup__status" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="footer" class="startup__footer startup__fade startup__fade--enter" picking-mode="Ignore">
+            <ui:Label text="SWEEP" class="startup__game fw-xbold" />
+            <ui:Label name="developer" text="Developed by Reusila Entertainment" class="startup__dev" />
+            <ui:Label text="All rights reserved." class="startup__rights" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

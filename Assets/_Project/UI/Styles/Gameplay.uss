@@ -1,0 +1,157 @@
+.sweep-root.hud-root {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.sweep-root .hud-crosshair {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin-left: -2px;
+    margin-top: -2px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.9);
+}
+
+.sweep-root .hud-hints {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    padding: 16px 20px;
+    background-color: rgba(15, 16, 17, 0.55);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+}
+
+.sweep-root .hud-hints__title {
+    margin-bottom: 8px;
+}
+
+.sweep-root .hud-hint {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.sweep-root .hud-hint__key {
+    margin-left: 0;
+    margin-right: 10px;
+    min-width: 28px;
+    -unity-text-align: middle-center;
+}
+
+.sweep-root .hud-hint__label {
+    font-size: 13px;
+    color: var(--c-text-2);
+}
+
+.sweep-root .hud-pause__title {
+    margin-top: 6px;
+    font-size: 28px;
+    color: var(--c-text);
+    -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf");
+}
+
+.sweep-root .hud-pause__text {
+    margin-top: 10px;
+}
+
+.sweep-root .hud-pause__buttons {
+    margin-top: 28px;
+}
+
+.sweep-root .hud-pause__button {
+    flex-grow: 1;
+    margin-right: 10px;
+}
+
+.sweep-root .hud-pause__code {
+    margin-top: 14px;
+    font-size: 18px;
+    color: var(--c-accent);
+    -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf");
+}
+
+.sweep-root .hud-players {
+    position: absolute;
+    left: 50%;
+    top: 12%;
+    width: 520px;
+    margin-left: -260px;
+    padding: 18px 20px;
+    background-color: rgba(15, 16, 17, 0.9);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    display: none;
+}
+
+.sweep-root .hud-players__header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.sweep-root .hud-players__count {
+    font-size: 13px;
+    color: var(--c-text-2);
+}
+
+.sweep-root .hud-player {
+    flex-direction: row;
+    align-items: center;
+    height: 40px;
+    padding: 0 10px;
+    margin-top: 4px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.sweep-root .hud-player--self {
+    background-color: rgba(255, 106, 0, 0.12);
+}
+
+.sweep-root .hud-player__avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
+    margin-right: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+    -unity-background-scale-mode: scale-and-crop;
+    justify-content: center;
+    align-items: center;
+}
+
+.sweep-root .hud-player__initial {
+    font-size: 13px;
+    color: var(--c-text-2);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+}
+
+.sweep-root .hud-player__name {
+    flex-grow: 1;
+    font-size: 14px;
+    color: var(--c-text);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+}
+
+.sweep-root .hud-player__badge {
+    font-size: 10px;
+    padding: 2px 6px;
+    margin-right: 12px;
+    border-radius: 3px;
+    color: var(--c-accent);
+    border-width: 1px;
+    border-color: var(--c-accent);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+}
+
+.sweep-root .hud-player__ping {
+    width: 64px;
+    font-size: 13px;
+    -unity-text-align: middle-right;
+    color: var(--c-text-2);
+}

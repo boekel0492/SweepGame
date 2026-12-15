@@ -1,0 +1,217 @@
+/* Layout of the individual screens. Tokens and components live in SweepTheme.uss. */
+
+/* ============ STARTUP ============ */
+.sweep-root .startup__center { position: absolute; left: 0; right: 0; top: 380px; align-items: center; }
+.sweep-root .startup__logo {
+    width: 640px; height: 125px;
+    background-image: url("../../Art/UI/Sweep_Logo_Wordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
+    opacity: 1; scale: 1 1;
+    transition-property: opacity, scale; transition-duration: 1.2s; transition-timing-function: ease-out-cubic;
+}
+.sweep-root .startup__logo--enter { opacity: 0; scale: 0.96 0.96; }
+.sweep-root .startup__fade { opacity: 1; transition-property: opacity; transition-duration: 0.9s; transition-timing-function: ease-out; }
+.sweep-root .startup__fade--enter { opacity: 0; }
+.sweep-root .startup__loader { margin-top: 56px; align-items: center; }
+.sweep-root .startup__bar { width: 180px; height: 2px; border-radius: 99px; overflow: hidden; background-color: rgba(255, 255, 255, 0.10); }
+.sweep-root .startup__bar-runner { position: absolute; top: 0; width: 35%; height: 2px; border-radius: 99px; background-color: var(--c-accent); }
+.sweep-root .startup__status { margin-top: 14px; font-size: 12px; letter-spacing: 3px; color: var(--c-muted); -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .startup__footer { position: absolute; left: 0; right: 0; bottom: 56px; align-items: center; }
+.sweep-root .startup__game { font-size: 16px; letter-spacing: 5px; margin-bottom: 6px; }
+.sweep-root .startup__dev { font-size: 13px; color: var(--c-muted); margin-bottom: 4px; }
+.sweep-root .startup__rights { font-size: 12px; color: #8A8884; }
+.sweep-root .startup__dim { opacity: 0.45; }
+
+/* ============ MAIN MENU: HOME ============ */
+.sweep-root .home__gradient {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
+    background-image: url("../../Art/UI/Overlay_MenuGradient.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.sweep-root .home__logo {
+    position: absolute; left: 120px; top: 104px; width: 340px; height: 66px;
+    background-image: url("../../Art/UI/Sweep_Logo_Wordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.sweep-root .home__nav { position: absolute; left: 120px; top: 400px; }
+.sweep-root .nav-item {
+    flex-direction: row; align-items: center;
+    margin: 0 0 6px 0; padding: 12px 40px 12px 20px;
+    border-width: 0; border-left-width: 3px; border-color: rgba(0, 0, 0, 0);
+    border-radius: 0 8px 8px 0;
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 1; translate: 0 0;
+    transition-property: padding-left, border-color, background-color, opacity, translate;
+    transition-duration: 0.15s, 0.15s, 0.15s, 0.3s, 0.3s;
+    transition-timing-function: ease-out;
+}
+.sweep-root .nav-item--enter { opacity: 0; translate: 0 8px; }
+.sweep-root .nav-item:hover { padding-left: 28px; border-left-color: var(--c-accent); background-color: rgba(255, 255, 255, 0.04); }
+.sweep-root .nav-item--primary { border-left-color: var(--c-accent); }
+.sweep-root .nav-item__num { width: 34px; font-size: 13px; color: #8A8884; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); transition-property: color; transition-duration: 0.15s; }
+.sweep-root .nav-item--primary .nav-item__num { color: var(--c-accent); }
+.sweep-root .nav-item:hover .nav-item__num { color: var(--c-accent); }
+.sweep-root .nav-item__label { font-size: 40px; letter-spacing: 1px; color: var(--c-text-2); -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); transition-property: color; transition-duration: 0.15s; }
+.sweep-root .nav-item--primary .nav-item__label { color: #FFFFFF; }
+.sweep-root .nav-item:hover .nav-item__label { color: #FFFFFF; }
+.sweep-root .nav-item__arrow {
+    width: 22px; height: 22px; margin-left: 16px;
+    background-image: url("../../Art/UI/Icons/Icon_Arrow.png");
+    -unity-background-image-tint-color: var(--c-accent);
+    opacity: 0; translate: -8px 0;
+    transition-property: opacity, translate; transition-duration: 0.15s; transition-timing-function: ease-out;
+}
+.sweep-root .nav-item:hover .nav-item__arrow { opacity: 1; translate: 0 0; }
+.sweep-root .home__news {
+    position: absolute; right: 96px; top: 96px; width: 380px; padding: 24px 28px;
+    background-color: rgba(14, 15, 17, 0.72);
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.07); border-radius: 8px;
+    transition-property: border-color, opacity; transition-duration: 0.15s, 0.4s;
+}
+.sweep-root .home__news:hover { border-color: rgba(255, 255, 255, 0.16); }
+.sweep-root .home__news-title { font-size: 21px; margin-top: 10px; margin-bottom: 10px; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .home__footer { position: absolute; left: 120px; bottom: 56px; font-size: 13px; color: var(--c-muted); }
+.sweep-root .home__version { position: absolute; right: 96px; bottom: 56px; font-size: 12px; letter-spacing: 0.6px; color: #8A8884; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+
+/* ============ SHARED SUB-SCREEN HEADER ============ */
+.sweep-root .sub__back { position: absolute; left: 96px; top: 72px; }
+.sweep-root .sub__wordmark {
+    position: absolute; right: 96px; top: 80px; width: 156px; height: 30px;
+    background-image: url("../../Art/UI/Sweep_Logo_Wordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.sweep-root .sub__heading { position: absolute; left: 96px; top: 160px; }
+.sweep-root .sub__heading .t-title { margin-top: 6px; }
+
+/* ============ SERVER BROWSER ============ */
+.sweep-root .sb__toolbar { position: absolute; left: 96px; top: 240px; width: 1160px; flex-direction: row; align-items: center; }
+.sweep-root .sb__search { flex-grow: 1; margin-right: 12px; }
+.sweep-root .sb__refresh { flex-direction: row; align-items: center; height: 48px; margin-right: 12px; }
+.sweep-root .sb__refresh-icon { width: 16px; height: 16px; margin-right: 10px; background-image: url("../../Art/UI/Icons/Icon_Refresh.png"); -unity-background-image-tint-color: #D6D4CF; }
+.sweep-root .sb__count { width: 140px; -unity-text-align: middle-right; font-size: 12px; letter-spacing: 0.6px; color: var(--c-muted); -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .sb__table { position: absolute; left: 96px; top: 312px; width: 1160px; height: 648px; overflow: hidden; }
+.sweep-root .sb__head { flex-direction: row; align-items: center; height: 48px; padding: 0 24px; border-bottom-width: 1px; border-color: rgba(255, 255, 255, 0.07); }
+.sweep-root .sb__col-head {
+    margin: 0; padding: 0; border-width: 0; background-color: rgba(0, 0, 0, 0);
+    font-size: 11px; letter-spacing: 1.6px; color: var(--c-muted);
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+    transition-property: color; transition-duration: 0.14s;
+}
+.sweep-root .sb__col-head:hover { color: #FFFFFF; }
+.sweep-root .sb__col-head--active { color: var(--c-text); }
+.sweep-root .sb__col-name { flex-grow: 1; flex-basis: 0; }
+.sweep-root .sb__col-map { width: 200px; }
+.sweep-root .sb__col-players { width: 200px; }
+.sweep-root .sb__col-ping { width: 100px; -unity-text-align: middle-right; }
+.sweep-root .sb__list { flex-grow: 1; }
+.sweep-root .sb__row {
+    flex-direction: row; align-items: center; height: 60px; margin: 0; padding: 0 24px 0 21px;
+    border-width: 0; border-left-width: 3px; border-color: rgba(0, 0, 0, 0); border-bottom-width: 1px; border-bottom-color: rgba(255, 255, 255, 0.045);
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 1; translate: 0 0;
+    transition-property: background-color, opacity, translate; transition-duration: 0.14s, 0.22s, 0.22s; transition-timing-function: ease-out;
+}
+.sweep-root .sb__row--enter { opacity: 0; translate: 0 6px; }
+.sweep-root .sb__row:hover { background-color: rgba(255, 255, 255, 0.045); }
+.sweep-root .sb__row--selected { border-left-color: var(--c-accent); background-color: rgba(255, 106, 0, 0.08); }
+.sweep-root .sb__row--selected:hover { background-color: rgba(255, 106, 0, 0.11); }
+.sweep-root .sb__name { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sweep-root .sb__badge { margin-left: 12px; padding: 3px 7px; border-width: 1px; border-color: rgba(255, 106, 0, 0.5); border-radius: 6px; font-size: 10px; letter-spacing: 1px; color: #FF8A3D; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .sb__cell { font-size: 14px; color: var(--c-text-2); }
+.sweep-root .sb__players-text { width: 76px; font-size: 13px; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .sb__players-bar { width: 80px; height: 3px; border-radius: 99px; background-color: rgba(255, 255, 255, 0.1); }
+.sweep-root .sb__players-fill { height: 3px; border-radius: 99px; background-color: var(--c-text-2); }
+.sweep-root .sb__players-fill--full { background-color: var(--c-warn); }
+.sweep-root .sb__ping { width: 100px; -unity-text-align: middle-right; font-size: 13px; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .sb__empty { padding: 48px 24px; color: var(--c-muted); }
+.sweep-root .sb__detail { position: absolute; left: 1296px; top: 240px; width: 528px; height: 720px; padding: 36px; }
+.sweep-root .sb__detail-name { margin-top: 18px; font-size: 30px; white-space: normal; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .sb__preview {
+    height: 180px; margin-top: 22px; align-items: center; justify-content: center;
+    background-color: #17191C; border-width: 1px; border-color: rgba(255, 255, 255, 0.06); border-radius: 8px;
+}
+.sweep-root .sb__facts { flex-direction: row; flex-wrap: wrap; margin-top: 22px; }
+.sweep-root .sb__fact { width: 50%; margin-bottom: 18px; }
+.sweep-root .sb__fact-label { font-size: 11px; letter-spacing: 1.6px; color: var(--c-muted); margin-bottom: 6px; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .sb__fact-value { font-size: 16px; }
+.sweep-root .sb__connect { height: 60px; font-size: 18px; letter-spacing: 2px; }
+.sweep-root .sb__version { position: absolute; left: 96px; bottom: 56px; font-size: 12px; color: #8A8884; }
+.sweep-root .ping--good { color: var(--c-good); }
+.sweep-root .ping--mid { color: var(--c-warn); }
+.sweep-root .ping--bad { color: var(--c-bad); }
+
+/* ============ SETTINGS ============ */
+.sweep-root .st__tabs { position: absolute; left: 96px; top: 268px; width: 300px; }
+.sweep-root .st__panel { position: absolute; left: 445px; top: 268px; width: 1380px; height: 664px; }
+.sweep-root .st__scroll { flex-grow: 1; }
+.sweep-root .st__scroll .unity-scroll-view__content-container { padding: 12px 40px 24px 40px; }
+.sweep-root .st__scroll .unity-scroller--vertical { width: 8px; }
+.sweep-root .st__content { opacity: 1; translate: 0 0; transition-property: opacity, translate; transition-duration: 0.18s; transition-timing-function: ease-out; }
+.sweep-root .st__content--enter { opacity: 0; translate: 0 6px; }
+.sweep-root .st__row {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    min-height: 65px; margin: 0 -16px; padding: 0 16px;
+    border-bottom-width: 1px; border-color: rgba(255, 255, 255, 0.045); border-radius: 8px;
+    transition-property: background-color; transition-duration: 0.14s;
+}
+.sweep-root .st__row:hover { background-color: rgba(255, 255, 255, 0.022); }
+.sweep-root .st__label { font-size: 16px; }
+.sweep-root .st__hint { font-size: 13px; color: var(--c-muted); margin-top: 3px; }
+.sweep-root .st__control { width: 440px; flex-direction: row; align-items: center; justify-content: flex-end; }
+.sweep-root .st__switch-state { margin-right: 14px; font-size: 12px; letter-spacing: 1px; color: var(--c-muted); -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .st__section { padding: 28px 0 10px 0; font-size: 12px; letter-spacing: 1.7px; color: var(--c-accent); -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .st__key {
+    min-width: 120px; height: 40px; margin: 0; padding: 0 18px;
+    background-color: var(--c-control); border-width: 1px; border-color: rgba(255, 255, 255, 0.10); border-radius: 8px;
+    font-size: 13px; letter-spacing: 0.5px; color: var(--c-text);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+    transition-property: background-color, border-color, color; transition-duration: 0.14s;
+}
+.sweep-root .st__key:hover { background-color: var(--c-control-hover); border-color: rgba(255, 255, 255, 0.28); }
+.sweep-root .st__key--listening { background-color: var(--c-accent-soft); border-color: var(--c-accent); color: #FF8A3D; }
+.sweep-root .st__dirty { position: absolute; right: 96px; top: 236px; flex-direction: row; align-items: center; opacity: 0; transition-property: opacity; transition-duration: 0.18s; }
+.sweep-root .st__dirty--visible { opacity: 1; }
+.sweep-root .st__dirty-dot { width: 6px; height: 6px; border-radius: 3px; background-color: var(--c-accent); margin-right: 8px; }
+.sweep-root .st__dirty-text { font-size: 12px; letter-spacing: 0.7px; color: #FF8A3D; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .st__footer-left { position: absolute; left: 96px; top: 972px; }
+.sweep-root .st__footer-right { position: absolute; right: 96px; top: 972px; flex-direction: row; }
+.sweep-root .st__apply { width: 180px; margin-left: 12px; }
+
+/* ============ CREDITS ============ */
+.sweep-root .cr__head { position: absolute; left: 0; right: 0; top: 286px; align-items: center; }
+.sweep-root .cr__icon { width: 74px; height: 65px; margin-bottom: 22px; background-image: url("../../Art/UI/Sweep_Logo_Icon.png"); -unity-background-scale-mode: scale-to-fit; }
+.sweep-root .cr__title { font-size: 48px; letter-spacing: 1.5px; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .cr__grid { position: absolute; left: 50%; margin-left: -620px; top: 500px; width: 1340px; flex-direction: row; flex-wrap: wrap; }
+.sweep-root .cr__group { width: 25%; margin-bottom: 54px; }
+.sweep-root .cr__role { font-size: 12px; letter-spacing: 1.5px; color: var(--c-accent); margin-bottom: 10px; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .cr__name { font-size: 20px; margin-bottom: 10px; }
+.sweep-root .cr__footer { position: absolute; left: 0; right: 0; bottom: 48px; -unity-text-align: middle-center; font-size: 13px; color: var(--c-muted); }
+
+/* ============ LOADING ============ */
+.sweep-root .ld__bg { background-image: url("../../Art/Environment/Loading_Background_Server.jpg"); }
+.sweep-root .ld__gradient {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-image: url("../../Art/UI/Overlay_LoadingGradient.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.sweep-root .ld__logo {
+    position: absolute; left: 96px; top: 80px; width: 240px; height: 47px;
+    background-image: url("../../Art/UI/Sweep_Logo_Wordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+.sweep-root .ld__info { position: absolute; left: 96px; bottom: 210px; width: 1000px; }
+.sweep-root .ld__title { margin-top: 14px; font-size: 68px; letter-spacing: 1px; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .ld__subtitle { margin-top: 8px; font-size: 16px; color: var(--c-text-2); }
+.sweep-root .ld__tip { margin-top: 22px; max-width: 700px; font-size: 16px; color: var(--c-text-2); white-space: normal; opacity: 1; transition-property: opacity; transition-duration: 0.3s; }
+.sweep-root .ld__tip--hidden { opacity: 0; }
+.sweep-root .ld__bottom { position: absolute; left: 96px; right: 96px; bottom: 96px; }
+.sweep-root .ld__status-row { flex-direction: row; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.sweep-root .ld__stage { margin-left: 12px; font-size: 14px; color: #D6D4CF; }
+.sweep-root .ld__pct { font-size: 22px; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+
+/* ============ GAMEPLAY PLACEHOLDER ============ */
+.sweep-root .gp__center { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; }
+.sweep-root .gp__title { margin-top: 10px; font-size: 44px; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .gp__text { margin-top: 12px; margin-bottom: 32px; font-size: 16px; color: var(--c-text-2); }

@@ -1,0 +1,318 @@
+/* =========================================================
+   SWEEP UI design system (UI Toolkit)
+   Every rule is scoped with .sweep-root so it wins over Unity's default theme.
+   Hover/press: 120–160 ms. Panels/menus: 140–200 ms. Never longer than 300 ms.
+   ========================================================= */
+
+:root {
+    --c-bg: #0F1011;
+    --c-surface: rgba(20, 21, 23, 0.92);
+    --c-surface-2: #18191B;
+    --c-control: #1B1C1F;
+    --c-control-hover: #202124;
+    --c-border: rgba(255, 255, 255, 0.08);
+    --c-border-strong: rgba(255, 255, 255, 0.16);
+    --c-border-hover: rgba(255, 255, 255, 0.26);
+    --c-text: #ECEAE6;
+    --c-text-2: #B9B7B2;
+    --c-muted: #9A9893;
+    --c-accent: #FF6A00;
+    --c-accent-hover: #FF7A1A;
+    --c-accent-press: #E85F00;
+    --c-accent-soft: rgba(255, 106, 0, 0.10);
+    --c-good: #7FB77E;
+    --c-warn: #D9A441;
+    --c-bad: #E0715B;
+    --radius-sm: 6px;
+    --radius: 8px;
+    --radius-lg: 12px;
+}
+
+/* ---------- Base ---------- */
+.sweep-root {
+    flex-grow: 1;
+    background-color: var(--c-bg);
+    -unity-font-definition: url("../../Fonts/Montserrat-Medium.ttf");
+    color: var(--c-text);
+    font-size: 16px;
+}
+
+.sweep-root .unity-label {
+    margin: 0;
+    padding: 0;
+    color: var(--c-text);
+    -unity-text-align: middle-left;
+}
+
+.sweep-root .fw-medium { -unity-font-definition: url("../../Fonts/Montserrat-Medium.ttf"); }
+.sweep-root .fw-bold { -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .fw-xbold { -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+
+.sweep-root .t-title { font-size: 44px; letter-spacing: 1px; -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .t-caps { font-size: 13px; letter-spacing: 1.6px; color: var(--c-text-2); -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf"); }
+.sweep-root .t-eyebrow { font-size: 12px; letter-spacing: 1.7px; color: var(--c-accent); -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .t-body { font-size: 15px; color: var(--c-text-2); white-space: normal; }
+.sweep-root .t-small { font-size: 13px; color: var(--c-muted); }
+.sweep-root .t-muted { color: var(--c-muted); }
+.sweep-root .t-num { -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+
+.sweep-root .abs-fill { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.sweep-root .row { flex-direction: row; align-items: center; }
+.sweep-root .grow { flex-grow: 1; }
+
+/* ---------- Backgrounds ---------- */
+.sweep-root .bg-scene {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-image: url("../../Art/Environment/Menu_Background_Forest.png");
+    -unity-background-scale-mode: scale-and-crop;
+}
+.sweep-root .overlay-vignette {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-image: url("../../Art/UI/Overlay_Vignette.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+.sweep-root .overlay-dim { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-color: rgba(12, 13, 14, 0.80); }
+.sweep-root .fog {
+    position: absolute; left: -15%; right: -15%; height: 24%;
+    background-image: url("../../Art/Environment/Fog_Soft.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    opacity: 0.06;
+}
+
+/* ---------- Screens (show/hide transition) ---------- */
+.sweep-root .sw-screen {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    opacity: 1;
+    translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.18s, 0.18s;
+    transition-timing-function: ease-out, ease-out;
+}
+.sweep-root .sw-screen--hidden { opacity: 0; translate: 0 10px; }
+
+/* ---------- Buttons ---------- */
+.sweep-root .btn {
+    margin: 0;
+    padding: 0 26px;
+    height: 52px;
+    border-width: 1px;
+    border-color: var(--c-border-strong);
+    border-radius: var(--radius);
+    background-color: rgba(15, 16, 17, 0.6);
+    color: var(--c-text);
+    font-size: 14px;
+    letter-spacing: 1px;
+    -unity-text-align: middle-center;
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+    transition-property: background-color, border-color, color, scale, translate;
+    transition-duration: 0.14s;
+    transition-timing-function: ease-out;
+}
+.sweep-root .btn:hover { background-color: rgba(255, 255, 255, 0.05); border-color: var(--c-border-hover); color: #FFFFFF; }
+.sweep-root .btn:active { scale: 0.97 0.97; }
+.sweep-root .btn:focus { border-color: rgba(255, 106, 0, 0.75); }
+
+.sweep-root .btn--primary {
+    background-color: var(--c-accent);
+    border-width: 0;
+    color: #FFFFFF;
+    font-size: 15px;
+    -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf");
+}
+.sweep-root .btn--primary:hover { background-color: var(--c-accent-hover); translate: 0 -1px; }
+.sweep-root .btn--primary:active { background-color: var(--c-accent-press); translate: 0 0; }
+.sweep-root .btn--primary:disabled { background-color: #3A2A1E; color: #C9A68A; }
+.sweep-root .btn--ghost { background-color: rgba(15, 16, 17, 0.6); }
+.sweep-root .btn--sm { height: 40px; padding: 0 18px; font-size: 13px; }
+
+/* Back button with ESC chip */
+.sweep-root .btn-back {
+    flex-direction: row; align-items: center;
+    height: 46px; padding: 0 12px 0 16px; margin: 0;
+    border-width: 1px; border-color: var(--c-border-strong); border-radius: var(--radius);
+    background-color: rgba(15, 16, 17, 0.5);
+    transition-property: background-color, border-color, scale;
+    transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .btn-back:hover { background-color: rgba(255, 255, 255, 0.05); border-color: var(--c-border-hover); }
+.sweep-root .btn-back:active { scale: 0.97 0.97; }
+.sweep-root .btn-back__icon {
+    width: 14px; height: 14px; margin-right: 10px;
+    background-image: url("../../Art/UI/Icons/Icon_Back.png");
+    transition-property: translate; transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .btn-back:hover .btn-back__icon { translate: -2px 0; }
+.sweep-root .btn-back__label { font-size: 14px; letter-spacing: 1px; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .key-chip {
+    margin-left: 12px; padding: 3px 7px;
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.14); border-radius: var(--radius-sm);
+    font-size: 10px; color: var(--c-text-2);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+}
+
+/* ---------- Panels ---------- */
+.sweep-root .panel {
+    background-color: var(--c-surface);
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-lg);
+}
+
+/* ---------- Tabs (side) ---------- */
+.sweep-root .tab {
+    margin: 0 0 4px 0; padding: 0 18px; height: 56px;
+    border-width: 0; border-left-width: 3px; border-color: rgba(0, 0, 0, 0);
+    border-radius: 0 8px 8px 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--c-text-2);
+    font-size: 18px; letter-spacing: 0.7px;
+    -unity-text-align: middle-left;
+    -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf");
+    transition-property: background-color, color, border-color;
+    transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .tab:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.035); }
+.sweep-root .tab--active { color: #FFFFFF; border-left-color: var(--c-accent); background-color: rgba(255, 255, 255, 0.05); }
+
+/* ---------- Dropdown ---------- */
+.sweep-root .sw-dd {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    width: 440px; height: 44px; padding: 0 16px;
+    background-color: var(--c-control);
+    border-width: 1px; border-color: var(--c-border); border-radius: var(--radius);
+    transition-property: background-color, border-color;
+    transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-dd:hover { background-color: var(--c-control-hover); border-color: rgba(255, 255, 255, 0.22); }
+.sweep-root .sw-dd:focus { border-color: rgba(255, 106, 0, 0.6); }
+.sweep-root .sw-dd--open { background-color: var(--c-control-hover); border-color: rgba(255, 106, 0, 0.6); }
+.sweep-root .sw-dd__value { font-size: 14px; }
+.sweep-root .sw-dd__chevron {
+    width: 12px; height: 12px;
+    background-image: url("../../Art/UI/Icons/Icon_Chevron.png");
+    -unity-background-image-tint-color: var(--c-text-2);
+    transition-property: rotate; transition-duration: 0.16s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-dd--open .sw-dd__chevron { rotate: 180deg; }
+.sweep-root .sw-dd__blocker { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.sweep-root .sw-dd__menu {
+    position: absolute; padding: 6px;
+    background-color: #1E1F22;
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.09); border-radius: 10px;
+    opacity: 1; translate: 0 0;
+    transition-property: opacity, translate;
+    transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-dd__menu--enter { opacity: 0; translate: 0 -6px; }
+.sweep-root .sw-dd__menu--up.sw-dd__menu--enter { translate: 0 6px; }
+.sweep-root .sw-dd__item {
+    flex-direction: row; align-items: center; justify-content: space-between;
+    height: 40px; margin: 0 0 2px 0; padding: 0 12px;
+    border-width: 0; border-radius: var(--radius-sm);
+    background-color: rgba(0, 0, 0, 0);
+    transition-property: background-color; transition-duration: 0.12s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-dd__item:hover { background-color: rgba(255, 255, 255, 0.06); }
+.sweep-root .sw-dd__item:focus { background-color: rgba(255, 255, 255, 0.06); }
+.sweep-root .sw-dd__item-label { font-size: 14px; color: #D6D4CF; }
+.sweep-root .sw-dd__item--selected { background-color: var(--c-accent-soft); }
+.sweep-root .sw-dd__item--selected .sw-dd__item-label { color: #FFFFFF; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+.sweep-root .sw-dd__check { width: 14px; height: 14px; }
+.sweep-root .sw-dd__item--selected .sw-dd__check {
+    background-image: url("../../Art/UI/Icons/Icon_Check.png");
+    -unity-background-image-tint-color: var(--c-accent);
+}
+
+/* ---------- Slider ---------- */
+.sweep-root .sw-slider { flex-direction: row; align-items: center; width: 440px; justify-content: flex-end; }
+.sweep-root .sw-slider__input { width: 360px; margin: 0; padding: 0; }
+.sweep-root .sw-slider__input .unity-base-slider__drag-container { height: 24px; }
+.sweep-root .sw-slider__input .unity-base-slider__tracker {
+    height: 4px; margin-top: -2px; top: 50%;
+    border-width: 0; border-radius: 99px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+.sweep-root .sw-slider__fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background-color: var(--c-accent); }
+.sweep-root .sw-slider__input .unity-base-slider__dragger {
+    width: 16px; height: 16px; margin-top: -8px; top: 50%;
+    border-width: 3px; border-color: #141517; border-radius: 8px;
+    background-color: var(--c-accent);
+    transition-property: scale; transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-slider__input:hover .unity-base-slider__dragger { scale: 1.2 1.2; }
+.sweep-root .sw-slider__input .unity-base-slider__dragger-border { display: none; }
+.sweep-root .sw-slider__value { width: 64px; -unity-text-align: middle-right; font-size: 15px; -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf"); }
+
+/* ---------- Switch ---------- */
+.sweep-root .sw-switch {
+    width: 46px; height: 26px; border-radius: 13px;
+    background-color: #2A2B2E;
+    transition-property: background-color; transition-duration: 0.16s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-switch:hover { background-color: #34353A; }
+.sweep-root .sw-switch--on { background-color: var(--c-accent); }
+.sweep-root .sw-switch--on:hover { background-color: var(--c-accent-hover); }
+.sweep-root .sw-switch__knob {
+    position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 9px;
+    background-color: #FFFFFF;
+    transition-property: translate; transition-duration: 0.16s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-switch--on .sw-switch__knob { translate: 20px 0; }
+
+/* ---------- Text field ---------- */
+.sweep-root .sw-input { margin: 0; }
+.sweep-root .sw-input .unity-text-field__input {
+    height: 48px; padding: 0 16px 0 46px;
+    background-color: rgba(24, 25, 27, 0.92);
+    border-width: 1px; border-color: var(--c-border); border-radius: var(--radius);
+    color: var(--c-text); font-size: 15px;
+    transition-property: border-color, background-color; transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-input:hover .unity-text-field__input { border-color: rgba(255, 255, 255, 0.2); }
+.sweep-root .sw-input:focus .unity-text-field__input { border-color: rgba(255, 106, 0, 0.6); }
+.sweep-root .sw-input__icon {
+    position: absolute; left: 16px; top: 15px; width: 18px; height: 18px;
+    background-image: url("../../Art/UI/Icons/Icon_Search.png");
+    -unity-background-image-tint-color: var(--c-muted);
+}
+
+/* ---------- Spinner & progress ---------- */
+.sweep-root .sw-spinner {
+    width: 16px; height: 16px; border-radius: 8px;
+    border-width: 2px; border-color: rgba(255, 255, 255, 0.15); border-top-color: var(--c-accent);
+}
+.sweep-root .sw-progress { height: 3px; border-radius: 99px; background-color: rgba(255, 255, 255, 0.12); }
+.sweep-root .sw-progress__fill { height: 3px; width: 0; border-radius: 99px; background-color: var(--c-accent); }
+
+/* ---------- Toast ---------- */
+.sweep-root .sw-toast {
+    position: absolute; right: 96px; bottom: 132px;
+    flex-direction: row; align-items: center;
+    padding: 14px 20px;
+    background-color: #1B1C1F;
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.10); border-radius: 10px;
+    opacity: 1; translate: 0 0;
+    transition-property: opacity, translate; transition-duration: 0.18s; transition-timing-function: ease-out;
+}
+.sweep-root .sw-toast--enter { opacity: 0; translate: 14px 0; }
+.sweep-root .sw-toast__dot { width: 10px; height: 10px; border-radius: 5px; margin-right: 12px; background-color: var(--c-accent); }
+.sweep-root .sw-toast--error .sw-toast__dot { background-color: var(--c-bad); }
+.sweep-root .sw-toast--info .sw-toast__dot { background-color: var(--c-text-2); }
+.sweep-root .sw-toast__text { font-size: 14px; }
+
+/* ---------- Dialog ---------- */
+.sweep-root .dialog-backdrop {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    align-items: center; justify-content: center;
+    background-color: rgba(5, 6, 7, 0.72);
+    opacity: 1;
+    transition-property: opacity; transition-duration: 0.14s; transition-timing-function: ease-out;
+}
+.sweep-root .dialog-backdrop--hidden { opacity: 0; }
+.sweep-root .dialog {
+    width: 520px; padding: 40px 44px;
+    background-color: #141618;
+    border-width: 1px; border-color: rgba(255, 255, 255, 0.08); border-radius: var(--radius-lg);
+    scale: 1 1; translate: 0 0;
+    transition-property: scale, translate; transition-duration: 0.16s; transition-timing-function: ease-out;
+}
+.sweep-root .dialog-backdrop--hidden .dialog { scale: 0.97 0.97; translate: 0 6px; }

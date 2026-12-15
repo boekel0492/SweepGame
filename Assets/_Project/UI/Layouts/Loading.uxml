@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/SweepTheme.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="root" class="sweep-root">
+        <ui:VisualElement name="background" class="bg-scene ld__bg" picking-mode="Ignore" />
+        <ui:VisualElement class="ld__gradient" picking-mode="Ignore" />
+        <ui:VisualElement class="ld__info" picking-mode="Ignore">
+            <ui:Label name="caption" text="LOADING" class="t-eyebrow" />
+            <ui:Label name="title" text="" class="ld__title" />
+            <ui:Label name="subtitle" text="" class="ld__subtitle" />
+            <ui:Label name="tip" text="" class="ld__tip" />
+        </ui:VisualElement>
+        <ui:VisualElement class="ld__bottom" picking-mode="Ignore">
+            <ui:VisualElement class="ld__status-row">
+                <ui:VisualElement name="spinner-slot" class="row">
+                    <ui:Label name="stage" text="Loading…" class="ld__stage" />
+                </ui:VisualElement>
+                <ui:Label name="percent" text="0%" class="ld__pct" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sw-progress">
+                <ui:VisualElement name="progress-fill" class="sw-progress__fill" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

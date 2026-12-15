@@ -1,0 +1,157 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="../Styles/SweepTheme.uss" />
+    <Style src="../Styles/Screens.uss" />
+    <ui:VisualElement name="root" class="sweep-root">
+        <ui:VisualElement class="bg-scene" picking-mode="Ignore" />
+        <ui:VisualElement name="fog-a" class="fog" style="top: 55%;" picking-mode="Ignore" />
+        <ui:VisualElement name="fog-b" class="fog" style="top: 70%;" picking-mode="Ignore" />
+        <ui:VisualElement class="overlay-vignette" picking-mode="Ignore" />
+
+        <!-- HOME -->
+        <ui:VisualElement name="screen-home" picking-mode="Ignore">
+            <ui:VisualElement class="home__gradient" picking-mode="Ignore" />
+            <ui:VisualElement class="home__logo" picking-mode="Ignore" />
+            <ui:VisualElement name="nav" class="home__nav" picking-mode="Ignore">
+                <ui:Button name="nav-play" class="nav-item nav-item--primary">
+                    <ui:Label text="01" class="nav-item__num" />
+                    <ui:Label text="PLAY" class="nav-item__label" />
+                    <ui:VisualElement class="nav-item__arrow" />
+                </ui:Button>
+                <ui:Button name="nav-settings" class="nav-item">
+                    <ui:Label text="02" class="nav-item__num" />
+                    <ui:Label text="SETTINGS" class="nav-item__label" />
+                    <ui:VisualElement class="nav-item__arrow" />
+                </ui:Button>
+                <ui:Button name="nav-credits" class="nav-item">
+                    <ui:Label text="03" class="nav-item__num" />
+                    <ui:Label text="CREDITS" class="nav-item__label" />
+                    <ui:VisualElement class="nav-item__arrow" />
+                </ui:Button>
+                <ui:Button name="nav-exit" class="nav-item">
+                    <ui:Label text="04" class="nav-item__num" />
+                    <ui:Label text="EXIT GAME" class="nav-item__label" />
+                    <ui:VisualElement class="nav-item__arrow" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="news" class="home__news">
+                <ui:Label text="NEWS" class="t-eyebrow" />
+                <ui:Label text="PRE-ALPHA BUILD" class="home__news-title" />
+                <ui:Label text="Server browser shows placeholder data. Multiplayer is not connected yet." class="t-body" />
+            </ui:VisualElement>
+            <ui:Label name="footer" text="© Sweep · Developed by Reusila Entertainment. All rights reserved." class="home__footer" />
+            <ui:Label name="version" text="v0.1.0 · pre-alpha" class="home__version" />
+        </ui:VisualElement>
+
+        <!-- SERVER BROWSER -->
+        <ui:VisualElement name="screen-servers" picking-mode="Ignore">
+            <ui:VisualElement class="overlay-dim" picking-mode="Ignore" />
+            <ui:Button name="servers-back" class="btn-back sub__back">
+                <ui:VisualElement class="btn-back__icon" />
+                <ui:Label text="BACK" class="btn-back__label" />
+                <ui:Label text="ESC" class="key-chip" />
+            </ui:Button>
+            <ui:VisualElement class="sub__wordmark" picking-mode="Ignore" />
+            <ui:VisualElement class="sub__heading" picking-mode="Ignore">
+                <ui:Label text="PLAY" class="t-eyebrow" />
+                <ui:Label text="SERVER BROWSER" class="t-title" />
+            </ui:VisualElement>
+            <ui:VisualElement class="sb__toolbar">
+                <ui:VisualElement class="sb__search">
+                    <ui:TextField name="server-search" class="sw-input" />
+                    <ui:VisualElement class="sw-input__icon" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="server-refresh" class="btn btn--ghost sb__refresh">
+                    <ui:VisualElement name="refresh-icon" class="sb__refresh-icon" />
+                    <ui:Label text="REFRESH" class="fw-bold" style="font-size: 14px; letter-spacing: 1px;" />
+                </ui:Button>
+                <ui:Label name="server-count" text="0 SERVERS" class="sb__count" />
+            </ui:VisualElement>
+            <ui:VisualElement class="panel sb__table">
+                <ui:VisualElement class="sb__head">
+                    <ui:Button name="sort-name" text="SERVER" class="sb__col-head sb__col-name" />
+                    <ui:Button name="sort-map" text="MAP" class="sb__col-head sb__col-map" />
+                    <ui:Button name="sort-players" text="PLAYERS" class="sb__col-head sb__col-players" />
+                    <ui:Button name="sort-ping" text="PING" class="sb__col-head sb__col-ping" />
+                </ui:VisualElement>
+                <ui:ScrollView name="server-list" class="sb__list" />
+            </ui:VisualElement>
+            <ui:VisualElement name="server-detail" class="panel sb__detail">
+                <ui:Label text="SELECTED" class="t-eyebrow" />
+                <ui:Label name="detail-name" text="—" class="sb__detail-name" />
+                <ui:VisualElement class="sb__preview">
+                    <ui:Label name="detail-preview" text="[MAP PREVIEW]" class="t-small" />
+                </ui:VisualElement>
+                <ui:VisualElement class="sb__facts">
+                    <ui:VisualElement class="sb__fact"><ui:Label text="MAP" class="sb__fact-label" /><ui:Label name="detail-map" text="—" class="sb__fact-value" /></ui:VisualElement>
+                    <ui:VisualElement class="sb__fact"><ui:Label text="PING" class="sb__fact-label" /><ui:Label name="detail-ping" text="—" class="sb__fact-value" /></ui:VisualElement>
+                    <ui:VisualElement class="sb__fact"><ui:Label text="PLAYERS" class="sb__fact-label" /><ui:Label name="detail-players" text="—" class="sb__fact-value" /></ui:VisualElement>
+                    <ui:VisualElement class="sb__fact"><ui:Label text="REGION" class="sb__fact-label" /><ui:Label name="detail-region" text="—" class="sb__fact-value" /></ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label text="Placeholder data · no live connection in phase 1." class="t-body" />
+                <ui:VisualElement class="grow" />
+                <ui:Button name="server-connect" text="CONNECT" class="btn btn--primary sb__connect" />
+            </ui:VisualElement>
+            <ui:Label name="servers-version" text="v0.1.0" class="sb__version" />
+        </ui:VisualElement>
+
+        <!-- SETTINGS -->
+        <ui:VisualElement name="screen-settings" picking-mode="Ignore">
+            <ui:VisualElement class="overlay-dim" picking-mode="Ignore" />
+            <ui:Button name="settings-back" class="btn-back sub__back">
+                <ui:VisualElement class="btn-back__icon" />
+                <ui:Label text="BACK" class="btn-back__label" />
+                <ui:Label text="ESC" class="key-chip" />
+            </ui:Button>
+            <ui:VisualElement class="sub__wordmark" picking-mode="Ignore" />
+            <ui:VisualElement class="sub__heading" picking-mode="Ignore">
+                <ui:Label text="OPTIONS" class="t-eyebrow" />
+                <ui:Label text="SETTINGS" class="t-title" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings-dirty" class="st__dirty" picking-mode="Ignore">
+                <ui:VisualElement class="st__dirty-dot" />
+                <ui:Label text="Unsaved changes" class="st__dirty-text" />
+            </ui:VisualElement>
+            <ui:VisualElement name="settings-tabs" class="st__tabs" />
+            <ui:VisualElement class="panel st__panel">
+                <ui:ScrollView name="settings-scroll" class="st__scroll">
+                    <ui:VisualElement name="settings-content" class="st__content" />
+                </ui:ScrollView>
+            </ui:VisualElement>
+            <ui:VisualElement class="st__footer-left">
+                <ui:Button name="settings-reset" text="RESET TO DEFAULT" class="btn btn--ghost" />
+            </ui:VisualElement>
+            <ui:VisualElement class="st__footer-right">
+                <ui:Button name="settings-cancel" text="CANCEL" class="btn btn--ghost" />
+                <ui:Button name="settings-apply" text="APPLY" class="btn btn--primary st__apply" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- CREDITS -->
+        <ui:VisualElement name="screen-credits" picking-mode="Ignore">
+            <ui:VisualElement class="overlay-dim" picking-mode="Ignore" />
+            <ui:Button name="credits-back" class="btn-back sub__back">
+                <ui:VisualElement class="btn-back__icon" />
+                <ui:Label text="BACK" class="btn-back__label" />
+                <ui:Label text="ESC" class="key-chip" />
+            </ui:Button>
+            <ui:VisualElement class="cr__head" picking-mode="Ignore">
+                <ui:VisualElement class="cr__icon" />
+                <ui:Label text="CREDITS" class="cr__title" />
+            </ui:VisualElement>
+            <ui:VisualElement name="credits-grid" class="cr__grid" picking-mode="Ignore" />
+            <ui:Label name="credits-footer" text="Sweep · Developed by Reusila Entertainment · All rights reserved." class="cr__footer" />
+        </ui:VisualElement>
+
+        <!-- EXIT DIALOG -->
+        <ui:VisualElement name="exit-dialog" class="dialog-backdrop dialog-backdrop--hidden" style="display: none;">
+            <ui:VisualElement class="dialog">
+                <ui:Label text="EXIT GAME?" class="fw-xbold" style="font-size: 27px;" />
+                <ui:Label text="Are you sure you want to quit Sweep?" class="t-body" style="margin-top: 14px;" />
+                <ui:VisualElement class="row" style="justify-content: flex-end; margin-top: 32px;">
+                    <ui:Button name="exit-cancel" text="CANCEL" class="btn btn--ghost" style="height: 48px; margin-right: 12px;" />
+                    <ui:Button name="exit-confirm" text="EXIT" class="btn btn--primary" style="height: 48px;" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
