@@ -16,6 +16,7 @@ namespace Sweep.EditorTools
         private const string Root = "Assets/_Project";
         private const string WeaponDir = Root + "/Weapons";
         private const string ModelDir = WeaponDir + "/Models";
+        private const string PackDir = ModelDir + "/Pack";
         private const string MaterialDir = WeaponDir + "/Materials";
         private const string VisualDir = WeaponDir + "/Prefabs";
         private const string DataDir = WeaponDir + "/Data";
@@ -41,6 +42,9 @@ namespace Sweep.EditorTools
             public Vector2? Left;
             public Vector2 Muzzle;
             public Vector2 Sight;
+            /// <summary>Model uit het Weapons Pack (met losse Mag/Bolt en Socket_-punten). Leeg = oud model.</summary>
+            public string Pack;
+            public string PackTexture;
         }
 
         private static readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
@@ -57,15 +61,22 @@ namespace Sweep.EditorTools
 
             Spec[] specs =
             {
-                new Spec { Name = "AK47", Model = "AK47.fbx", Id = 1, Length = 0.88f, Grip = new Vector2(0.323f, 0.494f), Left = new Vector2(0.701f, 0.71f), Muzzle = new Vector2(1f, 0.84f), Sight = new Vector2(0.15f, 0.95f) },
-                new Spec { Name = "Pistol", Model = "Pistol.fbx", Id = 2, Length = 0.19f, Grip = new Vector2(0.176f, 0.483f), Left = null, Muzzle = new Vector2(1f, 0.87f), Sight = new Vector2(0.1f, 0.97f) },
-                new Spec { Name = "Sniper", Model = "Sniper.fbx", Id = 3, Length = 1.15f, Grip = new Vector2(0.287f, 0.497f), Left = new Vector2(0.527f, 0.45f), Muzzle = new Vector2(1f, 0.73f), Sight = new Vector2(0.25f, 0.90f) }
+                new Spec { Name = "AK47", Model = "AK47.fbx", Id = 1, Length = 0.88f, Grip = new Vector2(0.323f, 0.494f), Left = new Vector2(0.701f, 0.71f), Muzzle = new Vector2(1f, 0.84f), Sight = new Vector2(0.15f, 0.95f), Pack = "AK47_Pack.fbx", PackTexture = "Ak47.png" },
+                new Spec { Name = "Pistol", Model = "Pistol.fbx", Id = 2, Length = 0.217f, Grip = new Vector2(0.176f, 0.483f), Left = null, Muzzle = new Vector2(1f, 0.87f), Sight = new Vector2(0.1f, 0.97f), Pack = "M9_Pack.fbx", PackTexture = "M9.png" },
+                new Spec { Name = "Sniper", Model = "Sniper.fbx", Id = 3, Length = 1.1f, Grip = new Vector2(0.287f, 0.497f), Left = new Vector2(0.527f, 0.45f), Muzzle = new Vector2(1f, 0.73f), Sight = new Vector2(0.25f, 0.90f), Pack = "M24_Pack.fbx", PackTexture = "M24.png" }
             };
 
             Result result = new Result();
             foreach (Spec spec in specs)
             {
                 string modelPath = ModelDir + "/" + spec.Model;
+                string packPath = string.IsNullOrEmpty(spec.Pack) ? null : PackDir + "/" + spec.Pack;
+                if (packPath != null && AssetDatabase.LoadAssetAtPath<GameObject>(packPath) != null)
+                {
+                    modelPath = packPath;
+                    CreatePackMaterial(spec);
+                }
+
                 if (!ConfigureModel(modelPath))
                 {
                     continue;
@@ -166,6 +177,41 @@ namespace Sweep.EditorTools
             EditorUtility.SetDirty(material);
         }
 
+        /// <summary>URP-materiaal met de textuur uit het Weapons Pack (één per wapen).</summary>
+        private static void CreatePackMaterial(Spec spec)
+        {
+            string texturePath = PackDir + "/" + spec.PackTexture;
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            Material material = LoadOrCreate("Pack_" + spec.Name, "Universal Render Pipeline/Lit");
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Smoothness", 0.32f);
+            material.SetFloat("_Metallic", 0.15f);
+            EditorUtility.SetDirty(material);
+            // De naam in de FBX is "Pack_<Naam>" (AK47 / M9 / M24): koppel beide spellingen.
+            string fbxName = spec.Pack.Replace("_Pack.fbx", string.Empty);
+            materials["Pack_" + fbxName] = material;
+        }
+
+        private static Transform FindDeep(Transform root, string name)
+        {
+            foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+            {
+                if (child.name == name)
+                {
+                    return child;
+                }
+            }
+
+            return null;
+        }
+
+        private static Vector3 SocketOr(Transform model, Transform root, string name, Vector3 fallback)
+        {
+            Transform socket = FindDeep(model, "Socket_" + name);
+            return socket != null ? root.InverseTransformPoint(socket.position) : fallback;
+        }
+
         private static bool ConfigureModel(string path)
         {
             ModelImporter importer = AssetImporter.GetAtPath(path) as ModelImporter;
@@ -228,15 +274,19 @@ namespace Sweep.EditorTools
 
             points = Vertices(model.transform);
             bounds = BoundsOf(points);
-            Vector3 grip = Landmark(bounds, spec.Grip);
+            Vector3 grip = SocketOr(model.transform, root.transform, "Grip_R", Landmark(bounds, spec.Grip));
             holder.position -= grip;
             bounds.center -= grip;
 
             Transform gripRight = Child(root.transform, "Grip_R", Vector3.zero);
             Vector3 leftPosition = spec.Left.HasValue ? Landmark(bounds, spec.Left.Value) : new Vector3(-0.035f, -0.025f, 0.012f);
-            Transform gripLeft = Child(root.transform, "Grip_L", leftPosition);
-            Transform muzzle = Child(root.transform, "Muzzle", Landmark(bounds, spec.Muzzle));
-            Transform sight = Child(root.transform, "Sight", Landmark(bounds, spec.Sight));
+            Transform gripLeft = Child(root.transform, "Grip_L", SocketOr(model.transform, root.transform, "Grip_L", leftPosition));
+            Transform muzzle = Child(root.transform, "Muzzle", SocketOr(model.transform, root.transform, "Muzzle", Landmark(bounds, spec.Muzzle)));
+            Transform sight = Child(root.transform, "Sight", SocketOr(model.transform, root.transform, "Sight", Landmark(bounds, spec.Sight)));
+            Transform magWellSocket = FindDeep(model.transform, "Socket_MagWell");
+            Transform magWell = magWellSocket != null ? Child(root.transform, "MagWell", root.transform.InverseTransformPoint(magWellSocket.position)) : null;
+            Transform magazine = FindDeep(model.transform, "Mag");
+            Transform bolt = FindDeep(model.transform, "Bolt");
 
             GameObject flash = BuildMuzzleFlash(muzzle, spec.Name == "Pistol" ? 0.08f : 0.14f);
 
@@ -246,6 +296,9 @@ namespace Sweep.EditorTools
             SetReference(visual, "muzzle", muzzle);
             SetReference(visual, "sight", sight);
             SetReference(visual, "muzzleFlash", flash);
+            SetReference(visual, "magazine", magazine);
+            SetReference(visual, "bolt", bolt);
+            SetReference(visual, "magWell", magWell);
 
             string path = VisualDir + "/" + spec.Name + "_Visual.prefab";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
@@ -370,6 +423,7 @@ namespace Sweep.EditorTools
             weapon.Id = spec.Id;
             weapon.VisualPrefab = visual;
             ApplyHold(spec.Name, weapon);
+            ApplyReload(spec.Name, weapon);
             string fire = spec.Name == "AK47" ? "AK47_Fire" : spec.Name == "Pistol" ? "Pistol_Fire" : "Sniper_Fire";
             weapon.FireSound = Clip(fire);
             weapon.ReloadSound = Clip(spec.Name == "Pistol" ? "Pistol_Reload" : "Rifle_Reload");
@@ -443,6 +497,37 @@ namespace Sweep.EditorTools
                     weapon.AimHorizontalFov = 15f;
                     weapon.Scoped = true;
                     weapon.AimDistance = 0.12f;
+                    break;
+            }
+        }
+
+        /// <summary>Gebalanceerde reload-tijden (zie Docs/WEAPONS_PLAN.md). Altijd toegepast.</summary>
+        private static void ApplyReload(string name, WeaponDefinition weapon)
+        {
+            switch (name)
+            {
+                case "AK47":
+                    weapon.MagazineSize = 30;
+                    weapon.ReloadTime = 2.4f;
+                    weapon.ReloadEmptyTime = 3.1f;
+                    weapon.Reload = ReloadStyle.Magazine;
+                    weapon.ChamberRound = true;
+                    break;
+                case "Pistol":
+                    weapon.DisplayName = "M9";
+                    weapon.MagazineSize = 15;
+                    weapon.ReloadTime = 1.6f;
+                    weapon.ReloadEmptyTime = 2.1f;
+                    weapon.Reload = ReloadStyle.Magazine;
+                    weapon.ChamberRound = true;
+                    break;
+                default:
+                    weapon.DisplayName = "M24";
+                    weapon.MagazineSize = 5;
+                    weapon.ReloadTime = 3.4f;
+                    weapon.ReloadEmptyTime = 4.2f;
+                    weapon.Reload = ReloadStyle.SingleRounds;
+                    weapon.ChamberRound = false;
                     break;
             }
         }

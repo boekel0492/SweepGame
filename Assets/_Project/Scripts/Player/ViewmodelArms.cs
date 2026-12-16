@@ -43,6 +43,8 @@ namespace Sweep.Player
         private float yaw;
         private WeaponDefinition weapon;
         private string poseState = "Hold";
+        private Vector3 leftReach;
+        private float leftReachWeight;
 
         private void Awake()
         {
@@ -172,6 +174,16 @@ namespace Sweep.Player
             Twist(left);
         }
 
+        /// <summary>
+        /// Laat de linkerhand (tijdelijk) naar een andere plek reiken, in de ruimte van het wapen
+        /// (bijv. het magazijn of de grendel tijdens een reload). weight 0 = gewoon op de handguard.
+        /// </summary>
+        public void SetLeftReach(Vector3 weaponLocalPosition, float weight)
+        {
+            leftReach = weaponLocalPosition;
+            leftReachWeight = Mathf.Clamp01(weight);
+        }
+
         public void SetPoseOffsets(Vector3 position, Quaternion rotation)
         {
             poseOffsetPosition = position;
@@ -252,11 +264,14 @@ namespace Sweep.Player
             PlaceWeapon(visual);
 
             Orient(left, visual.TransformDirection(weapon.LeftFingers), visual.TransformDirection(weapon.LeftThumbSide));
-            Vector3 error = visual.TransformPoint(leftTarget.localPosition) - GripPoint(left, true);
+            Vector3 leftLocal = Vector3.Lerp(leftTarget.localPosition, leftReach, leftReachWeight);
+            Vector3 error = visual.TransformPoint(leftLocal) - GripPoint(left, true);
             if (error.sqrMagnitude > 0.000001f)
             {
                 Quaternion handRotation = left.Hand.rotation;
-                Solve(left, left.Hand.position + error, left.Lower.position);
+                // Tijdens een reload de elleboog omlaag houden, anders klapt de arm voor de camera.
+                Vector3 hint = left.Lower.position - view.up * (0.35f * leftReachWeight);
+                Solve(left, left.Hand.position + error, hint);
                 left.Hand.rotation = handRotation;
             }
 

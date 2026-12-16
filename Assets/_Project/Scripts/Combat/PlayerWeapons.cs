@@ -32,6 +32,7 @@ namespace Sweep.Combat
         private float aimBlend;
         private float fireCredits = 2f;
         private float serverReloadEnd;
+        private bool serverReloadTactical;
         private int lastEquipKey = -1;
 
         public WeaponLoadout Loadout => loadout.Value;
@@ -93,6 +94,10 @@ namespace Sweep.Combat
             if (IsOwner)
             {
                 shotSequence = loadout.Value.LastShot;
+                if (viewmodel != null)
+                {
+                    viewmodel.PlaySound = PlayLocal;
+                }
             }
         }
 
@@ -132,12 +137,24 @@ namespace Sweep.Combat
             }
 
             // Wapen kiezen (1-6) en laten vallen (G) zit nu in PlayerInventory.
+            bool sprinting = controller.Motor.IsSprinting;
             if (!blocked && keyboard.rKey.wasPressedThisFrame)
             {
-                TryReload(weapon);
+                // R tijdens het herladen = afbreken (zoals in Rust). Je verliest niks.
+                if (IsReloading)
+                {
+                    CancelReload();
+                }
+                else
+                {
+                    TryReload(weapon);
+                }
+            }
+            else if (IsReloading && sprinting && !health.IsDead)
+            {
+                CancelReload();
             }
 
-            bool sprinting = controller.Motor.IsSprinting;
             IsAiming = !blocked && weapon != null && mouse.rightButton.isPressed && !IsReloading && !sprinting;
             aimBlend = Mathf.MoveTowards(aimBlend, IsAiming ? 1f : 0f, Time.deltaTime * 6f);
 
@@ -166,19 +183,52 @@ namespace Sweep.Combat
 
         private void TryReload(WeaponDefinition weapon)
         {
-            if (weapon == null || IsReloading || DisplayedMagazine >= weapon.MagazineSize || ReserveAmmo <= 0)
+            int loaded = DisplayedMagazine;
+            if (weapon == null || IsReloading || loaded >= weapon.MaxLoaded(loaded) || ReserveAmmo <= 0)
             {
                 return;
             }
 
-            localReloadEnd = Time.time + weapon.ReloadTime;
+            float duration = weapon.ReloadDuration(loaded);
+            localReloadEnd = Time.time + duration;
             if (viewmodel != null)
             {
-                viewmodel.StartReload(weapon.ReloadTime);
+                int rounds = Mathf.Min(ReserveAmmo, weapon.MagazineSize - loaded);
+                viewmodel.StartReload(duration, loaded == 0, rounds);
             }
 
             PlayLocal(weapon.ReloadSound, 1f);
             ReloadRpc();
+        }
+
+        private void CancelReload()
+        {
+            localReloadEnd = 0f;
+            if (viewmodel != null)
+            {
+                viewmodel.CancelReload();
+            }
+
+            CancelReloadRpc();
+        }
+
+        [Rpc(SendTo.Server)]
+        private void CancelReloadRpc(RpcParams rpcParams = default)
+        {
+            if (rpcParams.Receive.SenderClientId != OwnerClientId)
+            {
+                return;
+            }
+
+            WeaponLoadout current = loadout.Value;
+            if (!current.Reloading)
+            {
+                return;
+            }
+
+            // Kogels gaan pas aan het eind in het magazijn, dus afbreken kost niks.
+            current.Reloading = false;
+            loadout.Value = current;
         }
 
         private void Fire(WeaponDefinition weapon)
@@ -356,13 +406,15 @@ namespace Sweep.Combat
 
             WeaponLoadout current = loadout.Value;
             WeaponDefinition weapon = WeaponDatabase.Get(current.ActiveId);
-            if (weapon == null || current.Reloading || current.GetMagazine(current.ActiveSlot) >= weapon.MagazineSize || inventory.CountAmmo(weapon.Ammo) <= 0)
+            int loaded = current.GetMagazine(current.ActiveSlot);
+            if (weapon == null || current.Reloading || loaded >= weapon.MaxLoaded(loaded) || inventory.CountAmmo(weapon.Ammo) <= 0)
             {
                 return;
             }
 
             current.Reloading = true;
-            serverReloadEnd = Time.time + weapon.ReloadTime * 0.95f;
+            serverReloadTactical = loaded > 0;
+            serverReloadEnd = Time.time + weapon.ReloadDuration(loaded) * 0.95f;
             loadout.Value = current;
         }
 
@@ -416,7 +468,8 @@ namespace Sweep.Combat
             if (weapon != null)
             {
                 int slot = current.ActiveSlot;
-                int needed = weapon.MagazineSize - current.GetMagazine(slot);
+                int target = weapon.MagazineSize + (weapon.ChamberRound && serverReloadTactical ? 1 : 0);
+                int needed = Mathf.Max(0, target - current.GetMagazine(slot));
                 int taken = inventory.ServerConsumeAmmo(weapon.Ammo, needed);
                 current.SetMagazine(slot, current.GetMagazine(slot) + taken);
             }
@@ -453,7 +506,7 @@ namespace Sweep.Combat
             current.SecondaryId = 0;
             current.Hotbar = wantedHotbar;
             current.ActiveSlot = (byte)(weapon != null ? 1 : 0);
-            current.PrimaryMagazine = weapon != null ? (byte)Mathf.Min(stack.Data, weapon.MagazineSize) : (byte)0;
+            current.PrimaryMagazine = weapon != null ? (byte)Mathf.Min(stack.Data, weapon.MagazineSize + (weapon.ChamberRound ? 1 : 0)) : (byte)0;
             current.Reloading = false;
             loadout.Value = current;
         }
@@ -497,7 +550,7 @@ namespace Sweep.Combat
             }
 
             ItemStack stack = ItemStack.Create(item, 1);
-            stack.Data = (byte)Mathf.Clamp(magazine, 0, weapon.MagazineSize);
+            stack.Data = (byte)Mathf.Clamp(magazine, 0, weapon.MagazineSize + (weapon.ChamberRound ? 1 : 0));
             ItemStack left = inventory.ServerAdd(stack);
             if (!left.IsEmpty && WorldLoot.Instance != null)
             {

@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Sniper
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.WeaponDefinition
   Id: 3
-  DisplayName: Sniper
+  DisplayName: M24
   Slot: 1
   Ammo: 3
   Mode: 2
   RoundsPerMinute: 40
   MagazineSize: 5
-  ReloadTime: 3.2
+  ReloadTime: 3.4
+  ReloadEmptyTime: 4.2
+  Reload: 1
+  ChamberRound: 0
   MuzzleVelocity: 850
   Drag: 0.05
   MaxLifetime: 3

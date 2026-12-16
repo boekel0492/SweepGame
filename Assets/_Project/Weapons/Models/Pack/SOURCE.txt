@@ -1,0 +1,3 @@
+Weapons Pack (lowpoly pro) - door het team aangeleverd als free use (geen licentiebestand).
+Aangepast in Blender: magazijn en grendel los, Socket_-punten voor handen/loop/vizier.
+Script: Docs/WeaponsPreview/export_pack.py

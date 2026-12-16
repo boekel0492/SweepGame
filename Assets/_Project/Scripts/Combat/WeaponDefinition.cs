@@ -15,6 +15,14 @@ namespace Sweep.Combat
         BoltAction
     }
 
+    public enum ReloadStyle
+    {
+        /// <summary>Magazijn eruit, nieuw erin; leeg = ook de grendel/slede.</summary>
+        Magazine,
+        /// <summary>Grendel open, kogels er één voor één in, grendel dicht (M24).</summary>
+        SingleRounds
+    }
+
     public enum AmmoType
     {
         None = 0,
@@ -36,7 +44,13 @@ namespace Sweep.Combat
         public FireMode Mode = FireMode.Automatic;
         public float RoundsPerMinute = 600f;
         public int MagazineSize = 30;
+        [Tooltip("Tactische reload: er zit nog een kogel in.")]
         public float ReloadTime = 2.4f;
+        [Tooltip("Lege reload: langer, met grendel of slede.")]
+        public float ReloadEmptyTime = 3.1f;
+        public ReloadStyle Reload = ReloadStyle.Magazine;
+        [Tooltip("Bij een tactische reload past er één extra kogel in (in de kamer).")]
+        public bool ChamberRound = true;
 
         [Header("Ballistiek")]
         public float MuzzleVelocity = 715f;
@@ -93,6 +107,18 @@ namespace Sweep.Combat
         public AudioClip DrySound;
 
         public float FireInterval => 60f / Mathf.Max(1f, RoundsPerMinute);
+
+        /// <summary>Hoe lang een reload duurt vanaf dit aantal kogels in het magazijn.</summary>
+        public float ReloadDuration(int roundsInMagazine)
+        {
+            return roundsInMagazine > 0 ? ReloadTime : Mathf.Max(ReloadTime, ReloadEmptyTime);
+        }
+
+        /// <summary>Hoeveel kogels er na een reload maximaal in zitten (30+1 met een kogel in de kamer).</summary>
+        public int MaxLoaded(int roundsInMagazine)
+        {
+            return MagazineSize + (ChamberRound && roundsInMagazine > 0 ? 1 : 0);
+        }
 
         public static string AmmoName(AmmoType type)
         {
