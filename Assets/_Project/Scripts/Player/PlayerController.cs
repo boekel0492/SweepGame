@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sweep.Combat;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -44,6 +45,8 @@ namespace Sweep.Player
         private PlayerMotor motor;
         private FirstPersonLook look;
         private LocalPlayerInput input;
+        private PlayerHealth health;
+        private PlayerWeapons weapons;
         private uint sequence;
         private uint lastProcessed;
         private float timeBudget = 0.25f;
@@ -54,6 +57,10 @@ namespace Sweep.Player
         public static PlayerController Local { get; private set; }
 
         public PlayerMotor Motor => motor;
+        public FirstPersonLook Look => look;
+        public float LookPitch => IsOwner || IsServer ? pitch : proxyState.Pitch;
+        public Vector3 ServerEyePosition => transform.position + Vector3.up * motor.EyeHeight;
+        public Vector3 ServerLookDirection => Quaternion.Euler(pitch, transform.eulerAngles.y, 0f) * Vector3.forward;
         public bool IsNoclip => noclip.Value;
         public LocalPlayerInput LocalInput => input;
 
@@ -68,6 +75,8 @@ namespace Sweep.Player
             motor = GetComponent<PlayerMotor>();
             look = GetComponent<FirstPersonLook>();
             input = GetComponent<LocalPlayerInput>();
+            health = GetComponent<PlayerHealth>();
+            weapons = GetComponent<PlayerWeapons>();
             motor.Jumped += OnJumped;
             motor.Landed += OnLanded;
         }
@@ -130,7 +139,8 @@ namespace Sweep.Player
 
             float deltaTime = Time.deltaTime;
 
-            if (IsOwner)
+            bool dead = health != null && health.IsDead;
+            if (IsOwner && !dead)
             {
                 OwnerUpdate(deltaTime);
             }
@@ -228,6 +238,12 @@ namespace Sweep.Player
 
             if (message.Sequence <= lastProcessed || !IsValid(message))
             {
+                return;
+            }
+
+            if (health != null && health.IsDead)
+            {
+                lastProcessed = message.Sequence;
                 return;
             }
 
@@ -399,6 +415,7 @@ namespace Sweep.Player
 
             if (IsOwner && viewmodel != null)
             {
+                viewmodel.AimBlend = weapons != null ? weapons.AimBlend : 0f;
                 viewmodel.Tick(lastLook, localVelocity, grounded, sprinting, crouch, deltaTime);
             }
 

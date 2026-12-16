@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using Sweep.Combat;
 using Sweep.Player;
 using Unity.Netcode;
 using UnityEngine;
@@ -10,7 +11,7 @@ namespace Sweep.Networking
 {
     public static class ServerCommands
     {
-        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin" };
+        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill" };
 
         public static void Execute(ServerGate gate, ServerPlayer sender, string line)
         {
@@ -47,6 +48,9 @@ namespace Sweep.Networking
                 case "noclip": Noclip(gate, sender, args); break;
                 case "whitelist": Whitelist(gate, sender, args); break;
                 case "admin": Admin(gate, sender, args); break;
+                case "give": Give(gate, sender, args); break;
+                case "heal": HealOrKill(gate, sender, args, true); break;
+                case "kill": HealOrKill(gate, sender, args, false); break;
             }
         }
 
@@ -327,6 +331,59 @@ namespace Sweep.Networking
 
             gate.Config.Save();
             Reply(sender, "SteamID " + steamId + (action == "add" ? " is nu admin." : " is geen admin meer."));
+        }
+
+        private static void Give(ServerGate gate, ServerPlayer sender, string[] args)
+        {
+            WeaponDefinition weapon = args.Length > 0 ? WeaponDatabase.Find(args[0]) : null;
+            if (weapon == null)
+            {
+                StringBuilder names = new StringBuilder();
+                if (WeaponDatabase.Instance != null)
+                {
+                    foreach (WeaponDefinition entry in WeaponDatabase.Instance.Weapons)
+                    {
+                        names.Append(names.Length > 0 ? ", " : "").Append(entry.name.ToLowerInvariant());
+                    }
+                }
+
+                Reply(sender, "Gebruik: give <wapen> [speler]. Wapens: " + names);
+                return;
+            }
+
+            ServerPlayer target = args.Length > 1 ? Find(gate, sender, args[1]) : sender;
+            PlayerController controller = target != null ? ControllerOf(target) : null;
+            if (controller == null)
+            {
+                return;
+            }
+
+            PlayerWeapons weapons = controller.GetComponent<PlayerWeapons>();
+            weapons.ServerGive(weapon, weapon.MagazineSize, true);
+            weapons.ServerAddAmmo(weapon.Ammo, weapon.MagazineSize * 3);
+            Reply(sender, weapon.DisplayName + " gegeven aan " + target.Name + ".");
+        }
+
+        private static void HealOrKill(ServerGate gate, ServerPlayer sender, string[] args, bool heal)
+        {
+            ServerPlayer target = args.Length > 0 ? Find(gate, sender, args[0]) : sender;
+            PlayerController controller = target != null ? ControllerOf(target) : null;
+            if (controller == null)
+            {
+                return;
+            }
+
+            PlayerHealth health = controller.GetComponent<PlayerHealth>();
+            if (heal)
+            {
+                health.ServerHeal();
+                Reply(sender, target.Name + " is genezen.");
+            }
+            else
+            {
+                health.ServerKill();
+                Reply(sender, target.Name + " is gedood.");
+            }
         }
 
         private static ServerPlayer Find(ServerGate gate, ServerPlayer sender, string query)

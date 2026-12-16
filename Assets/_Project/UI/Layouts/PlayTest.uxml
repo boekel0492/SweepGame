@@ -3,7 +3,30 @@
     <Style src="../Styles/Screens.uss" />
     <Style src="../Styles/Gameplay.uss" />
     <ui:VisualElement name="root" class="sweep-root hud-root" picking-mode="Ignore">
-        <ui:VisualElement class="hud-crosshair" picking-mode="Ignore" />
+        <ui:VisualElement name="damage-flash" class="hud-damage" picking-mode="Ignore" />
+        <ui:VisualElement name="scope" class="hud-scope" picking-mode="Ignore">
+            <ui:VisualElement class="hud-scope__side" picking-mode="Ignore" />
+            <ui:VisualElement name="scope-lens" class="hud-scope__lens" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-scope__side" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="crosshair" class="hud-crosshair" picking-mode="Ignore" />
+        <ui:VisualElement name="hitmarker" class="hud-hitmarker" picking-mode="Ignore">
+            <ui:VisualElement class="hud-hitmarker__line hud-hitmarker__line--a" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-hitmarker__line hud-hitmarker__line--b" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-hitmarker__line hud-hitmarker__line--c" picking-mode="Ignore" />
+            <ui:VisualElement class="hud-hitmarker__line hud-hitmarker__line--d" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="prompt" text="" class="hud-prompt" picking-mode="Ignore" />
+        <ui:VisualElement name="status" class="hud-status" picking-mode="Ignore">
+            <ui:Label name="weapon-name" text="" class="hud-status__weapon" picking-mode="Ignore" />
+            <ui:Label name="ammo" text="" class="hud-status__ammo" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="hud-health" picking-mode="Ignore">
+            <ui:VisualElement class="hud-health__bar" picking-mode="Ignore">
+                <ui:VisualElement name="health-fill" class="hud-health__fill" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="health-value" text="100" class="hud-health__value" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement class="hud-hints" picking-mode="Ignore">
             <ui:Label text="PLAY-TEST" class="t-eyebrow hud-hints__title" picking-mode="Ignore" />
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
@@ -23,6 +46,22 @@
                 <ui:Label text="Springen" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="LMB / RMB" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Schieten / richten" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="R" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Herladen" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="1 / 2" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Wapen wisselen" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="E / G" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Oppakken / laten vallen" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
                 <ui:Label text="TAB" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Spelers" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
@@ -37,6 +76,13 @@
                 <ui:Label name="players-count" text="" class="hud-players__count" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="players-list" class="hud-players__list" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="death" class="hud-death">
+            <ui:VisualElement class="hud-death__panel">
+                <ui:Label text="JE BENT DOOD" class="hud-death__title" />
+                <ui:Label name="death-info" text="" class="t-body hud-death__info" />
+                <ui:Button name="respawn" text="RESPAWN" class="btn btn--primary hud-death__button" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="pause" class="dialog-backdrop dialog-backdrop--hidden">
             <ui:VisualElement class="dialog">

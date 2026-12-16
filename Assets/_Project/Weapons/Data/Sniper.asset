@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36491f2f0b02aec4a9173f65d604d126, type: 3}
+  m_Name: Sniper
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.WeaponDefinition
+  Id: 3
+  DisplayName: Sniper
+  Slot: 1
+  Ammo: 3
+  Mode: 2
+  RoundsPerMinute: 40
+  MagazineSize: 5
+  ReloadTime: 3.2
+  MuzzleVelocity: 850
+  Drag: 0.05
+  MaxLifetime: 3
+  Damage: 85
+  HeadMultiplier: 3
+  LimbMultiplier: 0.7
+  HipSpread: 4
+  AimSpread: 0.02
+  MoveSpreadBonus: 1.5
+  RecoilPitch: 4
+  RecoilYaw: 1
+  RecoilKick: 0.09
+  AimHorizontalFov: 15
+  Scoped: 1
+  AimDistance: 0.12
+  VisualPrefab: {fileID: 9040453188312049139, guid: e7d1e817bf7dabe4a97e226a1440e64f, type: 3}
+  HipPosition: {x: 0.12, y: -0.16, z: 0.22}
+  HoldPose: {fileID: -203655887218126122, guid: 870f5b7fc221e3346a3f9f5d2acdcd01, type: 3}
+  PoseGripOffset: {x: 0, y: 0, z: 0}
+  PoseRotationOffset: {x: 0, y: 0, z: 0}
+  PoseFromRightHand: 0
+  AimOffset: {x: 0, y: 0, z: 0}
+  PoseHipRotation: {x: 9, y: 11, z: -3}
+  BodyYaw: 30
+  ShoulderDrop: 0.15
+  ArmReach: 0.9
+  RightWristOffset: {x: 0.03, y: 0.02, z: -0.08}
+  RightFingers: {x: -0.25, y: -0.45, z: 0.85}
+  RightThumbSide: {x: 0, y: 1, z: 0.35}
+  RightCurl: 0.85
+  LeftWristOffset: {x: -0.03, y: -0.03, z: -0.03}
+  LeftFingers: {x: 0.9, y: -0.2, z: 0.35}
+  LeftThumbSide: {x: -0.3, y: 0, z: 1}
+  LeftCurl: 0.9
+  FireSound: {fileID: 8300000, guid: 1d58c6e0ec62b2845a15a0df58d8260a, type: 3}
+  ReloadSound: {fileID: 8300000, guid: 8cfbfe5981198d74b89c1b79b9b4aa0a, type: 3}
+  CycleSound: {fileID: 8300000, guid: 7e3d8a725438075439148263452a396e, type: 3}
+  DrySound: {fileID: 8300000, guid: f65d2485ea2030c4f963a9d0b047c7cf, type: 3}

@@ -1,4 +1,5 @@
 using System;
+using Sweep.Combat;
 using Sweep.Core;
 using Sweep.Networking;
 using Unity.Netcode;
@@ -7,15 +8,26 @@ using UnityEngine;
 
 namespace Sweep.Player
 {
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public sealed class PlayTestNetwork : MonoBehaviour
     {
         [SerializeField] private NetworkManager networkManager;
         [SerializeField] private GameObject playerPrefab;
+        [SerializeField] private GameObject[] networkPrefabs;
         [SerializeField] private Transform[] spawnPoints;
+
+        public static PlayTestNetwork Instance { get; private set; }
 
         private int nextSpawn;
         private bool leaving;
         private ServerGate gate;
+
+        private void Awake()
+        {
+            Instance = this;
+        }
 
         private async void Start()
         {
@@ -28,6 +40,17 @@ namespace Sweep.Player
             if (!networkManager.NetworkConfig.Prefabs.Contains(playerPrefab))
             {
                 networkManager.AddNetworkPrefab(playerPrefab);
+            }
+
+            if (networkPrefabs != null)
+            {
+                foreach (GameObject prefab in networkPrefabs)
+                {
+                    if (prefab != null && !networkManager.NetworkConfig.Prefabs.Contains(prefab))
+                    {
+                        networkManager.AddNetworkPrefab(prefab);
+                    }
+                }
             }
 
             networkManager.NetworkConfig.PlayerPrefab = playerPrefab;
@@ -90,11 +113,16 @@ namespace Sweep.Player
 
                     networkManager.NetworkConfig.ConnectionData = BuildPayload(null);
                     gate = new ServerGate(networkManager, NextSpawnPose);
+                    gameObject.AddComponent<ServerBallistics>();
                     started = networkManager.StartHost();
                     if (started)
                     {
                         NetMessages.Register(networkManager, (sender, line) => gate.HandleCommand(sender, line));
                         gate.SyncPresence();
+                        if (WorldLoot.Instance != null)
+                        {
+                            WorldLoot.Instance.ServerStart();
+                        }
                     }
 
                     if (started && !string.IsNullOrEmpty(NetworkSession.HostCode))
@@ -138,6 +166,10 @@ namespace Sweep.Player
 
             gate?.Dispose();
             gate = null;
+            if (Instance == this)
+            {
+                Instance = null;
+            }
             SteamService.CancelTicket();
             SteamService.ClearPresence();
         }
@@ -167,7 +199,7 @@ namespace Sweep.Player
             gate.Approve(request, response);
         }
 
-        private Pose NextSpawnPose()
+        public Pose NextSpawnPose()
         {
             if (spawnPoints == null || spawnPoints.Length == 0)
             {

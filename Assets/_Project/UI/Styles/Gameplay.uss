@@ -155,3 +155,184 @@
     -unity-text-align: middle-right;
     color: var(--c-text-2);
 }
+
+.sweep-root .hud-damage {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(140, 0, 0, 1);
+    opacity: 0;
+}
+
+.sweep-root .hud-scope {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    flex-direction: row;
+    display: none;
+}
+
+.sweep-root .hud-scope__side {
+    flex-grow: 1;
+    background-color: rgb(0, 0, 0);
+}
+
+.sweep-root .hud-scope__lens {
+    height: 100%;
+    flex-shrink: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.sweep-root .hud-hitmarker {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    margin-left: -11px;
+    margin-top: -11px;
+    opacity: 0;
+}
+
+.sweep-root .hud-hitmarker__line {
+    position: absolute;
+    width: 8px;
+    height: 2px;
+    background-color: rgb(255, 255, 255);
+}
+
+.sweep-root .hud-hitmarker--kill .hud-hitmarker__line {
+    background-color: rgb(255, 60, 50);
+}
+
+.sweep-root .hud-hitmarker__line--a {
+    left: 0;
+    top: 3px;
+    rotate: 45deg;
+}
+
+.sweep-root .hud-hitmarker__line--b {
+    right: 0;
+    top: 3px;
+    rotate: -45deg;
+}
+
+.sweep-root .hud-hitmarker__line--c {
+    left: 0;
+    bottom: 3px;
+    rotate: -45deg;
+}
+
+.sweep-root .hud-hitmarker__line--d {
+    right: 0;
+    bottom: 3px;
+    rotate: 45deg;
+}
+
+.sweep-root .hud-prompt {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 56%;
+    -unity-text-align: middle-center;
+    font-size: 15px;
+    color: var(--c-text);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.sweep-root .hud-status {
+    position: absolute;
+    right: 40px;
+    bottom: 40px;
+    align-items: flex-end;
+    padding: 14px 18px;
+    background-color: rgba(15, 16, 17, 0.55);
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+}
+
+.sweep-root .hud-status__weapon {
+    font-size: 12px;
+    color: var(--c-text-2);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+    letter-spacing: 1.2px;
+}
+
+.sweep-root .hud-status__ammo {
+    margin-top: 2px;
+    font-size: 28px;
+    color: var(--c-text);
+    -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf");
+}
+
+.sweep-root .hud-health {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    width: 260px;
+    margin-left: -130px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.sweep-root .hud-health__bar {
+    flex-grow: 1;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgba(15, 16, 17, 0.6);
+    overflow: hidden;
+}
+
+.sweep-root .hud-health__fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 4px;
+    background-color: rgb(120, 200, 110);
+}
+
+.sweep-root .hud-health__value {
+    width: 40px;
+    margin-left: 10px;
+    font-size: 14px;
+    color: var(--c-text);
+    -unity-font-definition: url("../../Fonts/Montserrat-Bold.ttf");
+}
+
+.sweep-root .hud-death {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(20, 0, 0, 0.72);
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.sweep-root .hud-death__panel {
+    align-items: center;
+}
+
+.sweep-root .hud-death__title {
+    font-size: 48px;
+    color: rgb(230, 70, 60);
+    -unity-font-definition: url("../../Fonts/Montserrat-ExtraBold.ttf");
+    letter-spacing: 4px;
+}
+
+.sweep-root .hud-death__info {
+    margin-top: 12px;
+    -unity-text-align: middle-center;
+}
+
+.sweep-root .hud-death__button {
+    margin-top: 28px;
+    min-width: 220px;
+}
