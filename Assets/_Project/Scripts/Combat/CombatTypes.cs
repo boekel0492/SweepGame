@@ -10,42 +10,6 @@ namespace Sweep.Combat
         Limb = 2
     }
 
-    public enum LootKind : byte
-    {
-        Weapon = 0,
-        Ammo = 1
-    }
-
-    public struct LootItem : INetworkSerializeByMemcpy
-    {
-        public LootKind Kind;
-        public byte WeaponId;
-        public byte Magazine;
-        public AmmoType Ammo;
-        public ushort Amount;
-
-        public static LootItem ForWeapon(byte weaponId, int magazine)
-        {
-            return new LootItem { Kind = LootKind.Weapon, WeaponId = weaponId, Magazine = (byte)Mathf.Clamp(magazine, 0, 255) };
-        }
-
-        public static LootItem ForAmmo(AmmoType ammo, int amount)
-        {
-            return new LootItem { Kind = LootKind.Ammo, Ammo = ammo, Amount = (ushort)Mathf.Clamp(amount, 0, 9999) };
-        }
-
-        public string Describe()
-        {
-            if (Kind == LootKind.Weapon)
-            {
-                WeaponDefinition weapon = WeaponDatabase.Get(WeaponId);
-                return weapon != null ? weapon.DisplayName : "Wapen";
-            }
-
-            return WeaponDefinition.AmmoName(Ammo) + " (" + Amount + ")";
-        }
-    }
-
     public struct WeaponLoadout : INetworkSerializeByMemcpy
     {
         public byte PrimaryId;
@@ -58,6 +22,8 @@ namespace Sweep.Combat
         public ushort SniperAmmo;
         public bool Reloading;
         public uint LastShot;
+        /// <summary>Welk hotbar-slot (0-5) het wapen in je hand komt. 255 = niets gekozen.</summary>
+        public byte Hotbar;
 
         public byte ActiveId => GetId(ActiveSlot);
 

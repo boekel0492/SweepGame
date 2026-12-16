@@ -1,9 +1,15 @@
+using Sweep.Items;
 using UnityEngine;
 
 namespace Sweep.Combat
 {
+    /// <summary>
+    /// Plek waar loot verschijnt (en na RespawnSeconds terugkomt).
+    /// Zet een Item neer, of (oude manier) een Weapon of Ammo.
+    /// </summary>
     public sealed class LootSpawnPoint : MonoBehaviour
     {
+        public ItemDefinition Item;
         public WeaponDefinition Weapon;
         public AmmoType Ammo = AmmoType.None;
         public int Amount = 30;
@@ -12,17 +18,19 @@ namespace Sweep.Combat
         [System.NonSerialized] public ItemPickup Current;
         [System.NonSerialized] public float RespawnAt;
 
-        public LootItem CreateItem()
+        public ItemStack CreateItem()
         {
-            if (Weapon != null)
+            if (Item != null)
             {
-                LootItem item = LootItem.ForWeapon(Weapon.Id, Weapon.MagazineSize);
-                item.Ammo = Weapon.Ammo;
-                item.Amount = (ushort)Mathf.Max(0, Amount);
-                return item;
+                return ItemStack.Create(Item, Item.MaxStack > 1 ? Mathf.Max(1, Amount) : 1);
             }
 
-            return LootItem.ForAmmo(Ammo, Amount);
+            if (Weapon != null)
+            {
+                return ItemStack.Create(ItemDatabase.ForWeapon(Weapon), 1);
+            }
+
+            return ItemStack.Create(ItemDatabase.ForAmmo(Ammo), Amount);
         }
 
         private void OnDrawGizmos()

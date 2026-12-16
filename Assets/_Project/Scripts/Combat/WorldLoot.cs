@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sweep.Items;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -63,7 +64,8 @@ namespace Sweep.Combat
                 point.Current = null;
                 if (Time.time >= point.RespawnAt)
                 {
-                    point.Current = Spawn(point.CreateItem(), Ground(point.transform.position + Vector3.up), point.transform.rotation, 0f);
+                    ItemStack stack = point.CreateItem();
+                    point.Current = stack.IsEmpty ? null : Spawn(stack, Ground(point.transform.position + Vector3.up), point.transform.rotation, 0f);
                     point.RespawnAt = float.MaxValue;
                 }
             }
@@ -81,16 +83,16 @@ namespace Sweep.Combat
             }
         }
 
-        public ItemPickup SpawnDropped(LootItem item, Vector3 position, Quaternion rotation)
+        public ItemPickup SpawnDropped(ItemStack item, Vector3 position, Quaternion rotation)
         {
             return Spawn(item, Ground(position), Quaternion.Euler(0f, rotation.eulerAngles.y + 90f, 0f), DroppedLifetime);
         }
 
-        public void SpawnCorpse(Vector3 position, Quaternion rotation, string ownerName, List<LootItem> items)
+        public void SpawnCorpse(Vector3 position, Quaternion rotation, string ownerName, List<ItemStack> items)
         {
             if (corpsePrefab == null)
             {
-                foreach (LootItem item in items)
+                foreach (ItemStack item in items)
                 {
                     SpawnDropped(item, position + Random.insideUnitSphere * 0.5f + Vector3.up, rotation);
                 }
@@ -104,7 +106,7 @@ namespace Sweep.Combat
             instance.GetComponent<NetworkObject>().Spawn(true);
         }
 
-        private ItemPickup Spawn(LootItem item, Vector3 position, Quaternion rotation, float lifetime)
+        private ItemPickup Spawn(ItemStack item, Vector3 position, Quaternion rotation, float lifetime)
         {
             if (pickupPrefab == null)
             {

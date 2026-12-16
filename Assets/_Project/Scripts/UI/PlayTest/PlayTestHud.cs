@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Sweep.Combat;
+using Sweep.Items;
 using Sweep.Networking;
 using Sweep.Player;
 using Sweep.UI.Core;
@@ -36,6 +37,7 @@ namespace Sweep.UI.PlayTest
         private Label deathInfo;
         private Button respawn;
         private bool wasDead;
+        private InventoryView inventoryView;
 
         protected override void Build(VisualElement root)
         {
@@ -71,6 +73,7 @@ namespace Sweep.UI.PlayTest
                 scopeLens.style.backgroundImage = new StyleBackground(CreateScopeTexture());
                 scope.RegisterCallback<GeometryChangedEvent>(evt => scopeLens.style.width = scope.resolvedStyle.height);
             }
+            inventoryView = new InventoryView(root);
             hintsFilled = false;
             SetPaused(false);
         }
@@ -89,6 +92,12 @@ namespace Sweep.UI.PlayTest
                 return true;
             }
 
+            if (inventoryView != null && inventoryView.IsOpen)
+            {
+                SetInventoryOpen(false);
+                return true;
+            }
+
             SetPaused(!paused);
             return true;
         }
@@ -100,7 +109,7 @@ namespace Sweep.UI.PlayTest
             PlayerController player = PlayerController.Local;
             if (player != null)
             {
-                player.InputBlocked = paused || leaving || DevConsole.IsOpen;
+                player.InputBlocked = paused || leaving || DevConsole.IsOpen || (inventoryView != null && inventoryView.IsOpen);
 
                 if (!hintsFilled && hudRoot != null)
                 {
@@ -111,8 +120,9 @@ namespace Sweep.UI.PlayTest
 
             UpdatePlayerList();
             UpdateCombat(player);
+            UpdateInventory(player);
 
-            if (!IsLocalDead() && !paused && !leaving && !DevConsole.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
+            if (!IsLocalDead() && !paused && !leaving && !DevConsole.IsOpen && (inventoryView == null || !inventoryView.IsOpen) && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
             {
                 Mouse mouse = Mouse.current;
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame)
@@ -120,6 +130,40 @@ namespace Sweep.UI.PlayTest
                     LockCursor(true);
                 }
             }
+        }
+
+        private void UpdateInventory(PlayerController player)
+        {
+            if (inventoryView == null)
+            {
+                return;
+            }
+
+            PlayerInventory inventory = player != null ? player.GetComponent<PlayerInventory>() : null;
+            PlayerWeapons weapons = player != null ? player.GetComponent<PlayerWeapons>() : null;
+            inventoryView.Bind(inventory, weapons);
+
+            bool dead = IsLocalDead();
+            bool canOpen = inventory != null && !dead && !paused && !leaving && !DevConsole.IsOpen;
+            Keyboard keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.tabKey.wasPressedThisFrame && (canOpen || inventoryView.IsOpen))
+            {
+                SetInventoryOpen(!inventoryView.IsOpen);
+            }
+            else if (inventoryView.IsOpen && !canOpen)
+            {
+                SetInventoryOpen(false);
+            }
+
+            inventoryView.Tick(inventory != null && !dead);
+        }
+
+        private void SetInventoryOpen(bool open)
+        {
+            inventoryView.SetOpen(open);
+            // Rustig scherm: hints en health-balk weg zolang de inventory open is.
+            death.parent?.EnableInClassList("hud-root--inventory", open);
+            LockCursor(!open && !paused && !IsLocalDead());
         }
 
         private void UpdateCombat(PlayerController player)
@@ -208,6 +252,10 @@ namespace Sweep.UI.PlayTest
             {
                 IInteractable current = interaction != null ? interaction.Current : null;
                 prompt.text = current != null && !dead ? current.Prompt : "";
+                if (!dead && Time.time - weapons.InventoryFullTime < 2f)
+                {
+                    prompt.text = "Je inventory is vol";
+                }
             }
         }
 
@@ -264,7 +312,7 @@ namespace Sweep.UI.PlayTest
             }
 
             Keyboard keyboard = Keyboard.current;
-            bool show = keyboard != null && keyboard.tabKey.isPressed && !paused && !leaving && !DevConsole.IsOpen;
+            bool show = keyboard != null && keyboard.pKey.isPressed && !paused && !leaving && !DevConsole.IsOpen && (inventoryView == null || !inventoryView.IsOpen);
             playersPanel.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
             if (!show)
             {

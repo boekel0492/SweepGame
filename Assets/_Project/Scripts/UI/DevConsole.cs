@@ -479,7 +479,7 @@ namespace Sweep.UI
             RegisterServerCommand("noclip", "noclip [speler]", "Admin: vliegen door muren aan/uit.");
             RegisterServerCommand("whitelist", "whitelist on|off|add|remove|list", "Admin: alleen toegestane spelers toelaten.");
             RegisterServerCommand("admin", "admin add|remove|list <speler/steamid>", "Host: admins beheren.");
-            RegisterServerCommand("give", "give <ak47|pistol|sniper> [speler]", "Admin: wapen + munitie geven.");
+            RegisterServerCommand("give", "give <item> [aantal] [speler]", "Admin: item geven (wapens krijgen ook munitie).");
             RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen.");
             RegisterServerCommand("kill", "kill [speler]", "Admin: speler doden.");
 

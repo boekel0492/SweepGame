@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sweep.Items;
 using Unity.Collections;
 using Unity.Netcode;
 using UnityEngine;
@@ -16,7 +17,7 @@ namespace Sweep.Combat
         private readonly NetworkVariable<byte> itemCount = new NetworkVariable<byte>(
             0, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
-        private List<LootItem> items = new List<LootItem>();
+        private List<ItemStack> items = new List<ItemStack>();
         private float despawnAt = float.MaxValue;
         private string pendingName = "";
 
@@ -41,10 +42,12 @@ namespace Sweep.Combat
             }
         }
 
-        public void ServerSetup(string name, List<LootItem> loot)
+        public IReadOnlyList<ItemStack> Items => items;
+
+        public void ServerSetup(string name, List<ItemStack> loot)
         {
             pendingName = name ?? "";
-            items = loot ?? new List<LootItem>();
+            items = loot ?? new List<ItemStack>();
             despawnAt = Time.time + (items.Count > 0 ? Lifetime : EmptyLifetime);
         }
 
@@ -63,12 +66,21 @@ namespace Sweep.Combat
                 return;
             }
 
+            if (user.Inventory == null)
+            {
+                return;
+            }
+
             int before = items.Count;
-            items = user.ServerTakeLoot(items);
+            items = user.Inventory.ServerTakeAll(items);
             itemCount.Value = (byte)Mathf.Min(items.Count, 255);
             if (items.Count < before)
             {
                 user.PickupFeedbackRpc();
+            }
+            else
+            {
+                user.InventoryFullRpc();
             }
 
             if (items.Count == 0)

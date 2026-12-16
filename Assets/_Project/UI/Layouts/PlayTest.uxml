@@ -54,8 +54,8 @@
                 <ui:Label text="Herladen" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
-                <ui:Label text="1 / 2" class="key-chip hud-hint__key" picking-mode="Ignore" />
-                <ui:Label text="Wapen wisselen" class="hud-hint__label" picking-mode="Ignore" />
+                <ui:Label text="1 - 6" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Hotbar" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
                 <ui:Label text="E / G" class="key-chip hud-hint__key" picking-mode="Ignore" />
@@ -63,6 +63,10 @@
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
                 <ui:Label text="TAB" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Inventory" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="P" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Spelers" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">

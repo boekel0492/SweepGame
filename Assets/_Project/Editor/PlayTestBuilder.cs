@@ -93,6 +93,7 @@ namespace Sweep.EditorTools
             AddToBuildSettings();
 
             AssetDatabase.SaveAssets();
+            ItemDatabaseBuilder.Build();
             Debug.Log("[Sweep] Play-test map gebouwd. Start via Play > Servers > Sweep Play-test.");
         }
 
@@ -282,6 +283,7 @@ namespace Sweep.EditorTools
             PlayerHealth playerHealth = root.AddComponent<PlayerHealth>();
             PlayerWeapons playerWeapons = root.AddComponent<PlayerWeapons>();
             root.AddComponent<PlayerInteraction>();
+            root.AddComponent<Sweep.Items.PlayerInventory>();
 
             GameObject weaponAudioObject = new GameObject("WeaponAudio");
             weaponAudioObject.transform.SetParent(root.transform, false);

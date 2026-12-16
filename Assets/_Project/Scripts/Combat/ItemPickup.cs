@@ -1,3 +1,4 @@
+using Sweep.Items;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -6,19 +7,19 @@ namespace Sweep.Combat
     [RequireComponent(typeof(BoxCollider))]
     public sealed class ItemPickup : NetworkBehaviour, IInteractable
     {
-        private readonly NetworkVariable<LootItem> item = new NetworkVariable<LootItem>(
+        private readonly NetworkVariable<ItemStack> item = new NetworkVariable<ItemStack>(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         private Transform visual;
         private float despawnAt = float.MaxValue;
-        private LootItem pending;
+        private ItemStack pending;
 
-        public LootItem Item => item.Value;
+        public ItemStack Item => item.Value;
         public bool CanInteract => IsSpawned;
 
         public string Prompt => "[E] " + item.Value.Describe() + " oppakken";
 
-        public void ServerSetup(LootItem value, float lifetime)
+        public void ServerSetup(ItemStack value, float lifetime)
         {
             pending = value;
             despawnAt = lifetime > 0f ? Time.time + lifetime : float.MaxValue;
@@ -46,9 +47,12 @@ namespace Sweep.Combat
             item.OnValueChanged -= OnItemChanged;
         }
 
-        private void OnItemChanged(LootItem previous, LootItem current)
+        private void OnItemChanged(ItemStack previous, ItemStack current)
         {
-            BuildVisual();
+            if (previous.Id != current.Id)
+            {
+                BuildVisual();
+            }
         }
 
         private void Update()
@@ -66,9 +70,21 @@ namespace Sweep.Combat
                 Destroy(visual.gameObject);
             }
 
-            LootItem value = item.Value;
-            WeaponDefinition weapon = value.Kind == LootKind.Weapon ? WeaponDatabase.Get(value.WeaponId) : null;
-            if (weapon != null && weapon.VisualPrefab != null)
+            ItemDefinition definition = item.Value.Definition;
+            WeaponDefinition weapon = definition != null ? definition.Weapon : null;
+            if (definition != null && definition.WorldPrefab != null)
+            {
+                GameObject instance = Instantiate(definition.WorldPrefab, transform);
+                instance.transform.localPosition = Vector3.zero;
+                instance.transform.localRotation = Quaternion.identity;
+                foreach (Collider extra in instance.GetComponentsInChildren<Collider>())
+                {
+                    Destroy(extra);
+                }
+
+                visual = instance.transform;
+            }
+            else if (weapon != null && weapon.VisualPrefab != null)
             {
                 GameObject instance = Instantiate(weapon.VisualPrefab, transform);
                 instance.transform.localPosition = Vector3.zero;
@@ -119,27 +135,26 @@ namespace Sweep.Combat
                 return;
             }
 
-            LootItem value = item.Value;
-            if (value.Kind == LootKind.Weapon)
+            ItemStack value = item.Value;
+            if (user.Inventory == null || value.IsEmpty)
             {
-                WeaponDefinition weapon = WeaponDatabase.Get(value.WeaponId);
-                if (weapon == null)
-                {
-                    return;
-                }
-
-                user.ServerGive(weapon, value.Magazine, true);
-                if (value.Amount > 0)
-                {
-                    user.ServerAddAmmo(weapon.Ammo, value.Amount);
-                }
+                return;
             }
-            else
+
+            ItemStack left = user.Inventory.ServerAdd(value);
+            if (left.Amount == value.Amount)
             {
-                user.ServerAddAmmo(value.Ammo, value.Amount);
+                user.InventoryFullRpc();
+                return;
             }
 
             user.PickupFeedbackRpc();
+            if (!left.IsEmpty)
+            {
+                item.Value = left;
+                return;
+            }
+
             if (WorldLoot.Instance != null)
             {
                 WorldLoot.Instance.OnPickupTaken(this);

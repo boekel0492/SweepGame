@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7974d1772733c004dbc9a85307c06b89, type: 3}
+  m_Name: ammo_308
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
+  Id: 12
+  DisplayName: .308 munitie
+  Description: Voor het M24 geweer.
+  Category: 1
+  MaxStack: 60
+  Icon: {fileID: 2800000, guid: 17132b359ebe0aa4187983130d9c7a09, type: 3}
+  WorldPrefab: {fileID: 0}
+  Weapon: {fileID: 0}
+  Ammo: 3
+  HasCondition: 0
+  Wear: 0
+  BackpackSlots: 0
+  Food: 0
+  Water: 0
+  DigestSeconds: 60
+  SpoilSeconds: 0
+  SicknessChance: 0
+  StopsBleeds: 0
+  BleedStopDelay: 0
+  Heal: 0

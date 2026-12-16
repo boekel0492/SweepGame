@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sweep.Items;
 using Sweep.Networking;
 using Sweep.Player;
 using Unity.Collections;
@@ -140,7 +141,7 @@ namespace Sweep.Combat
             dead.Value = true;
             serverDeathTime = Time.time;
 
-            List<LootItem> items = weapons != null ? weapons.ServerStripAll() : new List<LootItem>();
+            List<ItemStack> items = weapons != null ? weapons.ServerStripAll() : new List<ItemStack>();
             string victimName = weapons != null ? weapons.DisplayName : "Speler";
             if (WorldLoot.Instance != null)
             {

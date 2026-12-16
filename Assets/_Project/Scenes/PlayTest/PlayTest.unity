@@ -163,6 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: ac254b2d41e008444bd46ada468aedee, type: 2}
   Ammo: 0
   Amount: 12
@@ -549,6 +550,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 94745352}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &97673044
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 97673045}
+  - component: {fileID: 97673046}
+  m_Layer: 0
+  m_Name: Loot_Item_matches
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &97673045
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97673044}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.398749, z: 0, w: -0.91706014}
+  m_LocalPosition: {x: -3.4999983, y: 0, z: -1.937821}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &97673046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97673044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: b36d71baeee89a34a9fa72c8071c166d, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 1
+  RespawnSeconds: 60
 --- !u!1 &103009795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1059,6 +1109,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 158252947}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &176522458
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 176522459}
+  - component: {fileID: 176522460}
+  m_Layer: 0
+  m_Name: Loot_Item_wood
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &176522459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176522458}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.9612617, z: -0, w: 0.2756374}
+  m_LocalPosition: {x: 6.0621777, y: 0, z: -11.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &176522460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 176522458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 082afae8babcd454aaea57c967629272, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 200
+  RespawnSeconds: 60
 --- !u!1 &184801162
 GameObject:
   m_ObjectHideFlags: 0
@@ -1241,6 +1340,18 @@ Transform:
   - {fileID: 379936771}
   - {fileID: 1574940859}
   - {fileID: 1079568667}
+  - {fileID: 863722191}
+  - {fileID: 360628208}
+  - {fileID: 1452613114}
+  - {fileID: 2142658321}
+  - {fileID: 176522459}
+  - {fileID: 371892293}
+  - {fileID: 758155097}
+  - {fileID: 1612889239}
+  - {fileID: 1998419423}
+  - {fileID: 1509710762}
+  - {fileID: 437971123}
+  - {fileID: 97673045}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &210078427
@@ -2853,6 +2964,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 358030292}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &360628207
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 360628208}
+  - component: {fileID: 360628209}
+  m_Layer: 0
+  m_Name: Loot_Item_canned_beans
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &360628208
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360628207}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.31730464, z: -0, w: 0.94832367}
+  m_LocalPosition: {x: 3.5, y: 0, z: -1.9378223}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &360628209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 360628207}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 820adf2c2c7fe094486620a2283e9dd0, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 2
+  RespawnSeconds: 60
 --- !u!1 &368052223
 GameObject:
   m_ObjectHideFlags: 0
@@ -2943,6 +3103,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 368052223}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &371892292
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 371892293}
+  - component: {fileID: 371892294}
+  m_Layer: 0
+  m_Name: Loot_Item_stone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &371892293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371892292}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.99904823, z: -0, w: -0.043619424}
+  m_LocalPosition: {x: 3.5000005, y: 0, z: -14.062178}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &371892294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 371892292}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 3ae0f4d3579f39e4ea94c7cc231fc7ff, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 150
+  RespawnSeconds: 60
 --- !u!1 &379936770
 GameObject:
   m_ObjectHideFlags: 0
@@ -2987,6 +3196,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 0}
   Ammo: 2
   Amount: 36
@@ -3404,6 +3614,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 436941281}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &437971122
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 437971123}
+  - component: {fileID: 437971124}
+  m_Layer: 0
+  m_Name: Loot_Item_battery
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &437971123
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437971122}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.08715581, z: 0, w: -0.9961947}
+  m_LocalPosition: {x: -6.062178, y: 0, z: -4.5000005}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &437971124
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 437971122}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: c6efeca6de1d5cd4bb926dff5d5f5bc9, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 2
+  RespawnSeconds: 60
 --- !u!1 &439971306
 GameObject:
   m_ObjectHideFlags: 0
@@ -3801,6 +4060,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: ac254b2d41e008444bd46ada468aedee, type: 2}
   Ammo: 0
   Amount: 12
@@ -3977,6 +4237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: 0dad0467abbb6aa4fb5c0561840c2238, type: 2}
   Ammo: 0
   Amount: 30
@@ -4882,6 +5143,55 @@ Transform:
   - {fileID: 1009978513}
   m_Father: {fileID: 776667126}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &758155096
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 758155097}
+  - component: {fileID: 758155098}
+  m_Layer: 0
+  m_Name: Loot_Item_scrap
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &758155097
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758155096}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.93358046, z: -0, w: -0.35836795}
+  m_LocalPosition: {x: -0.0000006119594, y: 0, z: -15}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &758155098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 758155096}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 547150fab7cd47443adb44aeb1bbbeba, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 40
+  RespawnSeconds: 60
 --- !u!1 &759678423
 GameObject:
   m_ObjectHideFlags: 0
@@ -5878,6 +6188,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 862842356}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &863722190
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 863722191}
+  - component: {fileID: 863722192}
+  m_Layer: 0
+  m_Name: Loot_Item_bandage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &863722191
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863722190}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &863722192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 863722190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 5228951ec5a05d84d8bd0c0fc44559db, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 2
+  RespawnSeconds: 60
 --- !u!1 &869347178
 GameObject:
   m_ObjectHideFlags: 0
@@ -6642,6 +7001,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: 0dad0467abbb6aa4fb5c0561840c2238, type: 2}
   Ammo: 0
   Amount: 30
@@ -7356,6 +7716,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 0}
   Ammo: 3
   Amount: 10
@@ -7658,6 +8019,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 0}
   Ammo: 1
   Amount: 60
@@ -8553,6 +8915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 0}
   Ammo: 1
   Amount: 60
@@ -8601,6 +8964,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: 0dad0467abbb6aa4fb5c0561840c2238, type: 2}
   Ammo: 0
   Amount: 30
@@ -11031,6 +11395,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1447758954}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1452613113
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1452613114}
+  - component: {fileID: 1452613115}
+  m_Layer: 0
+  m_Name: Loot_Item_water_bottle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1452613114
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452613113}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.601815, z: -0, w: 0.79863554}
+  m_LocalPosition: {x: 6.062178, y: 0, z: -4.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1452613115
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1452613113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: dc980d2db4bf1f349afbe7de4a340c74, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 1
+  RespawnSeconds: 60
 --- !u!1 &1480778631
 GameObject:
   m_ObjectHideFlags: 0
@@ -11316,6 +11729,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1485169837}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1509710761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1509710762}
+  - component: {fileID: 1509710763}
+  m_Layer: 0
+  m_Name: Loot_Item_flashlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1509710762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509710761}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.23344538, z: -0, w: -0.9723699}
+  m_LocalPosition: {x: -7, y: 0, z: -8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1509710763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1509710761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 4c16cfb8c7f2cd3499f8f8c961b2bc23, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 1
+  RespawnSeconds: 60
 --- !u!1 &1529585443
 GameObject:
   m_ObjectHideFlags: 0
@@ -11488,6 +11950,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: 39851cb35a2674146a39c19ba552c60e, type: 2}
   Ammo: 0
   Amount: 5
@@ -11728,6 +12191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 0}
   Ammo: 3
   Amount: 10
@@ -12239,6 +12703,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1611106013}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1612889238
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1612889239}
+  - component: {fileID: 1612889240}
+  m_Layer: 0
+  m_Name: Loot_Item_knife
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1612889239
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612889238}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.77162457, z: -0, w: -0.6360783}
+  m_LocalPosition: {x: -3.5000012, y: 0, z: -14.062177}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1612889240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612889238}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: c7ddd8d854d42d7439431d14005a2073, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 1
+  RespawnSeconds: 60
 --- !u!1 &1619911698
 GameObject:
   m_ObjectHideFlags: 0
@@ -13127,6 +13640,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: ac254b2d41e008444bd46ada468aedee, type: 2}
   Ammo: 0
   Amount: 12
@@ -13334,6 +13848,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 0}
   Ammo: 1
   Amount: 60
@@ -14045,6 +14560,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: 0dad0467abbb6aa4fb5c0561840c2238, type: 2}
   Ammo: 0
   Amount: 30
@@ -14399,6 +14915,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 0}
   Weapon: {fileID: 11400000, guid: 39851cb35a2674146a39c19ba552c60e, type: 2}
   Ammo: 0
   Amount: 5
@@ -15823,6 +16340,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1995324218}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1998419422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1998419423}
+  - component: {fileID: 1998419424}
+  m_Layer: 0
+  m_Name: Loot_Item_hatchet
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1998419423
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998419422}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.5299193, z: -0, w: -0.84804803}
+  m_LocalPosition: {x: -6.062178, y: 0, z: -11.499999}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1998419424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998419422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 411d95df4c872da4c85ed22c85cbda17, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 1
+  RespawnSeconds: 60
 --- !u!1 &2007662650
 GameObject:
   m_ObjectHideFlags: 0
@@ -16641,6 +17207,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2139574505}
   m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2142658320
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2142658321}
+  - component: {fileID: 2142658322}
+  m_Layer: 0
+  m_Name: Loot_Item_backpack
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2142658321
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142658320}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: 0.8241262, z: -0, w: 0.56640625}
+  m_LocalPosition: {x: 7, y: 0, z: -8}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 207317645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2142658322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2142658320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e10ce58dec8ae4f4a96963e3b2023697, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.LootSpawnPoint
+  Item: {fileID: 11400000, guid: 788fb96c901447e47a98fc82b7a0a45c, type: 2}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Amount: 1
+  RespawnSeconds: 60
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

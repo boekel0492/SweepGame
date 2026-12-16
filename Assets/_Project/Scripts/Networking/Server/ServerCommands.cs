@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Sweep.Combat;
+using Sweep.Items;
 using Sweep.Player;
 using Unity.Netcode;
 using UnityEngine;
@@ -335,23 +336,34 @@ namespace Sweep.Networking
 
         private static void Give(ServerGate gate, ServerPlayer sender, string[] args)
         {
-            WeaponDefinition weapon = args.Length > 0 ? WeaponDatabase.Find(args[0]) : null;
-            if (weapon == null)
+            ItemDefinition item = args.Length > 0 ? ItemDatabase.Find(args[0]) : null;
+            if (item == null)
             {
                 StringBuilder names = new StringBuilder();
-                if (WeaponDatabase.Instance != null)
+                if (ItemDatabase.Instance != null)
                 {
-                    foreach (WeaponDefinition entry in WeaponDatabase.Instance.Weapons)
+                    foreach (ItemDefinition entry in ItemDatabase.Instance.Items)
                     {
-                        names.Append(names.Length > 0 ? ", " : "").Append(entry.name.ToLowerInvariant());
+                        if (entry != null)
+                        {
+                            names.Append(names.Length > 0 ? ", " : "").Append(entry.name.ToLowerInvariant());
+                        }
                     }
                 }
 
-                Reply(sender, "Gebruik: give <wapen> [speler]. Wapens: " + names);
+                Reply(sender, "Gebruik: give <item> [aantal] [speler]. Items: " + names);
                 return;
             }
 
-            ServerPlayer target = args.Length > 1 ? Find(gate, sender, args[1]) : sender;
+            int amount = 0;
+            int next = 1;
+            if (args.Length > 1 && int.TryParse(args[1], out int parsed))
+            {
+                amount = Mathf.Clamp(parsed, 1, 10000);
+                next = 2;
+            }
+
+            ServerPlayer target = args.Length > next ? Find(gate, sender, args[next]) : sender;
             PlayerController controller = target != null ? ControllerOf(target) : null;
             if (controller == null)
             {
@@ -359,9 +371,32 @@ namespace Sweep.Networking
             }
 
             PlayerWeapons weapons = controller.GetComponent<PlayerWeapons>();
-            weapons.ServerGive(weapon, weapon.MagazineSize, true);
-            weapons.ServerAddAmmo(weapon.Ammo, weapon.MagazineSize * 3);
-            Reply(sender, weapon.DisplayName + " gegeven aan " + target.Name + ".");
+            if (item.Weapon != null)
+            {
+                // Wapen met vol magazijn + 3 magazijnen munitie (zoals in fase 3).
+                weapons.ServerGive(item.Weapon, item.Weapon.MagazineSize, true);
+                if (amount == 0)
+                {
+                    weapons.ServerAddAmmo(item.Weapon.Ammo, item.Weapon.MagazineSize * 3);
+                }
+
+                Reply(sender, item.DisplayName + " gegeven aan " + target.Name + ".");
+                return;
+            }
+
+            if (amount == 0)
+            {
+                amount = item.MaxStack > 1 ? Mathf.Min(item.MaxStack, 10) : 1;
+            }
+
+            PlayerInventory inventory = controller.GetComponent<PlayerInventory>();
+            ItemStack left = inventory != null ? inventory.ServerAdd(ItemStack.Create(item, amount)) : ItemStack.Empty;
+            if (!left.IsEmpty && WorldLoot.Instance != null)
+            {
+                WorldLoot.Instance.SpawnDropped(left, controller.transform.position + controller.transform.forward, controller.transform.rotation);
+            }
+
+            Reply(sender, amount + "x " + item.DisplayName + " gegeven aan " + target.Name + (left.IsEmpty ? "." : " (inventory vol, rest ligt op de grond)."));
         }
 
         private static void HealOrKill(ServerGate gate, ServerPlayer sender, string[] args, bool heal)
