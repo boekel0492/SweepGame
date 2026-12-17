@@ -21,6 +21,9 @@ namespace Sweep.Combat
         private int reloadRounds;
         private int reloadCue;
         private bool initialized;
+        private bool wasPreview;
+        private float equipStart = -10f;
+        private const float EquipTime = 0.4f;
 
         public WeaponVisual CurrentVisual => currentVisual;
 
@@ -58,6 +61,7 @@ namespace Sweep.Combat
 
             kickBack = 0f;
             kickPitch = 0f;
+            equipStart = Time.time;
             CancelReload();
         }
 
@@ -110,6 +114,11 @@ namespace Sweep.Combat
                 return;
             }
 
+            if (ViewmodelTuning.ForceAim >= 0f)
+            {
+                aimBlend = ViewmodelTuning.ForceAim;
+            }
+
             float recovery = 1f - Mathf.Exp(-kickRecovery * deltaTime);
             kickBack = Mathf.Lerp(kickBack, 0f, recovery);
             kickPitch = Mathf.Lerp(kickPitch, 0f, recovery);
@@ -124,34 +133,49 @@ namespace Sweep.Combat
 
             float aim = Mathf.SmoothStep(0f, 1f, aimBlend);
             Vector3 position = Vector3.Lerp(current.HipPosition, aimPosition, aim);
+            // Wisselen: het wapen komt van onder uit beeld omhoog.
+            float equip = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((Time.time - equipStart) / EquipTime));
+            Vector3 equipOffset = new Vector3(0.02f, -0.28f, -0.05f) * equip;
+            float equipPitch = 35f * equip;
             Vector3 reloadOffset = Vector3.zero;
             float reloadPitch = 0f;
             float reloadRoll = 0f;
             float reloadYaw = 0f;
 
-            if (reloading && reloadDuration > 0f)
+            bool previewReload = ViewmodelTuning.ForcePhase >= 0f && !reloading;
+            if (previewReload)
             {
-                float phase = Mathf.Clamp01((Time.time - reloadStart) / reloadDuration);
+                // Dev: reload-houding vastzetten op een fase (vm phase 0..1), zonder echt te herladen.
+                reloadEmpty = ViewmodelTuning.PreviewEmpty;
+                reloadRounds = 3;
+            }
+
+            if ((reloading && reloadDuration > 0f) || previewReload)
+            {
+                float phase = previewReload ? ViewmodelTuning.ForcePhase : Mathf.Clamp01((Time.time - reloadStart) / reloadDuration);
                 // Wapen kantelen zodat je het magazijn en de linkerhand ziet: snel in, vasthouden, terug.
                 float dip = Seg(phase, 0f, 0.14f) * (1f - Seg(phase, 0.88f, 1f));
-                reloadOffset = new Vector3(-0.03f, 0.01f, 0.02f) * dip;
+                reloadOffset = current.ReloadPoseOffset * dip;
                 position += reloadOffset;
-                reloadPitch = -10f * dip;
-                reloadRoll = 45f * dip;
-                reloadYaw = -8f * dip;
+                reloadPitch = current.ReloadPoseRotation.x * dip;
+                reloadYaw = current.ReloadPoseRotation.y * dip;
+                reloadRoll = current.ReloadPoseRotation.z * dip;
                 AnimateReload(phase);
             }
-            else if (reloadDuration > 0f)
+            else if (reloadDuration > 0f || wasPreview)
             {
                 CancelReload();
             }
+
+            wasPreview = previewReload;
 
             transform.localPosition = position + new Vector3(0f, 0f, -kickBack);
             transform.localRotation = Quaternion.Euler(-kickPitch + reloadPitch, reloadYaw, reloadRoll);
             if (current.HoldPose != null && arms != null)
             {
-                Quaternion offsetRotation = Quaternion.Euler(Vector3.Lerp(current.PoseHipRotation, Vector3.zero, aim)) * Quaternion.Euler(-kickPitch + reloadPitch, reloadYaw, reloadRoll);
-                arms.SetPoseOffsets(current.AimOffset * aim + current.PoseHipOffset * (1f - aim) + reloadOffset + new Vector3(0f, 0f, -kickBack), offsetRotation);
+                Quaternion offsetRotation = Quaternion.Euler(Vector3.Lerp(current.PoseHipRotation, Vector3.zero, aim)) * Quaternion.Euler(-kickPitch, 0f, 0f);
+                arms.SetWeaponTwist(Quaternion.Euler(reloadPitch, reloadYaw, reloadRoll));
+                arms.SetPoseOffsets(current.AimOffset * aim + current.PoseHipOffset * (1f - aim) + reloadOffset + equipOffset + new Vector3(0f, 0f, -kickBack), offsetRotation * Quaternion.Euler(equipPitch, 0f, 0f));
             }
 
             bool hide = current.Scoped && aimBlend > 0.9f && !reloading;

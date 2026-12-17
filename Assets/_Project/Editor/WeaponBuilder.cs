@@ -602,6 +602,16 @@ namespace Sweep.EditorTools
             weapon.PoseHipRotation = pistol ? new Vector3(8f, 7f, 0f) : new Vector3(9f, 11f, -3f);
             // Heup: wapen rechtsonder in beeld, zodat je de reload en je linkerhand ziet (sniper verder weg, anders zit de scope in beeld).
             weapon.PoseHipOffset = pistol ? new Vector3(0.05f, -0.045f, 0f) : name == "Sniper" ? new Vector3(0.08f, -0.06f, -0.02f) : new Vector3(0.055f, -0.035f, -0.01f);
+            // Reload: wapen omhoog gekanteld met de zijkant naar je toe, zodat je het magazijn en je linkerhand ziet.
+            // Draait om de greep; alleen het wapen en de rechterhand draaien mee, niet je schouders.
+            weapon.ReloadPoseOffset = new Vector3(-0.08f, 0.12f, 0.06f);
+            weapon.ReloadPoseRotation = new Vector3(-12f, 20f, -20f);
+            if (name == "AK47")
+            {
+                // Afgesteld in Play mode met 'vm': rechtsonder, zijkant zichtbaar, linkerhand onder de handguard.
+                weapon.PoseHipOffset = new Vector3(0.22f, -0.17f, 0.3f);
+                weapon.PoseHipRotation = new Vector3(2f, -8f, 4f);
+            }
             weapon.BodyYaw = name == "Pistol" ? 10f : 30f;
             weapon.ShoulderDrop = name == "Pistol" ? 0.07f : 0.15f;
             weapon.ArmReach = name == "Pistol" ? 0.97f : 0.9f;

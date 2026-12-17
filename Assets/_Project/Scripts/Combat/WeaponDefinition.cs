@@ -101,6 +101,10 @@ namespace Sweep.Combat
         public Vector3 PoseHipRotation = new Vector3(9f, 11f, -3f);
         [Tooltip("Extra verschuiving van het wapen als je niet richt (meter, view-ruimte: rechts, omhoog, vooruit). Zo staat het wapen rechtsonder en niet midden in beeld.")]
         public Vector3 PoseHipOffset = new Vector3(0.06f, -0.055f, -0.01f);
+        [Tooltip("Reload: extra verschuiving van het wapen (view-ruimte) zodat het magazijn en je linkerhand in beeld komen.")]
+        public Vector3 ReloadPoseOffset = new Vector3(-0.03f, 0.01f, 0.02f);
+        [Tooltip("Reload: kanteling van het wapen (pitch, yaw, roll), om de greep.")]
+        public Vector3 ReloadPoseRotation = new Vector3(-10f, -8f, 45f);
         public float BodyYaw = 30f;
         public float ShoulderDrop = 0.15f;
         [Range(0.5f, 1f)] public float ArmReach = 0.9f;

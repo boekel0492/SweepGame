@@ -5,19 +5,19 @@ namespace Sweep.Player
     public sealed class ViewmodelAnimator : MonoBehaviour
     {
         [Header("Look sway")]
-        [SerializeField] private float swayPerCount = 0.035f;
-        [SerializeField] private float maxSwayAngle = 4f;
+        [SerializeField] private float swayPerCount = 0.05f;
+        [SerializeField] private float maxSwayAngle = 5f;
         [SerializeField] private float swaySmoothing = 9f;
 
         [Header("Movement")]
-        [SerializeField] private float walkBobAmount = 0.010f;
-        [SerializeField] private float sprintBobAmount = 0.022f;
+        [SerializeField] private float walkBobAmount = 0.016f;
+        [SerializeField] private float sprintBobAmount = 0.032f;
         [SerializeField] private float strideLength = 1.5f;
         [SerializeField] private float moveTilt = 2.5f;
 
         [Header("Poses")]
-        [SerializeField] private Vector3 sprintPosition = new Vector3(0.04f, -0.05f, -0.03f);
-        [SerializeField] private Vector3 sprintRotation = new Vector3(14f, -28f, 10f);
+        [SerializeField] private Vector3 sprintPosition = new Vector3(0.02f, -0.07f, -0.02f);
+        [SerializeField] private Vector3 sprintRotation = new Vector3(18f, -35f, 18f);
         [SerializeField] private Vector3 crouchPosition = new Vector3(-0.01f, 0.01f, 0f);
         [SerializeField] private float poseSpeed = 7f;
 
@@ -36,6 +36,7 @@ namespace Sweep.Player
         private float tilt;
         private float kickOffset;
         private float kickVelocity;
+        private float breathPhase;
 
         public float AimBlend { get; set; }
 
@@ -68,11 +69,15 @@ namespace Sweep.Player
             kickOffset += kickVelocity * deltaTime;
 
             float steady = 1f - AimBlend * 0.85f;
+            // Rustig ademen als je stilstaat: wapen gaat heel licht op en neer.
+            breathPhase += deltaTime * 1.6f;
+            Vector3 breath = new Vector3(Mathf.Sin(breathPhase * 0.5f) * 0.0015f, Mathf.Sin(breathPhase) * 0.003f, 0f) * (1f - bobWeight) * steady;
             Vector3 position = restPosition
                 + bob * steady
                 + sprintPosition * sprintBlend
                 + crouchPosition * crouchBlend * steady
-                + Vector3.up * kickOffset * steady;
+                + Vector3.up * kickOffset * steady
+                + breath;
 
             Quaternion rotation = restRotation
                 * Quaternion.Euler(sprintRotation * sprintBlend)

@@ -47,6 +47,8 @@ MonoBehaviour:
   AimOffset: {x: 0, y: 0, z: 0}
   PoseHipRotation: {x: 9, y: 11, z: -3}
   PoseHipOffset: {x: 0.08, y: -0.06, z: -0.02}
+  ReloadPoseOffset: {x: -0.08, y: 0.12, z: 0.06}
+  ReloadPoseRotation: {x: -12, y: 20, z: -20}
   BodyYaw: 30
   ShoulderDrop: 0.15
   ArmReach: 0.9

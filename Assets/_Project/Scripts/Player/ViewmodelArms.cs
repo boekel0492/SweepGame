@@ -37,6 +37,7 @@ namespace Sweep.Player
         private Transform rightEye;
         private Vector3 poseOffsetPosition;
         private Quaternion poseOffsetRotation = Quaternion.identity;
+        private Quaternion weaponTwist = Quaternion.identity;
         private Arm right;
         private Arm left;
         private Quaternion baseRotation;
@@ -184,6 +185,15 @@ namespace Sweep.Player
             leftReachWeight = Mathf.Clamp01(weight);
         }
 
+        /// <summary>
+        /// Extra draai van alleen het wapen (en de rechterhand) om de greep, in view-ruimte (pitch, yaw, roll).
+        /// Voor de reload: het lichaam blijft staan, anders zwaait je schouder door beeld.
+        /// </summary>
+        public void SetWeaponTwist(Quaternion viewRotation)
+        {
+            weaponTwist = viewRotation;
+        }
+
         public void SetPoseOffsets(Vector3 position, Quaternion rotation)
         {
             poseOffsetPosition = position;
@@ -257,11 +267,23 @@ namespace Sweep.Player
                 transform.position += correction;
             }
 
+            // Heup-houding en reload-kanteling draaien om de greep (rechterhand), niet om het oog:
+            // anders zwaait het hele wapen door beeld (de sniper wees bij de reload naar de camera).
+            PlaceWeapon(visual);
+            Vector3 pivot = visual.TransformPoint(rightTarget.localPosition);
             Quaternion turn = view.rotation * poseOffsetRotation * Quaternion.Inverse(view.rotation);
-            transform.SetPositionAndRotation(view.position + turn * (transform.position - view.position), turn * transform.rotation);
+            transform.SetPositionAndRotation(pivot + turn * (transform.position - pivot), turn * transform.rotation);
             transform.position += view.TransformVector(poseOffsetPosition);
 
             PlaceWeapon(visual);
+
+            if (weaponTwist != Quaternion.identity)
+            {
+                Vector3 grip = visual.TransformPoint(rightTarget.localPosition);
+                Quaternion twist = view.rotation * weaponTwist * Quaternion.Inverse(view.rotation);
+                visual.SetPositionAndRotation(grip + twist * (visual.position - grip), twist * visual.rotation);
+                right.Hand.rotation = twist * right.Hand.rotation;
+            }
 
             Orient(left, visual.TransformDirection(weapon.LeftFingers), visual.TransformDirection(weapon.LeftThumbSide));
             Vector3 leftLocal = Vector3.Lerp(leftTarget.localPosition, leftReach, leftReachWeight);
