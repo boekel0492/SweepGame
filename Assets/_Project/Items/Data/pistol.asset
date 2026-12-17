@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
   Id: 2
   Key: pistol
-  DisplayName: Pistool
-  Description: Magazijn van 12 kogels. Gebruikt 9mm munitie.
+  DisplayName: M9
+  Description: Magazijn van 15 kogels. Gebruikt 9mm munitie.
   Category: 0
   MaxStack: 1
   Weight: 1

@@ -29,6 +29,9 @@ Material:
     - _CloudScale: 1.6
     - _CloudSharpness: 0.14
     - _CloudSpeed: 0.004
+    - _MoonSize: 0.0016
+    - _StarIntensity: 0
+    - _StarRotation: 0
     - _SunGlow: 0.6
     - _SunSize: 0.0025
     m_Colors:
@@ -36,6 +39,8 @@ Material:
     - _CloudShade: {r: 0.65999997, g: 0.72, b: 0.82, a: 1}
     - _GroundColor: {r: 0.5, g: 0.58, b: 0.64, a: 1}
     - _HorizonColor: {r: 0.62, g: 0.78, b: 0.94, a: 1}
+    - _MoonColor: {r: 0.82, g: 0.86, b: 0.95, a: 1}
+    - _MoonDirection: {r: -0.3, g: 0.5, b: -0.4, a: 0}
     - _SunColor: {r: 1, g: 0.96, b: 0.86, a: 1}
     - _SunDirection: {r: 0.3, g: 0.7, b: 0.4, a: 0}
     - _ZenithColor: {r: 0.2, g: 0.45, b: 0.85, a: 1}

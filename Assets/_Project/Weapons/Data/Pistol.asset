@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: Pistol
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Combat.WeaponDefinition
   Id: 2
-  DisplayName: Pistool
+  DisplayName: M9
   Slot: 2
   Ammo: 2
   Mode: 1
   RoundsPerMinute: 400
-  MagazineSize: 12
+  MagazineSize: 15
   ReloadTime: 1.6
+  ReloadEmptyTime: 2.1
+  Reload: 0
+  ChamberRound: 1
   MuzzleVelocity: 360
   Drag: 0.05
   MaxLifetime: 3

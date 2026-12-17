@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
   Id: 3
   Key: sniper
-  DisplayName: Sniper
+  DisplayName: M24
   Description: Magazijn van 5 kogels. Gebruikt .308 munitie.
   Category: 0
   MaxStack: 1
