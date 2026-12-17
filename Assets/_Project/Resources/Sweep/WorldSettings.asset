@@ -18,6 +18,24 @@ MonoBehaviour:
   DetailResolution: 2048
   MaxHeight: 320
   SeaLevel: 24
+  Terrain:
+    LowlandBase: 14
+    SwellAmplitude: 36
+    HillAmplitude: 45
+    HillAmplitudeHilly: 70
+    KnollAmplitude: 10
+    ValleyDepth: 26
+    MinLowland: 6
+    RangeSegments: 40
+    NorthRangeLength: 1900
+    NorthRangeHeight: 200
+    SecondRangeLength: 1500
+    SecondRangeHeight: 150
+    RangeWidth: 300
+    RangeWidthVariation: 260
+    FoothillWidth: 1.9
+    FoothillHeight: 40
+    ErosionDetail: 34
   Layers:
   - {fileID: 8574412962073106934, guid: 4224c8f7994d387429b077a1fa4b8bcc, type: 2}
   - {fileID: 8574412962073106934, guid: c22b36de957717844864dbdae751e340, type: 2}
@@ -71,7 +89,28 @@ MonoBehaviour:
     MaxScale: 1.15
     Conifer: 1
   ForestSpacing: 6.5
+  Forest:
+    CoreDensity: 0.84
+    EdgeDensity: 0.4
+    WoodlandScale: 900
+    WoodlandShare: 0.3
+    WoodlandDensity: 0.42
+    ClusterScale: 22
+    GroveScale: 70
+    GroveDensity: 0.3
+    LoneTreeDensity: 0.006
+    StandScale: 260
+    YoungEdgeScale: 0.72
+    TreelineStart: 115
+    TreelineEnd: 165
+    MaxSlope: 32
+    RoadClearance: 3.5
+    FallenTreeSpacing: 16
+    FallenTreeChance: 0.07
+    FallenTreeLength: 16
+    FallenTreeLift: 0.2
   TreeDistance: 900
+  TreeVisibleDistance: 1500
   RoadMaterial: {fileID: 2100000, guid: 17fe15f986e6c8548ad819172971351a, type: 2}
   RoadTileLength: 14
   Rocks:
@@ -113,6 +152,16 @@ MonoBehaviour:
     Weight: 1
   RockSpacing: 9
   RockCullHeight: 0.012
+  RockShape:
+    BuryFraction: 0.12
+    SlopeBury: 0.25
+    FormationMinSize: 2.4
+    FormationChance: 0.6
+    FormationMaxExtra: 4
+    MountainSlope: 20
+    MountainRockChance: 0.16
+  DeadwoodPrefabs:
+  - {fileID: 1743353957770956, guid: 82a6bf9ca38d9d443997ccec084ba669, type: 3}
   SignPrefabs:
   - {fileID: 337415316313681668, guid: c9366b59567d105418f18136757684d4, type: 3}
   - {fileID: 8551810085813369855, guid: fb9845eeaa52a5e49956a60e379fae7b, type: 3}
@@ -151,6 +200,28 @@ MonoBehaviour:
   DryGrassTexture: {fileID: 2800000, guid: 6bfa8fdb6077a4944af11cc620fdb455, type: 3}
   FlowerTexture: {fileID: 2800000, guid: d9997d590079da64f9d167a6cc5bd3e2, type: 3}
   DetailDistance: 80
+  Grass:
+    LushDensity: 22
+    DryDensity: 4.5
+    ForestFloorDensity: 1.6
+    MaxPerCell: 24
+    MeadowScale: 46
+    SparseFactor: 0.3
+    ClumpScale: 6
+    BareScale: 28
+    BareAmount: 0.12
+    DryPatchScale: 70
+    DryPatchShare: 0.35
+    RoadClearance: 0.4
+    RoadFade: 2.6
+    WaterBoost: 0.35
+    SlopeFadeStart: 22
+    SlopeFadeRange: 10
+    PatchResolution: 32
+    CardWidthMin: 0.34
+    CardWidthMax: 0.55
+    CardHeightMin: 0.42
+    CardHeightMax: 0.7
   SkyMaterial: {fileID: 2100000, guid: 6ec65f1423f79ad409ccc47adb1d114e, type: 2}
   PostProcess: {fileID: 11400000, guid: a692f8a8e22ad2b4a84fa2aaa933e61f, type: 2}
   SunColor: {r: 1, g: 0.95, b: 0.84, a: 1}

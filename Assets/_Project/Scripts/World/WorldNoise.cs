@@ -96,6 +96,86 @@ namespace Sweep.WorldGen
             return value / total;
         }
 
+        /// <summary>Raw gradient noise in about [-1, 1] with its analytic derivative (d/dx, d/dy).</summary>
+        public float PerlinD(float x, float y, out float dx, out float dy)
+        {
+            x += offsetX;
+            y += offsetY;
+            int xi = Mathf.FloorToInt(x);
+            int yi = Mathf.FloorToInt(y);
+            float xf = x - xi;
+            float yf = y - yi;
+            xi &= 255;
+            yi &= 255;
+
+            int aa = perm[perm[xi] + yi];
+            int ab = perm[perm[xi] + yi + 1];
+            int ba = perm[perm[xi + 1] + yi];
+            int bb = perm[perm[xi + 1] + yi + 1];
+            GradVector(aa, out float gax, out float gay);
+            GradVector(ba, out float gbx, out float gby);
+            GradVector(ab, out float gcx, out float gcy);
+            GradVector(bb, out float gdx, out float gdy);
+
+            float va = gax * xf + gay * yf;
+            float vb = gbx * (xf - 1f) + gby * yf;
+            float vc = gcx * xf + gcy * (yf - 1f);
+            float vd = gdx * (xf - 1f) + gdy * (yf - 1f);
+
+            float u = Fade(xf);
+            float v = Fade(yf);
+            float du = 30f * xf * xf * (xf * (xf - 2f) + 1f);
+            float dv = 30f * yf * yf * (yf * (yf - 2f) + 1f);
+
+            float k1 = vb - va;
+            float k2 = vc - va;
+            float k3 = va - vb - vc + vd;
+            dx = gax + (gbx - gax) * u + (gcx - gax) * v + (gax - gbx - gcx + gdx) * u * v + du * (k1 + k3 * v);
+            dy = gay + (gby - gay) * u + (gcy - gay) * v + (gay - gby - gcy + gdy) * u * v + dv * (k2 + k3 * u);
+            return va + k1 * u + k2 * v + k3 * u * v;
+        }
+
+        /// <summary>
+        /// "Eroded" fbm: every octave is damped by the slope accumulated so far, so steep flanks stay smooth and
+        /// detail collects in gullies and on ridges, like weathered terrain. Returns roughly [-0.7, 0.7].
+        /// </summary>
+        public float Eroded(float x, float y, int octaves, float strength)
+        {
+            float value = 0f;
+            float amplitude = 0.5f;
+            float total = 0f;
+            float sx = 0f;
+            float sy = 0f;
+            for (int i = 0; i < octaves; i++)
+            {
+                float n = PerlinD(x, y, out float dx, out float dy) * 0.7f;
+                sx += dx * 0.7f * amplitude * 2f;
+                sy += dy * 0.7f * amplitude * 2f;
+                value += amplitude * n / (1f + strength * (sx * sx + sy * sy));
+                total += amplitude;
+                x *= 2f;
+                y *= 2f;
+                amplitude *= 0.5f;
+            }
+
+            return value / total;
+        }
+
+        private static void GradVector(int hash, out float x, out float y)
+        {
+            switch (hash & 7)
+            {
+                case 0: x = 1f; y = 1f; return;
+                case 1: x = -1f; y = 1f; return;
+                case 2: x = 1f; y = -1f; return;
+                case 3: x = -1f; y = -1f; return;
+                case 4: x = 1f; y = 0f; return;
+                case 5: x = -1f; y = 0f; return;
+                case 6: x = 0f; y = 1f; return;
+                default: x = 0f; y = -1f; return;
+            }
+        }
+
         public static uint Hash(int x, int y, int seed)
         {
             unchecked

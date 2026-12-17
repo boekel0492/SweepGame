@@ -50,6 +50,99 @@ namespace Sweep.WorldGen
         public bool ForestOnly;
     }
 
+    /// <summary>Shape of the land: lowland relief and the mountain ranges. All in metres unless noted.</summary>
+    [Serializable]
+    public sealed class WorldTerrainSettings
+    {
+        [Header("Lowland relief")]
+        public float LowlandBase = 14f;       // height of the open land above sea level before relief
+        public float SwellAmplitude = 36f;    // very broad rises and dips (2 km)
+        public float HillAmplitude = 45f;     // rolling hills (~550 m), eroded noise
+        public float HillAmplitudeHilly = 70f; // extra in hilly regions
+        public float KnollAmplitude = 10f;    // small ridged knolls (~250 m) in hilly regions
+        public float ValleyDepth = 26f;       // long winding valley creases
+        public float MinLowland = 6f;         // soft floor above sea for inland ground
+
+        [Header("Mountain ranges")]
+        public int RangeSegments = 40;
+        public float NorthRangeLength = 1900f;
+        public float NorthRangeHeight = 200f;
+        public float SecondRangeLength = 1500f;
+        public float SecondRangeHeight = 150f;
+        public float RangeWidth = 300f;       // half width of the main massif (plus up to RangeWidthVariation)
+        public float RangeWidthVariation = 260f;
+        public float FoothillWidth = 1.9f;    // foothills reach this many times the range width
+        public float FoothillHeight = 40f;
+        public float ErosionDetail = 34f;     // eroded noise (gullies, shoulders) on the massif
+    }
+
+    /// <summary>Ground cover: how grass is spread over the land. Densities are instances per detail cell.</summary>
+    [Serializable]
+    public sealed class WorldGrassSettings
+    {
+        public float LushDensity = 22f;        // full meadow
+        public float DryDensity = 4.5f;        // dry grass tufts on dry ground
+        public float ForestFloorDensity = 1.6f;
+        public int MaxPerCell = 24;
+        public float MeadowScale = 46f;        // organic patches of thick and thin grass (m)
+        public float SparseFactor = 0.3f;      // density in the thin parts of the patch pattern
+        public float ClumpScale = 6f;          // tussocks inside a patch (m)
+        public float BareScale = 28f;          // bare spots where only the terrain texture shows (m)
+        public float BareAmount = 0.12f;       // share of the land that is bare
+        public float DryPatchScale = 70f;      // patches of dry grass in green meadows (m)
+        public float DryPatchShare = 0.35f;
+        public float RoadClearance = 0.4f;     // no grass this close to a road edge (m)
+        public float RoadFade = 2.6f;          // then thickens over this distance (m)
+        public float WaterBoost = 0.35f;       // lusher near rivers and lakes
+        public float SlopeFadeStart = 22f;     // degrees
+        public float SlopeFadeRange = 10f;
+        [Header("Rendering")]
+        public int PatchResolution = 32;       // detail cells per render patch; smaller patches = no big squares of grass popping in
+        public float CardWidthMin = 0.34f;     // grass card size (m)
+        public float CardWidthMax = 0.55f;
+        public float CardHeightMin = 0.42f;
+        public float CardHeightMax = 0.7f;
+    }
+
+    /// <summary>How forests are composed: dense stands, open woodland, edges, groves and the treeline.</summary>
+    [Serializable]
+    public sealed class WorldForestSettings
+    {
+        public float CoreDensity = 0.84f;      // chance of a tree per spacing cell deep in a forest
+        public float EdgeDensity = 0.4f;       // at the forest edge (plus clustering)
+        public float WoodlandScale = 900f;     // regions of open woodland instead of closed forest (m)
+        public float WoodlandShare = 0.3f;
+        public float WoodlandDensity = 0.42f;  // relative density of open woodland
+        public float ClusterScale = 22f;       // trees bunch together at edges and in woodland (m)
+        public float GroveScale = 70f;         // small groves out in the open (m)
+        public float GroveDensity = 0.3f;
+        public float LoneTreeDensity = 0.006f;
+        public float StandScale = 260f;        // birch / spruce stands instead of salt-and-pepper mixing (m)
+        public float YoungEdgeScale = 0.72f;   // edge trees are younger and smaller
+        public float TreelineStart = 115f;     // metres above sea where trees start to thin out
+        public float TreelineEnd = 165f;
+        public float MaxSlope = 32f;
+        public float RoadClearance = 3.5f;
+        [Header("Deadwood")]
+        public float FallenTreeSpacing = 16f;  // one candidate per cell of this size (m)
+        public float FallenTreeChance = 0.07f; // chance per cell deep in a forest
+        public float FallenTreeLength = 16f;   // trunk length of the dead tree prefab at scale 1 (m)
+        public float FallenTreeLift = 0.2f;    // trunk centre above the ground (m)
+    }
+
+    /// <summary>How rocks sit in the land: buried depth and outcrops around big rocks.</summary>
+    [Serializable]
+    public sealed class WorldRockSettings
+    {
+        public float BuryFraction = 0.12f;     // part of the rock size below ground
+        public float SlopeBury = 0.25f;        // extra burying per unit of slope (tan)
+        public float FormationMinSize = 2.4f;  // rocks at least this big get smaller rocks around them
+        public float FormationChance = 0.6f;
+        public int FormationMaxExtra = 4;
+        public float MountainSlope = 20f;      // on mountains, slopes steeper than this get big rocks
+        public float MountainRockChance = 0.16f;
+    }
+
     public sealed class WorldSettings : ScriptableObject
     {
         public const string ResourcePath = "Sweep/WorldSettings";
@@ -60,6 +153,7 @@ namespace Sweep.WorldGen
         public int DetailResolution = 2048;
         public float MaxHeight = 320f;
         public float SeaLevel = 24f;
+        public WorldTerrainSettings Terrain = new WorldTerrainSettings();
 
         public TerrainLayer[] Layers = new TerrainLayer[8];
         public SurfaceType[] LayerSurfaces =
@@ -76,7 +170,10 @@ namespace Sweep.WorldGen
 
         public List<WorldTree> Trees = new List<WorldTree>();
         public float ForestSpacing = 7f;
+        public WorldForestSettings Forest = new WorldForestSettings();
         public float TreeDistance = 900f;
+        // Every client draws trees (as billboards far away) up to this distance, whatever its graphics settings.
+        public float TreeVisibleDistance = 1500f;
 
         public Material RoadMaterial;
         public float RoadTileLength = 14f;
@@ -84,6 +181,8 @@ namespace Sweep.WorldGen
         public List<WorldRock> Rocks = new List<WorldRock>();
         public float RockSpacing = 9f;
         public float RockCullHeight = 0.012f;
+        public WorldRockSettings RockShape = new WorldRockSettings();
+        public List<GameObject> DeadwoodPrefabs = new List<GameObject>();
 
         public List<GameObject> SignPrefabs = new List<GameObject>();
         public float SignYawOffset;
@@ -98,6 +197,7 @@ namespace Sweep.WorldGen
         public Texture2D DryGrassTexture;
         public Texture2D FlowerTexture;
         public float DetailDistance = 80f;
+        public WorldGrassSettings Grass = new WorldGrassSettings();
 
         [Header("Atmosphere")]
         public Material SkyMaterial;
