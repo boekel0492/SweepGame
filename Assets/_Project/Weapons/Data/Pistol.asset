@@ -58,7 +58,12 @@ MonoBehaviour:
   LeftFingers: {x: 0.25, y: -0.85, z: 0.45}
   LeftThumbSide: {x: 0, y: 0.35, z: 1}
   LeftCurl: 0.6
-  FireSound: {fileID: 8300000, guid: d98927c587bedeb4db33658120e77c31, type: 3}
+  FireSound: {fileID: 8300000, guid: f12c3a612256d8a4e9b1c3496be7b273, type: 3}
+  FireVariants:
+  - {fileID: 8300000, guid: f12c3a612256d8a4e9b1c3496be7b273, type: 3}
+  - {fileID: 8300000, guid: a86299d5cc2f89846afba653702f389b, type: 3}
+  - {fileID: 8300000, guid: d376071c22fb5e245986844fce7901c5, type: 3}
+  - {fileID: 8300000, guid: c765de8fbd3c62f418a2be3490b18de6, type: 3}
   ReloadSound: {fileID: 8300000, guid: 1b4d368fda39bc44da371a4dcee496fb, type: 3}
   CycleSound: {fileID: 0}
   DrySound: {fileID: 8300000, guid: f65d2485ea2030c4f963a9d0b047c7cf, type: 3}

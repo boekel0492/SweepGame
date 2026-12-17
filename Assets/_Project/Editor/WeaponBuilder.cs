@@ -464,7 +464,19 @@ namespace Sweep.EditorTools
             ApplyHold(spec.Name, weapon);
             ApplyReload(spec.Name, weapon);
             string fire = spec.Name == "AK47" ? "AK47_Fire" : spec.Name == "Pistol" ? "Pistol_Fire" : "Sniper_Fire";
-            weapon.FireSound = Clip(fire);
+            // Echte schoten (Crunchy's Gun Sound Pack) in Audio/Weapons/Fire: <naam>_1..n. Anders het oude geluid.
+            List<AudioClip> variants = new List<AudioClip>();
+            for (int i = 1; i <= 8; i++)
+            {
+                AudioClip variant = AssetDatabase.LoadAssetAtPath<AudioClip>(AudioDir + "/Fire/" + fire + "_" + i + ".wav");
+                if (variant != null)
+                {
+                    variants.Add(variant);
+                }
+            }
+
+            weapon.FireVariants = variants.ToArray();
+            weapon.FireSound = variants.Count > 0 ? variants[0] : Clip(fire);
             weapon.ReloadSound = Clip(spec.Name == "Pistol" ? "Pistol_Reload" : "Rifle_Reload");
             weapon.CycleSound = spec.Name == "Sniper" ? Clip("Bolt_Cycle") : null;
             weapon.DrySound = Clip("Dry_Fire");

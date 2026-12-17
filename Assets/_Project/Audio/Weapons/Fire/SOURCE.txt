@@ -1,0 +1,9 @@
+Schietgeluiden: Crunchy's Gun Sound Pack (v1.1) door crunchyricky.
+Volgens de downloadpagina vrij te gebruiken (public use / free use).
+Uit de Unity-bundels gehaald, naar mono gezet, stilte aan het begin weggeknipt, genormaliseerd.
+
+AK47_Fire_1..4   <- ak47_fire1..4
+Pistol_Fire_1..4 <- pistol_fire1..4
+Sniper_Fire_1    <- hunting_rifle_fire
+
+Reload-, grendel- en vulgeluiden (Audio/Weapons/*.wav) zijn zelf gemaakt (synth).

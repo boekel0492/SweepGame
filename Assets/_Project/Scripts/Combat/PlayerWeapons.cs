@@ -523,7 +523,7 @@ namespace Sweep.Combat
                 viewmodel.Kick(weapon);
             }
 
-            PlayShot(weapon.FireSound);
+            PlayShot(weapon.RandomFireSound());
             if (weapon.Mode == FireMode.BoltAction)
             {
                 PlayLocalDelayed(weapon.CycleSound, 0.35f);
@@ -695,7 +695,7 @@ namespace Sweep.Combat
                 bodyWeapon.CurrentVisual.Flash();
             }
 
-            PlayShot(weapon.FireSound);
+            PlayShot(weapon.RandomFireSound());
             if (weapon.Mode == FireMode.BoltAction)
             {
                 PlayLocalDelayed(weapon.CycleSound, 0.35f);

@@ -115,6 +115,8 @@ namespace Sweep.Combat
 
         [Header("Geluid")]
         public AudioClip FireSound;
+        [Tooltip("Meerdere schoten: elke keer een willekeurige, zodat het niet als een machine klinkt.")]
+        public AudioClip[] FireVariants;
         public AudioClip ReloadSound;
         public AudioClip CycleSound;
         public AudioClip DrySound;
@@ -124,6 +126,20 @@ namespace Sweep.Combat
         public AudioClip BoltPullSound;
         [Tooltip("Eén kogel erin (M24).")]
         public AudioClip RoundInSound;
+
+        public AudioClip RandomFireSound()
+        {
+            if (FireVariants != null && FireVariants.Length > 0)
+            {
+                AudioClip clip = FireVariants[Random.Range(0, FireVariants.Length)];
+                if (clip != null)
+                {
+                    return clip;
+                }
+            }
+
+            return FireSound;
+        }
 
         /// <summary>Geluid bij een id, zodat andere spelers hetzelfde horen (via een RPC).</summary>
         public AudioClip Sound(WeaponSoundId id)
