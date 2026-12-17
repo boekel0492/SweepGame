@@ -15,13 +15,13 @@ MonoBehaviour:
   Id: 4
   Key: munitie_9mm
   DisplayName: 9mm munitie
-  Description: Kogels voor het pistool.
+  Description: Doosje 9mm kogels voor de M9. Sleep ze op een M9-magazijn.
   Category: 1
   MaxStack: 60
   Weight: 0.01
   Model: {fileID: 5308001476912240200, guid: 5cc61a89528bb8c418c67814a04a25a7, type: 3}
   Picture: {fileID: 2800000, guid: 836a7d71616857941b7a458e0041802f, type: 3}
-  PictureRotation: {x: 20, y: -35, z: 0}
+  PictureRotation: {x: 25, y: -40, z: 0}
   Weapon: {fileID: 0}
   Ammo: 2
   MagazineCapacity: 0

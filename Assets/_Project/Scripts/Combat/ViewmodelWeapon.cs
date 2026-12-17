@@ -243,12 +243,12 @@ namespace Sweep.Combat
 
             if (m > 0.14f)
             {
-                Cue(1, current.DrySound, 0.5f);
+                Cue(1, current.MagOutSound != null ? current.MagOutSound : current.DrySound, 0.8f);
             }
 
             if (m > 0.8f)
             {
-                Cue(2, current.DrySound, 0.9f);
+                Cue(2, current.MagInSound != null ? current.MagInSound : current.DrySound, 0.9f);
             }
         }
 
@@ -263,7 +263,7 @@ namespace Sweep.Combat
             reach = Vector3.Lerp(reach, boltRest + new Vector3(0f, 0f, -0.07f * pull), toBolt * (1f - back));
             if (q > 0.58f)
             {
-                Cue(3, current.CycleSound != null ? current.CycleSound : current.DrySound, 0.9f);
+                Cue(3, current.BoltPullSound != null ? current.BoltPullSound : current.CycleSound, 0.9f);
             }
         }
 
@@ -292,7 +292,7 @@ namespace Sweep.Combat
                 int round = Mathf.Min(reloadRounds, Mathf.FloorToInt(t)) + 1;
                 if (cycle > 0.85f)
                 {
-                    Cue(3 + round, current.DrySound, 0.45f);
+                    Cue(3 + round, current.RoundInSound != null ? current.RoundInSound : current.DrySound, 0.7f);
                 }
             }
 

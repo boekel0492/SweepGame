@@ -23,6 +23,17 @@ namespace Sweep.Combat
         SingleRounds
     }
 
+    public enum WeaponSoundId : byte
+    {
+        None = 0,
+        Cycle = 1,
+        Dry = 2,
+        MagOut = 3,
+        MagIn = 4,
+        BoltPull = 5,
+        RoundIn = 6
+    }
+
     public enum AmmoType
     {
         None = 0,
@@ -107,6 +118,40 @@ namespace Sweep.Combat
         public AudioClip ReloadSound;
         public AudioClip CycleSound;
         public AudioClip DrySound;
+        public AudioClip MagOutSound;
+        public AudioClip MagInSound;
+        [Tooltip("Grendel/slede naar achter en los (lege reload).")]
+        public AudioClip BoltPullSound;
+        [Tooltip("Eén kogel erin (M24).")]
+        public AudioClip RoundInSound;
+
+        /// <summary>Geluid bij een id, zodat andere spelers hetzelfde horen (via een RPC).</summary>
+        public AudioClip Sound(WeaponSoundId id)
+        {
+            switch (id)
+            {
+                case WeaponSoundId.Cycle: return CycleSound;
+                case WeaponSoundId.Dry: return DrySound;
+                case WeaponSoundId.MagOut: return MagOutSound;
+                case WeaponSoundId.MagIn: return MagInSound;
+                case WeaponSoundId.BoltPull: return BoltPullSound;
+                case WeaponSoundId.RoundIn: return RoundInSound;
+                default: return null;
+            }
+        }
+
+        public WeaponSoundId IdOf(AudioClip clip)
+        {
+            for (WeaponSoundId id = WeaponSoundId.Cycle; id <= WeaponSoundId.RoundIn; id++)
+            {
+                if (clip != null && Sound(id) == clip)
+                {
+                    return id;
+                }
+            }
+
+            return WeaponSoundId.None;
+        }
 
         public float FireInterval => 60f / Mathf.Max(1f, RoundsPerMinute);
 

@@ -19,6 +19,7 @@ MonoBehaviour:
   HitMarkerSound: {fileID: 8300000, guid: f676d142ab736644cb104572cb1e7b2d, type: 3}
   PickupSound: {fileID: 8300000, guid: c43dfc9485030914e94503a4d0962c0a, type: 3}
   ImpactSound: {fileID: 8300000, guid: 47347d9eccce81b4a83df5df1810ea18, type: 3}
+  FillSound: {fileID: 8300000, guid: 7765ba2731236e941935987d7031bade, type: 3}
   TracerMaterial: {fileID: 2100000, guid: fb133de04c0dfdf4f8d25b10b981cad7, type: 2}
   ParticleMaterial: {fileID: 2100000, guid: 7c1ff9d245215b34caabd347bcb5fb91, type: 2}
   AmmoBoxMaterial: {fileID: 2100000, guid: de1e28daad7fa4940909456cb60a6d46, type: 2}

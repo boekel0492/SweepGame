@@ -15,13 +15,13 @@ MonoBehaviour:
   Id: 5
   Key: munitie_762
   DisplayName: 7.62mm munitie
-  Description: Kogels voor de AK-47.
+  Description: Doosje 7.62 kogels voor de AK-47. Sleep ze op een AK-magazijn.
   Category: 1
   MaxStack: 60
   Weight: 0.01
   Model: {fileID: 7980114450678699789, guid: dddf2c6ebe6a5d44a9bb7e3a81f35e32, type: 3}
   Picture: {fileID: 2800000, guid: ba4eb3c946ec4404f9f36281326398cc, type: 3}
-  PictureRotation: {x: 20, y: -35, z: 0}
+  PictureRotation: {x: 25, y: -40, z: 0}
   Weapon: {fileID: 0}
   Ammo: 1
   MagazineCapacity: 0

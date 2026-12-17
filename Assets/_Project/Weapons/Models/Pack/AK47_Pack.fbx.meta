@@ -57,6 +57,16 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: MuzzleFront
+    second: {fileID: 2100000, guid: f32212c7a76e20c45ab54bd69ed3cc83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MuzzleSide
+    second: {fileID: 2100000, guid: f9e644932ecd1bb498a9fe8c733c0b60, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: Pack_AK47
     second: {fileID: 2100000, guid: b153cf0c3f561d94d8b35be07906149d, type: 2}
   - first:

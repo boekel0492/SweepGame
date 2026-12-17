@@ -124,6 +124,8 @@ namespace Sweep.EditorTools
             Lit("AmmoBox", new Color(0.32f, 0.36f, 0.22f), 0.2f, 0f);
             Unlit("Tracer", new Color(1f, 0.85f, 0.5f));
             Unlit("MuzzleFlash", new Color(1f, 0.78f, 0.4f));
+            FlashMaterial("MuzzleFront", "MuzzleFlash_Front.png");
+            FlashMaterial("MuzzleSide", "MuzzleFlash_Side.png");
             Particle("Particle");
         }
 
@@ -159,6 +161,35 @@ namespace Sweep.EditorTools
         {
             Material material = LoadOrCreate(name, "Universal Render Pipeline/Unlit");
             material.SetColor("_BaseColor", color);
+            EditorUtility.SetDirty(material);
+        }
+
+        /// <summary>Additief, dubbelzijdig, met een vlam-textuur (geen vierkant blok meer).</summary>
+        private static void FlashMaterial(string name, string textureFile)
+        {
+            string texturePath = WeaponDir + "/Textures/" + textureFile;
+            TextureImporter importer = AssetImporter.GetAtPath(texturePath) as TextureImporter;
+            if (importer != null && (importer.wrapMode != TextureWrapMode.Clamp || !importer.alphaIsTransparency || importer.mipmapEnabled))
+            {
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.SaveAndReimport();
+            }
+
+            Material material = LoadOrCreate(name, "Universal Render Pipeline/Particles/Unlit");
+            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath));
+            material.SetColor("_BaseColor", new Color(1.6f, 1.35f, 1.1f, 1f));
+            material.SetFloat("_Surface", 1f);
+            material.SetFloat("_Blend", 2f);
+            material.SetFloat("_SrcBlend", (float)BlendMode.One);
+            material.SetFloat("_DstBlend", (float)BlendMode.One);
+            material.SetFloat("_ZWrite", 0f);
+            material.SetFloat("_Cull", 0f);
+            material.SetOverrideTag("RenderType", "Transparent");
+            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            material.DisableKeyword("_ALPHAPREMULTIPLY_ON");
+            material.renderQueue = (int)RenderQueue.Transparent + 10;
             EditorUtility.SetDirty(material);
         }
 
@@ -310,21 +341,14 @@ namespace Sweep.EditorTools
         {
             GameObject flash = new GameObject("MuzzleFlash");
             flash.transform.SetParent(muzzle, false);
-            flash.transform.localPosition = new Vector3(0f, 0f, size * 0.4f);
+            flash.transform.localPosition = new Vector3(0f, 0f, size * 0.05f);
 
-            for (int i = 0; i < 2; i++)
-            {
-                GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
-                quad.name = "Flash_" + i;
-                Object.DestroyImmediate(quad.GetComponent<Collider>());
-                quad.transform.SetParent(flash.transform, false);
-                quad.transform.localScale = i == 0 ? new Vector3(size, size, 1f) : new Vector3(size * 0.6f, size * 1.6f, 1f);
-                quad.transform.localRotation = i == 0 ? Quaternion.identity : Quaternion.Euler(0f, 90f, 0f);
-                Renderer quadRenderer = quad.GetComponent<Renderer>();
-                quadRenderer.sharedMaterial = materials["MuzzleFlash"];
-                quadRenderer.shadowCastingMode = ShadowCastingMode.Off;
-                quadRenderer.receiveShadows = false;
-            }
+            // Voorkant: ster-vlam naar de camera. Zijkant: twee gekruiste vlammen langs de loop.
+            // Textuur: heet bij de loop (rechts in de textuur), naar voren uitwaaierend.
+            float length = size * 2.4f;
+            AddFlashQuad(flash.transform, "Flash_Front", materials["MuzzleFront"], new Vector3(0f, 0f, size * 0.15f), Quaternion.identity, new Vector3(size * 1.3f, size * 1.3f, 1f));
+            AddFlashQuad(flash.transform, "Flash_Side_A", materials["MuzzleSide"], new Vector3(0f, 0f, length * 0.5f), Quaternion.LookRotation(Vector3.right, Vector3.up), new Vector3(length, size * 1.1f, 1f));
+            AddFlashQuad(flash.transform, "Flash_Side_B", materials["MuzzleSide"], new Vector3(0f, 0f, length * 0.5f), Quaternion.LookRotation(Vector3.up, Vector3.left), new Vector3(length, size * 1.1f, 1f));
 
             Light light = flash.AddComponent<Light>();
             light.type = LightType.Point;
@@ -334,6 +358,21 @@ namespace Sweep.EditorTools
             light.shadows = LightShadows.None;
             flash.SetActive(false);
             return flash;
+        }
+
+        private static void AddFlashQuad(Transform parent, string name, Material material, Vector3 position, Quaternion rotation, Vector3 scale)
+        {
+            GameObject quad = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            quad.name = name;
+            Object.DestroyImmediate(quad.GetComponent<Collider>());
+            quad.transform.SetParent(parent, false);
+            quad.transform.localPosition = position;
+            quad.transform.localRotation = rotation;
+            quad.transform.localScale = scale;
+            Renderer quadRenderer = quad.GetComponent<Renderer>();
+            quadRenderer.sharedMaterial = material;
+            quadRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            quadRenderer.receiveShadows = false;
         }
 
         private static Vector3 FindMuzzleDirection(List<Vector3> points, Bounds bounds, Vector3 axis)
@@ -429,6 +468,10 @@ namespace Sweep.EditorTools
             weapon.ReloadSound = Clip(spec.Name == "Pistol" ? "Pistol_Reload" : "Rifle_Reload");
             weapon.CycleSound = spec.Name == "Sniper" ? Clip("Bolt_Cycle") : null;
             weapon.DrySound = Clip("Dry_Fire");
+            weapon.MagOutSound = Clip("Mag_Out");
+            weapon.MagInSound = Clip("Mag_In");
+            weapon.BoltPullSound = Clip("Bolt_Pull");
+            weapon.RoundInSound = Clip("Round_In");
             EditorUtility.SetDirty(weapon);
             return weapon;
         }
@@ -605,6 +648,7 @@ namespace Sweep.EditorTools
             database.HitMarkerSound = Clip("Hit_Marker");
             database.PickupSound = Clip("Pickup");
             database.ImpactSound = Clip("Impact");
+            database.FillSound = Clip("Mag_Fill");
             database.TracerMaterial = materials["Tracer"];
             database.ParticleMaterial = materials["Particle"];
             database.AmmoBoxMaterial = materials["AmmoBox"];

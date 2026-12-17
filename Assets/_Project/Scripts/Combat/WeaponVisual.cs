@@ -70,9 +70,13 @@ namespace Sweep.Combat
                 return;
             }
 
+            // Elke flits anders: gedraaid, iets groter/kleiner en langer/korter.
             muzzleFlash.transform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+            float size = Random.Range(0.8f, 1.2f);
+            muzzleFlash.transform.localScale = new Vector3(size, size, Random.Range(0.75f, 1.3f));
+            muzzleFlash.SetActive(false);
             muzzleFlash.SetActive(true);
-            flashUntil = Time.time + 0.05f;
+            flashUntil = Time.time + 0.035f;
         }
 
         /// <summary>Zet het magazijn op een plek t.o.v. de rust (wapen-ruimte: X rechts, Y omhoog, Z vooruit).</summary>

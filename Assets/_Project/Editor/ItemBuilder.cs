@@ -62,6 +62,8 @@ namespace Sweep.EditorTools
             public int MagazineCapacity;
             public AmmoType MagazineAmmo = AmmoType.None;
             public float MagazineStretch = 1f;
+            /// <summary>Eigen textuur naast het model (bv. de munitiedoosjes), anders het pallet-materiaal.</summary>
+            public string Texture;
         }
 
         private static Material pallet;
@@ -135,9 +137,9 @@ namespace Sweep.EditorTools
                 });
             }
 
-            specs.Add(Ammo("munitie_9mm", "9mm munitie", "Kogels voor het pistool.", "Ammo9mm", AmmoType.Pistol9mm, 60));
-            specs.Add(Ammo("munitie_762", "7.62mm munitie", "Kogels voor de AK-47.", "Ammo308", AmmoType.Rifle762, 60));
-            specs.Add(Ammo("munitie_308", ".308 munitie", "Zware kogels voor het sniper geweer.", "Ammo308", AmmoType.Sniper308, 30));
+            specs.Add(Ammo("munitie_9mm", "9mm munitie", "Doosje 9mm kogels voor de M9. Sleep ze op een M9-magazijn.", "AmmoBox_9mm", AmmoType.Pistol9mm, 60));
+            specs.Add(Ammo("munitie_762", "7.62mm munitie", "Doosje 7.62 kogels voor de AK-47. Sleep ze op een AK-magazijn.", "AmmoBox_762", AmmoType.Rifle762, 60));
+            specs.Add(Ammo("munitie_308", ".308 munitie", "Doosje zware .308 kogels voor de M24.", "AmmoBox_308", AmmoType.Sniper308, 30));
 
             WeaponDefinition ak = weapons.Weapons.Find(w => w != null && w.name == "AK47");
             WeaponDefinition pistol = weapons.Weapons.Find(w => w != null && w.name == "Pistol");
@@ -220,7 +222,7 @@ namespace Sweep.EditorTools
                 Category = ItemCategory.Munitie,
                 Size = 0.18f * stretch,
                 Weight = weight,
-                Rotation = new Vector3(15f, -60f, 0f),
+                Rotation = new Vector3(10f, 90f, 0f),
                 MagazineOf = weapon,
                 MagazineCapacity = capacity,
                 MagazineAmmo = weapon.Ammo,
@@ -230,7 +232,7 @@ namespace Sweep.EditorTools
 
         private static Spec Ammo(string key, string name, string description, string model, AmmoType ammo, int stack)
         {
-            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Munitie, Model = model, Size = 0.14f, Stack = stack, Weight = 0.01f, Ammo = ammo };
+            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Munitie, Model = model, Texture = model + ".png", Size = 0.16f, Stack = stack, Weight = 0.01f, Ammo = ammo, Rotation = new Vector3(25f, -40f, 0f) };
         }
 
         private static Spec Food(string key, string name, string description, string model, float size, int stack, float energy, float water, float fresh)
@@ -354,7 +356,7 @@ namespace Sweep.EditorTools
             GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(asset);
             PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             model.transform.SetParent(root.transform, false);
-            Material material = spec.Model == "Campfire" ? campfire : pallet;
+            Material material = !string.IsNullOrEmpty(spec.Texture) ? CreateMaterial("Item_" + spec.Model, ModelDir + "/" + spec.Texture) : spec.Model == "Campfire" ? campfire : pallet;
             foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
             {
                 Material[] shared = new Material[Mathf.Max(1, renderer.sharedMaterials.Length)];

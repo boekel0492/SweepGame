@@ -15,13 +15,13 @@ MonoBehaviour:
   Id: 6
   Key: munitie_308
   DisplayName: .308 munitie
-  Description: Zware kogels voor het sniper geweer.
+  Description: Doosje zware .308 kogels voor de M24.
   Category: 1
   MaxStack: 30
   Weight: 0.01
   Model: {fileID: 1053255192467105254, guid: 2346d8ecba23e0c41bd29d9f4f8257ae, type: 3}
   Picture: {fileID: 2800000, guid: 25c1bfe65dbc80f4c8e4b9a0cbc38123, type: 3}
-  PictureRotation: {x: 20, y: -35, z: 0}
+  PictureRotation: {x: 25, y: -40, z: 0}
   Weapon: {fileID: 0}
   Ammo: 3
   MagazineCapacity: 0

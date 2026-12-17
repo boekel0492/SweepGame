@@ -15,6 +15,8 @@ namespace Sweep.Combat
         public AudioClip HitMarkerSound;
         public AudioClip PickupSound;
         public AudioClip ImpactSound;
+        [Tooltip("Tikje per kogel als je een magazijn vult.")]
+        public AudioClip FillSound;
         public Material TracerMaterial;
         public Material ParticleMaterial;
         public Material AmmoBoxMaterial;

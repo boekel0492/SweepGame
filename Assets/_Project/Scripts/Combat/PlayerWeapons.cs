@@ -22,6 +22,8 @@ namespace Sweep.Combat
         [SerializeField] private ViewmodelWeapon viewmodel;
         [SerializeField] private BodyWeapon bodyWeapon;
         [SerializeField] private AudioSource audioSource;
+        // Schoten hebben een eigen bron: ver te horen (andere spelers), los van de zachte reload-geluiden.
+        private AudioSource shotSource;
 
         private readonly NetworkVariable<WeaponState> loadout = new NetworkVariable<WeaponState>(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
@@ -167,9 +169,23 @@ namespace Sweep.Combat
             if (audioSource != null)
             {
                 audioSource.spatialBlend = IsOwner ? 0f : 1f;
-                audioSource.minDistance = 3f;
-                audioSource.maxDistance = 250f;
+                audioSource.minDistance = 2f;
+                audioSource.maxDistance = 40f;
                 audioSource.rolloffMode = AudioRolloffMode.Logarithmic;
+                audioSource.dopplerLevel = 0f;
+
+                if (shotSource == null)
+                {
+                    shotSource = gameObject.AddComponent<AudioSource>();
+                }
+
+                shotSource.playOnAwake = false;
+                shotSource.outputAudioMixerGroup = audioSource.outputAudioMixerGroup;
+                shotSource.spatialBlend = IsOwner ? 0f : 1f;
+                shotSource.minDistance = 15f;
+                shotSource.maxDistance = 900f;
+                shotSource.rolloffMode = AudioRolloffMode.Logarithmic;
+                shotSource.dopplerLevel = 0f;
             }
 
             if (IsOwner)
@@ -177,7 +193,7 @@ namespace Sweep.Combat
                 shotSequence = loadout.Value.LastShot;
                 if (viewmodel != null)
                 {
-                    viewmodel.PlaySound = PlayLocal;
+                    viewmodel.PlaySound = PlayOwnerSound;
                 }
             }
 
@@ -343,7 +359,7 @@ namespace Sweep.Combat
             else if (pressed)
             {
                 nextFireTime = Time.time + 0.25f;
-                PlayLocal(weapon.DrySound, 0.8f);
+                PlayOwnerSound(weapon.DrySound, 0.8f);
             }
         }
 
@@ -382,7 +398,6 @@ namespace Sweep.Combat
                 viewmodel.StartReload(duration, loaded == 0, rounds);
             }
 
-            PlayLocal(weapon.ReloadSound, 1f);
             ReloadRpc();
         }
 
@@ -416,7 +431,6 @@ namespace Sweep.Combat
                 viewmodel.StartReload(duration, empty, 0);
             }
 
-            PlayLocal(weapon.ReloadSound, 1f);
             ReloadRpc();
         }
 
@@ -509,7 +523,7 @@ namespace Sweep.Combat
                 viewmodel.Kick(weapon);
             }
 
-            PlayLocal(weapon.FireSound, 1f);
+            PlayShot(weapon.FireSound);
             if (weapon.Mode == FireMode.BoltAction)
             {
                 PlayLocalDelayed(weapon.CycleSound, 0.35f);
@@ -529,6 +543,47 @@ namespace Sweep.Combat
             Vector2 random = Random.insideUnitCircle * Mathf.Tan(degrees * Mathf.Deg2Rad);
             Quaternion frame = Quaternion.LookRotation(forward);
             return (frame * new Vector3(random.x, random.y, 1f)).normalized;
+        }
+
+        /// <summary>Wapengeluid van jezelf: hier afspelen en naar de andere spelers sturen (3D bij hen).</summary>
+        private void PlayOwnerSound(AudioClip clip, float volume)
+        {
+            PlayLocal(clip, volume);
+            WeaponDefinition weapon = ActiveWeapon;
+            WeaponSoundId id = weapon != null ? weapon.IdOf(clip) : WeaponSoundId.None;
+            if (id != WeaponSoundId.None && IsSpawned)
+            {
+                WeaponSoundRpc(weapon.Id, (byte)id, volume);
+            }
+        }
+
+        [Rpc(SendTo.NotOwner)]
+        private void WeaponSoundRpc(byte weaponId, byte soundId, float volume)
+        {
+            WeaponDefinition weapon = WeaponDatabase.Get(weaponId);
+            if (weapon != null)
+            {
+                PlayLocal(weapon.Sound((WeaponSoundId)soundId), Mathf.Clamp01(volume));
+            }
+        }
+
+        [Rpc(SendTo.Everyone)]
+        private void FillSoundRpc()
+        {
+            if (WeaponDatabase.Instance != null)
+            {
+                PlayLocal(WeaponDatabase.Instance.FillSound, 0.6f);
+            }
+        }
+
+        private void PlayShot(AudioClip clip)
+        {
+            AudioSource source = shotSource != null ? shotSource : audioSource;
+            if (clip != null && source != null)
+            {
+                source.pitch = Random.Range(0.96f, 1.04f);
+                source.PlayOneShot(clip, 1f);
+            }
         }
 
         private void PlayLocal(AudioClip clip, float volume)
@@ -640,9 +695,10 @@ namespace Sweep.Combat
                 bodyWeapon.CurrentVisual.Flash();
             }
 
-            if (audioSource != null && weapon.FireSound != null)
+            PlayShot(weapon.FireSound);
+            if (weapon.Mode == FireMode.BoltAction)
             {
-                audioSource.PlayOneShot(weapon.FireSound);
+                PlayLocalDelayed(weapon.CycleSound, 0.35f);
             }
 
             CombatEffects.SpawnTracer(start, direction * weapon.MuzzleVelocity, weapon.Drag, weapon.MaxLifetime);
@@ -1095,6 +1151,7 @@ namespace Sweep.Combat
             magazine = inventory.GetSlot(slot);
             magazine.Data = (ushort)(magazine.Data + 1);
             inventory.SetSlot(slot, magazine);
+            FillSoundRpc();
             if (magazine.Data >= definition.MagazineCapacity)
             {
                 inventory.ServerMessage("Magazijn vol");

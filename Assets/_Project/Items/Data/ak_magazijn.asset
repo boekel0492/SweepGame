@@ -21,7 +21,7 @@ MonoBehaviour:
   Weight: 0.35
   Model: {fileID: 5489584222065936540, guid: aed190b25e97ca74393a5542ec2e6b75, type: 3}
   Picture: {fileID: 2800000, guid: 46cb340d5adec99458cc9e0a37172853, type: 3}
-  PictureRotation: {x: 15, y: -60, z: 0}
+  PictureRotation: {x: 10, y: 90, z: 0}
   Weapon: {fileID: 0}
   Ammo: 0
   MagazineCapacity: 30

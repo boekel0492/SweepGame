@@ -62,3 +62,7 @@ MonoBehaviour:
   ReloadSound: {fileID: 8300000, guid: 8cfbfe5981198d74b89c1b79b9b4aa0a, type: 3}
   CycleSound: {fileID: 0}
   DrySound: {fileID: 8300000, guid: f65d2485ea2030c4f963a9d0b047c7cf, type: 3}
+  MagOutSound: {fileID: 8300000, guid: b824d11259edea54bb5f72824254bcaf, type: 3}
+  MagInSound: {fileID: 8300000, guid: 280f69df9369a71468c1a1ca6c5f6bb8, type: 3}
+  BoltPullSound: {fileID: 8300000, guid: df1172eb0aeb99248938340f0383be1d, type: 3}
+  RoundInSound: {fileID: 8300000, guid: cf1d59f61d410164e9f3f19fca61db5f, type: 3}
