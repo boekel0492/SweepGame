@@ -606,7 +606,21 @@ namespace Sweep.EditorTools
             // Draait om de greep; alleen het wapen en de rechterhand draaien mee, niet je schouders.
             weapon.ReloadPoseOffset = new Vector3(-0.08f, 0.12f, 0.06f);
             weapon.ReloadPoseRotation = new Vector3(-12f, 20f, -20f);
-            weapon.UseFpsArms = name == "AK47";
+            // Alle wapens op de FPS-armen uit het M4-pack (houding + draw/fire/reload-animaties).
+            weapon.UseFpsArms = true;
+            if (pistol)
+            {
+                weapon.OneHanded = true;
+                weapon.PoseHipOffset = new Vector3(-0.02f, 0.03f, 0.08f);
+                weapon.PoseHipRotation = Vector3.zero;
+                weapon.ReloadPoseOffset = new Vector3(-0.02f, 0.06f, 0.02f);
+            }
+            else if (name == "Sniper")
+            {
+                weapon.PoseHipOffset = new Vector3(0.04f, -0.07f, 0.1f);
+                weapon.PoseHipRotation = Vector3.zero;
+                weapon.ReloadPoseOffset = new Vector3(-0.03f, 0.07f, 0.02f);
+            }
             if (name == "AK47")
             {
                 // Afgesteld in Play mode met 'vm': rechtsonder, zijkant zichtbaar, linkerhand onder de handguard.

@@ -42,6 +42,7 @@ MonoBehaviour:
   HipPosition: {x: 0.12, y: -0.165, z: 0.24}
   HoldPose: {fileID: -203655887218126122, guid: 870f5b7fc221e3346a3f9f5d2acdcd01, type: 3}
   UseFpsArms: 1
+  OneHanded: 0
   PoseGripOffset: {x: 0, y: 0, z: 0}
   PoseRotationOffset: {x: 0, y: 0, z: 0}
   PoseFromRightHand: 0

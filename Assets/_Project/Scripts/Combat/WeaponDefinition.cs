@@ -96,6 +96,8 @@ namespace Sweep.Combat
         public AnimationClip HoldPose;
         [Tooltip("Gebruik de FPS-armen uit het M4-pack (armen + animaties) in plaats van het hele lichaam.")]
         public bool UseFpsArms;
+        [Tooltip("FPS-armen: alleen de rechterhand (linkerarm uit beeld), voor wapens zonder eigen animaties.")]
+        public bool OneHanded;
         public Vector3 PoseGripOffset;
         public Vector3 PoseRotationOffset;
         public bool PoseFromRightHand;

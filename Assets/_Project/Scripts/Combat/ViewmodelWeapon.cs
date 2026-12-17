@@ -16,6 +16,8 @@ namespace Sweep.Combat
         private WeaponVisual currentVisual;
         private float kickBack;
         private float kickPitch;
+        private float kickYaw;
+        private float kickRoll;
         private float reloadStart;
         private float reloadDuration;
         private bool reloadEmpty;
@@ -67,12 +69,15 @@ namespace Sweep.Combat
                 if (currentVisual != null && UsesFps)
                 {
                     fpsArms.SetLeftTarget(currentVisual.GripLeft);
+                    fpsArms.SetLeftHidden(weapon.OneHanded);
                     fpsArms.Play(FpsArms.Draw);
                 }
             }
 
             kickBack = 0f;
             kickPitch = 0f;
+            kickYaw = 0f;
+            kickRoll = 0f;
             equipStart = Time.time;
             CancelReload();
         }
@@ -82,6 +87,8 @@ namespace Sweep.Combat
             kickBack += weapon.RecoilKick;
             // Begrensd: anders klapt een zwaar wapen (sniper) als een plank omhoog in beeld.
             kickPitch += Mathf.Min(weapon.RecoilPitch * 2.5f, 4.5f);
+            kickYaw += UnityEngine.Random.Range(-1f, 1f) * weapon.RecoilYaw * 1.5f;
+            kickRoll += UnityEngine.Random.Range(-2.5f, 2.5f);
             if (UsesFps)
             {
                 fpsArms.Play(FpsArms.Fire);
@@ -156,6 +163,8 @@ namespace Sweep.Combat
             float recovery = 1f - Mathf.Exp(-kickRecovery * deltaTime);
             kickBack = Mathf.Lerp(kickBack, 0f, recovery);
             kickPitch = Mathf.Lerp(kickPitch, 0f, recovery);
+            kickYaw = Mathf.Lerp(kickYaw, 0f, recovery);
+            kickRoll = Mathf.Lerp(kickRoll, 0f, recovery);
 
             if (UsesFps)
             {
@@ -262,8 +271,18 @@ namespace Sweep.Combat
                 position += current.ReloadPoseOffset * lift;
             }
 
-            rig.localPosition = position + new Vector3(0f, 0f, -kickBack);
-            rig.localRotation = Quaternion.Euler(-kickPitch * 0.5f, 0f, 0f) * rotation;
+            rig.localPosition = position;
+            rig.localRotation = rotation;
+
+            // Terugslag in beeld: het wapen schopt naar achter en de loop klapt omhoog, draaiend om de greep.
+            if (kickPitch > 0.01f || kickBack > 0.0001f)
+            {
+                Transform view = rig.parent;
+                Vector3 pivot = currentVisual.GripRight != null ? currentVisual.GripRight.position : rig.position;
+                Quaternion kick = view.rotation * Quaternion.Euler(-kickPitch, kickYaw, kickRoll) * Quaternion.Inverse(view.rotation);
+                rig.SetPositionAndRotation(pivot + kick * (rig.position - pivot), kick * rig.rotation);
+                rig.position += view.TransformDirection(new Vector3(0f, kickBack * 0.25f, -kickBack * 1.4f));
+            }
 
             if (reloading && reloadDuration > 0f)
             {

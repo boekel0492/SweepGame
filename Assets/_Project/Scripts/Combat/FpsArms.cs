@@ -48,6 +48,7 @@ namespace Sweep.Combat
         private Color topColor;
         private bool hasGloves;
         private bool clothingSet;
+        private bool leftHidden;
 
         public Transform WeaponBone => weaponBone;
         public Vector3 RootInCameraPosition => rootInCameraPosition;
@@ -76,6 +77,16 @@ namespace Sweep.Combat
         public void SetLeftTarget(Transform target)
         {
             leftTarget = target;
+        }
+
+        /// <summary>Eenhandig (pistool zonder eigen animaties): de linkerarm klapt weg uit beeld.</summary>
+        public void SetLeftHidden(bool hidden)
+        {
+            leftHidden = hidden;
+            if (leftUpper != null)
+            {
+                leftUpper.localScale = hidden ? Vector3.one * 0.001f : Vector3.one;
+            }
         }
 
         public void Play(string state, float duration = 0f)
@@ -139,7 +150,7 @@ namespace Sweep.Combat
 
         private void LateUpdate()
         {
-            if (leftTarget == null || weaponBone == null || leftUpper == null || leftLower == null || leftHand == null)
+            if (leftHidden || leftTarget == null || weaponBone == null || leftUpper == null || leftLower == null || leftHand == null)
             {
                 return;
             }
