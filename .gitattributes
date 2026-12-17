@@ -6,7 +6,6 @@
 *.anim       merge=unityyamlmerge eol=lf
 *.controller merge=unityyamlmerge eol=lf
 *.meta       eol=lf
-
 # Code and UI text
 *.cs   text diff=csharp
 *.uxml text
