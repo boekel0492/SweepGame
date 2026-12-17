@@ -1100,6 +1100,27 @@ namespace Sweep.EditorTools
             WeaponVisual first = visuals.Count > 0 ? (WeaponVisual)visuals[0] : null;
             ViewmodelArms arms = BuildViewmodelArms(root.transform, first != null ? first.GripRight : null, first != null ? first.GripLeft : null);
 
+            // FPS-armen uit het M4-pack: wapens met UseFpsArms hangen aan het wapen-bot van die armen.
+            Sweep.EditorTools.FpsArmsBuilder.Result fps = Sweep.EditorTools.FpsArmsBuilder.Build();
+            if (fps != null)
+            {
+                GameObject fpsObject = Object.Instantiate(fps.Prefab, root.transform, false);
+                fpsObject.name = "FpsArms";
+                FpsArms fpsArms = fpsObject.GetComponent<FpsArms>();
+                List<WeaponVisual> fpsVisuals = new List<WeaponVisual>();
+                for (int i = 0; i < definitions.Count; i++)
+                {
+                    if (((WeaponDefinition)definitions[i]).UseFpsArms)
+                    {
+                        fpsVisuals.Add((WeaponVisual)visuals[i]);
+                    }
+                }
+
+                Sweep.EditorTools.FpsArmsBuilder.Align(fpsArms, fps.Idle, fpsVisuals);
+                fpsObject.SetActive(false);
+                SetReference(viewmodelWeapon, "fpsArms", fpsArms);
+            }
+
             WeaponBuilder.SetArray(viewmodelWeapon, "definitions", definitions);
             WeaponBuilder.SetArray(viewmodelWeapon, "visuals", visuals);
             SetReference(viewmodelWeapon, "arms", arms);

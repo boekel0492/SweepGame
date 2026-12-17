@@ -92,6 +92,8 @@ namespace Sweep.Items
         public int ExtraSlots;
         public Vector3 WearOffset = new Vector3(0f, -0.3f, -0.15f);
         public Vector3 WearRotation;
+        [Tooltip("Kleur van de mouwen in first-person als dit op je bovenlijf zit.")]
+        public Color WearColor = new Color(0.3f, 0.33f, 0.25f);
 
         public bool IsWeapon => Weapon != null;
         public bool IsUsable => Energy != 0f || Water != 0f || Heal != 0f || StopBleeding != 0 || Sickness != 0f;

@@ -9,6 +9,7 @@ namespace Sweep.Combat
         [SerializeField] private WeaponDefinition[] definitions;
         [SerializeField] private WeaponVisual[] visuals;
         [SerializeField] private ViewmodelArms arms;
+        [SerializeField] private FpsArms fpsArms;
         [SerializeField] private float kickRecovery = 14f;
 
         private WeaponDefinition current;
@@ -26,6 +27,7 @@ namespace Sweep.Combat
         private const float EquipTime = 0.4f;
 
         public WeaponVisual CurrentVisual => currentVisual;
+        private bool UsesFps => fpsArms != null && current != null && current.UseFpsArms;
 
         /// <summary>Wordt aangeroepen voor geluiden tijdens de reload (clip, volume).</summary>
         public Action<AudioClip, float> PlaySound;
@@ -52,10 +54,20 @@ namespace Sweep.Combat
 
             if (arms != null)
             {
-                arms.gameObject.SetActive(currentVisual != null);
-                if (currentVisual != null)
+                arms.gameObject.SetActive(currentVisual != null && !UsesFps);
+                if (currentVisual != null && !UsesFps)
                 {
                     arms.SetTargets(currentVisual.GripRight, currentVisual.GripLeft, weapon);
+                }
+            }
+
+            if (fpsArms != null)
+            {
+                fpsArms.gameObject.SetActive(currentVisual != null && UsesFps);
+                if (currentVisual != null && UsesFps)
+                {
+                    fpsArms.SetLeftTarget(currentVisual.GripLeft);
+                    fpsArms.Play(FpsArms.Draw);
                 }
             }
 
@@ -70,6 +82,10 @@ namespace Sweep.Combat
             kickBack += weapon.RecoilKick;
             // Begrensd: anders klapt een zwaar wapen (sniper) als een plank omhoog in beeld.
             kickPitch += Mathf.Min(weapon.RecoilPitch * 2.5f, 4.5f);
+            if (UsesFps)
+            {
+                fpsArms.Play(FpsArms.Fire);
+            }
             if (currentVisual != null)
             {
                 currentVisual.Flash();
@@ -89,6 +105,19 @@ namespace Sweep.Combat
             reloadEmpty = empty;
             reloadRounds = Mathf.Clamp(rounds, 1, 5);
             reloadCue = 0;
+            if (UsesFps)
+            {
+                fpsArms.Play(empty ? FpsArms.ReloadEmpty : FpsArms.Reload, duration);
+            }
+        }
+
+        /// <summary>Wat je karakter draagt bepaalt de FPS-armen: mouwen (bovenlijf) en handschoenen.</summary>
+        public void SetClothing(bool top, Color topColor, bool gloves)
+        {
+            if (fpsArms != null)
+            {
+                fpsArms.SetClothing(top, topColor, gloves);
+            }
         }
 
         /// <summary>Reload afgebroken: alles terug op zijn plek.</summary>
@@ -104,6 +133,11 @@ namespace Sweep.Combat
             if (arms != null)
             {
                 arms.SetLeftReach(Vector3.zero, 0f);
+            }
+
+            if (fpsArms != null && (fpsArms.State == FpsArms.Reload || fpsArms.State == FpsArms.ReloadEmpty))
+            {
+                fpsArms.ToIdle();
             }
         }
 
@@ -122,6 +156,12 @@ namespace Sweep.Combat
             float recovery = 1f - Mathf.Exp(-kickRecovery * deltaTime);
             kickBack = Mathf.Lerp(kickBack, 0f, recovery);
             kickPitch = Mathf.Lerp(kickPitch, 0f, recovery);
+
+            if (UsesFps)
+            {
+                TickFps(aimBlend, reloading);
+                return;
+            }
 
             Vector3 aimPosition = new Vector3(0f, 0f, current.AimDistance);
             if (currentVisual.Sight != null)
@@ -186,6 +226,72 @@ namespace Sweep.Combat
                 {
                     arms.gameObject.SetActive(!hide);
                 }
+            }
+        }
+
+        /// <summary>
+        /// FPS-armen: de animatie bepaalt de houding. Wij zetten alleen de armen zó dat de pack-camera op onze
+        /// camera valt (heup), schuiven bij richten het vizier naar het midden, en doen de terugslag.
+        /// </summary>
+        private void TickFps(float aimBlend, bool reloading)
+        {
+            Transform rig = fpsArms.transform;
+            float aim = Mathf.SmoothStep(0f, 1f, reloading ? 0f : aimBlend);
+
+            Quaternion hipRotation = Quaternion.Euler(current.PoseHipRotation) * fpsArms.RootInCameraRotation;
+            Vector3 hipPosition = fpsArms.RootInCameraPosition + current.PoseHipOffset;
+            Vector3 position = hipPosition;
+            Quaternion rotation = hipRotation;
+
+            if (aim > 0.001f && currentVisual.Sight != null)
+            {
+                // Vizier op de middellijn, loop recht vooruit (in de ruimte van de viewmodel-root = camera).
+                Vector3 sightInRig = rig.InverseTransformPoint(currentVisual.Sight.position);
+                Vector3 barrelInRig = rig.InverseTransformDirection(currentVisual.transform.forward);
+                Quaternion aimRotation = Quaternion.FromToRotation(fpsArms.RootInCameraRotation * barrelInRig, Vector3.forward) * fpsArms.RootInCameraRotation;
+                Vector3 aimPosition = new Vector3(0f, 0f, current.AimDistance) + current.AimOffset - aimRotation * Vector3.Scale(sightInRig, rig.localScale);
+                position = Vector3.Lerp(hipPosition, aimPosition, aim);
+                rotation = Quaternion.Slerp(hipRotation, aimRotation, aim);
+            }
+
+            if (reloading && reloadDuration > 0f)
+            {
+                // Tijdens de reload de armen iets omhoog/naar links, zodat hand en magazijn in beeld blijven.
+                float phase = Mathf.Clamp01((Time.time - reloadStart) / reloadDuration);
+                float lift = Seg(phase, 0f, 0.12f) * (1f - Seg(phase, 0.85f, 1f));
+                position += current.ReloadPoseOffset * lift;
+            }
+
+            rig.localPosition = position + new Vector3(0f, 0f, -kickBack);
+            rig.localRotation = Quaternion.Euler(-kickPitch * 0.5f, 0f, 0f) * rotation;
+
+            if (reloading && reloadDuration > 0f)
+            {
+                float t = Mathf.Clamp01((Time.time - reloadStart) / reloadDuration);
+                if (t > (reloadEmpty ? 0.18f : 0.2f))
+                {
+                    Cue(1, current.MagOutSound != null ? current.MagOutSound : current.DrySound, 0.8f);
+                }
+
+                if (t > (reloadEmpty ? 0.5f : 0.6f))
+                {
+                    Cue(2, current.MagInSound != null ? current.MagInSound : current.DrySound, 0.9f);
+                }
+
+                if (reloadEmpty && t > 0.78f)
+                {
+                    Cue(3, current.BoltPullSound != null ? current.BoltPullSound : current.CycleSound, 0.9f);
+                }
+            }
+            else if (reloadDuration > 0f)
+            {
+                CancelReload();
+            }
+
+            bool hide = current.Scoped && aimBlend > 0.9f && !reloading;
+            if (rig.gameObject.activeSelf == hide)
+            {
+                rig.gameObject.SetActive(!hide);
             }
         }
 

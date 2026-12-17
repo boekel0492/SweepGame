@@ -94,6 +94,8 @@ namespace Sweep.Combat
 
         [Header("Handen (wapen-ruimte: X rechts, Y omhoog, Z vooruit)")]
         public AnimationClip HoldPose;
+        [Tooltip("Gebruik de FPS-armen uit het M4-pack (armen + animaties) in plaats van het hele lichaam.")]
+        public bool UseFpsArms;
         public Vector3 PoseGripOffset;
         public Vector3 PoseRotationOffset;
         public bool PoseFromRightHand;

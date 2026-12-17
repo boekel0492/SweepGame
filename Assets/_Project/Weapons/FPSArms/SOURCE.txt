@@ -1,0 +1,2 @@
+FPS-armen + animaties: "M4 FPS Weapon Animations Pack v1" (door Raoul aangeleverd, vrij te gebruiken volgens de downloadpagina).
+Gebruikt: armen (Hand_Mesh) en animaties Idle/Fire/Reload/Reload_Empty/Draw. De M4 zelf is verborgen.

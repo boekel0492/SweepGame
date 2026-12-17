@@ -41,6 +41,7 @@ MonoBehaviour:
   VisualPrefab: {fileID: 9040453188312049139, guid: e7d1e817bf7dabe4a97e226a1440e64f, type: 3}
   HipPosition: {x: 0.12, y: -0.16, z: 0.22}
   HoldPose: {fileID: -203655887218126122, guid: 870f5b7fc221e3346a3f9f5d2acdcd01, type: 3}
+  UseFpsArms: 0
   PoseGripOffset: {x: 0, y: 0, z: 0}
   PoseRotationOffset: {x: 0, y: 0, z: 0}
   PoseFromRightHand: 0

@@ -617,6 +617,9 @@ namespace Sweep.Combat
                 if (viewmodel != null)
                 {
                     viewmodel.SetWeapon(weapon);
+                    ItemDefinition top = inventory.GetSlot(PlayerInventory.WearIndex(WearSlot.Bovenlijf)).Definition;
+                    ItemDefinition hands = inventory.GetSlot(PlayerInventory.WearIndex(WearSlot.Handen)).Definition;
+                    viewmodel.SetClothing(top != null, top != null ? top.WearColor : Color.gray, hands != null);
                     viewmodel.Tick(aimBlend, IsReloading, Time.deltaTime);
                 }
             }

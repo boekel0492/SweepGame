@@ -606,11 +606,14 @@ namespace Sweep.EditorTools
             // Draait om de greep; alleen het wapen en de rechterhand draaien mee, niet je schouders.
             weapon.ReloadPoseOffset = new Vector3(-0.08f, 0.12f, 0.06f);
             weapon.ReloadPoseRotation = new Vector3(-12f, 20f, -20f);
+            weapon.UseFpsArms = name == "AK47";
             if (name == "AK47")
             {
                 // Afgesteld in Play mode met 'vm': rechtsonder, zijkant zichtbaar, linkerhand onder de handguard.
-                weapon.PoseHipOffset = new Vector3(0.22f, -0.17f, 0.3f);
-                weapon.PoseHipRotation = new Vector3(2f, -8f, 4f);
+                // Met de FPS-armen is de houding die van de animatie; dit zijn alleen kleine extra's (vm hip/rot).
+                weapon.PoseHipOffset = new Vector3(0.03f, -0.015f, 0.01f);
+                weapon.PoseHipRotation = Vector3.zero;
+                weapon.ReloadPoseOffset = new Vector3(-0.03f, 0.07f, 0.02f);
             }
             weapon.BodyYaw = name == "Pistol" ? 10f : 30f;
             weapon.ShoulderDrop = name == "Pistol" ? 0.07f : 0.15f;
