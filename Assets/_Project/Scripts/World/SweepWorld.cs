@@ -22,6 +22,7 @@ namespace Sweep.WorldGen
         private WorldData data;
         private WorldGenerator generator;
         private Terrain terrain;
+        private TreeRenderer treeRenderer;
         private TerrainData terrainData;
         private readonly List<GameObject> created = new List<GameObject>();
         private readonly List<Mesh> roadMeshes = new List<Mesh>();
@@ -83,7 +84,14 @@ namespace Sweep.WorldGen
             }
 
             int trees = (int)graphics.Trees;
-            terrain.treeDistance = Mathf.Min(view, new[] { 500f, 800f, 1200f, 1600f }[trees]);
+            // Trees are drawn instanced by TreeRenderer; the terrain only keeps them for the colliders. Their range is
+            // a fixed world rule (TreeVisibleDistance), so low settings can't remove forests that hide players.
+            terrain.treeDistance = treeRenderer != null ? 0f : settings.TreeVisibleDistance;
+            if (treeRenderer != null)
+            {
+                treeRenderer.MaxDistance = settings.TreeVisibleDistance;
+            }
+
             terrain.treeBillboardDistance = new[] { 60f, 120f, 250f, 400f }[trees];
             terrain.treeMaximumFullLODCount = new[] { 50, 100, 200, 400 }[trees];
 
@@ -192,6 +200,7 @@ namespace Sweep.WorldGen
             CreateTerrain();
             CreateRoads();
             CreateRocks();
+            CreateDeadwood();
             CreateProps();
             CreateWater();
             CreateBridges();
@@ -372,6 +381,42 @@ namespace Sweep.WorldGen
                 GameObject rock = Instantiate(prefab, spot.Position, spot.Rotation, root);
                 rock.transform.localScale = Vector3.one * spot.Scale;
             }
+        }
+
+        private void CreateDeadwood()
+        {
+            if (data.Deadwood == null || data.Deadwood.Count == 0 || settings.DeadwoodPrefabs == null)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("Deadwood");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            float length = (settings.Forest ?? new WorldForestSettings()).FallenTreeLength;
+            foreach (RockSpot spot in data.Deadwood)
+            {
+                GameObject prefab = spot.Prefab < settings.DeadwoodPrefabs.Count ? settings.DeadwoodPrefabs[spot.Prefab] : null;
+                if (prefab == null)
+                {
+                    continue;
+                }
+
+                GameObject log = Instantiate(prefab, spot.Position, spot.Rotation, parent.transform);
+                log.transform.localScale = Vector3.one * spot.Scale;
+                if (log.GetComponentInChildren<Collider>() == null)
+                {
+                    // Solid trunk (local Y is along the trunk before it fell).
+                    CapsuleCollider trunk = log.AddComponent<CapsuleCollider>();
+                    trunk.direction = 1;
+                    trunk.radius = 0.3f;
+                    trunk.height = length * 0.85f;
+                    trunk.center = new Vector3(0f, length * 0.42f, 0f);
+                }
+            }
+
+            RockSpot sample = data.Deadwood[data.Deadwood.Count / 2];
+            Debug.Log("[Sweep] Omgevallen bomen: " + data.Deadwood.Count + ", voorbeeld: tp " + Mathf.RoundToInt(sample.Position.x + 4f) + " " + Mathf.RoundToInt(sample.Position.y + 3f) + " " + Mathf.RoundToInt(sample.Position.z + 4f));
         }
 
         private void LogWater()
@@ -585,7 +630,8 @@ namespace Sweep.WorldGen
             terrainData.heightmapResolution = data.HeightResolution;
             terrainData.alphamapResolution = data.AlphaResolution;
             terrainData.baseMapResolution = 1024;
-            terrainData.SetDetailResolution(data.DetailResolution, 64);
+            WorldGrassSettings grassSettings = settings.Grass ?? new WorldGrassSettings();
+            terrainData.SetDetailResolution(data.DetailResolution, Mathf.Clamp(grassSettings.PatchResolution, 8, 128));
             terrainData.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
             terrainData.size = new Vector3(data.Size, data.MaxHeight, data.Size);
             terrainData.SetHeights(0, 0, data.Heights);
@@ -613,8 +659,8 @@ namespace Sweep.WorldGen
             List<int[,]> layers = new List<int[,]>();
             AddDetail(details, layers, settings.GroundPlant, data.GroundDetail, 0.7f, 1.2f);
             AddDetail(details, layers, settings.ShorePlant, data.ShoreDetail, 0.8f, 1.3f);
-            AddGrass(details, layers, settings.GrassTexture, data.GrassDetail, new Color(1f, 1f, 0.94f), new Color(0.88f, 0.92f, 0.76f), 0.45f, 0.7f, 0.45f, 0.72f);
-            AddGrass(details, layers, settings.DryGrassTexture, data.DryGrassDetail, new Color(1f, 1f, 0.92f), new Color(0.92f, 0.9f, 0.78f), 0.45f, 0.7f, 0.5f, 0.78f);
+            AddGrass(details, layers, settings.GrassTexture, data.GrassDetail, new Color(1f, 1f, 0.94f), new Color(0.88f, 0.92f, 0.76f), grassSettings.CardWidthMin, grassSettings.CardWidthMax, grassSettings.CardHeightMin, grassSettings.CardHeightMax);
+            AddGrass(details, layers, settings.DryGrassTexture, data.DryGrassDetail, new Color(1f, 1f, 0.92f), new Color(0.92f, 0.9f, 0.78f), grassSettings.CardWidthMin, grassSettings.CardWidthMax, grassSettings.CardHeightMin * 1.1f, grassSettings.CardHeightMax * 1.1f);
             AddGrass(details, layers, settings.FlowerTexture, data.FlowerDetail, Color.white, new Color(0.95f, 0.95f, 0.9f), 0.4f, 0.65f, 0.35f, 0.6f);
             terrainData.wavingGrassStrength = 0.35f;
             terrainData.wavingGrassSpeed = 0.45f;
@@ -648,6 +694,11 @@ namespace Sweep.WorldGen
             terrain.detailObjectDistance = settings.DetailDistance;
             terrain.detailObjectDensity = 1f;
             terrain.shadowCastingMode = ShadowCastingMode.On;
+
+            // Unity's terrain draws every tree with its own draw call; TreeRenderer instances them instead.
+            treeRenderer = terrainObject.AddComponent<TreeRenderer>();
+            treeRenderer.Init(terrain, data.Trees.ToArray());
+            terrain.treeDistance = 0f;
             SettingsService service = GameRoot.Instance != null ? GameRoot.Instance.Settings : null;
             if (service != null)
             {

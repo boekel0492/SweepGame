@@ -60,6 +60,8 @@ namespace Sweep.Settings
         public DetailLevel Terrain = DetailLevel.High;
         public int RenderScale = 100; // percent of the screen resolution the 3D view renders at
         public bool Bloom = true;
+        // MSAA samples (1 = off). Smooths the edges of leaves and grass (alpha to coverage); works with the viewmodel camera stack.
+        public int Msaa = 4;
         public int FieldOfView = 90;
 
         [Header("Controls")]
@@ -129,23 +131,23 @@ namespace Sweep.Settings
             {
                 case QualityPreset.VeryLow:
                     Textures = TextureQuality.Low; Shadows = ShadowQuality.Off; AntiAliasing = AntiAliasingOption.Off;
-                    ViewDistance = 700; Grass = GrassQuality.Off; Trees = DetailLevel.Low; Terrain = DetailLevel.Low; RenderScale = 70; Bloom = false;
+                    ViewDistance = 700; Grass = GrassQuality.Off; Trees = DetailLevel.Low; Terrain = DetailLevel.Low; RenderScale = 70; Bloom = false; Msaa = 1;
                     break;
                 case QualityPreset.Low:
                     Textures = TextureQuality.Low; Shadows = ShadowQuality.Low; AntiAliasing = AntiAliasingOption.FXAA;
-                    ViewDistance = 1000; Grass = GrassQuality.Low; Trees = DetailLevel.Low; Terrain = DetailLevel.Low; RenderScale = 85; Bloom = false;
+                    ViewDistance = 1000; Grass = GrassQuality.Low; Trees = DetailLevel.Low; Terrain = DetailLevel.Low; RenderScale = 85; Bloom = false; Msaa = 1;
                     break;
                 case QualityPreset.Medium:
                     Textures = TextureQuality.Medium; Shadows = ShadowQuality.Medium; AntiAliasing = AntiAliasingOption.SMAA;
-                    ViewDistance = 1500; Grass = GrassQuality.Medium; Trees = DetailLevel.Medium; Terrain = DetailLevel.Medium; RenderScale = 100; Bloom = true;
+                    ViewDistance = 1500; Grass = GrassQuality.Medium; Trees = DetailLevel.Medium; Terrain = DetailLevel.Medium; RenderScale = 100; Bloom = true; Msaa = 2;
                     break;
                 case QualityPreset.High:
                     Textures = TextureQuality.High; Shadows = ShadowQuality.High; AntiAliasing = AntiAliasingOption.SMAA;
-                    ViewDistance = 2000; Grass = GrassQuality.High; Trees = DetailLevel.High; Terrain = DetailLevel.High; RenderScale = 100; Bloom = true;
+                    ViewDistance = 2000; Grass = GrassQuality.High; Trees = DetailLevel.High; Terrain = DetailLevel.High; RenderScale = 100; Bloom = true; Msaa = 4;
                     break;
                 case QualityPreset.VeryHigh:
                     Textures = TextureQuality.Ultra; Shadows = ShadowQuality.Ultra; AntiAliasing = AntiAliasingOption.SMAA;
-                    ViewDistance = 2500; Grass = GrassQuality.Ultra; Trees = DetailLevel.Ultra; Terrain = DetailLevel.Ultra; RenderScale = 100; Bloom = true;
+                    ViewDistance = 2500; Grass = GrassQuality.Ultra; Trees = DetailLevel.Ultra; Terrain = DetailLevel.Ultra; RenderScale = 100; Bloom = true; Msaa = 8;
                     break;
             }
         }
@@ -173,6 +175,7 @@ namespace Sweep.Settings
             HeadBob = Mathf.Clamp(HeadBob, 0, 100);
             ViewDistance = Mathf.Clamp(ViewDistance, 500, 2500);
             RenderScale = Mathf.Clamp(RenderScale, 50, 100);
+            if (Msaa != 1 && Msaa != 2 && Msaa != 4 && Msaa != 8) Msaa = 4;
             if (AntiAliasing == AntiAliasingOption.TAA) AntiAliasing = AntiAliasingOption.SMAA;
             if (Version < 3)
             {

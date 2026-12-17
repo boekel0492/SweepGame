@@ -202,7 +202,14 @@ namespace Sweep.Items
             int seed = Sweep.WorldGen.SweepWorld.Instance != null ? Sweep.WorldGen.SweepWorld.Instance.Seed : 0;
             if (controller != null && save.seed == seed)
             {
-                controller.ServerTeleport(new Vector3(save.x, save.y, save.z));
+                // The terrain can change between versions with the same seed: never put a player back under the ground.
+                float y = save.y;
+                if (Sweep.WorldGen.SweepWorld.Instance != null)
+                {
+                    y = Mathf.Max(y, Sweep.WorldGen.SweepWorld.Instance.HeightAt(save.x, save.z) + 0.3f);
+                }
+
+                controller.ServerTeleport(new Vector3(save.x, y, save.z));
             }
         }
 

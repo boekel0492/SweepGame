@@ -608,6 +608,15 @@ namespace Sweep.UI
                 {
                     Print(sorted[i].Key + ": " + sorted[i].Value.x + " renderers, " + sorted[i].Value.y + " draws");
                 }
+                var trees = UnityEngine.Object.FindAnyObjectByType<Sweep.WorldGen.TreeRenderer>();
+                if (trees != null)
+                {
+                    Print("Instanced trees: " + trees.DrawnInstances + " of " + trees.TreeCount + " in " + trees.DrawCalls + " draws, range " + trees.MaxDistance + " m");
+                    foreach (string line in trees.Report())
+                    {
+                        Print("  " + line);
+                    }
+                }
                 Terrain terrain = Terrain.activeTerrain;
                 if (terrain != null)
                 {

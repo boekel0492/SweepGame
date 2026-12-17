@@ -217,7 +217,8 @@ namespace Sweep.Player
             headBob = Mathf.Clamp(settings.HeadBob, 0, 100) / 100f;
             if (playerCamera != null)
             {
-                playerCamera.farClipPlane = Mathf.Clamp(settings.ViewDistance, 500, 2500) + 100f;
+                // Never closer than the fixed tree range, so forests (and what they hide) look the same for everyone.
+                playerCamera.farClipPlane = Mathf.Max(Mathf.Clamp(settings.ViewDistance, 500, 2500), 1500f) + 100f;
             }
         }
 

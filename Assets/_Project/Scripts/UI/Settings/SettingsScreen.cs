@@ -175,6 +175,8 @@ namespace Sweep.UI.Settings
             AddEnum("Tree detail", _edit.Trees, new[] { "Low", "Medium", "High", "Very high" }, v => { _edit.Trees = v; MarkCustom(); });
             AddEnum("Terrain detail", _edit.Terrain, new[] { "Low", "Medium", "High", "Very high" }, v => { _edit.Terrain = v; MarkCustom(); });
             AddSlider("Render scale", "Lower renders the 3D view at a lower resolution for more FPS", 50, 100, _edit.RenderScale, "%", v => { _edit.RenderScale = v; MarkCustom(); });
+            int[] msaaSamples = { 1, 2, 4, 8 };
+            AddDropdown("MSAA", "Smooths the edges of leaves and grass", new[] { "Off", "2x", "4x", "8x" }, Mathf.Max(0, Array.IndexOf(msaaSamples, _edit.Msaa)), i => { _edit.Msaa = msaaSamples[i]; MarkCustom(); });
             AddSwitch("Bloom", "Soft glow around bright light", _edit.Bloom, v => { _edit.Bloom = v; MarkCustom(); });
             AddSlider("Field of view", "", 60, 110, _edit.FieldOfView, "°", v => _edit.FieldOfView = v);
         }

@@ -149,7 +149,7 @@ namespace Sweep.Settings
             {
                 DetailLevel.Low => 0.6f,
                 DetailLevel.Medium => 1f,
-                DetailLevel.Ultra => 2.2f,
+                DetailLevel.Ultra => 1.9f,
                 _ => 1.5f
             };
 
@@ -178,6 +178,7 @@ namespace Sweep.Settings
                     _ => 4096
                 };
                 urp.renderScale = Mathf.Clamp(s.RenderScale, 50, 100) / 100f;
+                urp.msaaSampleCount = s.Msaa;
                 urp.msaaSampleCount = 1; // anti-aliasing is done per camera (FXAA/SMAA/TAA)
             }
         }

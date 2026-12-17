@@ -58,7 +58,7 @@ namespace Sweep.EditorTools
                 Layer("ForestFloor", "Ground002", 3f, new Color(0.92f, 0.92f, 0.9f), null),
                 Layer("Dirt", "Ground003", 3.5f, Color.white, null),
                 Layer("Sand", "Ground004", 5f, Color.white, AssetDatabase.LoadAssetAtPath<Texture2D>(SandPath)),
-                Layer("Rock", "GroundPatchCracked01", 7f, new Color(0.82f, 0.82f, 0.84f), null),
+                Layer("Rock", "GroundPatchCracked01", 11f, new Color(0.6f, 0.58f, 0.55f), null),
                 Layer("Moss", "Ground005", 3.5f, Color.white, AssetDatabase.LoadAssetAtPath<Texture2D>(GroundMossPath)),
                 Layer("Snow", "Ground004", 6f, new Color(0.8f, 0.83f, 0.87f), AssetDatabase.LoadAssetAtPath<Texture2D>(SnowPath))
             };
@@ -75,6 +75,15 @@ namespace Sweep.EditorTools
             settings.BridgeWoodMaterial = LitMaterial("BridgeWood", Dir + "/Textures/Pole_Wood.png", Dir + "/Textures/Pole_Wood_Normal.png", 0.08f);
 
             settings.Trees = TreeBuilder.Build();
+            settings.DeadwoodPrefabs = new List<GameObject>();
+            foreach (WorldTree tree in settings.Trees)
+            {
+                // The bare dead conifer doubles as a fallen tree.
+                if (tree.Prefab != null && tree.Conifer && tree.Prefab.name.Contains("Bare"))
+                {
+                    settings.DeadwoodPrefabs.Add(tree.Prefab);
+                }
+            }
             settings.Rocks = RockBuilder.Build();
             PropBuilder.Build(settings);
             settings.RoadMaterial = RoadMaterial();
