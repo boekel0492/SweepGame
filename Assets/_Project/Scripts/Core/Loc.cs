@@ -170,6 +170,11 @@ namespace Sweep.Core
             Add("Oppakken / laten vallen", "Pick up / drop");
             Add("Inventory / crafting", "Inventory / crafting");
             Add("Spelers", "Players");
+            Add("Kaart", "Map");
+            Add("KAART", "MAP");
+            Add("Raster {0}", "Grid {0}");
+            Add("Eiland in kaart brengen...", "Mapping the island...");
+            Add("Scrollen: zoomen  ·  Slepen: verschuiven  ·  {0} / Esc: sluiten", "Scroll: zoom  ·  Drag: move  ·  {0} / Esc: close");
             Add("SPELERS", "PLAYERS");
             Add("Menu", "Menu");
             Add("PAUZE", "PAUSED");
@@ -446,6 +451,11 @@ namespace Sweep.Core
             Add("Admin: lijst met alle items.", "Admin: list all items.");
             Add("Admin: wereld bekijken of wisselen (opslag per server).", "Admin: show or switch the world (saves per server).");
             Add("Admin: wereld-seed bekijken of instellen (na herstart).", "Admin: show or set the world seed (after restart).");
+            Add("Admin: tijd van de dag bekijken of zetten (0-24).", "Admin: show or set the time of day (0-24).");
+            Add("time [uur]", "time [hour]");
+            Add("Tijd: {0}.", "Time: {0}.");
+            Add("Tijd gezet op {0}.", "Time set to {0}.");
+            Add("Gebruik: time <uur 0-24>, bijvoorbeeld time 21.5", "Usage: time <hour 0-24>, for example time 21.5");
             Add("Admin: alle spelers nu opslaan.", "Admin: save all players now.");
             Add("Admin: volledig genezen, eten en drinken vol.", "Admin: fully heal, fill food and water.");
             Add("Admin: speler doden.", "Admin: kill a player.");

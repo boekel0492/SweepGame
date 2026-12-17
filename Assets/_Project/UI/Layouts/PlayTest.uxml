@@ -51,7 +51,7 @@
                 <ui:Label text="Schieten / richten" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
-                <ui:Label text="R" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label name="hint-reload" text="R" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Herladen" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
@@ -59,12 +59,16 @@
                 <ui:Label text="Hotbar" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
-                <ui:Label text="E / G" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label name="hint-pickup" text="E / G" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Oppakken / laten vallen" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
-                <ui:Label text="TAB / Q" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label name="hint-inventory" text="TAB / Q" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Inventory / crafting" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label name="hint-map" text="M" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Kaart" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
                 <ui:Label text="P" class="key-chip hud-hint__key" picking-mode="Ignore" />

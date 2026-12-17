@@ -7,6 +7,10 @@ namespace Sweep.Player
         private static readonly int SpeedId = Animator.StringToHash("Speed");
         private static readonly int DirectionId = Animator.StringToHash("Direction");
         private static readonly int CrouchId = Animator.StringToHash("Crouch");
+        private static readonly int VelXId = Animator.StringToHash("VelX");
+        private static readonly int VelZId = Animator.StringToHash("VelZ");
+        private static readonly int GroundedId = Animator.StringToHash("Grounded");
+        private const float AirDelay = 0.18f; // ignore tiny hops over bumps
 
         [SerializeField] private Animator animator;
         [SerializeField] private float speedDamping = 0.12f;
@@ -20,6 +24,8 @@ namespace Sweep.Player
         private float offset;
         private bool grounded = true;
         private bool snapped;
+        private float airTime;
+        private CharacterLookAt lookAt;
 
         private void Awake()
         {
@@ -29,6 +35,7 @@ namespace Sweep.Player
             }
 
             model = animator.transform;
+            lookAt = animator.GetComponent<CharacterLookAt>();
             leftFoot = animator.GetBoneTransform(HumanBodyBones.LeftFoot);
             rightFoot = animator.GetBoneTransform(HumanBodyBones.RightFoot);
             baseHeight = model.localPosition.y;
@@ -46,12 +53,21 @@ namespace Sweep.Player
             }
 
             this.grounded = grounded;
+            airTime = grounded ? 0f : airTime + deltaTime;
             float speed = grounded ? new Vector2(localVelocity.x, localVelocity.z).magnitude : 0f;
-            float direction = localVelocity.z < -0.1f ? -1f : 1f;
+            // Standing uses directional clips (backward/strafe); only the crouch walk is played in reverse.
+            float direction = crouchBlend > 0.5f && localVelocity.z < -0.1f ? -1f : 1f;
 
             animator.SetFloat(SpeedId, speed, speedDamping, deltaTime);
+            animator.SetFloat(VelXId, grounded ? localVelocity.x : 0f, speedDamping, deltaTime);
+            animator.SetFloat(VelZId, grounded ? localVelocity.z : 0f, speedDamping, deltaTime);
+            animator.SetBool(GroundedId, airTime < AirDelay);
             animator.SetFloat(DirectionId, direction);
             animator.SetFloat(CrouchId, crouchBlend);
+            if (lookAt != null)
+            {
+                lookAt.Pitch = lookPitch;
+            }
         }
 
         private void LateUpdate()

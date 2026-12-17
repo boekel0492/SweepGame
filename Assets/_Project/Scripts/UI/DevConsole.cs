@@ -552,13 +552,67 @@ namespace Sweep.UI
             RegisterServerCommand("items", "items", "Admin: lijst met alle items.");
             RegisterServerCommand("world", "world [naam]", "Admin: wereld bekijken of wisselen (opslag per server).");
             RegisterServerCommand("seed", "seed [getal|random]", "Admin: wereld-seed bekijken of instellen (na herstart).");
+            RegisterServerCommand("time", "time [uur]", "Admin: tijd van de dag bekijken of zetten (0-24).");
             RegisterServerCommand("save", "save", "Admin: alle spelers nu opslaan.");
             RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen, eten en drinken vol.");
             RegisterServerCommand("kill", "kill [speler]", "Admin: speler doden.");
 
+            Register("thirdperson", "thirdperson", "Admin: debug camera behind your character on/off.", args =>
+            {
+                PlayerController local = PlayerController.Local;
+                PlayerIdentity me = null;
+                foreach (PlayerIdentity identity in PlayerIdentity.All)
+                {
+                    if (identity.IsOwner)
+                    {
+                        me = identity;
+                    }
+                }
+
+                if (local == null || me == null)
+                {
+                    Print("Not in a game.");
+                    return;
+                }
+
+                if (!me.IsAdmin)
+                {
+                    Print("Admins only.");
+                    return;
+                }
+
+                local.SetThirdPerson(!local.ThirdPerson);
+                Print("Third person " + (local.ThirdPerson ? "on" : "off"));
+            });
+
             Register("fps", "fps", "Laat de huidige fps zien.", args =>
             {
                 Print("FPS: " + Mathf.RoundToInt(1f / Mathf.Max(Time.smoothDeltaTime, 0.0001f)));
+            });
+
+            Register("perf", "perf", "Lists visible renderers and draws per world group (performance check).", args =>
+            {
+                var groups = new Dictionary<string, Vector2Int>();
+                foreach (Renderer renderer in UnityEngine.Object.FindObjectsByType<Renderer>())
+                {
+                    if (!renderer.enabled || !renderer.isVisible) continue;
+                    Transform t = renderer.transform;
+                    while (t.parent != null && t.parent.parent != null) t = t.parent;
+                    string key = t.name;
+                    groups.TryGetValue(key, out Vector2Int count);
+                    groups[key] = count + new Vector2Int(1, renderer.sharedMaterials.Length);
+                }
+                var sorted = new List<KeyValuePair<string, Vector2Int>>(groups);
+                sorted.Sort((a, b) => b.Value.y.CompareTo(a.Value.y));
+                for (int i = 0; i < Mathf.Min(8, sorted.Count); i++)
+                {
+                    Print(sorted[i].Key + ": " + sorted[i].Value.x + " renderers, " + sorted[i].Value.y + " draws");
+                }
+                Terrain terrain = Terrain.activeTerrain;
+                if (terrain != null)
+                {
+                    Print("Terrain trees: " + terrain.terrainData.treeInstanceCount + ", billboard " + terrain.treeBillboardDistance + " m, full LOD max " + terrain.treeMaximumFullLODCount + ", lodBias " + QualitySettings.lodBias);
+                }
             });
         }
 

@@ -12,7 +12,7 @@ namespace Sweep.Networking
 {
     public static class ServerCommands
     {
-        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save" };
+        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time" };
 
         public static void Execute(ServerGate gate, ServerPlayer sender, string line)
         {
@@ -56,6 +56,7 @@ namespace Sweep.Networking
                 case "world": World(gate, sender, args); break;
                 case "seed": Seed(gate, sender, args); break;
                 case "save": PlayerSaveSystem.ServerSaveAll(); Reply(sender, "Alle spelers opgeslagen."); break;
+                case "time": SetTime(sender, args); break;
             }
         }
 
@@ -419,6 +420,25 @@ namespace Sweep.Networking
             gate.Config.Data.worldId = args[0].ToLowerInvariant();
             gate.Config.Save();
             Reply(sender, "Wereld is nu '" + gate.Config.Data.worldId + "'. Geldt voor spelers die opnieuw verbinden.");
+        }
+
+        private static void SetTime(ServerPlayer sender, string[] args)
+        {
+            if (args.Length == 0)
+            {
+                Reply(sender, "Tijd: " + Sweep.WorldGen.WorldClock.Format(Sweep.WorldGen.WorldClock.Hour) + ".");
+                return;
+            }
+
+            if (!float.TryParse(args[0].Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out float hour) || hour < 0f || hour >= 24f)
+            {
+                Reply(sender, "Gebruik: time <uur 0-24>, bijvoorbeeld time 21.5");
+                return;
+            }
+
+            Sweep.WorldGen.WorldClock.ServerSetHour(hour);
+            NetMessages.BroadcastTime();
+            Reply(sender, "Tijd gezet op " + Sweep.WorldGen.WorldClock.Format(hour) + ".");
         }
 
         private static void Seed(ServerGate gate, ServerPlayer sender, string[] args)

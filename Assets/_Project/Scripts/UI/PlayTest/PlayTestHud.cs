@@ -107,6 +107,11 @@ namespace Sweep.UI.PlayTest
                 gameObject.AddComponent<SurvivalHud>();
             }
 
+            if (GetComponent<WorldMapHud>() == null)
+            {
+                gameObject.AddComponent<WorldMapHud>();
+            }
+
             SetPaused(false);
         }
 
@@ -121,6 +126,12 @@ namespace Sweep.UI.PlayTest
         {
             if (leaving)
             {
+                return true;
+            }
+
+            if (WorldMapHud.IsOpen && WorldMapHud.Instance != null)
+            {
+                WorldMapHud.Instance.Close();
                 return true;
             }
 
@@ -165,7 +176,8 @@ namespace Sweep.UI.PlayTest
             PlayerController player = PlayerController.Local;
             if (player != null)
             {
-                player.InputBlocked = paused || leaving || DevConsole.IsOpen || SurvivalHud.IsOpen || (Game != null && Game.Scenes.IsBusy);
+                player.InputBlocked = paused || leaving || DevConsole.IsOpen || (Game != null && Game.Scenes.IsBusy);
+                player.MovementOnly = SurvivalHud.IsOpen || WorldMapHud.IsOpen;
 
                 if (!hintsFilled && hudRoot != null)
                 {
@@ -177,7 +189,7 @@ namespace Sweep.UI.PlayTest
             UpdatePlayerList();
             UpdateCombat(player);
 
-            if (!IsLocalDead() && !paused && !leaving && (Game == null || !Game.Scenes.IsBusy) && !DevConsole.IsOpen && !SurvivalHud.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
+            if (!IsLocalDead() && !paused && !leaving && (Game == null || !Game.Scenes.IsBusy) && !DevConsole.IsOpen && !SurvivalHud.IsOpen && !WorldMapHud.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
             {
                 Mouse mouse = Mouse.current;
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame)
@@ -240,7 +252,7 @@ namespace Sweep.UI.PlayTest
 
             if (crosshair != null)
             {
-                crosshair.style.display = dead || weapons.AimBlend > 0.5f ? DisplayStyle.None : DisplayStyle.Flex;
+                crosshair.style.display = dead || SurvivalHud.IsOpen || WorldMapHud.IsOpen || weapons.AimBlend > 0.5f ? DisplayStyle.None : DisplayStyle.Flex;
                 crosshair.EnableInClassList("hud-crosshair--interact", !dead && interaction != null && interaction.Current != null);
             }
 
@@ -278,7 +290,7 @@ namespace Sweep.UI.PlayTest
             if (prompt != null)
             {
                 IInteractable current = interaction != null ? interaction.Current : null;
-                prompt.text = current != null && !dead ? Loc.T(current.Prompt) : "";
+                prompt.text = current != null && !dead ? Loc.T(current.Prompt).Replace("[E]", "[" + Keybinds.Label("Interact", Key.E) + "]") : "";
             }
         }
 
@@ -511,6 +523,10 @@ namespace Sweep.UI.PlayTest
             SetHint(root, "hint-sprint", keys == null ? "LeftShift" : keys.GetKeyLabel("Sprint"));
             SetHint(root, "hint-crouch", keys == null ? "C" : keys.GetKeyLabel("Crouch"));
             SetHint(root, "hint-jump", keys == null ? "Space" : keys.GetKeyLabel("Jump"));
+            SetHint(root, "hint-reload", Keybinds.Label("Reload", Key.R));
+            SetHint(root, "hint-pickup", Keybinds.Label("Interact", Key.E) + " / " + Keybinds.Label("Drop item", Key.G));
+            SetHint(root, "hint-inventory", Keybinds.Label("Inventory", Key.Tab) + " / " + Keybinds.Label("Crafting", Key.Q));
+            SetHint(root, "hint-map", Keybinds.Label("Map", Key.M));
         }
 
         private static void SetHint(VisualElement root, string name, string keys)

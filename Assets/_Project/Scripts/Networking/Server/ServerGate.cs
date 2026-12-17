@@ -55,6 +55,12 @@ namespace Sweep.Networking
 
             manager.OnClientConnectedCallback += OnClientConnected;
             manager.OnClientDisconnectCallback += OnClientDisconnected;
+            manager.OnServerStarted += OnServerStarted;
+            if (manager.IsListening)
+            {
+                OnServerStarted();
+            }
+
             SteamService.AuthValidated += OnAuthValidated;
             SteamService.PersonaChanged += OnPersonaChanged;
             Debug.Log("[Sweep] Serverinstellingen: " + ServerConfig.Folder);
@@ -64,6 +70,7 @@ namespace Sweep.Networking
         {
             manager.OnClientConnectedCallback -= OnClientConnected;
             manager.OnClientDisconnectCallback -= OnClientDisconnected;
+            manager.OnServerStarted -= OnServerStarted;
             SteamService.AuthValidated -= OnAuthValidated;
             SteamService.PersonaChanged -= OnPersonaChanged;
 
@@ -375,6 +382,12 @@ namespace Sweep.Networking
             }
         }
 
+        private static void OnServerStarted()
+        {
+            // Every server session starts in the morning; the clock then runs on the network server time.
+            Sweep.WorldGen.WorldClock.ServerSetHour(Sweep.WorldGen.WorldClock.StartHour);
+        }
+
         private void OnClientConnected(ulong clientId)
         {
             ServerPlayer player = Get(clientId);
@@ -388,6 +401,8 @@ namespace Sweep.Networking
             {
                 NetMessages.SendWorld(clientId, Sweep.WorldGen.SweepWorld.Instance.Seed);
             }
+
+            NetMessages.SendTime(clientId);
 
             NetMessages.Broadcast(player.Name + " is de server binnengekomen.");
             SyncPresence();

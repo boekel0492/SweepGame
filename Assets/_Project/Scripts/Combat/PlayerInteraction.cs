@@ -57,7 +57,7 @@ namespace Sweep.Combat
             }
 
             Keyboard keyboard = Keyboard.current;
-            if (Current != null && keyboard != null && keyboard.eKey.wasPressedThisFrame && Cursor.lockState == CursorLockMode.Locked)
+            if (Current != null && keyboard != null && keyboard[Keybinds.Get("Interact", Key.E)].wasPressedThisFrame && Cursor.lockState == CursorLockMode.Locked)
             {
                 NetworkBehaviour behaviour = Current as NetworkBehaviour;
                 if (behaviour != null && behaviour.IsSpawned)

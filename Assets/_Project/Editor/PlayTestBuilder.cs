@@ -235,15 +235,15 @@ namespace Sweep.EditorTools
             SurfaceType[] surfaces =
             {
                 SurfaceType.Grass, SurfaceType.Dirt, SurfaceType.Gravel,
-                SurfaceType.Concrete, SurfaceType.Wood, SurfaceType.Metal, SurfaceType.Sand
+                SurfaceType.Concrete, SurfaceType.Wood, SurfaceType.Metal, SurfaceType.Sand, SurfaceType.Snow
             };
 
             foreach (SurfaceType surface in surfaces)
             {
                 List<AudioClip> clips = new List<AudioClip>();
-                for (int i = 1; i <= 4; i++)
+                for (int i = 1; i <= 12; i++)
                 {
-                    string path = FootstepsDir + "/Footstep_" + surface + "_0" + i + ".wav";
+                    string path = FootstepsDir + "/Footstep_" + surface + "_" + i.ToString("00") + ".wav";
                     AudioClip clip = AssetDatabase.LoadAssetAtPath<AudioClip>(path);
                     if (clip != null)
                     {
@@ -393,6 +393,10 @@ namespace Sweep.EditorTools
             animator.runtimeAnimatorController = controller;
             animator.applyRootMotion = false;
             animator.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+            if (model.GetComponent<CharacterLookAt>() == null)
+            {
+                model.AddComponent<CharacterLookAt>();
+            }
 
             SetReference(bodyAnimator, "animator", animator);
             return body;
@@ -677,9 +681,14 @@ namespace Sweep.EditorTools
             controller.AddParameter("Speed", AnimatorControllerParameterType.Float);
             controller.AddParameter("Direction", AnimatorControllerParameterType.Float);
             controller.AddParameter("Crouch", AnimatorControllerParameterType.Float);
+            controller.AddParameter("VelX", AnimatorControllerParameterType.Float);
+            controller.AddParameter("VelZ", AnimatorControllerParameterType.Float);
+            controller.AddParameter("Grounded", AnimatorControllerParameterType.Bool);
             AnimatorControllerParameter[] parameters = controller.parameters;
             parameters[1].defaultFloat = 1f;
+            parameters[5].defaultBool = true;
             controller.parameters = parameters;
+            MixamoLocomotion.Set mixamo = MixamoLocomotion.Load();
 
             AnimatorState state = controller.CreateBlendTreeInController("Locomotion", out BlendTree tree, 0);
             tree.blendType = BlendTreeType.Simple1D;
@@ -688,12 +697,36 @@ namespace Sweep.EditorTools
 
             BlendTree stand = tree.CreateBlendTreeChild(0f);
             stand.name = "Stand";
-            stand.blendType = BlendTreeType.Simple1D;
-            stand.blendParameter = "Speed";
-            stand.useAutomaticThresholds = false;
-            stand.AddChild(idle, 0f);
-            stand.AddChild(walk, movement.WalkSpeed);
-            stand.AddChild(run, movement.SprintSpeed);
+            if (mixamo.Complete)
+            {
+                // Mixamo locomotion: 8-way, walk -> run -> sprint by velocity in the body's local space.
+                float runSpeed = movement.WalkSpeed;
+                float sprintSpeed = movement.SprintSpeed;
+                float backSpeed = movement.WalkSpeed * movement.BackwardMultiplier;
+                float sideSpeed = movement.WalkSpeed * movement.StrafeMultiplier;
+                stand.blendType = BlendTreeType.FreeformDirectional2D;
+                stand.blendParameter = "VelX";
+                stand.blendParameterY = "VelZ";
+                stand.AddChild(mixamo.Idle, Vector2.zero);
+                stand.AddChild(mixamo.Walk, new Vector2(0f, 1.5f));
+                stand.AddChild(mixamo.Run, new Vector2(0f, runSpeed));
+                stand.AddChild(mixamo.Sprint, new Vector2(0f, sprintSpeed));
+                stand.AddChild(mixamo.WalkBack, new Vector2(0f, -1.2f));
+                stand.AddChild(mixamo.RunBack, new Vector2(0f, -backSpeed));
+                stand.AddChild(mixamo.WalkLeft, new Vector2(-1.4f, 0f));
+                stand.AddChild(mixamo.RunLeft, new Vector2(-sideSpeed, 0f));
+                stand.AddChild(mixamo.WalkRight, new Vector2(1.4f, 0f));
+                stand.AddChild(mixamo.RunRight, new Vector2(sideSpeed, 0f));
+            }
+            else
+            {
+                stand.blendType = BlendTreeType.Simple1D;
+                stand.blendParameter = "Speed";
+                stand.useAutomaticThresholds = false;
+                stand.AddChild(idle, 0f);
+                stand.AddChild(walk, movement.WalkSpeed);
+                stand.AddChild(run, movement.SprintSpeed);
+            }
 
             BlendTree crouch = tree.CreateBlendTreeChild(1f);
             crouch.name = "Crouch";
@@ -705,6 +738,22 @@ namespace Sweep.EditorTools
 
             state.speedParameter = "Direction";
             state.speedParameterActive = true;
+
+            // Airborne: falling pose after a short time off the ground (jumps, drops).
+            if (mixamo.Fall != null)
+            {
+                AnimatorStateMachine machine = controller.layers[0].stateMachine;
+                AnimatorState air = machine.AddState("Air");
+                air.motion = mixamo.Fall;
+                AnimatorStateTransition toAir = state.AddTransition(air);
+                toAir.hasExitTime = false;
+                toAir.duration = 0.2f;
+                toAir.AddCondition(AnimatorConditionMode.IfNot, 0f, "Grounded");
+                AnimatorStateTransition toGround = air.AddTransition(state);
+                toGround.hasExitTime = false;
+                toGround.duration = 0.12f;
+                toGround.AddCondition(AnimatorConditionMode.If, 0f, "Grounded");
+            }
             AnimatorControllerLayer[] bodyLayers = controller.layers;
             bodyLayers[0].iKPass = true;
             controller.layers = bodyLayers;

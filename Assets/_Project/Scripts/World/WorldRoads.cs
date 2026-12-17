@@ -6,8 +6,22 @@ namespace Sweep.WorldGen
     public sealed class WorldRoad
     {
         public readonly List<Vector3> Points = new List<Vector3>();
+        public readonly List<Vector2Int> Bridges = new List<Vector2Int>(); // point index ranges carried by a bridge
         public float Width;
         public bool Paved;
+
+        public bool OnBridge(int index)
+        {
+            foreach (Vector2Int span in Bridges)
+            {
+                if (index >= span.x && index <= span.y)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
     }
 
     /// <summary>
@@ -34,6 +48,7 @@ namespace Sweep.WorldGen
         private float[] cellHeight;
         private bool[] blocked;
         private bool[] used;
+        private byte[] wet; // 1 = river (bridgeable), 2 = lake
 
         public WorldRoads(WorldData data, int seed, System.Func<float, float, float> forestMask)
         {
@@ -101,13 +116,33 @@ namespace Sweep.WorldGen
             cellHeight = new float[cells * cells];
             blocked = new bool[cells * cells];
             used = new bool[cells * cells];
+            wet = new byte[cells * cells];
             for (int z = 0; z < cells; z++)
             {
                 for (int x = 0; x < cells; x++)
                 {
                     float h = Height(CellX(x), CellX(z));
-                    cellHeight[z * cells + x] = h;
-                    blocked[z * cells + x] = h - sea < 3f || x == 0 || z == 0 || x == cells - 1 || z == cells - 1;
+                    int i = z * cells + x;
+                    cellHeight[i] = h;
+                    byte water = 0;
+                    for (int s = 0; s < 4 && water == 0; s++)
+                    {
+                        float px = CellX(x) + ((s & 1) - 0.5f) * PathCell * 0.6f;
+                        float pz = CellX(z) + ((s >> 1) - 0.5f) * PathCell * 0.6f;
+                        if (WorldWater.InWater(data, px, pz, 0.4f))
+                        {
+                            water = WorldWater.KindAt(data, px, pz);
+                        }
+                    }
+
+                    wet[i] = water;
+                    if (water != 0)
+                    {
+                        // Over a river the road runs on a bridge; use the bank height, not the river bed.
+                        cellHeight[i] = Mathf.Max(h, WorldWater.LevelAt(data, CellX(x), CellX(z)) + 1.5f);
+                    }
+
+                    blocked[i] = h - sea < 3f && water == 0 || water == 2 || x == 0 || z == 0 || x == cells - 1 || z == cells - 1;
                 }
             }
         }
@@ -125,7 +160,7 @@ namespace Sweep.WorldGen
         private List<Vector2> PickJunctions()
         {
             List<Vector2> nodes = new List<Vector2>();
-            const int sectors = 3;
+            const int sectors = 4;
             float sector = size / sectors;
             for (int sz = 0; sz < sectors; sz++)
             {
@@ -223,7 +258,7 @@ namespace Sweep.WorldGen
                         }
                     }
 
-                    if (!exists && Vector2.Distance(nodes[a], nodes[b]) < 1300f)
+                    if (!exists && Vector2.Distance(nodes[a], nodes[b]) < 1500f)
                     {
                         extra.Add(new Vector2Int(a, b));
                     }
@@ -231,7 +266,7 @@ namespace Sweep.WorldGen
             }
 
             extra.Sort((p, q) => Vector2.Distance(nodes[p.x], nodes[p.y]).CompareTo(Vector2.Distance(nodes[q.x], nodes[q.y])));
-            for (int i = 0; i < extra.Count && i < 2; i++)
+            for (int i = 0; i < extra.Count && i < 4; i++)
             {
                 edges.Add(extra[i]);
             }
@@ -242,7 +277,7 @@ namespace Sweep.WorldGen
         private void AddTrails(List<Vector2> nodes)
         {
             int made = 0;
-            for (int attempt = 0; attempt < 40 && made < 5; attempt++)
+            for (int attempt = 0; attempt < 80 && made < 9; attempt++)
             {
                 Vector2 from = nodes[Mathf.FloorToInt(WorldNoise.Hash01(attempt, 3, seed + 81) * nodes.Count) % nodes.Count];
                 float angle = WorldNoise.Hash01(attempt, 4, seed + 82) * Mathf.PI * 2f;
@@ -288,9 +323,24 @@ namespace Sweep.WorldGen
 
             line = Resample(line, PointSpacing);
             float[] heights = new float[line.Count];
+            bool[] overWater = new bool[line.Count];
             for (int i = 0; i < line.Count; i++)
             {
                 heights[i] = Height(line[i].x, line[i].y);
+                overWater[i] = WorldWater.InWater(data, line[i].x, line[i].y, 0.6f);
+            }
+
+            List<Vector2Int> spans = FindSpans(overWater);
+            foreach (Vector2Int span in spans)
+            {
+                // Before smoothing, bridge the gap between the banks so the road doesn't dip into the valley.
+                float left = heights[span.x];
+                float right = heights[span.y];
+                float deck = Mathf.Max(left, right);
+                for (int i = span.x; i <= span.y; i++)
+                {
+                    heights[i] = deck;
+                }
             }
 
             float[] temp = new float[heights.Length];
@@ -307,6 +357,23 @@ namespace Sweep.WorldGen
             }
 
             WorldRoad road = new WorldRoad { Width = width, Paved = paved };
+            foreach (Vector2Int span in spans)
+            {
+                float water = float.MinValue;
+                for (int i = span.x; i <= span.y; i++)
+                {
+                    water = Mathf.Max(water, WorldWater.LevelAt(data, line[i].x, line[i].y));
+                }
+
+                float clearance = paved ? 2.6f : 1.4f;
+                for (int i = span.x; i <= span.y; i++)
+                {
+                    heights[i] = Mathf.Max(heights[i], water + clearance);
+                }
+
+                road.Bridges.Add(span);
+            }
+
             for (int i = 0; i < line.Count; i++)
             {
                 road.Points.Add(new Vector3(line[i].x, Mathf.Max(heights[i], sea + 2f), line[i].y));
@@ -380,6 +447,21 @@ namespace Sweep.WorldGen
                         cost += length * 0.6f;
                     }
 
+                    if (wet[next] == 1)
+                    {
+                        // Bridges are expensive: cross rivers rarely, and straight across.
+                        cost += length * (paved ? 14f : 8f);
+                        if (came[current] >= 0 && wet[current] == 1)
+                        {
+                            int pdx = cx - came[current] % cells;
+                            int pdz = cz - came[current] / cells;
+                            if (pdx != dx[k] || pdz != dz[k])
+                            {
+                                cost += length * 20f; // no turning on a bridge
+                            }
+                        }
+                    }
+
                     if (used[next])
                     {
                         cost *= 0.4f;
@@ -413,6 +495,40 @@ namespace Sweep.WorldGen
 
             path.Reverse();
             return path;
+        }
+
+        // Runs of points over water, widened by two points each side so the bridge lands on the banks.
+        private static List<Vector2Int> FindSpans(bool[] overWater)
+        {
+            List<Vector2Int> spans = new List<Vector2Int>();
+            int i = 0;
+            while (i < overWater.Length)
+            {
+                if (!overWater[i])
+                {
+                    i++;
+                    continue;
+                }
+
+                int start = i;
+                while (i < overWater.Length && overWater[i])
+                {
+                    i++;
+                }
+
+                int a = Mathf.Max(0, start - 2);
+                int b = Mathf.Min(overWater.Length - 1, i + 1);
+                if (spans.Count > 0 && a <= spans[spans.Count - 1].y + 2)
+                {
+                    spans[spans.Count - 1] = new Vector2Int(spans[spans.Count - 1].x, b);
+                }
+                else
+                {
+                    spans.Add(new Vector2Int(a, b));
+                }
+            }
+
+            return spans;
         }
 
         private static List<Vector2> Chaikin(List<Vector2> points)
@@ -468,6 +584,11 @@ namespace Sweep.WorldGen
                 float reach = halfWidth + 7f;
                 for (int i = 0; i < road.Points.Count - 1; i++)
                 {
+                    if (road.OnBridge(i) && road.OnBridge(i + 1))
+                    {
+                        continue; // the bridge spans the river; leave the river bed alone
+                    }
+
                     Vector3 a = road.Points[i];
                     Vector3 b = road.Points[i + 1];
                     int x0 = Mathf.Max(0, Mathf.FloorToInt((Mathf.Min(a.x, b.x) - reach + half) / step));

@@ -15,7 +15,8 @@ namespace Sweep.WorldGen
         Dirt = 3,
         Sand = 4,
         Rock = 5,
-        Moss = 6
+        Moss = 6,
+        Snow = 7
     }
 
     [Serializable]
@@ -25,6 +26,7 @@ namespace Sweep.WorldGen
         public float Weight = 1f;
         public float MinScale = 0.85f;
         public float MaxScale = 1.2f;
+        public bool Conifer; // spruces: dominate the snowy north and the mountains
     }
 
     [Serializable]
@@ -52,21 +54,25 @@ namespace Sweep.WorldGen
     {
         public const string ResourcePath = "Sweep/WorldSettings";
 
-        public float Size = 3000f;
+        public float Size = 4000f;
         public int HeightmapResolution = 2049;
         public int AlphamapResolution = 1024;
         public int DetailResolution = 2048;
         public float MaxHeight = 320f;
         public float SeaLevel = 24f;
 
-        public TerrainLayer[] Layers = new TerrainLayer[7];
+        public TerrainLayer[] Layers = new TerrainLayer[8];
         public SurfaceType[] LayerSurfaces =
         {
-            SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Dirt, SurfaceType.Sand, SurfaceType.Gravel, SurfaceType.Grass
+            SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Dirt, SurfaceType.Sand, SurfaceType.Gravel, SurfaceType.Grass, SurfaceType.Snow
         };
 
         public Material TerrainMaterial;
         public Material WaterMaterial;
+        public Material RiverMaterial;
+        public Material LakeMaterial;
+        public Material BridgeConcreteMaterial;
+        public Material BridgeWoodMaterial;
 
         public List<WorldTree> Trees = new List<WorldTree>();
         public float ForestSpacing = 7f;

@@ -11,6 +11,7 @@ namespace Sweep.Networking
         private const string PrintMessage = "sweep.print";
         private const string CommandMessage = "sweep.cmd";
         private const string WorldMessage = "sweep.world";
+        private const string TimeMessage = "sweep.time";
         private const int MaxCommandLength = 512;
 
         public static void Register(NetworkManager manager, Action<ulong, string> onCommand)
@@ -52,6 +53,17 @@ namespace Sweep.Networking
                         SweepWorld.Instance.Build(seed);
                     }
                 });
+                messaging.RegisterNamedMessageHandler(TimeMessage, (sender, reader) =>
+                {
+                    if (sender != NetworkManager.ServerClientId)
+                    {
+                        return;
+                    }
+
+                    reader.ReadValueSafe(out double referenceTime);
+                    reader.ReadValueSafe(out float cycle);
+                    WorldClock.Apply(referenceTime, cycle);
+                });
             }
         }
 
@@ -65,6 +77,38 @@ namespace Sweep.Networking
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(CommandMessage);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(PrintMessage);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(WorldMessage);
+            manager.CustomMessagingManager.UnregisterNamedMessageHandler(TimeMessage);
+        }
+
+        /// <summary>Server: tell a client the time of day (reference point of the shared clock).</summary>
+        public static void SendTime(ulong clientId)
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager == null || !manager.IsServer || clientId == manager.LocalClientId)
+            {
+                return;
+            }
+
+            using (FastBufferWriter writer = new FastBufferWriter(16, Allocator.Temp))
+            {
+                writer.WriteValueSafe(WorldClock.ReferenceTime);
+                writer.WriteValueSafe(WorldClock.ReferenceCycle);
+                manager.CustomMessagingManager.SendNamedMessage(TimeMessage, clientId, writer, NetworkDelivery.ReliableSequenced);
+            }
+        }
+
+        public static void BroadcastTime()
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager == null || !manager.IsServer)
+            {
+                return;
+            }
+
+            foreach (ulong clientId in manager.ConnectedClientsIds)
+            {
+                SendTime(clientId);
+            }
         }
 
         public static void SendWorld(ulong clientId, int seed)

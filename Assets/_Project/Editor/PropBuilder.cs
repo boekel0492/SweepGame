@@ -21,6 +21,8 @@ namespace Sweep.EditorTools
         private const string BushDir = "Assets/YughuesFreeBushes2018/Prefabs";
         private const string WreckShaderPath = "Assets/_Project/World/Generated/Shaders/SweepWreck.shader";
         private const string RustPath = "Assets/_Project/World/Generated/Textures/Wreck_Rust.png";
+        private const string WoodPath = "Assets/_Project/World/Generated/Textures/Pole_Wood.png";
+        private const string WoodNormalPath = "Assets/_Project/World/Generated/Textures/Pole_Wood_Normal.png";
 
         private static readonly Dictionary<Material, Material> converted = new Dictionary<Material, Material>();
 
@@ -34,11 +36,11 @@ namespace Sweep.EditorTools
 
         private static readonly Color[] PaintColors =
         {
-            new Color(0.42f, 0.12f, 0.09f), // faded red
-            new Color(0.16f, 0.26f, 0.36f), // faded blue
-            new Color(0.62f, 0.6f, 0.55f),  // dirty white
-            new Color(0.25f, 0.29f, 0.2f),  // olive
-            new Color(0.38f, 0.3f, 0.2f)    // tan
+            new Color(0.17f, 0.27f, 0.36f), // faded blue
+            new Color(0.66f, 0.65f, 0.6f),  // dirty white
+            new Color(0.24f, 0.3f, 0.21f),  // olive green
+            new Color(0.52f, 0.46f, 0.34f), // sand beige
+            new Color(0.19f, 0.33f, 0.31f)  // faded teal
         };
 
         public static void Build(WorldSettings settings)
@@ -48,6 +50,8 @@ namespace Sweep.EditorTools
             settings.SignPrefabs = BuildSigns();
             settings.WreckPrefabs = BuildWrecks();
             settings.BushPrefabs = BuildBushes();
+            settings.WireMaterial = LitMaterial("Pole_Wire", new Color(0.06f, 0.06f, 0.06f), 0.35f, 0.3f, null, null);
+            settings.PolePrefab = BuildPole();
             AssetDatabase.SaveAssets();
         }
 
@@ -107,7 +111,7 @@ namespace Sweep.EditorTools
             {
                 bool wheels = variant % 2 == 0;
                 Color paint = PaintColors[variant / 2];
-                GameObject prefab = BuildWreck(source, shader, rust, paint, wheels, 0.45f + (variant % 3) * 0.18f, variant);
+                GameObject prefab = BuildWreck(source, shader, rust, paint, wheels, 0.22f + (variant % 3) * 0.13f, variant);
                 if (prefab != null)
                 {
                     result.Add(prefab);
@@ -222,7 +226,7 @@ namespace Sweep.EditorTools
 
             float bedSide = rearTop <= frontTop ? -1f : 1f;
             float height = mesh.bounds.size.y;
-            Vector3 bed = new Vector3(0f, height * 0.47f + 0.3f, bedSide * half * 0.58f);
+            Vector3 bed = new Vector3(0f, height * 0.34f + 0.22f, bedSide * half * 0.58f);
 
             string meshPath = Dir + "/Wreck_" + variant + ".asset";
             AssetDatabase.DeleteAsset(meshPath);
@@ -280,7 +284,7 @@ namespace Sweep.EditorTools
 
             material.SetColor("_BaseColor", colour);
             material.SetTexture("_RustMap", rust);
-            material.SetFloat("_RustAmount", wheel ? 0.15f : (body ? rustAmount : rustAmount + 0.15f));
+            material.SetFloat("_RustAmount", wheel ? 0.1f : (body ? rustAmount : rustAmount + 0.1f));
             material.SetFloat("_RustScale", 0.55f);
             material.SetFloat("_DirtHeight", 0.7f);
             material.SetFloat("_Smoothness", wheel ? 0.1f : 0.3f);
@@ -423,14 +427,291 @@ namespace Sweep.EditorTools
             }
         }
 
+        // ---------------------------------------------------------------- power poles
+        // A weathered wooden utility pole: tapered round trunk, chamfered crossarm, steel braces and
+        // glass insulators. Wire attach points are children named Wire0..Wire2.
+        public const float PoleWireHeight = 8.42f;
+        public static readonly float[] PoleWireX = { -1.05f, -0.42f, 1.05f };
+        private const float ArmZ = 0.21f;
+
+        private static GameObject BuildPole()
+        {
+            Texture2D wood = ImportTexture(WoodPath, false);
+            Texture2D woodNormal = ImportTexture(WoodNormalPath, true);
+            Material woodMaterial = LitMaterial("Pole_Wood", new Color(0.92f, 0.9f, 0.88f), 0.12f, 0f, wood, woodNormal);
+            Material glass = LitMaterial("Pole_Insulator", new Color(0.2f, 0.32f, 0.27f), 0.85f, 0f, null, null);
+            Material steel = LitMaterial("Pole_Steel", new Color(0.3f, 0.29f, 0.27f), 0.35f, 0.6f, null, null);
+
+            List<Vector3> vertices = new List<Vector3>();
+            List<Vector2> uvs = new List<Vector2>();
+            List<int>[] triangles = { new List<int>(), new List<int>(), new List<int>() };
+
+            // Trunk: 22 sides, slightly irregular so it doesn't read as a perfect cylinder.
+            const int Sides = 22;
+            const float Bottom = -0.9f;
+            const float Top = 8.9f;
+            int rings = 21;
+            int start = vertices.Count;
+            for (int r = 0; r <= rings; r++)
+            {
+                float t = r / (float)rings;
+                float y = Mathf.Lerp(Bottom, Top, t);
+                float radius = Mathf.Lerp(0.155f, 0.115f, t);
+                Vector2 bend = new Vector2(Mathf.Sin(t * 2.1f) * 0.02f, Mathf.Sin(t * 1.4f + 1f) * 0.015f);
+                for (int i = 0; i <= Sides; i++)
+                {
+                    float a = i / (float)Sides * Mathf.PI * 2f;
+                    float wobble = 1f + Mathf.Sin(a * 3f + t * 5f) * 0.025f + Mathf.Sin(a * 7f) * 0.01f;
+                    vertices.Add(new Vector3(Mathf.Cos(a) * radius * wobble + bend.x, y, Mathf.Sin(a) * radius * wobble + bend.y));
+                    uvs.Add(new Vector2(i / (float)Sides, (y - Bottom) / 9.8f));
+                }
+            }
+
+            Grid(triangles[0], start, rings, Sides + 1);
+            // Weathered, slightly domed top.
+            int ring = start + rings * (Sides + 1);
+            int capCentre = vertices.Count;
+            Vector3 topCentre = new Vector3(Mathf.Sin(2.1f) * 0.02f, Top + 0.05f, Mathf.Sin(2.4f) * 0.015f);
+            vertices.Add(topCentre);
+            uvs.Add(new Vector2(0.5f, 0.98f));
+            for (int i = 0; i < Sides; i++)
+            {
+                triangles[0].Add(capCentre);
+                triangles[0].Add(ring + i + 1);
+                triangles[0].Add(ring + i);
+            }
+
+            // Crossarm: chamfered timber beam across X, in front of the trunk.
+            Beam(vertices, uvs, triangles[0], new Vector3(-1.25f, 8.2f, ArmZ), new Vector3(1.25f, 8.2f, ArmZ), 0.095f, 0.115f, 0.014f);
+            // Steel braces from the trunk up to the arm.
+            Tube(vertices, uvs, triangles[2], new Vector3(0f, 7.55f, 0.16f), new Vector3(-0.62f, 8.15f, ArmZ), 0.011f, 6);
+            Tube(vertices, uvs, triangles[2], new Vector3(0f, 7.55f, 0.16f), new Vector3(0.62f, 8.15f, ArmZ), 0.011f, 6);
+            // Through-bolt.
+            Tube(vertices, uvs, triangles[2], new Vector3(0f, 8.2f, -0.17f), new Vector3(0f, 8.2f, ArmZ + 0.08f), 0.012f, 8);
+
+            float[] profileR = { 0.011f, 0.011f, 0.05f, 0.058f, 0.044f, 0.05f, 0.036f, 0.038f, 0.026f, 0.012f, 0f };
+            float[] profileY = { 0f, 0.05f, 0.05f, 0.07f, 0.09f, 0.11f, 0.13f, 0.15f, 0.17f, 0.18f, 0.181f };
+            foreach (float x in PoleWireX)
+            {
+                Lathe(vertices, uvs, triangles[1], new Vector3(x, 8.2f + 0.0475f, ArmZ), profileR, profileY, 16);
+            }
+
+            Mesh mesh = new Mesh { name = "Sweep_Pole" };
+            mesh.SetVertices(vertices);
+            mesh.SetUVs(0, uvs);
+            mesh.subMeshCount = 3;
+            for (int i = 0; i < 3; i++)
+            {
+                mesh.SetTriangles(triangles[i], i);
+            }
+
+            mesh.RecalculateNormals();
+            mesh.RecalculateTangents();
+            mesh.RecalculateBounds();
+            string meshPath = Dir + "/Pole.asset";
+            AssetDatabase.DeleteAsset(meshPath);
+            AssetDatabase.CreateAsset(mesh, meshPath);
+
+            GameObject root = new GameObject("Sweep_Pole");
+            root.AddComponent<MeshFilter>().sharedMesh = mesh;
+            root.AddComponent<MeshRenderer>().sharedMaterials = new[] { woodMaterial, glass, steel };
+            CapsuleCollider collider = root.AddComponent<CapsuleCollider>();
+            collider.radius = 0.15f;
+            collider.height = 9.8f;
+            collider.center = new Vector3(0f, 4f, 0f);
+            for (int i = 0; i < PoleWireX.Length; i++)
+            {
+                GameObject attach = new GameObject("Wire" + i);
+                attach.transform.SetParent(root.transform, false);
+                attach.transform.localPosition = new Vector3(PoleWireX[i], PoleWireHeight, ArmZ);
+            }
+
+            AddCull(root, 0.004f);
+            return Save(root, Dir + "/Sweep_Pole.prefab");
+        }
+
+        private static void Grid(List<int> triangles, int start, int rows, int columns)
+        {
+            for (int r = 0; r < rows; r++)
+            {
+                for (int c = 0; c < columns - 1; c++)
+                {
+                    int a = start + r * columns + c;
+                    int b = a + columns;
+                    triangles.Add(a);
+                    triangles.Add(b);
+                    triangles.Add(a + 1);
+                    triangles.Add(a + 1);
+                    triangles.Add(b);
+                    triangles.Add(b + 1);
+                }
+            }
+        }
+
+        // Chamfered rectangular beam from a to b (horizontal), height h, depth d.
+        private static void Beam(List<Vector3> vertices, List<Vector2> uvs, List<int> triangles, Vector3 a, Vector3 b, float h, float d, float chamfer)
+        {
+            float hy = h * 0.5f;
+            float hz = d * 0.5f;
+            Vector2[] profile =
+            {
+                new Vector2(hy, -hz + chamfer), new Vector2(hy, hz - chamfer), new Vector2(hy - chamfer, hz), new Vector2(-hy + chamfer, hz),
+                new Vector2(-hy, hz - chamfer), new Vector2(-hy, -hz + chamfer), new Vector2(-hy + chamfer, -hz), new Vector2(hy - chamfer, -hz)
+            };
+            Vector3 axis = b - a;
+            float length = axis.magnitude;
+            int start = vertices.Count;
+            float perimeter = 0f;
+            for (int end = 0; end < 2; end++)
+            {
+                Vector3 centre = end == 0 ? a : b;
+                perimeter = 0f;
+                for (int i = 0; i <= profile.Length; i++)
+                {
+                    Vector2 p = profile[i % profile.Length];
+                    if (i > 0)
+                    {
+                        perimeter += (p - profile[i - 1]).magnitude;
+                    }
+
+                    vertices.Add(centre + new Vector3(0f, p.x, p.y));
+                    uvs.Add(new Vector2(perimeter * 2.5f + 0.3f, end * length / 9.8f * 2f));
+                }
+            }
+
+            Grid(triangles, start, 1, profile.Length + 1);
+            // End caps (end grain).
+            for (int end = 0; end < 2; end++)
+            {
+                int capStart = vertices.Count;
+                Vector3 centre = end == 0 ? a : b;
+                foreach (Vector2 p in profile)
+                {
+                    vertices.Add(centre + new Vector3(0f, p.x, p.y));
+                    uvs.Add(new Vector2(0.5f + p.y * 2f, 0.5f + p.x * 2f));
+                }
+
+                for (int i = 1; i < profile.Length - 1; i++)
+                {
+                    triangles.Add(capStart);
+                    triangles.Add(capStart + (end == 0 ? i + 1 : i));
+                    triangles.Add(capStart + (end == 0 ? i : i + 1));
+                }
+            }
+        }
+
+        private static void Tube(List<Vector3> vertices, List<Vector2> uvs, List<int> triangles, Vector3 a, Vector3 b, float radius, int sides)
+        {
+            Vector3 axis = (b - a).normalized;
+            Vector3 side = Vector3.Cross(axis, Mathf.Abs(axis.y) > 0.9f ? Vector3.right : Vector3.up).normalized;
+            Vector3 up = Vector3.Cross(side, axis);
+            int start = vertices.Count;
+            for (int end = 0; end < 2; end++)
+            {
+                Vector3 centre = end == 0 ? a : b;
+                for (int i = 0; i <= sides; i++)
+                {
+                    float angle = i / (float)sides * Mathf.PI * 2f;
+                    vertices.Add(centre + (side * Mathf.Cos(angle) + up * Mathf.Sin(angle)) * radius);
+                    uvs.Add(new Vector2(i / (float)sides, end));
+                }
+            }
+
+            Grid(triangles, start, 1, sides + 1);
+        }
+
+        private static void Lathe(List<Vector3> vertices, List<Vector2> uvs, List<int> triangles, Vector3 origin, float[] radii, float[] heights, int sides)
+        {
+            int start = vertices.Count;
+            for (int r = 0; r < radii.Length; r++)
+            {
+                for (int i = 0; i <= sides; i++)
+                {
+                    float angle = i / (float)sides * Mathf.PI * 2f;
+                    vertices.Add(origin + new Vector3(Mathf.Cos(angle) * radii[r], heights[r], Mathf.Sin(angle) * radii[r]));
+                    uvs.Add(new Vector2(i / (float)sides, r / (float)radii.Length));
+                }
+            }
+
+            for (int r = 0; r < radii.Length - 1; r++)
+            {
+                for (int i = 0; i < sides; i++)
+                {
+                    int a = start + r * (sides + 1) + i;
+                    int b = a + sides + 1;
+                    triangles.Add(a);
+                    triangles.Add(a + 1);
+                    triangles.Add(b);
+                    triangles.Add(a + 1);
+                    triangles.Add(b + 1);
+                    triangles.Add(b);
+                }
+            }
+        }
+
+        private static Texture2D ImportTexture(string path, bool normal)
+        {
+            TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+            if (importer == null)
+            {
+                return null;
+            }
+
+            TextureImporterType type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            if (importer.textureType != type || importer.anisoLevel != 4)
+            {
+                importer.textureType = type;
+                importer.sRGBTexture = !normal;
+                importer.anisoLevel = 4;
+                importer.wrapMode = TextureWrapMode.Repeat;
+                importer.mipmapEnabled = true;
+                importer.SaveAndReimport();
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
+        private static Material LitMaterial(string name, Color colour, float smoothness, float metallic, Texture2D albedo, Texture2D normal)
+        {
+            Shader lit = Shader.Find("Universal Render Pipeline/Lit");
+            string path = MaterialDir + "/" + name + ".mat";
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(lit);
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            material.shader = lit;
+            material.SetColor("_BaseColor", colour);
+            material.SetTexture("_BaseMap", albedo);
+            material.SetTexture("_BumpMap", normal);
+            if (normal != null)
+            {
+                material.EnableKeyword("_NORMALMAP");
+            }
+            else
+            {
+                material.DisableKeyword("_NORMALMAP");
+            }
+
+            material.SetFloat("_Smoothness", smoothness);
+            material.SetFloat("_Metallic", metallic);
+            material.enableInstancing = true;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
         // ---------------------------------------------------------------- helpers
         private static GameObject Unpacked(GameObject source, Transform parent)
         {
             GameObject instance = (GameObject)PrefabUtility.InstantiatePrefab(source);
             PrefabUtility.UnpackPrefabInstance(instance, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            // Keep the prefab's own offset (sign posts are rotated and lifted inside their prefab).
             instance.transform.SetParent(parent, false);
-            instance.transform.localPosition = Vector3.zero;
-            instance.transform.localRotation = Quaternion.identity;
+            instance.transform.localPosition = source.transform.localPosition;
+            instance.transform.localRotation = source.transform.localRotation;
+            instance.transform.localScale = source.transform.localScale;
             return instance;
         }
 

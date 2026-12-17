@@ -14,8 +14,17 @@ namespace Sweep.Player
         private Key jump = Key.Space;
         private Key crouch = Key.C;
         private Key sprint = Key.LeftShift;
+        private Key freeLook = Key.LeftAlt;
+        private Key autorun = Key.X;
+        private bool autorunOn;
 
         public bool Blocked { get; set; }
+
+        /// <summary>Inventory/crafting open: the player can still walk, but not look around or use items.</summary>
+        public bool MovementOnly { get; set; }
+
+        public bool FreeLookHeld { get; private set; }
+        public bool AutorunActive => autorunOn;
 
         private void OnEnable()
         {
@@ -44,7 +53,17 @@ namespace Sweep.Player
             Mouse mouse = Mouse.current;
             if (Blocked || keyboard == null)
             {
+                FreeLookHeld = false;
                 return default;
+            }
+
+            if (keyboard[autorun].wasPressedThisFrame)
+            {
+                autorunOn = !autorunOn;
+            }
+            else if (keyboard[forward].wasPressedThisFrame || keyboard[backward].wasPressedThisFrame)
+            {
+                autorunOn = false;
             }
 
             Vector2 move = Vector2.zero;
@@ -52,11 +71,14 @@ namespace Sweep.Player
             if (keyboard[backward].isPressed) move.y -= 1f;
             if (keyboard[right].isPressed) move.x += 1f;
             if (keyboard[left].isPressed) move.x -= 1f;
+            if (autorunOn) move.y = 1f;
 
+            bool canLook = !MovementOnly && mouse != null && Cursor.lockState == CursorLockMode.Locked;
+            FreeLookHeld = canLook && keyboard[freeLook].isPressed;
             return new PlayerInputState
             {
                 Move = move,
-                Look = mouse != null && Cursor.lockState == CursorLockMode.Locked ? mouse.delta.ReadValue() : Vector2.zero,
+                Look = canLook ? mouse.delta.ReadValue() : Vector2.zero,
                 Sprint = keyboard[sprint].isPressed,
                 CrouchPressed = keyboard[crouch].wasPressedThisFrame,
                 JumpPressed = keyboard[jump].wasPressedThisFrame
@@ -74,6 +96,8 @@ namespace Sweep.Player
                 case "Jump": return jump.ToString();
                 case "Crouch": return crouch.ToString();
                 case "Sprint": return sprint.ToString();
+                case "Free look": return freeLook.ToString();
+                case "Autorun": return autorun.ToString();
                 default: return "";
             }
         }
@@ -87,6 +111,8 @@ namespace Sweep.Player
             jump = Find(settings, "Jump", Key.Space);
             crouch = Find(settings, "Crouch", Key.C);
             sprint = Find(settings, "Sprint", Key.LeftShift);
+            freeLook = Find(settings, "Free look", Key.LeftAlt);
+            autorun = Find(settings, "Autorun", Key.X);
         }
 
         private static Key Find(GameSettings settings, string action, Key fallback)

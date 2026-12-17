@@ -36,7 +36,7 @@ Material:
     - _Cutoff: 0.5
     - _DirtHeight: 0.7
     - _Metallic: 0.25
-    - _RustAmount: 0.96000004
+    - _RustAmount: 0.58
     - _RustScale: 0.55
     - _Smoothness: 0.3
     m_Colors:

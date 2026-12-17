@@ -144,11 +144,12 @@ namespace Sweep.Settings
                 TextureQuality.Ultra => AnisotropicFiltering.ForceEnable,
                 _ => AnisotropicFiltering.Enable
             };
-            QualitySettings.lodBias = s.GraphicsQuality switch
+            // Model LOD distances follow the tree/object detail setting.
+            QualitySettings.lodBias = s.Trees switch
             {
-                QualityPreset.Low => 0.7f,
-                QualityPreset.Medium => 1f,
-                QualityPreset.Ultra => 2f,
+                DetailLevel.Low => 0.6f,
+                DetailLevel.Medium => 1f,
+                DetailLevel.Ultra => 2.2f,
                 _ => 1.5f
             };
 
@@ -163,6 +164,20 @@ namespace Sweep.Settings
                     ShadowQuality.High => 120f,
                     _ => 200f
                 };
+                urp.shadowCascadeCount = s.Shadows switch
+                {
+                    ShadowQuality.Low => 1,
+                    ShadowQuality.Medium => 2,
+                    _ => 4
+                };
+                urp.mainLightShadowmapResolution = s.Shadows switch
+                {
+                    ShadowQuality.Low => 1024,
+                    ShadowQuality.Medium => 2048,
+                    ShadowQuality.High => 2048,
+                    _ => 4096
+                };
+                urp.renderScale = Mathf.Clamp(s.RenderScale, 50, 100) / 100f;
                 urp.msaaSampleCount = 1; // anti-aliasing is done per camera (FXAA/SMAA/TAA)
             }
         }
@@ -197,13 +212,15 @@ namespace Sweep.Settings
             {
                 AntiAliasingOption.FXAA => AntialiasingMode.FastApproximateAntialiasing,
                 AntiAliasingOption.SMAA => AntialiasingMode.SubpixelMorphologicalAntiAliasing,
-                AntiAliasingOption.TAA => AntialiasingMode.TemporalAntiAliasing,
+                AntiAliasingOption.TAA => AntialiasingMode.SubpixelMorphologicalAntiAliasing,
                 _ => AntialiasingMode.None
             };
             foreach (var cam in Camera.allCameras)
             {
                 var data = cam.GetUniversalAdditionalCameraData();
-                if (data != null) data.antialiasing = mode;
+                if (data == null) continue;
+                data.antialiasing = mode;
+                data.antialiasingQuality = AntialiasingQuality.High;
             }
         }
 

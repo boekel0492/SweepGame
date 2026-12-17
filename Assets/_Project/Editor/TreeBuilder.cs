@@ -31,6 +31,16 @@ namespace Sweep.EditorTools
             new Spec { Name = "birch_small_001", Weight = 2f, MinScale = 0.7f, MaxScale = 1.4f }
         };
 
+        private const string ConiferDir = "Assets/Forst/Conifers [BOTD]/Render Pipeline Support/URP/Prefabs";
+
+        private static readonly Spec[] ConiferSpecs =
+        {
+            new Spec { Name = "Tall", Weight = 3f, MinScale = 0.8f, MaxScale = 1.2f },
+            new Spec { Name = "Medium", Weight = 4f, MinScale = 0.8f, MaxScale = 1.2f },
+            new Spec { Name = "Small", Weight = 2.5f, MinScale = 0.75f, MaxScale = 1.25f },
+            new Spec { Name = "Bare", Weight = 0.5f, MinScale = 0.8f, MaxScale = 1.15f }
+        };
+
         // Screen heights where each LOD stops: LOD0, LOD1, LOD2, billboard.
         private static readonly float[] LodHeights = { 0.4f, 0.2f, 0.09f, 0.001f };
 
@@ -45,6 +55,19 @@ namespace Sweep.EditorTools
                 {
                     trees.Add(new WorldTree { Prefab = prefab, Weight = spec.Weight, MinScale = spec.MinScale, MaxScale = spec.MaxScale });
                 }
+            }
+
+            // Conifers [BOTD] (URP prefabs with LODs + billboard). Used as-is: they already look right.
+            foreach (Spec spec in ConiferSpecs)
+            {
+                GameObject conifer = AssetDatabase.LoadAssetAtPath<GameObject>(ConiferDir + "/PF Conifer " + spec.Name + " BOTD URP.prefab");
+                if (conifer == null)
+                {
+                    Debug.LogWarning("[Sweep] Conifer niet gevonden: " + spec.Name + ". Importeer 'Conifers [BOTD]' (URP).");
+                    continue;
+                }
+
+                trees.Add(new WorldTree { Prefab = conifer, Weight = spec.Weight, MinScale = spec.MinScale, MaxScale = spec.MaxScale, Conifer = true });
             }
 
             AssetDatabase.SaveAssets();

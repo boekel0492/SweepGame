@@ -108,11 +108,13 @@ Shader "Sweep/Wreck"
 
                 float height = input.positionOS.y * objectScale.y;
                 float low = 1.0 - saturate(height / max(_DirtHeight, 0.01));
-                float coverage = saturate((rust.a + detail.a * 0.35 + low * 0.35 - (1.0 - _RustAmount)) * 4.0);
+                // Patchy rust: mostly along the bottom and in blotches, the paint stays readable.
+                float coverage = saturate((rust.a * 0.8 + detail.a * 0.25 + low * 0.45 - (1.1 - _RustAmount)) * 5.0);
 
                 float3 paint = _BaseColor.rgb * lerp(0.78, 1.0, detail.r * 1.6);
                 paint = lerp(paint, dot(paint, float3(0.3, 0.59, 0.11)).xxx, 0.3); // sun-faded
-                float3 albedo = lerp(paint, rust.rgb, coverage);
+                float3 rustColour = lerp(rust.rgb * float3(0.8, 0.72, 0.7), dot(rust.rgb, float3(0.3, 0.59, 0.11)).xxx * 0.8, 0.3);
+                float3 albedo = lerp(paint, rustColour, coverage);
                 albedo *= lerp(1.0, 0.55, low * 0.8);
                 albedo = lerp(albedo, float3(0.32, 0.27, 0.2), low * low * 0.45);
 

@@ -65,10 +65,18 @@ namespace Sweep.Player
         public bool IsNoclip => noclip.Value;
         public LocalPlayerInput LocalInput => input;
 
+        /// <summary>True when the player can't use items or interact (menus, console, inventory open).</summary>
         public bool InputBlocked
         {
-            get => input.Blocked;
+            get => input.Blocked || input.MovementOnly;
             set => input.Blocked = value;
+        }
+
+        /// <summary>Inventory open: walking still works, looking and actions don't.</summary>
+        public bool MovementOnly
+        {
+            get => input.MovementOnly;
+            set => input.MovementOnly = value;
         }
 
         private void Awake()
@@ -161,7 +169,7 @@ namespace Sweep.Player
         {
             PlayerInputState state = input.Read();
             lastLook = state.Look;
-            look.Tick(state.Look, motor.EyeHeight, motor.IsSprinting, deltaTime);
+            look.Tick(state.Look, input.FreeLookHeld, motor.EyeHeight, motor.IsSprinting, motor.HorizontalVelocity.magnitude, motor.IsGrounded && !noclip.Value, deltaTime);
             pitch = look.Pitch;
 
             PlayerInputMessage message = new PlayerInputMessage
@@ -428,6 +436,22 @@ namespace Sweep.Player
             if (footsteps != null)
             {
                 footsteps.Tick(velocity, grounded, sprinting, crouch, deltaTime);
+            }
+        }
+
+        public bool ThirdPerson => look.ThirdPersonDistance > 0f;
+
+        /// <summary>Admin debug view to check the body animations from behind.</summary>
+        public void SetThirdPerson(bool enabled)
+        {
+            look.ThirdPersonDistance = enabled ? 2.6f : 0f;
+            SetBodyShadowsOnly(!enabled);
+            if (viewmodel != null)
+            {
+                foreach (Renderer armsRenderer in viewmodel.GetComponentsInChildren<Renderer>(true))
+                {
+                    armsRenderer.enabled = !enabled;
+                }
             }
         }
 

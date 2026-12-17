@@ -63,3 +63,18 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 29e5651197a2e394f92be274a4af223d, type: 3}
     - {fileID: 8300000, guid: 9e39e6533fded224e8b239629a55965b, type: 3}
     Volume: 0.6
+  - Surface: 8
+    Clips:
+    - {fileID: 8300000, guid: 08351a458ef6f9047834f0c3d0039b6f, type: 3}
+    - {fileID: 8300000, guid: 23b244336706ff343b97f076d0a374a3, type: 3}
+    - {fileID: 8300000, guid: 78e45061f740a3a498d47750494f676f, type: 3}
+    - {fileID: 8300000, guid: 793e9226e98627b4597ca89328bce96e, type: 3}
+    - {fileID: 8300000, guid: d86444ca446fb6d4395d82eea0aba443, type: 3}
+    - {fileID: 8300000, guid: 9266bd2964d9f174981e7ce4e88f49c6, type: 3}
+    - {fileID: 8300000, guid: 24ed6370f31e6a44887023c108bf0be1, type: 3}
+    - {fileID: 8300000, guid: 779f44faf195b394184779ba19b69b35, type: 3}
+    - {fileID: 8300000, guid: e991e595042ba96409936514e9f420ee, type: 3}
+    - {fileID: 8300000, guid: 2a588651107a6ca499d70b2bc5a89400, type: 3}
+    - {fileID: 8300000, guid: 61e755163b7122a4b8539e08fffd283b, type: 3}
+    - {fileID: 8300000, guid: 4d9b1197dcaee1c4fb567c39e87b0942, type: 3}
+    Volume: 0.6

@@ -2,9 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using Sweep.Combat;
+using Sweep.Core;
 using Sweep.Player;
+using Sweep.Settings;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 using Debug = UnityEngine.Debug;
 
 namespace Sweep.WorldGen
@@ -43,6 +46,54 @@ namespace Sweep.WorldGen
             }
 
             ApplyAtmosphere();
+            if (GetComponent<DayNightCycle>() == null)
+            {
+                gameObject.AddComponent<DayNightCycle>().Init(settings);
+            }
+
+            SettingsService service = GameRoot.Instance != null ? GameRoot.Instance.Settings : null;
+            if (service != null)
+            {
+                service.Applied += ApplyGraphics;
+                ApplyGraphics(service.Current);
+            }
+        }
+
+        /// <summary>World side of the graphics settings: view distance, fog, vegetation, terrain detail and bloom.</summary>
+        private void ApplyGraphics(GameSettings graphics)
+        {
+            if (graphics == null || settings == null)
+            {
+                return;
+            }
+
+            float view = Mathf.Clamp(graphics.ViewDistance, 500, 2500);
+            RenderSettings.fogEndDistance = Mathf.Min(settings.FogEnd, view * 0.95f);
+            RenderSettings.fogStartDistance = Mathf.Min(settings.FogStart, RenderSettings.fogEndDistance * 0.3f);
+
+            Volume volume = GetComponent<Volume>();
+            if (volume != null && volume.sharedProfile != null && volume.profile.TryGet(out Bloom bloom))
+            {
+                bloom.active = graphics.Bloom;
+            }
+
+            if (terrain == null)
+            {
+                return;
+            }
+
+            int trees = (int)graphics.Trees;
+            terrain.treeDistance = Mathf.Min(view, new[] { 500f, 800f, 1200f, 1600f }[trees]);
+            terrain.treeBillboardDistance = new[] { 60f, 120f, 250f, 400f }[trees];
+            terrain.treeMaximumFullLODCount = new[] { 50, 100, 200, 400 }[trees];
+
+            int ground = (int)graphics.Terrain;
+            terrain.heightmapPixelError = new[] { 10f, 6f, 4f, 2f }[ground];
+            terrain.basemapDistance = new[] { 300f, 500f, 800f, 1500f }[ground];
+
+            int grass = (int)graphics.Grass;
+            terrain.detailObjectDistance = new[] { 0f, 50f, 70f, 90f, 130f }[grass];
+            terrain.detailObjectDensity = new[] { 0f, 0.35f, 0.6f, 0.85f, 1f }[grass];
         }
 
         private void ApplyAtmosphere()
@@ -106,6 +157,12 @@ namespace Sweep.WorldGen
 
         private void OnDestroy()
         {
+            SettingsService service = GameRoot.Instance != null ? GameRoot.Instance.Settings : null;
+            if (service != null)
+            {
+                service.Applied -= ApplyGraphics;
+            }
+
             Clear();
             if (Instance == this)
             {
@@ -137,8 +194,12 @@ namespace Sweep.WorldGen
             CreateRocks();
             CreateProps();
             CreateWater();
+            CreateBridges();
             CreateBounds();
             Shader.SetGlobalVector("_R3DWindVector", new Vector4(0.3f, 0f, 0.2f, 0f));
+            // Conifers [BOTD] (CTI shaders) read their wind from these globals.
+            Shader.SetGlobalVector("_CTI_SRP_Wind", new Vector4(0.83f, 0f, 0.55f, 0.45f));
+            Shader.SetGlobalFloat("_CTI_SRP_Turbulence", 0.15f);
 
             Debug.Log("[Sweep] Wereld gemaakt met seed " + seed + ": " + data.Trees.Count + " bomen, " + data.Rocks.Count + " rotsen, " + data.Props.Count + " props, " + data.Roads.Count + " wegen, " + generated + " ms genereren, " + watch.ElapsedMilliseconds + " ms totaal.");
             foreach (WorldRoad road in data.Roads)
@@ -153,6 +214,8 @@ namespace Sweep.WorldGen
 
             LogFirst(PropKind.Wreck, "Voorbeeldwrak");
             LogFirst(PropKind.Sign, "Voorbeeldbord");
+            LogFirst(PropKind.Pole, "Voorbeeldpaal");
+            LogWater();
             Built?.Invoke();
         }
 
@@ -311,6 +374,45 @@ namespace Sweep.WorldGen
             }
         }
 
+        private void LogWater()
+        {
+            if (data.Rivers != null)
+            {
+                foreach (WorldRiver river in data.Rivers)
+                {
+                    if (river.Main && river.Points.Count > 20)
+                    {
+                        Vector3 p = river.Points[river.Points.Count / 2];
+                        Debug.Log("[Sweep] Voorbeeldrivier: tp " + Mathf.RoundToInt(p.x + 8f) + " " + Mathf.RoundToInt(p.y + 6f) + " " + Mathf.RoundToInt(p.z + 8f));
+                        break;
+                    }
+                }
+            }
+
+            if (data.Lakes != null && data.Lakes.Count > 0)
+            {
+                WorldLake lake = data.Lakes[0];
+                Debug.Log("[Sweep] Meer " + lake.Name + ": tp " + Mathf.RoundToInt(lake.Min.x - 10f) + " " + Mathf.RoundToInt(lake.Level + 8f) + " " + Mathf.RoundToInt((lake.Min.y + lake.Max.y) * 0.5f));
+            }
+
+            bool paved = false, trail = false;
+            foreach (WorldRoad road in data.Roads)
+            {
+                if (road.Bridges.Count == 0 || (road.Paved ? paved : trail))
+                {
+                    continue;
+                }
+
+                Vector3 p = road.Points[Mathf.Max(0, road.Bridges[0].x - 3)];
+                Debug.Log("[Sweep] " + (road.Paved ? "Betonbrug" : "Houten brug") + ": tp " + Mathf.RoundToInt(p.x) + " " + Mathf.RoundToInt(p.y + 3f) + " " + Mathf.RoundToInt(p.z));
+                paved |= road.Paved;
+                trail |= !road.Paved;
+            }
+
+            float snowZ = data.Size * 0.36f;
+            Debug.Log("[Sweep] Sneeuw: tp 0 " + Mathf.RoundToInt(WorldGenerator.SampleHeight(data, 0f, snowZ) + 3f) + " " + Mathf.RoundToInt(snowZ));
+        }
+
         private void LogFirst(PropKind kind, string label)
         {
             foreach (PropSpot spot in data.Props)
@@ -335,16 +437,28 @@ namespace Sweep.WorldGen
             parent.transform.SetParent(transform, false);
             created.Add(parent);
             Transform root = parent.transform;
-            foreach (PropSpot spot in data.Props)
+            Transform[] placed = new Transform[data.Props.Count];
+            for (int index = 0; index < data.Props.Count; index++)
             {
-                List<GameObject> list = spot.Kind == PropKind.Sign ? settings.SignPrefabs : settings.WreckPrefabs;
-                GameObject prefab = list != null && spot.Prefab < list.Count ? list[spot.Prefab] : null;
+                PropSpot spot = data.Props[index];
+                GameObject prefab;
+                if (spot.Kind == PropKind.Pole)
+                {
+                    prefab = settings.PolePrefab;
+                }
+                else
+                {
+                    List<GameObject> list = spot.Kind == PropKind.Sign ? settings.SignPrefabs : settings.WreckPrefabs;
+                    prefab = list != null && spot.Prefab < list.Count ? list[spot.Prefab] : null;
+                }
+
                 if (prefab == null)
                 {
                     continue;
                 }
 
                 GameObject prop = Instantiate(prefab, spot.Position, spot.Rotation, root);
+                placed[index] = prop.transform;
                 if (spot.Kind == PropKind.Wreck)
                 {
                     Transform loot = prop.transform.Find("LootPoint");
@@ -354,6 +468,115 @@ namespace Sweep.WorldGen
                     }
                 }
             }
+
+            CreateWires(root, placed);
+        }
+
+        // Sagging power lines between linked poles: thin tubes along a catenary-like curve, merged into a few meshes.
+        private void CreateWires(Transform root, Transform[] placed)
+        {
+            if (settings.WireMaterial == null)
+            {
+                return;
+            }
+
+            const int Segments = 14;
+            const int Sides = 5;
+            const float Radius = 0.012f;
+            List<Vector3> vertices = new List<Vector3>();
+            List<Vector3> normals = new List<Vector3>();
+            List<int> triangles = new List<int>();
+            Vector3[] curve = new Vector3[Segments + 1];
+            for (int index = 0; index < data.Props.Count; index++)
+            {
+                PropSpot spot = data.Props[index];
+                if (spot.Kind != PropKind.Pole || spot.Link < 0 || placed[index] == null || placed[spot.Link] == null)
+                {
+                    continue;
+                }
+
+                for (int wire = 0; wire < 3; wire++)
+                {
+                    Transform from = placed[spot.Link].Find("Wire" + wire);
+                    Transform to = placed[index].Find("Wire" + wire);
+                    if (from == null || to == null)
+                    {
+                        continue;
+                    }
+
+                    Vector3 a = from.position;
+                    Vector3 b = to.position;
+                    float length = Vector3.Distance(a, b);
+                    float sag = length * (0.022f + wire * 0.002f);
+                    for (int s = 0; s <= Segments; s++)
+                    {
+                        float t = s / (float)Segments;
+                        curve[s] = Vector3.Lerp(a, b, t) + Vector3.down * (sag * 4f * t * (1f - t));
+                    }
+
+                    if (vertices.Count + (Segments + 1) * Sides > 60000)
+                    {
+                        FlushWires(root, vertices, normals, triangles);
+                    }
+
+                    int start = vertices.Count;
+                    for (int s = 0; s <= Segments; s++)
+                    {
+                        Vector3 tangent = (curve[Mathf.Min(Segments, s + 1)] - curve[Mathf.Max(0, s - 1)]).normalized;
+                        Vector3 side = Vector3.Cross(tangent, Vector3.up).normalized;
+                        Vector3 up = Vector3.Cross(side, tangent);
+                        for (int k = 0; k < Sides; k++)
+                        {
+                            float angle = k / (float)Sides * Mathf.PI * 2f;
+                            Vector3 normal = side * Mathf.Cos(angle) + up * Mathf.Sin(angle);
+                            vertices.Add(curve[s] + normal * Radius);
+                            normals.Add(normal);
+                        }
+                    }
+
+                    for (int s = 0; s < Segments; s++)
+                    {
+                        for (int k = 0; k < Sides; k++)
+                        {
+                            int a0 = start + s * Sides + k;
+                            int a1 = start + s * Sides + (k + 1) % Sides;
+                            int b0 = a0 + Sides;
+                            int b1 = a1 + Sides;
+                            triangles.Add(a0);
+                            triangles.Add(b0);
+                            triangles.Add(a1);
+                            triangles.Add(a1);
+                            triangles.Add(b0);
+                            triangles.Add(b1);
+                        }
+                    }
+                }
+            }
+
+            FlushWires(root, vertices, normals, triangles);
+        }
+
+        private void FlushWires(Transform root, List<Vector3> vertices, List<Vector3> normals, List<int> triangles)
+        {
+            if (vertices.Count == 0)
+            {
+                return;
+            }
+
+            Mesh mesh = new Mesh { name = "Wires" };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            roadMeshes.Add(mesh);
+            GameObject wires = new GameObject("Wires");
+            wires.transform.SetParent(root, false);
+            wires.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer renderer = wires.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = settings.WireMaterial;
+            vertices.Clear();
+            normals.Clear();
+            triangles.Clear();
         }
 
         private void CreateTerrain()
@@ -390,8 +613,8 @@ namespace Sweep.WorldGen
             List<int[,]> layers = new List<int[,]>();
             AddDetail(details, layers, settings.GroundPlant, data.GroundDetail, 0.7f, 1.2f);
             AddDetail(details, layers, settings.ShorePlant, data.ShoreDetail, 0.8f, 1.3f);
-            AddGrass(details, layers, settings.GrassTexture, data.GrassDetail, new Color(1f, 1f, 0.94f), new Color(0.88f, 0.92f, 0.76f), 0.75f, 1.25f, 0.35f, 0.65f);
-            AddGrass(details, layers, settings.DryGrassTexture, data.DryGrassDetail, new Color(1f, 1f, 0.92f), new Color(0.92f, 0.9f, 0.78f), 0.75f, 1.2f, 0.4f, 0.75f);
+            AddGrass(details, layers, settings.GrassTexture, data.GrassDetail, new Color(1f, 1f, 0.94f), new Color(0.88f, 0.92f, 0.76f), 0.45f, 0.7f, 0.45f, 0.72f);
+            AddGrass(details, layers, settings.DryGrassTexture, data.DryGrassDetail, new Color(1f, 1f, 0.92f), new Color(0.92f, 0.9f, 0.78f), 0.45f, 0.7f, 0.5f, 0.78f);
             AddGrass(details, layers, settings.FlowerTexture, data.FlowerDetail, Color.white, new Color(0.95f, 0.95f, 0.9f), 0.4f, 0.65f, 0.35f, 0.6f);
             terrainData.wavingGrassStrength = 0.35f;
             terrainData.wavingGrassSpeed = 0.45f;
@@ -425,6 +648,11 @@ namespace Sweep.WorldGen
             terrain.detailObjectDistance = settings.DetailDistance;
             terrain.detailObjectDensity = 1f;
             terrain.shadowCastingMode = ShadowCastingMode.On;
+            SettingsService service = GameRoot.Instance != null ? GameRoot.Instance.Settings : null;
+            if (service != null)
+            {
+                ApplyGraphics(service.Current);
+            }
         }
 
         private static void AddDetail(List<DetailPrototype> details, List<int[,]> layers, GameObject prefab, int[,] layer, float minScale, float maxScale)
@@ -495,6 +723,52 @@ namespace Sweep.WorldGen
             }
 
             created.Add(water);
+
+            GameObject inland = new GameObject("InlandWater");
+            inland.transform.SetParent(transform, false);
+            created.Add(inland);
+            AddMeshes(inland.transform, "River", WorldMeshes.Rivers(data), settings.RiverMaterial, false, false);
+            AddMeshes(inland.transform, "Lake", WorldMeshes.Lakes(data), settings.LakeMaterial, false, false);
+        }
+
+        private void CreateBridges()
+        {
+            WorldMeshes.Bridges(data, out List<Mesh> concrete, out List<Mesh> wood);
+            if (concrete.Count == 0 && wood.Count == 0)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("Bridges");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            AddMeshes(parent.transform, "ConcreteBridge", concrete, settings.BridgeConcreteMaterial, true, true);
+            AddMeshes(parent.transform, "WoodenBridge", wood, settings.BridgeWoodMaterial, true, true);
+        }
+
+        private void AddMeshes(Transform parent, string name, List<Mesh> meshes, Material material, bool shadows, bool collider)
+        {
+            foreach (Mesh mesh in meshes)
+            {
+                roadMeshes.Add(mesh);
+                if (material == null)
+                {
+                    continue;
+                }
+
+                GameObject piece = new GameObject(name);
+                piece.transform.SetParent(parent, false);
+                piece.AddComponent<MeshFilter>().sharedMesh = mesh;
+                MeshRenderer renderer = piece.AddComponent<MeshRenderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = shadows ? ShadowCastingMode.On : ShadowCastingMode.Off;
+                if (collider)
+                {
+                    piece.AddComponent<MeshCollider>().sharedMesh = mesh;
+                    SurfaceMaterial surface = piece.AddComponent<SurfaceMaterial>();
+                    surface.Surface = name == "WoodenBridge" ? SurfaceType.Wood : SurfaceType.Concrete;
+                }
+            }
         }
 
         private void CreateBounds()

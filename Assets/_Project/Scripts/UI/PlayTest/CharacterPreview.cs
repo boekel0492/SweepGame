@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Sweep.Items;
+using Sweep.Player;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -130,6 +131,14 @@ namespace Sweep.UI.PlayTest
             AddLight("Key", Quaternion.Euler(25f, 200f, 0f), 1.3f, new Color(1f, 0.96f, 0.9f));
             AddLight("Fill", Quaternion.Euler(10f, 120f, 0f), 0.45f, new Color(0.75f, 0.82f, 1f));
             AddLight("Rim", Quaternion.Euler(15f, 20f, 0f), 0.8f, new Color(1f, 0.62f, 0.35f));
+            if (cloneAnimator != null && cloneAnimator.isHuman)
+            {
+                // Idle life: breathing comes from the idle clip, the eyes wander and now and then meet the viewer.
+                CharacterLookAt lookAt = clone.AddComponent<CharacterLookAt>();
+                lookAt.Target = cameraObject.transform;
+                lookAt.TargetChance = 0.6f;
+            }
+
             Apply();
             return true;
         }

@@ -18,6 +18,7 @@ namespace Sweep.EditorTools
         private const string SandPath = Dir + "/Textures/Sand.png";
         private const string GroundGrassPath = Dir + "/Textures/Ground_Grass.png";
         private const string GroundMossPath = Dir + "/Textures/Ground_Moss.png";
+        private const string SnowPath = Dir + "/Textures/Snow.png";
         private const string SkyShaderPath = Dir + "/Shaders/SweepSky.shader";
         private const string SettingsPath = "Assets/_Project/Resources/Sweep/WorldSettings.asset";
         private const string TextureDir = "Assets/ObjectiveEnvironment_Assets/Realistic Terrain Textures Lite/Textures";
@@ -38,9 +39,9 @@ namespace Sweep.EditorTools
                 AssetDatabase.CreateAsset(settings, SettingsPath);
             }
 
-            settings.Size = 3000f;
+            settings.Size = 4000f;
             settings.HeightmapResolution = 2049;
-            settings.AlphamapResolution = 1024;
+            settings.AlphamapResolution = 2048;
             settings.DetailResolution = 2048;
             settings.DetailDistance = 80f;
             settings.MaxHeight = 320f;
@@ -49,6 +50,7 @@ namespace Sweep.EditorTools
             ConfigureSand();
             ConfigureGround(GroundGrassPath);
             ConfigureGround(GroundMossPath);
+            ConfigureGround(SnowPath);
             settings.Layers = new[]
             {
                 Layer("Grass", "Ground005", 4f, Color.white, AssetDatabase.LoadAssetAtPath<Texture2D>(GroundGrassPath)),
@@ -57,15 +59,20 @@ namespace Sweep.EditorTools
                 Layer("Dirt", "Ground003", 3.5f, Color.white, null),
                 Layer("Sand", "Ground004", 5f, Color.white, AssetDatabase.LoadAssetAtPath<Texture2D>(SandPath)),
                 Layer("Rock", "GroundPatchCracked01", 7f, new Color(0.82f, 0.82f, 0.84f), null),
-                Layer("Moss", "Ground005", 3.5f, Color.white, AssetDatabase.LoadAssetAtPath<Texture2D>(GroundMossPath))
+                Layer("Moss", "Ground005", 3.5f, Color.white, AssetDatabase.LoadAssetAtPath<Texture2D>(GroundMossPath)),
+                Layer("Snow", "Ground004", 6f, new Color(0.8f, 0.83f, 0.87f), AssetDatabase.LoadAssetAtPath<Texture2D>(SnowPath))
             };
             settings.LayerSurfaces = new[]
             {
-                SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Dirt, SurfaceType.Sand, SurfaceType.Gravel, SurfaceType.Grass
+                SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Grass, SurfaceType.Dirt, SurfaceType.Sand, SurfaceType.Gravel, SurfaceType.Grass, SurfaceType.Snow
             };
 
             settings.TerrainMaterial = TerrainMaterial();
-            settings.WaterMaterial = WaterMaterial();
+            settings.WaterMaterial = WaterMaterial("Sea", 0f, 1f, new Color(0.04f, 0.15f, 0.2f), 3.5f, 0.1f);
+            settings.LakeMaterial = WaterMaterial("Lake", 0f, 1f, new Color(0.05f, 0.13f, 0.12f), 2.2f, 0.05f);
+            settings.RiverMaterial = WaterMaterial("River", 1.1f, 0f, new Color(0.07f, 0.16f, 0.15f), 1.6f, 0.45f);
+            settings.BridgeConcreteMaterial = LitMaterial("BridgeConcrete", Dir + "/Textures/Concrete.png", Dir + "/Textures/Concrete_Normal.png", 0.12f);
+            settings.BridgeWoodMaterial = LitMaterial("BridgeWood", Dir + "/Textures/Pole_Wood.png", Dir + "/Textures/Pole_Wood_Normal.png", 0.08f);
 
             settings.Trees = TreeBuilder.Build();
             settings.Rocks = RockBuilder.Build();
@@ -370,11 +377,23 @@ namespace Sweep.EditorTools
             return material;
         }
 
-        private static Material WaterMaterial()
+        private static Material WaterMaterial(string name, float flow, float worldUV, Color deep, float visibility, float foam)
         {
-            string path = Dir + "/Sea.mat";
+            string path = Dir + "/" + name + ".mat";
+            string normalPath = Dir + "/Textures/Water_Normal.png";
+            Shader shader = AssetDatabase.LoadAssetAtPath<Shader>(Dir + "/Shaders/SweepWater.shader");
+            if (shader == null)
+            {
+                shader = Shader.Find("Sweep/Water");
+            }
+
+            if (shader == null)
+            {
+                Debug.LogWarning("[Sweep] Water shader niet gevonden.");
+                return null;
+            }
+
             Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
             if (material == null)
             {
                 material = new Material(shader);
@@ -382,17 +401,47 @@ namespace Sweep.EditorTools
             }
 
             material.shader = shader;
-            material.SetFloat("_Surface", 1f);
-            material.SetFloat("_Blend", 0f);
-            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
-            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
-            material.SetFloat("_ZWrite", 0f);
-            material.SetFloat("_Smoothness", 0.93f);
+            material.SetTexture("_NormalMap", LoadTexture(normalPath, true, false));
+            material.SetFloat("_FlowSpeed", flow);
+            material.SetFloat("_WorldUV", worldUV);
+            material.SetFloat("_DriftSpeed", flow > 0f ? 0f : 0.035f);
+            material.SetFloat("_Tiling", flow > 0f ? 0.16f : 0.07f);
+            material.SetFloat("_NormalStrength", flow > 0f ? 0.75f : 0.55f);
+            material.SetColor("_DeepColor", deep);
+            material.SetColor("_ShallowColor", flow > 0f ? new Color(0.6f, 0.72f, 0.66f) : new Color(0.66f, 0.78f, 0.76f));
+            material.SetFloat("_DepthDistance", visibility);
+            material.SetFloat("_FoamAmount", foam);
+            material.renderQueue = (int)RenderQueue.Transparent - 10;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static Material LitMaterial(string name, string albedoPath, string normalPath, float smoothness)
+        {
+            string path = Dir + "/" + name + ".mat";
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            ConfigureGround(albedoPath);
+            material.shader = shader;
+            material.SetTexture("_BaseMap", AssetDatabase.LoadAssetAtPath<Texture2D>(albedoPath));
+            material.SetColor("_BaseColor", Color.white);
+            Texture2D normal = LoadTexture(normalPath, true, false);
+            if (normal != null)
+            {
+                material.SetTexture("_BumpMap", normal);
+                material.SetFloat("_BumpScale", 1f);
+                material.EnableKeyword("_NORMALMAP");
+            }
+
+            material.SetFloat("_Smoothness", smoothness);
             material.SetFloat("_Metallic", 0f);
-            material.SetColor("_BaseColor", new Color(0.1f, 0.34f, 0.46f, 0.84f));
-            material.SetOverrideTag("RenderType", "Transparent");
-            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
-            material.renderQueue = (int)RenderQueue.Transparent;
+            material.enableInstancing = true;
             EditorUtility.SetDirty(material);
             return material;
         }

@@ -36,10 +36,10 @@ Material:
     - _Cutoff: 0.5
     - _DirtHeight: 0.7
     - _Metallic: 0.25
-    - _RustAmount: 0.63
+    - _RustAmount: 0.35
     - _RustScale: 0.55
     - _Smoothness: 0.3
     m_Colors:
-    - _BaseColor: {r: 0.62, g: 0.6, b: 0.55, a: 1}
+    - _BaseColor: {r: 0.24, g: 0.3, b: 0.21, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -15,6 +15,11 @@ Shader "Sweep/Sky"
         _CloudSharpness ("Cloud Sharpness", Range(0.02, 0.5)) = 0.14
         _CloudScale ("Cloud Scale", Float) = 1.6
         _CloudSpeed ("Cloud Speed", Float) = 0.004
+        _MoonDirection ("Moon Direction", Vector) = (-0.3, 0.5, -0.4, 0)
+        _MoonColor ("Moon", Color) = (0.82, 0.86, 0.95, 1)
+        _MoonSize ("Moon Size", Range(0.0002, 0.01)) = 0.0016
+        _StarIntensity ("Stars", Range(0, 3)) = 0
+        _StarRotation ("Star Rotation", Float) = 0
     }
 
     SubShader
@@ -44,6 +49,11 @@ Shader "Sweep/Sky"
                 float _CloudSharpness;
                 float _CloudScale;
                 float _CloudSpeed;
+                float4 _MoonDirection;
+                half4 _MoonColor;
+                float _MoonSize;
+                float _StarIntensity;
+                float _StarRotation;
             CBUFFER_END
 
             struct Attributes
@@ -84,6 +94,34 @@ Shader "Sweep/Sky"
                 return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
             }
 
+            float Hash3(float3 p)
+            {
+                p = frac(p * 0.3183099 + 0.1);
+                p *= 17.0;
+                return frac(p.x * p.y * p.z * (p.x + p.y + p.z));
+            }
+
+            // Sharp point stars on a rotating sphere, with a little twinkle.
+            float Stars(float3 dir)
+            {
+                float s = sin(_StarRotation);
+                float c = cos(_StarRotation);
+                float3 d = float3(dir.x * c - dir.z * s, dir.y, dir.x * s + dir.z * c);
+                float3 p = d * 220.0;
+                float3 cell = floor(p);
+                float h = Hash3(cell);
+                if (h < 0.9935)
+                {
+                    return 0.0;
+                }
+
+                float3 center = cell + 0.5 + (float3(Hash3(cell + 3.1), Hash3(cell + 7.7), Hash3(cell + 11.3)) - 0.5) * 0.6;
+                float dist = length(p - center);
+                float brightness = saturate((h - 0.9935) / 0.0065);
+                float twinkle = 0.75 + 0.25 * sin(_Time.y * (1.5 + h * 4.0) + h * 80.0);
+                return smoothstep(0.32, 0.0, dist) * (0.35 + brightness * brightness * 1.6) * twinkle;
+            }
+
             float Fbm(float2 p)
             {
                 float value = 0.0;
@@ -108,6 +146,16 @@ Shader "Sweep/Sky"
                 half3 sky = lerp(_ZenithColor.rgb, _HorizonColor.rgb, horizon);
                 sky = lerp(sky, _GroundColor.rgb, saturate(-up * 6.0));
 
+                float3 moon = normalize(_MoonDirection.xyz);
+                if (up > 0.0 && _StarIntensity > 0.001)
+                {
+                    float starFade = smoothstep(0.02, 0.25, up);
+                    sky += Stars(dir) * _StarIntensity * starFade;
+                }
+
+                float moonDot = saturate(dot(dir, moon));
+                sky += _MoonColor.rgb * pow(moonDot, 60.0) * 0.12 * step(0.0, moon.y + 0.05);
+
                 float sunDot = saturate(dot(dir, sun));
                 float glow = pow(sunDot, 24.0) * _SunGlow + pow(sunDot, 4.0) * _SunGlow * 0.15;
                 sky += _SunColor.rgb * glow;
@@ -124,12 +172,18 @@ Shader "Sweep/Sky"
                     float shade = smoothstep(threshold * 0.72, threshold * 0.72 + 0.35, Fbm(uv + drift + sun.xz * 0.08));
                     half3 cloudColor = lerp(_CloudColor.rgb, _CloudShade.rgb, shade * 0.75);
                     cloudColor += _SunColor.rgb * pow(sunDot, 8.0) * 0.35;
+                    cloudColor += _MoonColor.rgb * pow(moonDot, 12.0) * 0.08;
                     float fade = smoothstep(0.0, 0.18, up);
                     sky = lerp(sky, cloudColor, cloud * fade);
                 }
 
-                float disc = smoothstep(1.0 - _SunSize, 1.0 - _SunSize * 0.6, sunDot);
+                float disc = smoothstep(1.0 - _SunSize, 1.0 - _SunSize * 0.6, sunDot) * step(-0.02, sun.y);
                 sky = lerp(sky, _SunColor.rgb * 3.0, disc);
+
+                // Moon disc with faint maria; hidden by thick cloud through the sky term above.
+                float moonDisc = smoothstep(1.0 - _MoonSize, 1.0 - _MoonSize * 0.8, moonDot) * step(-0.02, moon.y);
+                float maria = Noise(dir.xz * 900.0 + dir.y * 300.0) * 0.35 + Noise(dir.xz * 2300.0) * 0.15;
+                sky = lerp(sky, _MoonColor.rgb * (1.25 - maria), moonDisc * saturate(_StarIntensity + 0.25));
                 return half4(sky, 1.0);
             }
             ENDHLSL

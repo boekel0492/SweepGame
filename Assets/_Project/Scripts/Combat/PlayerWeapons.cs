@@ -162,7 +162,7 @@ namespace Sweep.Combat
             WeaponDefinition weapon = ActiveWeapon;
             Keyboard keyboard = Keyboard.current;
             Mouse mouse = Mouse.current;
-            bool blocked = controller.InputBlocked || health.IsDead || Cursor.lockState != CursorLockMode.Locked || keyboard == null || mouse == null;
+            bool blocked = controller.InputBlocked || controller.Look.IsFreeLooking || controller.ThirdPerson || health.IsDead || Cursor.lockState != CursorLockMode.Locked || keyboard == null || mouse == null;
 
             if (!blocked)
             {
@@ -174,7 +174,7 @@ namespace Sweep.Combat
                     }
                 }
 
-                if (keyboard.gKey.wasPressedThisFrame && ActiveSlot >= 0 && !ActiveItem.IsEmpty)
+                if (keyboard[Keybinds.Get("Drop item", Key.G)].wasPressedThisFrame && ActiveSlot >= 0 && !ActiveItem.IsEmpty)
                 {
                     inventory.RequestDrop(PlayerInventory.SideSelf, ActiveSlot, 0);
                 }
@@ -195,7 +195,7 @@ namespace Sweep.Combat
                     }
                 }
 
-                if (keyboard.rKey.wasPressedThisFrame)
+                if (keyboard[Keybinds.Get("Reload", Key.R)].wasPressedThisFrame)
                 {
                     TryReload(weapon);
                 }

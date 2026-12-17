@@ -6,7 +6,8 @@ namespace Sweep.WorldGen
     public enum PropKind : byte
     {
         Sign,
-        Wreck
+        Wreck,
+        Pole
     }
 
     public struct PropSpot
@@ -15,6 +16,7 @@ namespace Sweep.WorldGen
         public int Prefab;
         public Vector3 Position;
         public Quaternion Rotation;
+        public int Link; // poles: index of the previous pole the wires run to, or -1
     }
 
     /// <summary>
@@ -38,7 +40,7 @@ namespace Sweep.WorldGen
         private const int Crossroad = 10;
         private const int Yield = 11;
 
-        public static void Generate(WorldData data, WorldSettings settings, int seed, System.Func<float, float, float> forestMask)
+        public static void Generate(WorldData data, WorldSettings settings, int seed, System.Func<float, float, float> forestMask, System.Func<float, float, float> snowMask)
         {
             data.Props = new List<PropSpot>();
             System.Random random = new System.Random(seed ^ 0x51A7);
@@ -64,9 +66,22 @@ namespace Sweep.WorldGen
                 }
             }
 
+            if (settings.PolePrefab != null && data.Roads != null)
+            {
+                foreach (WorldRoad road in data.Roads)
+                {
+                    if (road.Paved && road.Points.Count > 12)
+                    {
+                        AddPoles(data, road, random);
+                    }
+                }
+
+                ClearTreesUnderWires(data, settings);
+            }
+
             if (Has(settings.BushPrefabs))
             {
-                AddBushes(data, settings, seed, forestMask);
+                AddBushes(data, settings, seed, forestMask, snowMask);
             }
         }
 
@@ -178,7 +193,7 @@ namespace Sweep.WorldGen
 
             float offset = road.Width * 0.5f + 1.4f + (float)random.NextDouble() * 0.6f;
             Vector3 position = p[index] + rightSide * offset;
-            if (WorldRoads.EdgeDistance(data, position.x, position.z) < 0.8f)
+            if (WorldRoads.EdgeDistance(data, position.x, position.z) < 0.8f || WorldWater.InWater(data, position.x, position.z, 0.6f) || road.OnBridge(index))
             {
                 return;
             }
@@ -195,7 +210,7 @@ namespace Sweep.WorldGen
                 position.y += 0.08f;
             }
 
-            data.Props.Add(new PropSpot { Kind = PropKind.Sign, Prefab = kind, Position = position, Rotation = rotation });
+            data.Props.Add(new PropSpot { Kind = PropKind.Sign, Prefab = kind, Position = position, Rotation = rotation, Link = -1 });
         }
 
         // ---------------------------------------------------------------- wrecks
@@ -257,6 +272,11 @@ namespace Sweep.WorldGen
             }
 
             Vector3 centre = p[index] + side * offset;
+            if (road.OnBridge(index) || road.OnBridge(index - 1) || road.OnBridge(index + 1) || WorldWater.ShoreAt(data, centre.x, centre.z) > float.MinValue)
+            {
+                return;
+            }
+
             if (WorldGenerator.SampleSlope(data, centre.x, centre.z) > 20f || WorldGenerator.SampleHeight(data, centre.x, centre.z) - data.SeaLevel < 1.5f)
             {
                 return;
@@ -292,12 +312,125 @@ namespace Sweep.WorldGen
                 Kind = PropKind.Wreck,
                 Prefab = prefab,
                 Position = centre,
-                Rotation = heading * Quaternion.Euler(pitch, 0f, bank)
+                Rotation = heading * Quaternion.Euler(pitch, 0f, bank),
+                Link = -1
+            });
+        }
+
+        // ---------------------------------------------------------------- power poles
+        // A pole line along one side of every paved road, ~45 m apart, wires sagging between them.
+        // A few poles lean badly and have lost their wires.
+        private static void AddPoles(WorldData data, WorldRoad road, System.Random random)
+        {
+            List<Vector3> p = road.Points;
+            float sideSign = random.NextDouble() < 0.5 ? 1f : -1f;
+            float distance = 0f;
+            float next = 10f + (float)random.NextDouble() * 20f;
+            int previous = -1;
+            for (int i = 1; i < p.Count - 1; i++)
+            {
+                distance += Flat(p[i] - p[i - 1]).magnitude;
+                if (distance < next)
+                {
+                    continue;
+                }
+
+                next = distance + 42f + (float)random.NextDouble() * 6f;
+                Vector3 along = Flat(p[i + 1] - p[i - 1]).normalized;
+                Vector3 side = new Vector3(along.z, 0f, -along.x) * sideSign;
+                Vector3 position = p[i] + side * (road.Width * 0.5f + 4.2f);
+                float height = WorldGenerator.SampleHeight(data, position.x, position.z);
+                if (WorldWater.InWater(data, position.x, position.z, 1f) || road.OnBridge(i))
+                {
+                    // Skip this pole but keep the line going: the wires span the river.
+                    next = distance + 6f;
+                    continue;
+                }
+
+                if (height - data.SeaLevel < 1f || WorldGenerator.SampleSlope(data, position.x, position.z) > 28f
+                    || WorldRoads.EdgeDistance(data, position.x, position.z) < 2.5f || NearProp(data, position, 3.5f))
+                {
+                    previous = -1;
+                    continue;
+                }
+
+                position.y = height - 0.05f;
+                bool broken = random.NextDouble() < 0.05;
+                float lean = broken ? 9f + (float)random.NextDouble() * 8f : (float)(random.NextDouble() - 0.5) * 4f;
+                float yaw = Quaternion.LookRotation(along).eulerAngles.y + (float)(random.NextDouble() - 0.5) * 4f;
+                Quaternion rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler((float)(random.NextDouble() - 0.5) * 3f, 0f, lean * (random.NextDouble() < 0.5 ? 1f : -1f));
+                int link = previous >= 0 && !broken && (data.Props[previous].Position - position).magnitude < 70f ? previous : -1;
+                data.Props.Add(new PropSpot { Kind = PropKind.Pole, Prefab = 0, Position = position, Rotation = rotation, Link = link });
+                previous = broken ? -1 : data.Props.Count - 1;
+            }
+        }
+
+        private static bool NearProp(WorldData data, Vector3 position, float radius)
+        {
+            foreach (PropSpot other in data.Props)
+            {
+                if (other.Kind != PropKind.Pole && (other.Position - position).sqrMagnitude < radius * radius * 4f)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Real trees (not bushes) don't grow through the wires.
+        private static void ClearTreesUnderWires(WorldData data, WorldSettings settings)
+        {
+            List<Vector4> spans = new List<Vector4>();
+            foreach (PropSpot pole in data.Props)
+            {
+                if (pole.Kind == PropKind.Pole && pole.Link >= 0)
+                {
+                    Vector3 a = data.Props[pole.Link].Position;
+                    spans.Add(new Vector4(a.x, a.z, pole.Position.x, pole.Position.z));
+                }
+            }
+
+            if (spans.Count == 0)
+            {
+                return;
+            }
+
+            int treeKinds = settings.Trees.Count;
+            const float Clearance = 4.5f;
+            data.Trees.RemoveAll(tree =>
+            {
+                if (tree.prototypeIndex >= treeKinds)
+                {
+                    return false;
+                }
+
+                float x = (tree.position.x - 0.5f) * data.Size;
+                float z = (tree.position.z - 0.5f) * data.Size;
+                foreach (Vector4 span in spans)
+                {
+                    if (x < Mathf.Min(span.x, span.z) - Clearance || x > Mathf.Max(span.x, span.z) + Clearance
+                        || z < Mathf.Min(span.y, span.w) - Clearance || z > Mathf.Max(span.y, span.w) + Clearance)
+                    {
+                        continue;
+                    }
+
+                    Vector2 a = new Vector2(span.x, span.y);
+                    Vector2 ab = new Vector2(span.z, span.w) - a;
+                    Vector2 ap = new Vector2(x, z) - a;
+                    float t = Mathf.Clamp01(Vector2.Dot(ap, ab) / Mathf.Max(0.01f, ab.sqrMagnitude));
+                    if ((ap - ab * t).sqrMagnitude < Clearance * Clearance)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
             });
         }
 
         // ---------------------------------------------------------------- bushes
-        private static void AddBushes(WorldData data, WorldSettings settings, int seed, System.Func<float, float, float> forestMask)
+        private static void AddBushes(WorldData data, WorldSettings settings, int seed, System.Func<float, float, float> forestMask, System.Func<float, float, float> snowMask)
         {
             int first = settings.Trees.Count;
             int kinds = settings.BushPrefabs.Count;
@@ -325,7 +458,7 @@ namespace Sweep.WorldGen
                     }
 
                     float edge = WorldRoads.EdgeDistance(data, x, z);
-                    if (edge < 2.2f)
+                    if (edge < 2.2f || WorldWater.InWater(data, x, z, 0.8f))
                     {
                         continue;
                     }
@@ -339,6 +472,7 @@ namespace Sweep.WorldGen
                     }
 
                     density *= 1f - Mathf.Clamp01((above - 110f) / 40f);
+                    density *= 1f - Mathf.Clamp01((snowMask(x, z) - 0.1f) / 0.4f); // leafy green bushes don't belong in the snow
                     if (r2 >= density)
                     {
                         continue;

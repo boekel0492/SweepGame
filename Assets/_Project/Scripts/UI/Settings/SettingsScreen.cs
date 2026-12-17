@@ -89,7 +89,16 @@ namespace Sweep.UI.Settings
         {
             if (_listening == null || evt.keyCode == KeyCode.None) return false;
             if (evt.keyCode == KeyCode.Escape) { StopListening(); return true; }
-            _listening.Key = evt.keyCode.ToString();
+            string newKey = evt.keyCode.ToString();
+            string oldKey = _listening.Key;
+            // Conflict: the other action takes over this action's old key (swap), so nothing ends up unbound.
+            KeyBinding other = _edit.KeyBindings.FirstOrDefault(b => b != _listening && string.Equals(b.Key, newKey, StringComparison.OrdinalIgnoreCase));
+            _listening.Key = newKey;
+            if (other != null)
+            {
+                other.Key = oldKey;
+                Toast.Show(Root, $"{Pretty(newKey)} was used by {other.Action} · swapped to {Pretty(oldKey)}", Toast.Kind.Info);
+            }
             StopListening();
             Changed(rebuild: true);
             return true;
@@ -151,14 +160,22 @@ namespace Sweep.UI.Settings
 
             AddSwitch("V-Sync", "Removes screen tearing; frame rate limit is ignored", _edit.VSync, v => { _edit.VSync = v; });
             AddDropdown("Frame rate limit", "", FrameLimits.Select(f => f == 0 ? "Unlimited" : f + " FPS"), Mathf.Max(0, Array.IndexOf(FrameLimits, _edit.FrameRateLimit)), i => _edit.FrameRateLimit = FrameLimits[i]);
-            AddEnum("Graphics quality", _edit.GraphicsQuality, null, v =>
+            AddEnum("Graphics quality", _edit.GraphicsQuality, new[] { "Very low", "Low", "Medium", "High", "Very high", "Custom" }, v =>
             {
                 if (v != QualityPreset.Custom) _edit.ApplyPreset(v);
                 else _edit.GraphicsQuality = v;
             }, rebuild: true);
-            AddEnum("Texture quality", _edit.Textures, null, v => { _edit.Textures = v; MarkCustom(); }, rebuild: true);
-            AddEnum("Shadow quality", _edit.Shadows, null, v => { _edit.Shadows = v; MarkCustom(); }, rebuild: true);
-            AddEnum("Anti-aliasing", _edit.AntiAliasing, null, v => { _edit.AntiAliasing = v; MarkCustom(); }, rebuild: true);
+            _qualityDropdown = _dropdowns[_dropdowns.Count - 1];
+            AddEnum("Texture quality", _edit.Textures, new[] { "Low", "Medium", "High", "Very high" }, v => { _edit.Textures = v; MarkCustom(); });
+            AddEnum("Shadow quality", _edit.Shadows, new[] { "Off", "Low", "Medium", "High", "Very high" }, v => { _edit.Shadows = v; MarkCustom(); });
+            // Off, FXAA, SMAA: TAA is not offered because it does not work with the stacked viewmodel camera.
+            AddDropdown("Anti-aliasing", "", new[] { "Off", "FXAA", "SMAA" }, Mathf.Min((int)_edit.AntiAliasing, 2), i => { _edit.AntiAliasing = (AntiAliasingOption)i; MarkCustom(); });
+            AddSlider("View distance", "How far terrain, trees and fog reach", 500, 2500, _edit.ViewDistance, " m", v => { _edit.ViewDistance = v; MarkCustom(); });
+            AddEnum("Grass", _edit.Grass, new[] { "Off", "Low", "Medium", "High", "Very high" }, v => { _edit.Grass = v; MarkCustom(); });
+            AddEnum("Tree detail", _edit.Trees, new[] { "Low", "Medium", "High", "Very high" }, v => { _edit.Trees = v; MarkCustom(); });
+            AddEnum("Terrain detail", _edit.Terrain, new[] { "Low", "Medium", "High", "Very high" }, v => { _edit.Terrain = v; MarkCustom(); });
+            AddSlider("Render scale", "Lower renders the 3D view at a lower resolution for more FPS", 50, 100, _edit.RenderScale, "%", v => { _edit.RenderScale = v; MarkCustom(); });
+            AddSwitch("Bloom", "Soft glow around bright light", _edit.Bloom, v => { _edit.Bloom = v; MarkCustom(); });
             AddSlider("Field of view", "", 60, 110, _edit.FieldOfView, "°", v => _edit.FieldOfView = v);
         }
 
@@ -168,6 +185,7 @@ namespace Sweep.UI.Settings
             AddSlider("Mouse sensitivity X", "Horizontal multiplier", 10, 200, _edit.MouseSensitivityX, "%", v => _edit.MouseSensitivityX = v);
             AddSlider("Mouse sensitivity Y", "Vertical multiplier", 10, 200, _edit.MouseSensitivityY, "%", v => _edit.MouseSensitivityY = v);
             AddSwitch("Invert mouse", "Invert the vertical axis", _edit.InvertMouse, v => _edit.InvertMouse = v);
+            AddSlider("Head bob", "Camera movement while walking and running", 0, 100, _edit.HeadBob, "%", v => _edit.HeadBob = v);
             _content.Add(UIUtil.Text("KEY BINDINGS", "st__section"));
             foreach (var binding in _edit.KeyBindings) AddKeyBinding(binding);
         }
@@ -181,7 +199,13 @@ namespace Sweep.UI.Settings
             AddSlider("Voice chat volume", "", 0, 100, _edit.VoiceVolume, "%", v => _edit.VoiceVolume = v);
         }
 
-        void MarkCustom() => _edit.GraphicsQuality = QualityPreset.Custom;
+        SweepDropdown _qualityDropdown;
+
+        void MarkCustom()
+        {
+            _edit.GraphicsQuality = QualityPreset.Custom;
+            _qualityDropdown?.SetIndex((int)QualityPreset.Custom, false);
+        }
 
         // ---------- Row builders ----------
 
@@ -245,6 +269,12 @@ namespace Sweep.UI.Settings
             Button button = null;
             button = new Button(() => StartListening(binding, button)) { text = Pretty(binding.Key) };
             button.AddToClassList("st__key");
+            bool conflict = _edit.KeyBindings.Count(b => string.Equals(b.Key, binding.Key, StringComparison.OrdinalIgnoreCase)) > 1;
+            if (conflict)
+            {
+                button.style.color = new Color(0.95f, 0.45f, 0.35f);
+                button.tooltip = "This key is used by more than one action";
+            }
             control.Add(button);
         }
 

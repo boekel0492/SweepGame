@@ -19,6 +19,13 @@ namespace Sweep.WorldGen
         public List<RockSpot> Rocks;
         public List<PropSpot> Props;
         public List<WorldRoad> Roads;
+        public List<WorldRiver> Rivers;
+        public List<WorldLake> Lakes;
+        public List<WorldLandmark> Landmarks;
+        public int WaterGrid;
+        public float[] WaterLevel;
+        public byte[] WaterKind;
+        public float[] ShoreLevel;
         public int RoadGrid;
         public float[] RoadEdge;
         public byte[] RoadKind;
@@ -39,7 +46,7 @@ namespace Sweep.WorldGen
 
     public sealed class WorldGenerator
     {
-        private const int LayerCount = 7;
+        private const int LayerCount = 8;
 
         private readonly WorldSettings settings;
         private readonly int seed;
@@ -53,6 +60,10 @@ namespace Sweep.WorldGen
         private readonly WorldNoise detailNoise;
         private readonly WorldNoise forestNoise;
         private readonly WorldNoise groundNoise;
+        private readonly WorldNoise warpNoise;
+        private readonly WorldNoise regionNoise;
+        private readonly WorldNoise valleyNoise;
+        private readonly WorldNoise snowNoise;
         private readonly Vector3[] mountains;
 
         private WorldData data;
@@ -71,15 +82,20 @@ namespace Sweep.WorldGen
             detailNoise = new WorldNoise(seed * 31 + 5);
             forestNoise = new WorldNoise(seed * 31 + 6);
             groundNoise = new WorldNoise(seed * 31 + 7);
+            warpNoise = new WorldNoise(seed * 31 + 8);
+            regionNoise = new WorldNoise(seed * 31 + 9);
+            valleyNoise = new WorldNoise(seed * 31 + 10);
+            snowNoise = new WorldNoise(seed * 31 + 11);
 
+            // One or two big mountain massifs; one of them sits in the snowy north.
             System.Random random = new System.Random(seed);
             int count = 2 + random.Next(2);
             mountains = new Vector3[count];
             for (int i = 0; i < count; i++)
             {
-                float angle = (float)(random.NextDouble() * Mathf.PI * 2.0);
-                float distance = (float)(0.08 + random.NextDouble() * 0.22) * size;
-                float radius = (float)(420.0 + random.NextDouble() * 300.0);
+                float angle = i == 0 ? Mathf.PI * (0.35f + (float)random.NextDouble() * 0.3f) : (float)(random.NextDouble() * Mathf.PI * 2.0);
+                float distance = (float)(0.18 + random.NextDouble() * 0.26) * half;
+                float radius = (float)(380.0 + random.NextDouble() * 260.0);
                 mountains[i] = new Vector3(Mathf.Cos(angle) * distance, radius, Mathf.Sin(angle) * distance);
             }
         }
@@ -98,12 +114,14 @@ namespace Sweep.WorldGen
             };
 
             GenerateHeights();
+            new WorldWater(data, seed).Generate();
             new WorldRoads(data, seed, ForestMask).Generate();
             GenerateAlphas();
             GenerateTrees();
             GenerateRocks();
-            WorldProps.Generate(data, settings, seed, ForestMask);
+            WorldProps.Generate(data, settings, seed, ForestMask, SnowMask);
             GenerateDetails();
+            data.Landmarks = WorldLandmarks.Generate(data, SnowMask);
             return data;
         }
 
@@ -127,40 +145,95 @@ namespace Sweep.WorldGen
             data.Heights = heights;
         }
 
-        private float RawHeight(float x, float z)
+        // Island shape: 0 in the sea, 1 well inland. Two noise scales give bays and headlands.
+        private float LandMask(float x, float z)
         {
             float dx = x / half;
             float dz = z / half;
             float round = Mathf.Sqrt(dx * dx + dz * dz);
             float square = Mathf.Max(Mathf.Abs(dx), Mathf.Abs(dz));
-            float warp = coastNoise.Fbm(x * 0.0009f, z * 0.0009f, 4) - 0.5f;
-            float r = Mathf.Lerp(round, square, 0.35f) + warp * 0.55f;
-            float land = 1f - SmoothStep(0.62f, 0.9f, r);
-
-            float height = Mathf.Lerp(sea - 22f, sea + 2.5f, SmoothStep(0f, 0.55f, land));
-            float inland = SmoothStep(0.45f, 1f, land);
-
-            float hills = Mathf.Max(0f, hillNoise.Fbm(x / 650f, z / 650f, 5) - 0.32f) * 70f;
-            float bumps = (detailNoise.Fbm(x / 90f, z / 90f, 3) - 0.5f) * 4f;
-            float mountain = MountainMask(x, z) * SmoothStep(0.7f, 1f, land);
-            float smooth = hillNoise.Fbm(x / 380f + 200f, z / 380f + 200f, 4);
-            float ridged = ridgeNoise.Ridged(x / 620f, z / 620f, 5);
-            float peaks = Mathf.Pow(mountain, 1.3f) * (0.55f * smooth + 0.45f * Mathf.Pow(ridged, 1.15f)) * 155f;
-
-            return height + inland * (hills + bumps) + peaks;
+            float warp = coastNoise.Fbm(x * 0.0006f, z * 0.0006f, 5) - 0.5f;
+            float detail = coastNoise.Fbm(x * 0.0025f + 31f, z * 0.0025f - 7f, 3) - 0.5f;
+            float r = round * 0.75f + square * 0.25f + warp * 0.9f + detail * 0.22f;
+            return 1f - SmoothStep(0.66f, 0.92f, r);
         }
 
-        private float MountainMask(float x, float z)
+        /// <summary>Regional character of the land: 0 = open countryside, 1 = big hills.</summary>
+        public float Hilliness(float x, float z)
         {
-            float mask = SmoothStep(0.6f, 0.75f, mountainNoise.Fbm(x / 1300f, z / 1300f, 3));
-            float warp = mountainNoise.Fbm(x / 300f + 50f, z / 300f + 50f, 3) - 0.5f;
+            Warp(x, z, out float wx, out float wz);
+            return SmoothStep(0.38f, 0.66f, regionNoise.Fbm(wx / 1500f, wz / 1500f, 3));
+        }
+
+        /// <summary>0 = temperate, 1 = snow. The north of the island and the high peaks are snowy.</summary>
+        public float SnowMask(float x, float z)
+        {
+            float edge = z / half + (snowNoise.Fbm(x / 900f, z / 900f, 4) - 0.5f) * 0.55f;
+            float north = SmoothStep(0.22f, 0.36f, edge);
+            return north;
+        }
+
+        private void Warp(float x, float z, out float wx, out float wz)
+        {
+            wx = x + (warpNoise.Fbm(x / 900f, z / 900f, 3) - 0.5f) * 500f;
+            wz = z + (warpNoise.Fbm(x / 900f + 77f, z / 900f - 31f, 3) - 0.5f) * 500f;
+        }
+
+        // Rolling hills at three scales (amplitude driven by the region), long winding valley creases,
+        // and ridged mountain massifs. Rivers carve into this afterwards.
+        private float RawHeight(float x, float z)
+        {
+            float land = LandMask(x, z);
+            float inland = SmoothStep(0.35f, 0.9f, land);
+            float height = Mathf.Lerp(sea - 26f, sea + 2.5f, SmoothStep(0f, 0.45f, land));
+            if (inland <= 0f)
+            {
+                return height;
+            }
+
+            Warp(x, z, out float wx, out float wz);
+            float hilly = SmoothStep(0.38f, 0.66f, regionNoise.Fbm(wx / 1500f, wz / 1500f, 3));
+            float snow = SnowMask(x, z);
+            hilly = Mathf.Max(hilly, snow * 0.7f);
+
+            float big = hillNoise.Fbm(wx / 1100f, wz / 1100f, 4);
+            float medium = hillNoise.Fbm(wx / 320f + 400f, wz / 320f - 90f, 4);
+            float small = detailNoise.Fbm(wx / 95f, wz / 95f, 3);
+            float tiny = detailNoise.Fbm(x / 28f + 50f, z / 28f, 2);
+            float rolling = (big - 0.3f) * (30f + 70f * hilly)
+                + (medium - 0.5f) * (10f + 26f * hilly)
+                + (small - 0.5f) * (3f + 6f * hilly)
+                + (tiny - 0.5f) * 1.2f;
+
+            float crease = 1f - Mathf.Abs(valleyNoise.Perlin(wx / 1200f, wz / 1200f) * 2f - 1f);
+            rolling -= Mathf.Pow(SmoothStep(0.55f, 1f, crease), 1.5f) * (14f + 22f * hilly);
+            // Soft floor instead of a hard clamp, so valley floors stay gently shaped.
+            float soft = -8f + Mathf.Log(1f + Mathf.Exp((rolling + 8f) / 5f)) * 5f;
+
+            float mountain = MountainMask(wx, wz, x, z);
+            float peaks = Mathf.Pow(mountain, 1.3f)
+                * (0.5f * hillNoise.Fbm(wx / 420f + 200f, wz / 420f + 200f, 4) + 0.5f * Mathf.Pow(ridgeNoise.Ridged(wx / 600f, wz / 600f, 5), 1.1f))
+                * (190f + snow * 40f);
+
+            return height + inland * (soft + 14f + peaks);
+        }
+
+        private float MountainMask(float wx, float wz, float x, float z)
+        {
+            float mask = SmoothStep(0.62f, 0.76f, mountainNoise.Fbm(wx / 1400f, wz / 1400f, 3));
             foreach (Vector3 mountain in mountains)
             {
-                float distance = Vector2.Distance(new Vector2(x, z), new Vector2(mountain.x, mountain.z)) + warp * mountain.y * 1.1f;
-                mask = Mathf.Max(mask, 1f - SmoothStep(mountain.y * 0.1f, mountain.y * 1.15f, distance));
+                float distance = Vector2.Distance(new Vector2(wx, wz), new Vector2(mountain.x, mountain.z));
+                mask = Mathf.Max(mask, 1f - SmoothStep(mountain.y * 0.15f, mountain.y * 1.1f, distance));
             }
 
             return mask;
+        }
+
+        public float MountainMask(float x, float z)
+        {
+            Warp(x, z, out float wx, out float wz);
+            return MountainMask(wx, wz, x, z);
         }
 
         public float ForestMask(float x, float z)
@@ -207,6 +280,16 @@ namespace Sweep.WorldGen
             float dry = Mathf.Clamp01(SmoothStep(0.55f, 0.7f, groundNoise.Fbm(x / 220f - 70f, z / 220f - 70f, 3)) + SmoothStep(80f, 140f, above) * 0.4f + SmoothStep(26f, 36f, slope) * 0.4f);
             float leaves = SmoothStep(0.56f, 0.68f, groundNoise.Fbm(x / 70f + 120f, z / 70f - 60f, 3)) * SmoothStep(0.6f, 0.95f, forest);
 
+            // River banks and lake shores: mud and sand just above the water line.
+            float bank = WorldWater.BankWeight(data, x, z, height, variation * 1.2f);
+            if (bank > 0f)
+            {
+                // Mostly mud and pebbles; a little sand only where the noise says so.
+                sand = Mathf.Max(sand, bank * Mathf.Clamp01(0.15f + variation * 0.9f));
+                rock = Mathf.Max(rock, bank * Mathf.Clamp01(0.25f - variation * 0.8f));
+                dirt = Mathf.Max(dirt, bank);
+            }
+
             float land = (1f - sand) * (1f - rock);
             float open = land * (1f - forest) * (1f - dirt);
 
@@ -217,6 +300,17 @@ namespace Sweep.WorldGen
             weights[(int)WorldLayer.Dirt] = land * dirt * (0.6f + 0.4f * forest);
             weights[(int)WorldLayer.DryGrass] = open * dry;
             weights[(int)WorldLayer.Grass] = open * (1f - dry);
+
+            // Snowy north: snow covers everything but steep rock; it thins out towards its edge.
+            float snow = Mathf.Clamp01(SnowMask(x, z) + SmoothStep(150f, 190f, above + variation * 25f)) * (1f - sand);
+            snow *= 1f - rock * SmoothStep(30f, 45f, slope);
+            snow = SmoothStep(0.15f, 0.75f, snow + variation * 0.4f);
+            for (int i = 0; i < LayerCount - 1; i++)
+            {
+                weights[i] *= 1f - snow;
+            }
+
+            weights[(int)WorldLayer.Snow] = snow;
 
             float roadEdge = WorldRoads.EdgeDistance(data, x, z, out bool paved);
             if (roadEdge < 8f)
@@ -259,12 +353,6 @@ namespace Sweep.WorldGen
                 return;
             }
 
-            float totalWeight = 0f;
-            foreach (WorldTree tree in settings.Trees)
-            {
-                totalWeight += tree.Weight;
-            }
-
             float spacing = Mathf.Max(3f, settings.ForestSpacing);
             int cells = Mathf.FloorToInt(size / spacing);
             for (int iz = 0; iz < cells; iz++)
@@ -285,20 +373,36 @@ namespace Sweep.WorldGen
                         continue;
                     }
 
+                    float shoreLevel = WorldWater.ShoreAt(data, x, z);
+                    if (shoreLevel > float.MinValue && height < shoreLevel + 1.2f)
+                    {
+                        continue;
+                    }
+
                     float forest = ForestMask(x, z);
                     float groves = SmoothStep(0.64f, 0.74f, detailNoise.Fbm(x / 70f + 900f, z / 70f - 300f, 3));
                     float density = forest * 0.82f + (1f - forest) * (0.006f + groves * 0.3f);
                     density *= 1f - SmoothStep(110f, 160f, above);
+                    // Biome: birches in the temperate south, spruces in the snowy north and up the mountains,
+                    // mixed forest in between (clumped by noise so it isn't salt-and-pepper).
+                    float cold = Mathf.Clamp01(SmoothStep(0.15f, 0.7f, SnowMask(x, z)) + SmoothStep(60f, 120f, above) * 0.6f
+                        + (SmoothStep(0.5f, 0.75f, detailNoise.Fbm(x / 260f - 500f, z / 260f + 700f, 3)) - 0.15f) * 0.5f);
                     if (WorldNoise.Hash01(ix, iz, seed + 13) >= density)
                     {
                         continue;
                     }
 
-                    float pick = WorldNoise.Hash01(ix, iz, seed + 14) * totalWeight;
+                    float biomeWeight = 0f;
+                    for (int i = 0; i < settings.Trees.Count; i++)
+                    {
+                        biomeWeight += settings.Trees[i].Weight * (settings.Trees[i].Conifer ? cold + 0.02f : 1.02f - cold);
+                    }
+
+                    float pick = WorldNoise.Hash01(ix, iz, seed + 14) * biomeWeight;
                     int prototype = 0;
                     for (int i = 0; i < settings.Trees.Count; i++)
                     {
-                        pick -= settings.Trees[i].Weight;
+                        pick -= settings.Trees[i].Weight * (settings.Trees[i].Conifer ? cold + 0.02f : 1.02f - cold);
                         if (pick <= 0f)
                         {
                             prototype = i;
@@ -392,7 +496,7 @@ namespace Sweep.WorldGen
                     int prefab = PickRock(mossy, WorldNoise.Hash01(ix, iz, seed + 45));
                     float t = WorldNoise.Hash01(ix, iz, seed + 46);
                     float scale = Mathf.Lerp(minSize, maxSize, t * t);
-                    if (WorldRoads.EdgeDistance(data, x, z) < 1.5f + scale * 0.6f)
+                    if (WorldRoads.EdgeDistance(data, x, z) < 1.5f + scale * 0.6f || WorldWater.InWater(data, x, z, 0.3f))
                     {
                         continue;
                     }
@@ -469,6 +573,23 @@ namespace Sweep.WorldGen
                     float roll = WorldNoise.Hash01(x, z, seed + 21);
 
                     float slope = SlopeAt(worldX, worldZ);
+                    float shoreLevel = WorldWater.ShoreAt(data, worldX, worldZ);
+                    if (shoreLevel > float.MinValue)
+                    {
+                        float overWater = above + sea - shoreLevel;
+                        if (overWater < 0.05f)
+                        {
+                            continue; // under water
+                        }
+
+                        if (overWater < 0.7f && slope < 25f)
+                        {
+                            float reeds = detailNoise.Fbm(worldX / 25f + 300f, worldZ / 25f, 2);
+                            shore[z, x] = reeds > 0.5f && roll < 0.35f ? 1 : 0;
+                            continue;
+                        }
+                    }
+
                     if (above > -0.5f && above < 0.8f && slope < 20f)
                     {
                         float patch = detailNoise.Fbm(worldX / 40f + 300f, worldZ / 40f, 2);
@@ -492,11 +613,11 @@ namespace Sweep.WorldGen
                     float dry = alphas[az, ax, (int)WorldLayer.DryGrass];
                     float floor = alphas[az, ax, (int)WorldLayer.ForestFloor];
                     float moss = alphas[az, ax, (int)WorldLayer.Moss];
-                    float sand = alphas[az, ax, (int)WorldLayer.Sand];
+                    float sand = alphas[az, ax, (int)WorldLayer.Sand] + alphas[az, ax, (int)WorldLayer.Snow];
                     float steep = (1f - Mathf.Clamp01((slope - 22f) / 10f)) * (1f - Mathf.Clamp01(sand * 1.6f));
                     float vary = 0.55f + WorldNoise.Hash01(x, z, seed + 22) * 0.9f;
 
-                    grass[z, x] = Mathf.Clamp(Mathf.RoundToInt((lush * 13f + moss * 7f + floor * 1.2f + dry * 2.5f) * vary * steep), 0, 16);
+                    grass[z, x] = Mathf.Clamp(Mathf.RoundToInt((lush * 20f + moss * 9f + floor * 1.6f + dry * 3.5f) * vary * steep), 0, 24);
                     dryGrass[z, x] = Mathf.Clamp(Mathf.RoundToInt((dry * 4.5f + lush * 0.3f) * vary * steep), 0, 6);
 
                     float flowerPatch = detailNoise.Fbm(worldX / 22f + 500f, worldZ / 22f - 200f, 3);

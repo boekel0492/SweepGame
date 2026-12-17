@@ -415,8 +415,8 @@ namespace Sweep.UI.PlayTest
             tabs.Add(craftingTab);
 
             VisualElement hints = Add(top, "inv-hints");
-            Hint(hints, "TAB", L("Inventory"));
-            Hint(hints, "Q", L("Crafting"));
+            Hint(hints, Keybinds.Label("Inventory", Key.Tab), L("Inventory"));
+            Hint(hints, Keybinds.Label("Crafting", Key.Q), L("Crafting"));
             Hint(hints, "ESC", L("Sluiten"));
 
             inventoryBody = Add(screen, "inv-body");
@@ -792,6 +792,11 @@ namespace Sweep.UI.PlayTest
                 return;
             }
 
+            if (WorldMapHud.IsOpen && WorldMapHud.Instance != null)
+            {
+                WorldMapHud.Instance.Close();
+            }
+
             if (!IsOpen)
             {
                 SweepSounds.Play(SweepSounds.UiOpen);
@@ -911,7 +916,7 @@ namespace Sweep.UI.PlayTest
                 return;
             }
 
-            if (keyboard.tabKey.wasPressedThisFrame)
+            if (keyboard[Keybinds.Get("Inventory", Key.Tab)].wasPressedThisFrame)
             {
                 if (IsOpen && !craftingShown)
                 {
@@ -922,7 +927,7 @@ namespace Sweep.UI.PlayTest
                     Open(false);
                 }
             }
-            else if (keyboard.qKey.wasPressedThisFrame)
+            else if (keyboard[Keybinds.Get("Crafting", Key.Q)].wasPressedThisFrame)
             {
                 if (IsOpen && craftingShown)
                 {
