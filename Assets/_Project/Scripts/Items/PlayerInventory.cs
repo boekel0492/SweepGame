@@ -25,6 +25,7 @@ namespace Sweep.Items
         private NetworkList<ItemStack> slots;
         private PlayerController controller;
         private PlayerHealth health;
+        private PlayerWeapons weapons;
         private ItemContainer openContainer;
         private float spoilTimer;
         private float saveTimer;
@@ -80,6 +81,7 @@ namespace Sweep.Items
         {
             controller = GetComponent<PlayerController>();
             health = GetComponent<PlayerHealth>();
+            weapons = GetComponent<PlayerWeapons>();
             slots = new NetworkList<ItemStack>(null, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server);
         }
 
@@ -386,6 +388,12 @@ namespace Sweep.Items
         private void MoveRpc(byte fromSide, byte fromSlot, byte toSide, byte toSlot, ushort amount, RpcParams rpcParams = default)
         {
             if (!CanAct(rpcParams))
+            {
+                return;
+            }
+
+            // Kogels op een magazijn slepen = vullen; magazijn op kogels = leeghalen.
+            if (fromSide == SideSelf && toSide == SideSelf && weapons != null && weapons.ServerHandleDrop(fromSlot, toSlot))
             {
                 return;
             }

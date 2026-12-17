@@ -14,12 +14,18 @@ namespace Sweep.Combat
         private const float AngleTolerance = 25f;
         private const float MaxRewind = 0.35f;
         private const float InterpolationDelay = 0.1f;
+        /// <summary>Tijd per kogel bij het vullen van een magazijn (AK-magazijn vol = 9 s).</summary>
+        public const float FillRoundTime = 0.3f;
+        /// <summary>Binnen deze tijd nog een keer R = het oude magazijn laten vallen (sneller).</summary>
+        private const float DoubleTapWindow = 0.35f;
 
         [SerializeField] private ViewmodelWeapon viewmodel;
         [SerializeField] private BodyWeapon bodyWeapon;
         [SerializeField] private AudioSource audioSource;
 
         private readonly NetworkVariable<WeaponState> loadout = new NetworkVariable<WeaponState>(
+            default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+        private readonly NetworkVariable<MagazineFill> fill = new NetworkVariable<MagazineFill>(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         private PlayerController controller;
@@ -33,6 +39,21 @@ namespace Sweep.Combat
         private float fireCredits = 2f;
         private float serverReloadEnd;
         private bool serverReloadTactical;
+        private bool serverReloadSwap;
+        private bool serverReloadHadOld;
+        private bool serverReloadEmpty;
+        private bool serverReloadDrop;
+        private float serverReloadStart;
+        private float serverReloadDuration;
+        private int serverSingleTotal;
+        private int serverSingleLoaded;
+        private ushort serverFillAmmo;
+        private ushort serverFillMagazine;
+        private float reloadPressTime = -10f;
+        private bool localReloadSwap;
+        private bool localReloadHadOld;
+        private bool localReloadEmpty;
+        private bool localReloadDrop;
 
         public WeaponState State => loadout.Value;
         public WeaponDefinition ActiveWeapon => WeaponDatabase.Get(loadout.Value.WeaponId);
@@ -45,6 +66,23 @@ namespace Sweep.Combat
         public bool LastHitKill { get; private set; }
         public PlayerController Controller => controller;
         public PlayerHealth Health => health;
+        public bool IsFilling => fill.Value.Slot > 0;
+        public int FillSlot => fill.Value.Slot - 1;
+
+        /// <summary>Voortgang van de kogel die er nu in gaat (0..1).</summary>
+        public float FillProgress
+        {
+            get
+            {
+                MagazineFill current = fill.Value;
+                if (current.Slot == 0 || current.RoundTime <= 0f || NetworkManager == null)
+                {
+                    return 0f;
+                }
+
+                return Mathf.Clamp01((float)((NetworkManager.ServerTime.Time - current.RoundStart) / current.RoundTime));
+            }
+        }
 
         public int DisplayedMagazine
         {
@@ -56,11 +94,13 @@ namespace Sweep.Combat
             }
         }
 
+        /// <summary>Magazijnwapens: kogels in je reserve-magazijnen. M24: losse kogels.</summary>
         public int ReserveAmmo
         {
             get
             {
-                return CountAmmo(ActiveWeapon);
+                WeaponDefinition weapon = ActiveWeapon;
+                return weapon != null && weapon.Reload == ReloadStyle.Magazine ? SpareMagazineRounds(weapon) : CountAmmo(weapon);
             }
         }
 
@@ -85,6 +125,41 @@ namespace Sweep.Combat
         {
             ItemDefinition ammoItem = weapon != null ? ItemDatabase.ForAmmo(weapon.Ammo) : null;
             return ammoItem != null && inventory != null ? inventory.CountItem(ammoItem.Id) : 0;
+        }
+
+        private int SpareMagazineRounds(WeaponDefinition weapon)
+        {
+            int total = 0;
+            for (int i = 0; inventory != null && i < inventory.SlotCount; i++)
+            {
+                ItemStack stack = inventory.GetSlot(i);
+                ItemDefinition definition = stack.Definition;
+                if (definition != null && definition.FitsWeapon(weapon))
+                {
+                    total += stack.Data;
+                }
+            }
+
+            return total;
+        }
+
+        /// <summary>Het volste magazijn in je inventaris dat in dit wapen past (-1 = geen met kogels).</summary>
+        private int FindBestMagazine(WeaponDefinition weapon)
+        {
+            int best = -1;
+            int bestRounds = 0;
+            for (int i = 0; inventory != null && i < inventory.SlotCount; i++)
+            {
+                ItemStack stack = inventory.GetSlot(i);
+                ItemDefinition definition = stack.Definition;
+                if (definition != null && definition.FitsWeapon(weapon) && stack.Data > bestRounds)
+                {
+                    best = i;
+                    bestRounds = stack.Data;
+                }
+            }
+
+            return best;
         }
 
         public override void OnNetworkSpawn()
@@ -126,7 +201,7 @@ namespace Sweep.Combat
             ItemStack stack = current.Slot > 0 ? inventory.GetSlot(current.Slot - 1) : ItemStack.Empty;
             ItemDefinition definition = stack.Definition;
             byte weaponId = definition != null && definition.Weapon != null ? definition.Weapon.Id : (byte)0;
-            byte magazine = weaponId != 0 ? (byte)Mathf.Min(stack.Data, 255) : (byte)0;
+            byte magazine = weaponId != 0 ? (byte)WeaponLoad.Rounds(stack.Data) : (byte)0;
             if (weaponId != current.WeaponId)
             {
                 current.Reloading = false;
@@ -202,13 +277,26 @@ namespace Sweep.Combat
 
                 if (keyboard[Keybinds.Get("Reload", Key.R)].wasPressedThisFrame)
                 {
-                    // R tijdens het herladen = afbreken (zoals in Rust). Je verliest niks.
+                    if (IsFilling)
+                    {
+                        RequestStopFill();
+                    }
+
                     if (IsReloading)
                     {
-                        CancelReload();
+                        // Snel 2x R = het oude magazijn laten vallen (sneller). Later R = afbreken, je verliest niks.
+                        if (localReloadSwap && localReloadHadOld && !localReloadDrop && Time.time - reloadPressTime < DoubleTapWindow)
+                        {
+                            SwitchToDrop(weapon);
+                        }
+                        else
+                        {
+                            CancelReload();
+                        }
                     }
                     else
                     {
+                        reloadPressTime = Time.time;
                         TryReload(weapon);
                     }
                 }
@@ -218,6 +306,12 @@ namespace Sweep.Combat
             if (IsReloading && sprinting && !health.IsDead)
             {
                 CancelReload();
+            }
+
+            // Vullen kan lopend, maar niet sprintend.
+            if (IsFilling && sprinting)
+            {
+                RequestStopFill();
             }
             IsAiming = !blocked && weapon != null && mouse.rightButton.isPressed && !IsReloading && !sprinting;
             aimBlend = Mathf.MoveTowards(aimBlend, IsAiming ? 1f : 0f, Time.deltaTime * 6f);
@@ -231,6 +325,14 @@ namespace Sweep.Combat
             bool wantsFire = weapon.Mode == FireMode.Automatic ? mouse.leftButton.isPressed : pressed;
             if (!wantsFire || Time.time < nextFireTime)
             {
+                return;
+            }
+
+            if (IsFilling)
+            {
+                // Eerst stoppen met vullen, dan pas schieten.
+                RequestStopFill();
+                nextFireTime = Time.time + 0.25f;
                 return;
             }
 
@@ -259,22 +361,95 @@ namespace Sweep.Combat
 
         private void TryReload(WeaponDefinition weapon)
         {
+            if (weapon != null && weapon.Reload == ReloadStyle.Magazine)
+            {
+                TrySwapMagazine(weapon);
+                return;
+            }
+
             int loaded = DisplayedMagazine;
             if (weapon == null || IsReloading || loaded >= weapon.MaxLoaded(loaded) || ReserveAmmo <= 0)
             {
                 return;
             }
 
-            float duration = weapon.ReloadDuration(loaded);
+            int rounds = Mathf.Min(ReserveAmmo, weapon.MaxLoaded(loaded) - loaded);
+            float duration = weapon.Reload == ReloadStyle.SingleRounds ? weapon.SingleRoundsDuration(rounds) : weapon.ReloadDuration(loaded);
             localReloadEnd = Time.time + duration;
+            localReloadSwap = false;
             if (viewmodel != null)
             {
-                int rounds = Mathf.Min(ReserveAmmo, weapon.MagazineSize - loaded);
                 viewmodel.StartReload(duration, loaded == 0, rounds);
             }
 
             PlayLocal(weapon.ReloadSound, 1f);
             ReloadRpc();
+        }
+
+        private void TrySwapMagazine(WeaponDefinition weapon)
+        {
+            if (IsReloading)
+            {
+                return;
+            }
+
+            int loaded = DisplayedMagazine;
+            int chambered = weapon.ChamberRound && loaded > 0 ? 1 : 0;
+            int magSlot = FindBestMagazine(weapon);
+            if (magSlot < 0 || inventory.GetSlot(magSlot).Data <= loaded - chambered)
+            {
+                // De server zegt wat er mis is ("geen gevuld magazijn").
+                ReloadRpc();
+                return;
+            }
+
+            bool hasOld = WeaponLoad.MagazineId(ActiveItem.Data) != 0;
+            bool empty = loaded == 0;
+            float duration = weapon.MagazineSwapDuration(hasOld, empty, false);
+            localReloadEnd = Time.time + duration;
+            localReloadSwap = true;
+            localReloadHadOld = hasOld;
+            localReloadEmpty = empty;
+            localReloadDrop = false;
+            if (viewmodel != null)
+            {
+                viewmodel.StartReload(duration, empty, 0);
+            }
+
+            PlayLocal(weapon.ReloadSound, 1f);
+            ReloadRpc();
+        }
+
+        private void SwitchToDrop(WeaponDefinition weapon)
+        {
+            if (weapon == null)
+            {
+                return;
+            }
+
+            localReloadDrop = true;
+            float duration = weapon.MagazineSwapDuration(true, localReloadEmpty, true);
+            localReloadEnd = reloadPressTime + duration;
+            if (viewmodel != null)
+            {
+                viewmodel.StartReload(Mathf.Max(0.2f, localReloadEnd - Time.time), localReloadEmpty, 0);
+            }
+
+            DropMagazineRpc();
+        }
+
+        [Rpc(SendTo.Server)]
+        private void DropMagazineRpc(RpcParams rpcParams = default)
+        {
+            WeaponState current = loadout.Value;
+            WeaponDefinition weapon = WeaponDatabase.Get(current.WeaponId);
+            if (rpcParams.Receive.SenderClientId != OwnerClientId || weapon == null || !current.Reloading || !serverReloadSwap || !serverReloadHadOld || serverReloadDrop)
+            {
+                return;
+            }
+
+            serverReloadDrop = true;
+            serverReloadEnd = serverReloadStart + weapon.MagazineSwapDuration(true, serverReloadEmpty, true) * 0.95f;
         }
 
         private void CancelReload()
@@ -427,6 +602,7 @@ namespace Sweep.Combat
 
             if (valid)
             {
+                ServerStopFill();
                 fireCredits -= 1f;
                 current.Magazine--;
                 WriteMagazine(current.Slot - 1, current.Magazine);
@@ -483,15 +659,115 @@ namespace Sweep.Combat
             WeaponState current = loadout.Value;
             WeaponDefinition weapon = WeaponDatabase.Get(current.WeaponId);
             int loaded = current.Magazine;
+            if (weapon != null && weapon.Reload == ReloadStyle.Magazine)
+            {
+                ServerStartSwap(weapon, current);
+                return;
+            }
+
             if (weapon == null || current.Reloading || loaded >= weapon.MaxLoaded(loaded) || CountAmmo(weapon) <= 0)
             {
                 return;
             }
 
+            serverReloadSwap = false;
             current.Reloading = true;
             serverReloadTactical = loaded > 0;
-            serverReloadEnd = Time.time + weapon.ReloadDuration(loaded) * 0.95f;
+            int rounds = Mathf.Min(CountAmmo(weapon), weapon.MaxLoaded(loaded) - loaded);
+            bool single = weapon.Reload == ReloadStyle.SingleRounds;
+            serverSingleTotal = single ? rounds : 0;
+            serverSingleLoaded = 0;
+            serverReloadDuration = single ? weapon.SingleRoundsDuration(rounds) : weapon.ReloadDuration(loaded);
+            serverReloadStart = Time.time;
+            serverReloadEnd = Time.time + serverReloadDuration * 0.95f;
             loadout.Value = current;
+        }
+
+        private void ServerStartSwap(WeaponDefinition weapon, WeaponState current)
+        {
+            if (current.Reloading)
+            {
+                return;
+            }
+
+            int loaded = current.Magazine;
+            int chambered = weapon.ChamberRound && loaded > 0 ? 1 : 0;
+            int magSlot = FindBestMagazine(weapon);
+            if (magSlot < 0)
+            {
+                inventory.ServerMessage("Geen gevuld magazijn. Sleep kogels op een magazijn.");
+                return;
+            }
+
+            if (inventory.GetSlot(magSlot).Data <= loaded - chambered)
+            {
+                inventory.ServerMessage("Je andere magazijnen zijn niet voller");
+                return;
+            }
+
+            ServerStopFill();
+            ItemStack weaponStack = inventory.GetSlot(current.Slot - 1);
+            serverSingleTotal = 0;
+            serverReloadSwap = true;
+            serverReloadHadOld = WeaponLoad.MagazineId(weaponStack.Data) != 0;
+            serverReloadEmpty = loaded == 0;
+            serverReloadDrop = false;
+            serverReloadStart = Time.time;
+            serverReloadEnd = Time.time + weapon.MagazineSwapDuration(serverReloadHadOld, serverReloadEmpty, false) * 0.95f;
+            current.Reloading = true;
+            loadout.Value = current;
+        }
+
+        /// <summary>Einde van een magazijnwissel: oud magazijn eruit (tas of grond), volste magazijn erin.</summary>
+        private void ServerSwapMagazine(WeaponDefinition weapon, ref WeaponState current)
+        {
+            int slot = current.Slot - 1;
+            ItemStack weaponStack = inventory.GetSlot(slot);
+            int magSlot = FindBestMagazine(weapon);
+            if (weaponStack.Definition == null || weaponStack.Definition.Weapon != weapon || magSlot < 0)
+            {
+                return;
+            }
+
+            ItemStack fresh = inventory.GetSlot(magSlot);
+            int loaded = current.Magazine;
+            int chambered = weapon.ChamberRound && loaded > 0 ? 1 : 0;
+            int oldRounds = Mathf.Max(0, loaded - chambered);
+            ushort oldId = WeaponLoad.MagazineId(weaponStack.Data);
+            ItemDefinition oldDefinition = oldId != 0 ? ItemDatabase.Get(oldId) : null;
+
+            inventory.SetSlot(magSlot, ItemStack.Empty);
+            if (oldDefinition != null)
+            {
+                ItemStack old = oldDefinition.Create(1);
+                old.Data = (ushort)oldRounds;
+                if (serverReloadDrop)
+                {
+                    inventory.ServerDrop(old);
+                }
+                else
+                {
+                    // Terug in de tas, op de plek waar het nieuwe magazijn zat.
+                    inventory.SetSlot(magSlot, old);
+                }
+            }
+            else if (oldRounds > 0)
+            {
+                // Oude save zonder magazijn: de losse kogels gaan terug in de tas.
+                ItemDefinition ammo = ItemDatabase.ForAmmo(weapon.Ammo);
+                for (int left = oldRounds; ammo != null && left > 0;)
+                {
+                    int part = Mathf.Min(left, Mathf.Max(1, ammo.MaxStack));
+                    inventory.ServerAddOrDrop(ammo.Create(part));
+                    left -= part;
+                }
+            }
+
+            int total = fresh.Data + chambered;
+            weaponStack = inventory.GetSlot(slot);
+            weaponStack.Data = WeaponLoad.Pack(fresh.Id, total);
+            inventory.SetSlot(slot, weaponStack);
+            current.Magazine = (byte)Mathf.Clamp(total, 0, 255);
         }
 
         [Rpc(SendTo.Server)]
@@ -521,7 +797,7 @@ namespace Sweep.Combat
             ItemStack stack = inventory.GetSlot(slot);
             if (stack.Definition != null && stack.Definition.IsWeapon)
             {
-                stack.Data = (ushort)Mathf.Max(0, magazine);
+                stack.Data = WeaponLoad.Pack(WeaponLoad.MagazineId(stack.Data), magazine);
                 inventory.SetSlot(slot, stack);
             }
         }
@@ -557,6 +833,22 @@ namespace Sweep.Combat
             WeaponState current = loadout.Value;
             WeaponDefinition weapon = WeaponDatabase.Get(current.WeaponId);
             fireCredits = weapon != null ? Mathf.Min(fireCredits + Time.deltaTime / weapon.FireInterval, 2f) : 2f;
+            ServerFillTick();
+
+            if (current.Reloading && weapon != null && serverSingleTotal > 0 && Time.time < serverReloadEnd)
+            {
+                // M24: elke kogel telt meteen. Afbreken houdt wat er al in zit.
+                float phase = (Time.time - serverReloadStart) / Mathf.Max(0.01f, serverReloadDuration);
+                float segment = (WeaponDefinition.SingleRoundsEnd - WeaponDefinition.SingleRoundsStart) / serverSingleTotal;
+                int due = Mathf.Clamp(Mathf.FloorToInt((phase - WeaponDefinition.SingleRoundsStart) / segment), 0, serverSingleTotal);
+                if (due > serverSingleLoaded)
+                {
+                    LoadSingleRounds(weapon, ref current, due);
+                    loadout.Value = current;
+                }
+
+                return;
+            }
 
             if (!current.Reloading || Time.time < serverReloadEnd)
             {
@@ -564,7 +856,16 @@ namespace Sweep.Combat
             }
 
             current.Reloading = false;
-            if (weapon != null)
+            if (weapon != null && serverReloadSwap)
+            {
+                ServerSwapMagazine(weapon, ref current);
+            }
+            else if (weapon != null && serverSingleTotal > 0)
+            {
+                LoadSingleRounds(weapon, ref current, serverSingleTotal);
+                serverSingleTotal = 0;
+            }
+            else if (weapon != null)
             {
                 ItemDefinition ammoItem = ItemDatabase.ForAmmo(weapon.Ammo);
                 int target = weapon.MagazineSize + (weapon.ChamberRound && serverReloadTactical ? 1 : 0);
@@ -580,6 +881,23 @@ namespace Sweep.Combat
             loadout.Value = current;
         }
 
+        private void LoadSingleRounds(WeaponDefinition weapon, ref WeaponState current, int upTo)
+        {
+            ItemDefinition ammoItem = ItemDatabase.ForAmmo(weapon.Ammo);
+            int wanted = Mathf.Min(upTo - serverSingleLoaded, weapon.MaxLoaded(current.Magazine) - current.Magazine);
+            int taken = ammoItem != null ? Mathf.Min(wanted, inventory.CountItem(ammoItem.Id)) : 0;
+            if (taken > 0 && inventory.ServerRemove(ammoItem.Id, taken))
+            {
+                current.Magazine = (byte)(current.Magazine + taken);
+                serverSingleLoaded += taken;
+                WriteMagazine(current.Slot - 1, current.Magazine);
+            }
+            else
+            {
+                serverSingleLoaded = upTo;
+            }
+        }
+
         public void ServerGive(WeaponDefinition weapon, int magazine, bool select)
         {
             ItemDefinition item = ItemDatabase.ForWeapon(weapon);
@@ -589,8 +907,19 @@ namespace Sweep.Combat
             }
 
             ItemStack stack = item.Create(1);
-            stack.Data = (ushort)Mathf.Clamp(magazine, 0, weapon.MagazineSize + (weapon.ChamberRound ? 1 : 0));
-            inventory.ServerAddOrDrop(stack);
+            ItemDefinition magazineItem = weapon.Reload == ReloadStyle.Magazine ? ItemDatabase.DefaultMagazine(weapon) : null;
+            if (magazineItem != null)
+            {
+                // Met een vol magazijn erin, plus een leeg reserve-magazijn om zelf te vullen.
+                stack.Data = WeaponLoad.Pack(magazineItem.Id, Mathf.Clamp(magazine, 0, magazineItem.MagazineCapacity));
+                inventory.ServerAddOrDrop(stack);
+                inventory.ServerAddOrDrop(magazineItem.Create(1));
+            }
+            else
+            {
+                stack.Data = WeaponLoad.Pack(0, Mathf.Clamp(magazine, 0, weapon.MagazineSize));
+                inventory.ServerAddOrDrop(stack);
+            }
             if (!select)
             {
                 return;
@@ -622,10 +951,206 @@ namespace Sweep.Combat
             }
         }
 
+        // ---------- Magazijnen vullen ----------
+
+        /// <summary>Vul het magazijn in dit vak met kogels uit je inventaris (knop in het inventaris).</summary>
+        public void RequestFill(int magazineSlot)
+        {
+            FillRpc((byte)Mathf.Clamp(magazineSlot, 0, 255));
+        }
+
+        public void RequestStopFill()
+        {
+            StopFillRpc();
+        }
+
+        [Rpc(SendTo.Server)]
+        private void FillRpc(byte magazineSlot, RpcParams rpcParams = default)
+        {
+            if (rpcParams.Receive.SenderClientId != OwnerClientId || health.IsDead)
+            {
+                return;
+            }
+
+            ItemDefinition magazine = inventory.GetSlot(magazineSlot).Definition;
+            ItemDefinition ammo = magazine != null && magazine.IsMagazine ? ItemDatabase.ForAmmo(magazine.MagazineAmmo) : null;
+            if (ammo == null || inventory.CountItem(ammo.Id) <= 0)
+            {
+                inventory.ServerMessage("Geen passende munitie");
+                return;
+            }
+
+            ServerStartFill(magazineSlot, ammo.Id);
+        }
+
+        [Rpc(SendTo.Server)]
+        private void StopFillRpc(RpcParams rpcParams = default)
+        {
+            if (rpcParams.Receive.SenderClientId == OwnerClientId)
+            {
+                ServerStopFill();
+            }
+        }
+
+        /// <summary>
+        /// Aangeroepen door de inventaris als je iets op iets anders sleept (allebei in je eigen inventaris).
+        /// Kogels op een magazijn = vullen (kost tijd). Magazijn op kogels = leeghalen.
+        /// Geeft true als het hier is afgehandeld.
+        /// </summary>
+        public bool ServerHandleDrop(int fromSlot, int toSlot)
+        {
+            if (!IsServer || health.IsDead)
+            {
+                return false;
+            }
+
+            ItemStack from = inventory.GetSlot(fromSlot);
+            ItemStack to = inventory.GetSlot(toSlot);
+            ItemDefinition fromDefinition = from.Definition;
+            ItemDefinition toDefinition = to.Definition;
+            if (fromDefinition == null || toDefinition == null)
+            {
+                return false;
+            }
+
+            if (toDefinition.IsMagazine && fromDefinition.Category == ItemCategory.Munitie && !fromDefinition.IsMagazine && fromDefinition.Ammo == toDefinition.MagazineAmmo)
+            {
+                ServerStartFill(toSlot, fromDefinition.Id);
+                return true;
+            }
+
+            if (fromDefinition.IsMagazine && toDefinition.Category == ItemCategory.Munitie && !toDefinition.IsMagazine && toDefinition.Ammo == fromDefinition.MagazineAmmo)
+            {
+                ServerUnload(fromSlot, toSlot);
+                return true;
+            }
+
+            return false;
+        }
+
+        private void ServerStartFill(int magazineSlot, ushort ammoId)
+        {
+            ItemStack magazine = inventory.GetSlot(magazineSlot);
+            ItemDefinition definition = magazine.Definition;
+            if (definition == null || !definition.IsMagazine)
+            {
+                return;
+            }
+
+            if (magazine.Data >= definition.MagazineCapacity)
+            {
+                inventory.ServerMessage("Magazijn is al vol");
+                return;
+            }
+
+            serverFillAmmo = ammoId;
+            serverFillMagazine = magazine.Id;
+            fill.Value = new MagazineFill
+            {
+                Slot = (byte)(magazineSlot + 1),
+                RoundStart = NetworkManager.ServerTime.Time,
+                RoundTime = FillRoundTime
+            };
+        }
+
+        private void ServerStopFill()
+        {
+            if (fill.Value.Slot != 0)
+            {
+                fill.Value = default;
+            }
+        }
+
+        private void ServerFillTick()
+        {
+            MagazineFill current = fill.Value;
+            if (current.Slot == 0)
+            {
+                return;
+            }
+
+            double now = NetworkManager.ServerTime.Time;
+            if (now < current.RoundStart + current.RoundTime)
+            {
+                return;
+            }
+
+            int slot = current.Slot - 1;
+            ItemStack magazine = inventory.GetSlot(slot);
+            ItemDefinition definition = magazine.Definition;
+            bool sprinting = controller.Motor != null && controller.Motor.IsSprinting;
+            if (definition == null || magazine.Id != serverFillMagazine || !definition.IsMagazine || magazine.Data >= definition.MagazineCapacity || health.IsDead || sprinting)
+            {
+                ServerStopFill();
+                return;
+            }
+
+            if (inventory.CountItem(serverFillAmmo) <= 0 || !inventory.ServerRemove(serverFillAmmo, 1))
+            {
+                inventory.ServerMessage("Geen munitie meer");
+                ServerStopFill();
+                return;
+            }
+
+            magazine = inventory.GetSlot(slot);
+            magazine.Data = (ushort)(magazine.Data + 1);
+            inventory.SetSlot(slot, magazine);
+            if (magazine.Data >= definition.MagazineCapacity)
+            {
+                inventory.ServerMessage("Magazijn vol");
+                ServerStopFill();
+                return;
+            }
+
+            if (inventory.CountItem(serverFillAmmo) <= 0)
+            {
+                inventory.ServerMessage("Geen munitie meer");
+                ServerStopFill();
+                return;
+            }
+
+            current.RoundStart = now;
+            fill.Value = current;
+        }
+
+        /// <summary>Magazijn leeghalen: de kogels gaan terug op de stapel (wat niet past gaat de tas in).</summary>
+        private void ServerUnload(int magazineSlot, int ammoSlot)
+        {
+            ItemStack magazine = inventory.GetSlot(magazineSlot);
+            ItemStack ammo = inventory.GetSlot(ammoSlot);
+            ItemDefinition ammoDefinition = ammo.Definition;
+            int rounds = magazine.Data;
+            if (rounds <= 0 || ammoDefinition == null)
+            {
+                return;
+            }
+
+            if (FillSlot == magazineSlot)
+            {
+                ServerStopFill();
+            }
+
+            magazine.Data = 0;
+            inventory.SetSlot(magazineSlot, magazine);
+            int onStack = Mathf.Min(rounds, Mathf.Max(0, ammoDefinition.MaxStack - ammo.Amount));
+            if (onStack > 0)
+            {
+                inventory.SetSlot(ammoSlot, ammo.WithAmount(ammo.Amount + onStack));
+            }
+
+            for (int left = rounds - onStack; left > 0;)
+            {
+                int part = Mathf.Min(left, Mathf.Max(1, ammoDefinition.MaxStack));
+                inventory.ServerAddOrDrop(ammoDefinition.Create(part));
+                left -= part;
+            }
+        }
+
         public void ServerResetState()
         {
             if (IsServer)
             {
+                ServerStopFill();
                 loadout.Value = new WeaponState { LastShot = loadout.Value.LastShot };
             }
         }

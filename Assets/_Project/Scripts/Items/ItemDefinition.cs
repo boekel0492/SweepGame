@@ -26,6 +26,28 @@ namespace Sweep.Items
         Rug = 6
     }
 
+    /// <summary>
+    /// Wat er in een wapen zit, opgeslagen in ItemStack.Data van het wapen:
+    /// lage byte = kogels in het wapen (magazijn + kamer), hoge byte = item-id van het magazijn erin (0 = geen).
+    /// </summary>
+    public static class WeaponLoad
+    {
+        public static int Rounds(ushort data)
+        {
+            return data & 0xFF;
+        }
+
+        public static ushort MagazineId(ushort data)
+        {
+            return (ushort)(data >> 8);
+        }
+
+        public static ushort Pack(ushort magazineId, int rounds)
+        {
+            return (ushort)(((magazineId & 0xFF) << 8) | Mathf.Clamp(rounds, 0, 255));
+        }
+    }
+
     [CreateAssetMenu(menuName = "Sweep/Item")]
     public sealed class ItemDefinition : ScriptableObject
     {
@@ -44,6 +66,12 @@ namespace Sweep.Items
         [Header("Wapen en munitie")]
         public WeaponDefinition Weapon;
         public AmmoType Ammo = AmmoType.None;
+
+        [Header("Magazijn")]
+        [Tooltip("Aantal kogels dat in dit magazijn past. 0 = geen magazijn.")]
+        public int MagazineCapacity;
+        [Tooltip("Welke munitie in dit magazijn past.")]
+        public AmmoType MagazineAmmo = AmmoType.None;
 
         [Header("Gebruiken")]
         public int Uses = 1;
@@ -67,7 +95,15 @@ namespace Sweep.Items
 
         public bool IsWeapon => Weapon != null;
         public bool IsUsable => Energy != 0f || Water != 0f || Heal != 0f || StopBleeding != 0 || Sickness != 0f;
-        public int StartData => IsWeapon ? Weapon.MagazineSize : Mathf.Max(1, Uses);
+        public bool IsMagazine => MagazineCapacity > 0;
+        // Wapens en magazijnen beginnen leeg: kogels moet je zelf in een magazijn stoppen.
+        public int StartData => IsWeapon || IsMagazine ? 0 : Mathf.Max(1, Uses);
+
+        /// <summary>Past dit magazijn in dit wapen?</summary>
+        public bool FitsWeapon(WeaponDefinition weapon)
+        {
+            return IsMagazine && weapon != null && weapon.Reload == ReloadStyle.Magazine && MagazineAmmo == weapon.Ammo;
+        }
 
         public ItemStack Create(int amount)
         {

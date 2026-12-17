@@ -57,6 +57,11 @@ namespace Sweep.EditorTools
             public float Fresh;
             public WearSlot Wear = WearSlot.None;
             public int Extra;
+            /// <summary>Magazijn: het wapen waar het model (losse Mag uit het Weapons Pack) vandaan komt.</summary>
+            public WeaponDefinition MagazineOf;
+            public int MagazineCapacity;
+            public AmmoType MagazineAmmo = AmmoType.None;
+            public float MagazineStretch = 1f;
         }
 
         private static Material pallet;
@@ -134,6 +139,19 @@ namespace Sweep.EditorTools
             specs.Add(Ammo("munitie_762", "7.62mm munitie", "Kogels voor de AK-47.", "Ammo308", AmmoType.Rifle762, 60));
             specs.Add(Ammo("munitie_308", ".308 munitie", "Zware kogels voor het sniper geweer.", "Ammo308", AmmoType.Sniper308, 30));
 
+            WeaponDefinition ak = weapons.Weapons.Find(w => w != null && w.name == "AK47");
+            WeaponDefinition pistol = weapons.Weapons.Find(w => w != null && w.name == "Pistol");
+            if (ak != null)
+            {
+                specs.Add(Magazine("ak_magazijn", "AK-magazijn", "Magazijn voor de AK-47. Vul het met 7.62 munitie: sleep de kogels erop.", ak, 30, 1f, 0.35f));
+                specs.Add(Magazine("ak_magazijn_groot", "Groot AK-magazijn", "Lang magazijn voor de AK-47 (45 kogels). Zwaarder en duurt langer om te vullen.", ak, 45, 1.4f, 0.5f));
+            }
+
+            if (pistol != null)
+            {
+                specs.Add(Magazine("m9_magazijn", "M9-magazijn", "Magazijn voor de M9. Vul het met 9mm munitie: sleep de kogels erop.", pistol, 15, 1f, 0.12f));
+            }
+
             specs.Add(Food("appel", "Appel", "Een rode appel. Vult een beetje en lest een beetje dorst.", "Apple", 0.08f, 5, 12f, 4f, 40f));
             specs.Add(Food("groene_appel", "Groene appel", "Zuur maar sappig.", "AppleGreen", 0.08f, 5, 10f, 5f, 40f));
             Spec can = Food("blik_voedsel", "Blik voedsel", "Bonen in tomatensaus. Bederft niet. Twee happen.", "Foodcan", 0.12f, 3, 22f, 2f, 0f);
@@ -192,6 +210,24 @@ namespace Sweep.EditorTools
             return "Magazijn van " + weapon.MagazineSize + " kogels. Gebruikt " + WeaponDefinition.AmmoName(weapon.Ammo) + ".";
         }
 
+        private static Spec Magazine(string key, string name, string description, WeaponDefinition weapon, int capacity, float stretch, float weight)
+        {
+            return new Spec
+            {
+                Key = key,
+                Name = name,
+                Description = description,
+                Category = ItemCategory.Munitie,
+                Size = 0.18f * stretch,
+                Weight = weight,
+                Rotation = new Vector3(15f, -60f, 0f),
+                MagazineOf = weapon,
+                MagazineCapacity = capacity,
+                MagazineAmmo = weapon.Ammo,
+                MagazineStretch = stretch
+            };
+        }
+
         private static Spec Ammo(string key, string name, string description, string model, AmmoType ammo, int stack)
         {
             return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Munitie, Model = model, Size = 0.14f, Stack = stack, Weight = 0.01f, Ammo = ammo };
@@ -237,6 +273,12 @@ namespace Sweep.EditorTools
             item.PictureRotation = spec.Rotation;
             item.Weapon = spec.Weapon;
             item.Ammo = spec.Ammo;
+            item.MagazineCapacity = spec.MagazineCapacity;
+            item.MagazineAmmo = spec.MagazineAmmo;
+            if (spec.MagazineCapacity > 0 && id > 255)
+            {
+                Debug.LogError("[Sweep] Magazijn-id " + id + " past niet in WeaponLoad (max 255): " + spec.Key);
+            }
             item.Uses = spec.Uses;
             item.UseTime = spec.UseTime;
             item.Energy = spec.Energy;
@@ -254,7 +296,7 @@ namespace Sweep.EditorTools
                 item.WearOffset = new Vector3(0f, -0.27f, -0.22f);
                 item.WearRotation = new Vector3(0f, -90f, 0f);
             }
-            item.Model = spec.Weapon != null ? spec.Weapon.VisualPrefab : BuildModelPrefab(spec);
+            item.Model = spec.Weapon != null ? spec.Weapon.VisualPrefab : spec.MagazineOf != null ? BuildMagazinePrefab(spec) : BuildModelPrefab(spec);
             EditorUtility.SetDirty(item);
             return item;
         }
@@ -328,6 +370,78 @@ namespace Sweep.EditorTools
             foreach (Collider collider in model.GetComponentsInChildren<Collider>(true))
             {
                 Object.DestroyImmediate(collider);
+            }
+
+            Bounds bounds = BoundsOf(root);
+            float largest = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            if (largest > 0.0001f && spec.Size > 0f)
+            {
+                model.transform.localScale *= spec.Size / largest;
+            }
+
+            bounds = BoundsOf(root);
+            model.transform.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+            string path = PrefabDir + "/" + spec.Key + ".prefab";
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>Itemmodel van een magazijn: de losse Mag uit het wapenmodel (Weapons Pack), met het pack-materiaal.</summary>
+        private static GameObject BuildMagazinePrefab(Spec spec)
+        {
+            GameObject visual = spec.MagazineOf.VisualPrefab;
+            WeaponVisual weaponVisual = visual != null ? visual.GetComponent<WeaponVisual>() : null;
+            if (weaponVisual == null || weaponVisual.Magazine == null)
+            {
+                Debug.LogError("[Sweep] Geen los magazijn in het wapenmodel van " + spec.MagazineOf.name + " (" + spec.Key + ")");
+                return null;
+            }
+
+            GameObject root = new GameObject("Item_" + spec.Key);
+            GameObject model = Object.Instantiate(weaponVisual.Magazine.gameObject);
+            model.name = "Magazine";
+            model.transform.SetParent(root.transform, false);
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localRotation = Quaternion.identity;
+            model.transform.localScale = Vector3.one;
+            foreach (MonoBehaviour behaviour in model.GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                Object.DestroyImmediate(behaviour);
+            }
+
+            foreach (Collider collider in model.GetComponentsInChildren<Collider>(true))
+            {
+                Object.DestroyImmediate(collider);
+            }
+
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                renderer.gameObject.layer = 0;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            }
+
+            if (spec.MagazineStretch != 1f)
+            {
+                // Groot magazijn: langer in de richting waarin het magazijn het langst is.
+                Bounds local = BoundsOf(root);
+                Vector3 size = local.size;
+                Vector3 stretch = Vector3.one;
+                if (size.y >= size.x && size.y >= size.z)
+                {
+                    stretch.y = spec.MagazineStretch;
+                }
+                else if (size.x >= size.z)
+                {
+                    stretch.x = spec.MagazineStretch;
+                }
+                else
+                {
+                    stretch.z = spec.MagazineStretch;
+                }
+
+                model.transform.localScale = stretch;
             }
 
             Bounds bounds = BoundsOf(root);
@@ -525,13 +639,14 @@ namespace Sweep.EditorTools
             result.Tables["militair"] = Table(result.Items, "militair", "Militaire kist",
                 ("ak47", 4, 1, 1), ("pistol", 6, 1, 1), ("sniper", 2, 1, 1),
                 ("munitie_762", 14, 15, 45), ("munitie_9mm", 14, 12, 36), ("munitie_308", 6, 5, 15),
+                ("ak_magazijn", 10, 1, 2), ("ak_magazijn_groot", 2, 1, 1), ("m9_magazijn", 9, 1, 2),
                 ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
             result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
                 ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 8, 1, 2), ("frisdrank", 8, 1, 2), ("fles_water", 8, 1, 1),
                 ("veldfles", 4, 1, 1), ("vis", 5, 1, 1), ("rauw_vlees", 5, 1, 2), ("paddenstoel", 6, 1, 4), ("giftige_paddenstoel", 3, 1, 3),
                 ("ducttape", 8, 1, 2), ("slaapzak", 6, 1, 1), ("karabiner", 6, 1, 3), ("tak", 8, 2, 6), ("steen", 6, 1, 4), ("hout", 6, 2, 6),
                 ("mes", 4, 1, 1), ("aansteker", 4, 1, 1), ("zaklamp", 3, 1, 1), ("bijl", 2, 1, 1), ("rugzak", 3, 1, 1), ("voedseltas", 2, 1, 1),
-                ("laarzen", 3, 1, 1), ("munitie_9mm", 4, 6, 18));
+                ("laarzen", 3, 1, 1), ("munitie_9mm", 4, 6, 18), ("m9_magazijn", 3, 1, 1));
             result.Tables["natuur"] = Table(result.Items, "natuur", "Wilde natuur",
                 ("tak", 12, 1, 4), ("steen", 10, 1, 3), ("paddenstoel", 8, 1, 3), ("giftige_paddenstoel", 4, 1, 2),
                 ("appel", 6, 1, 2), ("groene_appel", 5, 1, 2), ("hout", 4, 1, 3));

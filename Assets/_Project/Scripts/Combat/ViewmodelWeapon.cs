@@ -64,7 +64,8 @@ namespace Sweep.Combat
         public void Kick(WeaponDefinition weapon)
         {
             kickBack += weapon.RecoilKick;
-            kickPitch += weapon.RecoilPitch * 2.5f;
+            // Begrensd: anders klapt een zwaar wapen (sniper) als een plank omhoog in beeld.
+            kickPitch += Mathf.Min(weapon.RecoilPitch * 2.5f, 4.5f);
             if (currentVisual != null)
             {
                 currentVisual.Flash();

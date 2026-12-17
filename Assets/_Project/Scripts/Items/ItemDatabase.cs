@@ -80,6 +80,27 @@ namespace Sweep.Items
             return database.Items.Find(i => i != null && i.Category == ItemCategory.Munitie && i.Ammo == ammo);
         }
 
+        /// <summary>Het standaard magazijn voor een wapen (het kleinste dat past).</summary>
+        public static ItemDefinition DefaultMagazine(WeaponDefinition weapon)
+        {
+            ItemDatabase database = Instance;
+            if (database == null || weapon == null)
+            {
+                return null;
+            }
+
+            ItemDefinition best = null;
+            foreach (ItemDefinition item in database.Items)
+            {
+                if (item != null && item.FitsWeapon(weapon) && (best == null || item.MagazineCapacity < best.MagazineCapacity))
+                {
+                    best = item;
+                }
+            }
+
+            return best;
+        }
+
         public static Recipe GetRecipe(int index)
         {
             ItemDatabase database = Instance;

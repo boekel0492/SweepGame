@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
   m_Name: hout
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
-  Id: 22
+  Id: 25
   Key: hout
   DisplayName: Hout
   Description: Gehakt hout. Basis voor veel recepten.
@@ -24,6 +24,8 @@ MonoBehaviour:
   PictureRotation: {x: 20, y: -35, z: 0}
   Weapon: {fileID: 0}
   Ammo: 0
+  MagazineCapacity: 0
+  MagazineAmmo: 0
   Uses: 1
   UseTime: 2
   Energy: 0

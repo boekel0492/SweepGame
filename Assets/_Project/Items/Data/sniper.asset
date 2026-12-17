@@ -24,6 +24,8 @@ MonoBehaviour:
   PictureRotation: {x: 4, y: 90, z: 0}
   Weapon: {fileID: 11400000, guid: 39851cb35a2674146a39c19ba552c60e, type: 2}
   Ammo: 0
+  MagazineCapacity: 0
+  MagazineAmmo: 0
   Uses: 1
   UseTime: 2
   Energy: 0

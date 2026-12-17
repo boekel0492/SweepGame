@@ -116,6 +116,28 @@ namespace Sweep.Combat
             return roundsInMagazine > 0 ? ReloadTime : Mathf.Max(ReloadTime, ReloadEmptyTime);
         }
 
+        /// <summary>
+        /// Magazijn wisselen. Leeg = ook de grendel/slede trekken. Geen oud magazijn of het oude laten vallen
+        /// (2x R) is sneller, want je hoeft het niet weg te stoppen.
+        /// </summary>
+        public float MagazineSwapDuration(bool hasOldMagazine, bool empty, bool drop)
+        {
+            float time = empty ? Mathf.Max(ReloadTime, ReloadEmptyTime) : ReloadTime;
+            return !hasOldMagazine || drop ? time * DropReloadFactor : time;
+        }
+
+        public const float DropReloadFactor = 0.7f;
+
+        /// <summary>Kogels één voor één (M24): grendel open/dicht plus een vaste tijd per kogel.</summary>
+        public float SingleRoundsDuration(int rounds)
+        {
+            return ReloadTime * (0.38f + 0.62f * Mathf.Clamp(rounds, 1, MagazineSize) / Mathf.Max(1, MagazineSize));
+        }
+
+        /// <summary>Waar in de reload (0..1) de kogels erin gaan: van SingleRoundsStart tot SingleRoundsEnd.</summary>
+        public const float SingleRoundsStart = 0.22f;
+        public const float SingleRoundsEnd = 0.84f;
+
         /// <summary>Hoeveel kogels er na een reload maximaal in zitten (30+1 met een kogel in de kamer).</summary>
         public int MaxLoaded(int roundsInMagazine)
         {

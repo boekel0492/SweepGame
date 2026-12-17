@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
   m_Name: veldfles
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
-  Id: 17
+  Id: 20
   Key: veldfles
   DisplayName: Veldfles
   Description: Een volle veldfles. Vijf slokken.
@@ -24,6 +24,8 @@ MonoBehaviour:
   PictureRotation: {x: 20, y: -35, z: 0}
   Weapon: {fileID: 0}
   Ammo: 0
+  MagazineCapacity: 0
+  MagazineAmmo: 0
   Uses: 5
   UseTime: 1.5
   Energy: 0

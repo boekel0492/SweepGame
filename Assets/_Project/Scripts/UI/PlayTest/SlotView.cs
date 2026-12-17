@@ -103,7 +103,11 @@ namespace Sweep.UI.PlayTest
 
             if (definition.IsWeapon)
             {
-                quantity.text = stack.Data.ToString();
+                quantity.text = WeaponLoad.Rounds(stack.Data).ToString();
+            }
+            else if (definition.IsMagazine)
+            {
+                quantity.text = stack.Data + "/" + definition.MagazineCapacity;
             }
             else
             {
@@ -116,6 +120,11 @@ namespace Sweep.UI.PlayTest
             {
                 fraction = stack.Fresh / (float)ItemStack.FullFresh;
                 color = Color.Lerp(new Color(0.55f, 0.45f, 0.25f), new Color(0.5f, 0.77f, 0.54f), fraction);
+            }
+            else if (definition.IsMagazine)
+            {
+                fraction = stack.Data / (float)definition.MagazineCapacity;
+                color = new Color(0.93f, 0.92f, 0.9f);
             }
             else if (definition.Uses > 1)
             {

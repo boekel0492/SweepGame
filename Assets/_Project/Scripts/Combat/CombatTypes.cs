@@ -19,6 +19,14 @@ namespace Sweep.Combat
         public uint LastShot;
     }
 
+    /// <summary>Magazijn vullen: in welk vak (vak+1, 0 = niet bezig) en wanneer de huidige kogel begon.</summary>
+    public struct MagazineFill : INetworkSerializeByMemcpy
+    {
+        public byte Slot;
+        public double RoundStart;
+        public float RoundTime;
+    }
+
     public interface IInteractable
     {
         string Prompt { get; }

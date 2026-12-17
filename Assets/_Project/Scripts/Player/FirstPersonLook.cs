@@ -44,6 +44,17 @@ namespace Sweep.Player
         private float bobPhase;
         private float bobWeight;
 
+        // Terugslag (zoals Rust/DayZ): de kick gaat soepel omhoog in ~0.1 s, daarna zakt het
+        // zicht een deel (RecoilRecovery) vanzelf terug. Zelf naar beneden trekken telt mee.
+        private const float RecoilRiseRate = 32f;
+        private const float RecoilRecoverRate = 7f;
+        private const float RecoilRecoverDelay = 0.09f;
+        private float recoilPendingPitch;
+        private float recoilPendingYaw;
+        private float recoilRecoverPitch;
+        private float recoilRecoverYaw;
+        private float lastRecoilTime = -10f;
+
         public float Pitch => pitch;
         public float Yaw => yaw;
         public Camera PlayerCamera => playerCamera;
@@ -91,10 +102,17 @@ namespace Sweep.Player
             {
                 yaw += deltaYaw;
                 pitch = Mathf.Clamp(pitch + deltaPitch, -maxPitch, maxPitch);
+                if (deltaPitch > 0f)
+                {
+                    // Zelf omlaag trekken: zoveel hoeft de automatische terugval niet meer te doen.
+                    recoilRecoverPitch = Mathf.Max(0f, recoilRecoverPitch - deltaPitch);
+                }
                 float settle = 1f - Mathf.Exp(-freeLookReturnSpeed * deltaTime);
                 freeYaw = Mathf.Abs(freeYaw) < 0.05f ? 0f : Mathf.Lerp(freeYaw, 0f, settle);
                 freePitch = Mathf.Abs(freePitch) < 0.05f ? 0f : Mathf.Lerp(freePitch, 0f, settle);
             }
+
+            ApplyRecoil(deltaTime);
 
             // Head bob: two vertical dips per stride, one lateral sway per stride.
             bool moving = grounded && speed > 0.3f;
@@ -138,10 +156,50 @@ namespace Sweep.Player
             aimHorizontalFov = Mathf.Clamp(horizontalFov, 5f, 120f);
         }
 
-        public void AddRecoil(float up, float sideways)
+        /// <summary>Terugslag toevoegen. recovery = deel dat daarna vanzelf terugzakt (0..1).</summary>
+        public void AddRecoil(float up, float sideways, float recovery = 0.6f)
         {
-            pitch = Mathf.Clamp(pitch - up, -maxPitch, maxPitch);
-            yaw += sideways;
+            recoilPendingPitch += up;
+            recoilPendingYaw += sideways;
+            recoilRecoverPitch += up * Mathf.Clamp01(recovery);
+            recoilRecoverYaw += sideways * Mathf.Clamp01(recovery);
+            lastRecoilTime = Time.time;
+        }
+
+        private void ApplyRecoil(float deltaTime)
+        {
+            // Omhoog: exponentieel, ~95% binnen 0.1 s. Geen harde sprong in één frame.
+            float rise = 1f - Mathf.Exp(-RecoilRiseRate * deltaTime);
+            float risePitch = recoilPendingPitch * rise;
+            float riseYaw = recoilPendingYaw * rise;
+            recoilPendingPitch -= risePitch;
+            recoilPendingYaw -= riseYaw;
+            if (Mathf.Abs(recoilPendingPitch) < 0.001f)
+            {
+                recoilPendingPitch = 0f;
+            }
+
+            if (Mathf.Abs(recoilPendingYaw) < 0.001f)
+            {
+                recoilPendingYaw = 0f;
+            }
+
+            pitch = Mathf.Clamp(pitch - risePitch, -maxPitch, maxPitch);
+            yaw += riseYaw;
+
+            // Terugzakken pas als het schieten even stopt (bij automatisch vuur klimt het dus door).
+            if (Time.time - lastRecoilTime < RecoilRecoverDelay)
+            {
+                return;
+            }
+
+            float recover = 1f - Mathf.Exp(-RecoilRecoverRate * deltaTime);
+            float backPitch = recoilRecoverPitch * recover;
+            float backYaw = recoilRecoverYaw * recover;
+            recoilRecoverPitch -= backPitch;
+            recoilRecoverYaw -= backYaw;
+            pitch = Mathf.Clamp(pitch + backPitch, -maxPitch, maxPitch);
+            yaw -= backYaw;
         }
 
         public void AddLandingImpact(float fallSpeed)

@@ -954,7 +954,7 @@ namespace Sweep.UI.PlayTest
             float progress = usingSlot >= 0 ? vitals.UseProgress : 0f;
             for (int i = 0; i < hotbarHud.Count; i++)
             {
-                hotbarHud[i].Set(inventory.GetSlot(i), false, false, i == active, i == usingSlot ? progress : 0f);
+                hotbarHud[i].Set(inventory.GetSlot(i), false, false, i == active, i == usingSlot ? progress : FillProgressFor(i));
             }
 
             if (usingSlot >= 0 && state.UseStart != lastUseStart)
@@ -967,7 +967,16 @@ namespace Sweep.UI.PlayTest
                 }
             }
 
-            useBox.style.display = usingSlot >= 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            int fillSlot = weapons != null && weapons.IsFilling ? weapons.FillSlot : -1;
+            useBox.style.display = usingSlot >= 0 || fillSlot >= 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            if (usingSlot < 0 && fillSlot >= 0)
+            {
+                ItemStack magazine = inventory.GetSlot(fillSlot);
+                ItemDefinition magazineDefinition = magazine.Definition;
+                useLabel.text = L("Magazijn vullen") + "…  " + (magazineDefinition != null ? magazine.Data + " / " + magazineDefinition.MagazineCapacity : "");
+                useFill.style.width = Length.Percent(weapons.FillProgress * 100f);
+            }
+
             if (usingSlot >= 0)
             {
                 ItemDefinition definition = inventory.GetSlot(usingSlot).Definition;
@@ -1093,7 +1102,7 @@ namespace Sweep.UI.PlayTest
             foreach (SlotView slot in selfSlots)
             {
                 bool locked = slot.Index >= PlayerInventory.MainStart && slot.Index < PlayerInventory.MainStart + PlayerInventory.MainSize && slot.Index - PlayerInventory.MainStart >= unlocked;
-                slot.Set(inventory.GetSlot(slot.Index), selectedSide == slot.Side && selectedSlot == slot.Index, locked, slot.Index == active, 0f);
+                slot.Set(inventory.GetSlot(slot.Index), selectedSide == slot.Side && selectedSlot == slot.Index, locked, slot.Index == active, FillProgressFor(slot.Index));
             }
 
             if (shownContainer != null && shownContainer.IsSpawned)
@@ -1188,7 +1197,7 @@ namespace Sweep.UI.PlayTest
                 return;
             }
 
-            string key = selectedSide + ":" + selectedSlot + ":" + stack.Id + ":" + stack.Amount + ":" + stack.Data + ":" + (stack.Fresh / 10);
+            string key = selectedSide + ":" + selectedSlot + ":" + stack.Id + ":" + stack.Amount + ":" + stack.Data + ":" + (stack.Fresh / 10) + ":" + FillingSelected();
             if (key == detailKey)
             {
                 return;
@@ -1207,8 +1216,29 @@ namespace Sweep.UI.PlayTest
             if (definition.IsWeapon)
             {
                 DetailRow(L("Munitie"), L(WeaponDefinition.AmmoName(definition.Weapon.Ammo)));
-                DetailRow(L("Magazijn"), stack.Data + " / " + definition.Weapon.MagazineSize);
-                fraction = stack.Data / (float)Mathf.Max(1, definition.Weapon.MagazineSize);
+                int rounds = WeaponLoad.Rounds(stack.Data);
+                ItemDefinition inserted = ItemDatabase.Get(WeaponLoad.MagazineId(stack.Data));
+                if (definition.Weapon.Reload == ReloadStyle.Magazine)
+                {
+                    DetailRow(L("Magazijn"), inserted != null ? L(inserted.DisplayName) : L("Geen"));
+                    int capacity = inserted != null ? inserted.MagazineCapacity : definition.Weapon.MagazineSize;
+                    DetailRow(L("Kogels"), rounds + " / " + capacity + (definition.Weapon.ChamberRound ? "+1" : ""));
+                    fraction = rounds / (float)Mathf.Max(1, capacity);
+                }
+                else
+                {
+                    DetailRow(L("Kogels"), rounds + " / " + definition.Weapon.MagazineSize);
+                    fraction = rounds / (float)Mathf.Max(1, definition.Weapon.MagazineSize);
+                }
+
+                barColor = new Color(0.93f, 0.92f, 0.9f);
+            }
+
+            if (definition.IsMagazine)
+            {
+                DetailRow(L("Munitie"), L(WeaponDefinition.AmmoName(definition.MagazineAmmo)));
+                DetailRow(L("Kogels"), stack.Data + " / " + definition.MagazineCapacity);
+                fraction = stack.Data / (float)definition.MagazineCapacity;
                 barColor = new Color(0.93f, 0.92f, 0.9f);
             }
 
@@ -1260,10 +1290,20 @@ namespace Sweep.UI.PlayTest
 
             bool own = selectedSide == PlayerInventory.SideSelf;
             bool wearing = own && selectedSlot >= PlayerInventory.WearStart;
-            string primary = own && definition.IsUsable ? "GEBRUIKEN" : definition.Wear != WearSlot.None && own ? (wearing ? "UITDOEN" : "AANTREKKEN") : own ? "VERPLAATSEN" : "PAKKEN";
+            string primary = own && definition.IsMagazine ? (FillingSelected() ? "STOPPEN" : "VULLEN") : own && definition.IsUsable ? "GEBRUIKEN" : definition.Wear != WearSlot.None && own ? (wearing ? "UITDOEN" : "AANTREKKEN") : own ? "VERPLAATSEN" : "PAKKEN";
             primaryButton.text = L(primary);
             splitButton.SetEnabled(stack.Amount > 1);
             splitButton.EnableInClassList("inv-button--disabled", stack.Amount < 2);
+        }
+
+        private float FillProgressFor(int slot)
+        {
+            return weapons != null && weapons.IsFilling && weapons.FillSlot == slot ? weapons.FillProgress : 0f;
+        }
+
+        private bool FillingSelected()
+        {
+            return weapons != null && weapons.IsFilling && selectedSide == PlayerInventory.SideSelf && weapons.FillSlot == selectedSlot;
         }
 
         private void DetailRow(string label, string value)
@@ -1279,6 +1319,20 @@ namespace Sweep.UI.PlayTest
             ItemDefinition definition = stack.Definition;
             if (definition == null)
             {
+                return;
+            }
+
+            if (selectedSide == PlayerInventory.SideSelf && definition.IsMagazine && weapons != null)
+            {
+                if (FillingSelected())
+                {
+                    weapons.RequestStopFill();
+                }
+                else
+                {
+                    weapons.RequestFill(selectedSlot);
+                }
+
                 return;
             }
 

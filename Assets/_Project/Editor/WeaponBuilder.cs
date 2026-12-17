@@ -491,9 +491,9 @@ namespace Sweep.EditorTools
                     weapon.LimbMultiplier = 0.7f;
                     weapon.HipSpread = 4f;
                     weapon.AimSpread = 0.02f;
-                    weapon.RecoilPitch = 4f;
-                    weapon.RecoilYaw = 1f;
-                    weapon.RecoilKick = 0.09f;
+                    weapon.RecoilPitch = 3.2f;
+                    weapon.RecoilYaw = 0.6f;
+                    weapon.RecoilKick = 0.06f;
                     weapon.AimHorizontalFov = 15f;
                     weapon.Scoped = true;
                     weapon.AimDistance = 0.12f;

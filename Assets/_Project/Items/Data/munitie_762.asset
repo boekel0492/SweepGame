@@ -24,6 +24,8 @@ MonoBehaviour:
   PictureRotation: {x: 20, y: -35, z: 0}
   Weapon: {fileID: 0}
   Ammo: 1
+  MagazineCapacity: 0
+  MagazineAmmo: 0
   Uses: 1
   UseTime: 2
   Energy: 0
