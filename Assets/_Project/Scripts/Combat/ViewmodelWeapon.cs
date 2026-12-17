@@ -133,11 +133,11 @@ namespace Sweep.Combat
                 float phase = Mathf.Clamp01((Time.time - reloadStart) / reloadDuration);
                 // Wapen kantelen zodat je het magazijn en de linkerhand ziet: snel in, vasthouden, terug.
                 float dip = Seg(phase, 0f, 0.14f) * (1f - Seg(phase, 0.88f, 1f));
-                reloadOffset = new Vector3(-0.01f, -0.025f, -0.01f) * dip;
+                reloadOffset = new Vector3(-0.03f, 0.01f, 0.02f) * dip;
                 position += reloadOffset;
-                reloadPitch = -6f * dip;
-                reloadRoll = -30f * dip;
-                reloadYaw = 6f * dip;
+                reloadPitch = -10f * dip;
+                reloadRoll = 45f * dip;
+                reloadYaw = -8f * dip;
                 AnimateReload(phase);
             }
             else if (reloadDuration > 0f)
@@ -150,7 +150,7 @@ namespace Sweep.Combat
             if (current.HoldPose != null && arms != null)
             {
                 Quaternion offsetRotation = Quaternion.Euler(Vector3.Lerp(current.PoseHipRotation, Vector3.zero, aim)) * Quaternion.Euler(-kickPitch + reloadPitch, reloadYaw, reloadRoll);
-                arms.SetPoseOffsets(current.AimOffset * aim + reloadOffset + new Vector3(0f, 0f, -kickBack), offsetRotation);
+                arms.SetPoseOffsets(current.AimOffset * aim + current.PoseHipOffset * (1f - aim) + reloadOffset + new Vector3(0f, 0f, -kickBack), offsetRotation);
             }
 
             bool hide = current.Scoped && aimBlend > 0.9f && !reloading;

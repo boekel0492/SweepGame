@@ -88,6 +88,8 @@ namespace Sweep.Combat
         public bool PoseFromRightHand;
         public Vector3 AimOffset;
         public Vector3 PoseHipRotation = new Vector3(9f, 11f, -3f);
+        [Tooltip("Extra verschuiving van het wapen als je niet richt (meter, view-ruimte: rechts, omhoog, vooruit). Zo staat het wapen rechtsonder en niet midden in beeld.")]
+        public Vector3 PoseHipOffset = new Vector3(0.06f, -0.055f, -0.01f);
         public float BodyYaw = 30f;
         public float ShoulderDrop = 0.15f;
         [Range(0.5f, 1f)] public float ArmReach = 0.9f;

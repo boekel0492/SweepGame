@@ -46,6 +46,7 @@ MonoBehaviour:
   PoseFromRightHand: 0
   AimOffset: {x: 0, y: -0.006, z: -0.04}
   PoseHipRotation: {x: 9, y: 11, z: -3}
+  PoseHipOffset: {x: 0.055, y: -0.035, z: -0.01}
   BodyYaw: 30
   ShoulderDrop: 0.15
   ArmReach: 0.9
