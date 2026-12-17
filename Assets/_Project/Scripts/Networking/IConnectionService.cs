@@ -7,6 +7,7 @@ namespace Sweep.Networking
     public interface IConnectionService
     {
         bool IsConnecting { get; }
+        ServerInfo CurrentServer { get; }
         void Connect(ServerInfo server);
         void Disconnect();
     }

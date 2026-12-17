@@ -1,6 +1,8 @@
+using Sweep.Player;
 using Sweep.SceneManagement;
 using Sweep.UI;
 using Unity.Netcode;
+using Sweep.WorldGen;
 using UnityEngine;
 
 namespace Sweep.Networking
@@ -58,7 +60,8 @@ namespace Sweep.Networking
             {
                 Caption = NetworkSession.Mode == SessionMode.Host ? "SERVER STARTEN" : "VERBINDEN",
                 Title = server.Name.ToUpperInvariant(),
-                Subtitle = server.Map
+                Subtitle = server.Map,
+                ReadyCheck = () => PlayerController.Local != null && (SweepWorld.Instance == null || SweepWorld.Instance.Ready)
             });
         }
 

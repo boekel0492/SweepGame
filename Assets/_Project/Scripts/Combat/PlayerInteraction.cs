@@ -1,3 +1,4 @@
+using Sweep.Items;
 using Sweep.Player;
 using Unity.Netcode;
 using UnityEngine;
@@ -93,7 +94,7 @@ namespace Sweep.Combat
                 return;
             }
 
-            interactable.ServerInteract(weapons);
+            interactable.ServerInteract(GetComponent<PlayerInventory>());
         }
     }
 }

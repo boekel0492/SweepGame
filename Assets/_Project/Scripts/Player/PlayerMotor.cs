@@ -40,6 +40,7 @@ namespace Sweep.Player
         public float CrouchBlend { get; private set; }
         public bool IsGrounded => grounded;
         public bool IsSprinting { get; private set; }
+        public float SpeedScale { get; set; } = 1f;
         public Vector3 HorizontalVelocity => horizontalVelocity;
         public float VerticalVelocity => verticalVelocity;
         public float EyeHeight => Mathf.Lerp(settings.StandingEyeHeight, settings.CrouchEyeHeight, CrouchBlend);
@@ -165,6 +166,7 @@ namespace Sweep.Player
                 speed = settings.SprintSpeed;
             }
 
+            speed *= SpeedScale;
             float forward = move.y < 0f ? move.y * settings.BackwardMultiplier : move.y;
             Vector3 local = new Vector3(move.x * settings.StrafeMultiplier, 0f, forward);
             Vector3 target = transform.TransformDirection(local) * speed;

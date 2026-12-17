@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Wreck_8_Screws
+  m_Shader: {fileID: 4800000, guid: 4f7aecedfd783fd47bd328cd6ed2f425, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RustMap:
+        m_Texture: {fileID: 2800000, guid: a895e39bac5ef7d44b64bbf14d155a6e, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Cutoff: 0.5
+    - _DirtHeight: 0.7
+    - _Metallic: 0.25
+    - _RustAmount: 0.96000004
+    - _RustScale: 0.55
+    - _Smoothness: 0.3
+    m_Colors:
+    - _BaseColor: {r: 0.4424528, g: 0.4424528, b: 0.4424528, a: 0.7}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632de2a1fe9998b428f110074ff00f73, type: 3}
+  m_Name: Loot_medisch
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.LootTable
+  DisplayName: Medische kist
+  Entries:
+  - Item: {fileID: 11400000, guid: 749e51dca2f2d1a41919125fe4c3da73, type: 2}
+    Weight: 20
+    Min: 1
+    Max: 4
+  - Item: {fileID: 11400000, guid: 37ffafe6c7c438c4eaaea460d958432c, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 848a88b51751a384bab6791587c8c538, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: ceb433a9575cef24fa27b33dbb82f88a, type: 2}
+    Weight: 5
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: a93bafc3099fbf1468cb5d49df308033, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1

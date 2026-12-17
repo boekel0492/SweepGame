@@ -56,7 +56,7 @@ namespace Sweep.UI.MainMenu
 
             if (!string.IsNullOrEmpty(NetworkSession.LastDisconnectReason))
             {
-                string reason = NetworkSession.LastDisconnectReason;
+                string reason = Loc.T(NetworkSession.LastDisconnectReason);
                 NetworkSession.LastDisconnectReason = "";
                 root.schedule.Execute(() => Toast.Show(root, reason, Toast.Kind.Error, 6000)).StartingIn(600);
             }

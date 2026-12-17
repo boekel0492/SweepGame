@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
+  m_Name: groene_appel
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
+  Id: 8
+  Key: groene_appel
+  DisplayName: Groene appel
+  Description: Zuur maar sappig.
+  Category: 2
+  MaxStack: 5
+  Weight: 0.15
+  Model: {fileID: 326076083037875421, guid: 1615716020cc436419f6032423ea8968, type: 3}
+  Picture: {fileID: 2800000, guid: 17a35338ba0208a4f96ede177f09549a, type: 3}
+  PictureRotation: {x: 20, y: -35, z: 0}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Uses: 1
+  UseTime: 1.5
+  Energy: 10
+  Water: 5
+  Heal: 0
+  StopBleeding: 0
+  Sickness: 0
+  EmptyResult: {fileID: 0}
+  Spoils: 1
+  FreshMinutes: 40
+  Wear: 0
+  ExtraSlots: 0
+  WearOffset: {x: 0, y: -0.3, z: -0.15}
+  WearRotation: {x: 0, y: 0, z: 0}

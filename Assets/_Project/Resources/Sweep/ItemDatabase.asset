@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d093178bd3a38b9419368ce578cfa6e9, type: 3}
+  m_Name: ItemDatabase
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDatabase
+  Items:
+  - {fileID: 11400000, guid: 024cf607d953d33468fd5301e48bdd54, type: 2}
+  - {fileID: 11400000, guid: 2991e19edc66bde4383e2b55bcc1db4b, type: 2}
+  - {fileID: 11400000, guid: 6a7277fce14913a47aca62bff8f142ea, type: 2}
+  - {fileID: 11400000, guid: 42e0027db7b28a64499427aa740451eb, type: 2}
+  - {fileID: 11400000, guid: 4b29130fb86f46345ab724215d4288e0, type: 2}
+  - {fileID: 11400000, guid: 4bfcb4f35cd542540a0491251ec9df7c, type: 2}
+  - {fileID: 11400000, guid: 9eb5072b4fac41944a0e85ec7088e516, type: 2}
+  - {fileID: 11400000, guid: f6b4b4062b38f48419f6032238e2a748, type: 2}
+  - {fileID: 11400000, guid: ceb433a9575cef24fa27b33dbb82f88a, type: 2}
+  - {fileID: 11400000, guid: 6a5c51802572b0f4e9328452739d572b, type: 2}
+  - {fileID: 11400000, guid: 1caae73e0d8823345be2997554d132b8, type: 2}
+  - {fileID: 11400000, guid: ae67205ae68579c47b37b28cc9763f65, type: 2}
+  - {fileID: 11400000, guid: d4326516c878d964ca4e7d6e299e9d1b, type: 2}
+  - {fileID: 11400000, guid: 0f437c4da4e92ed4da94fdfce580c31c, type: 2}
+  - {fileID: 11400000, guid: 74380d6b7769d604091970d0a93d1cd0, type: 2}
+  - {fileID: 11400000, guid: 848a88b51751a384bab6791587c8c538, type: 2}
+  - {fileID: 11400000, guid: 1b67686bf470ac04e9c16d29d63905ff, type: 2}
+  - {fileID: 11400000, guid: a062bec86972eb842907a90196ec27da, type: 2}
+  - {fileID: 11400000, guid: 0e7a7769794d31947836647bc75e1233, type: 2}
+  - {fileID: 11400000, guid: 749e51dca2f2d1a41919125fe4c3da73, type: 2}
+  - {fileID: 11400000, guid: 37ffafe6c7c438c4eaaea460d958432c, type: 2}
+  - {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+  - {fileID: 11400000, guid: dbc7802364fb867419e814351d6a98ad, type: 2}
+  - {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
+  - {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+  - {fileID: 11400000, guid: a93bafc3099fbf1468cb5d49df308033, type: 2}
+  - {fileID: 11400000, guid: 2e728c55ad395154da91ce3a3b135a78, type: 2}
+  - {fileID: 11400000, guid: 5bcc7011b4b68054fb73b9d85b8ca15a, type: 2}
+  - {fileID: 11400000, guid: e27a1fd8d0045a641bcd9f3e1a0e293e, type: 2}
+  - {fileID: 11400000, guid: 1e1db991d9e86d346ad472859cff57a7, type: 2}
+  - {fileID: 11400000, guid: 5c93440d8680fa54ab25874be2305a30, type: 2}
+  - {fileID: 11400000, guid: 1825d2454651a144faba93cd20ba742e, type: 2}
+  - {fileID: 11400000, guid: 64ce6c397af540440aeb482cad07a142, type: 2}
+  - {fileID: 11400000, guid: 0811ebef6f09ed446967eecc44640aa4, type: 2}
+  - {fileID: 11400000, guid: 7405c4968be66b74891b215e4dd3be0a, type: 2}
+  - {fileID: 11400000, guid: 466955b2a5b4f6c4da8d8d111eec4f7a, type: 2}
+  - {fileID: 11400000, guid: 4c02f7564d9f012488e24fd1ac4d9c19, type: 2}
+  Recipes:
+  - Key: verband
+    Category: Medisch
+    Result: {fileID: 11400000, guid: 749e51dca2f2d1a41919125fe4c3da73, type: 2}
+    Amount: 4
+    CraftTime: 4
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: a93bafc3099fbf1468cb5d49df308033, type: 2}
+      Amount: 1
+  - Key: verbanddoos
+    Category: Medisch
+    Result: {fileID: 11400000, guid: 37ffafe6c7c438c4eaaea460d958432c, type: 2}
+    Amount: 1
+    CraftTime: 8
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 749e51dca2f2d1a41919125fe4c3da73, type: 2}
+      Amount: 3
+    - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+      Amount: 1
+  - Key: hout
+    Category: Grondstoffen
+    Result: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+    Amount: 2
+    CraftTime: 2
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: dbc7802364fb867419e814351d6a98ad, type: 2}
+      Amount: 3
+  - Key: kampvuur
+    Category: Grondstoffen
+    Result: {fileID: 11400000, guid: 64ce6c397af540440aeb482cad07a142, type: 2}
+    Amount: 1
+    CraftTime: 10
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+      Amount: 5
+    - Item: {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
+      Amount: 3
+  - Key: fakkel
+    Category: Gereedschap
+    Result: {fileID: 11400000, guid: 1825d2454651a144faba93cd20ba742e, type: 2}
+    Amount: 1
+    CraftTime: 3
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: dbc7802364fb867419e814351d6a98ad, type: 2}
+      Amount: 1
+    - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+      Amount: 1
+  - Key: bijl
+    Category: Gereedschap
+    Result: {fileID: 11400000, guid: 5bcc7011b4b68054fb73b9d85b8ca15a, type: 2}
+    Amount: 1
+    CraftTime: 10
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+      Amount: 2
+    - Item: {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
+      Amount: 1
+    - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+      Amount: 1
+  - Key: visfilet
+    Category: Eten
+    Result: {fileID: 11400000, guid: ae67205ae68579c47b37b28cc9763f65, type: 2}
+    Amount: 2
+    CraftTime: 3
+    Tool: {fileID: 11400000, guid: e27a1fd8d0045a641bcd9f3e1a0e293e, type: 2}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 1caae73e0d8823345be2997554d132b8, type: 2}
+      Amount: 1
+  - Key: gebakken_visfilet
+    Category: Eten
+    Result: {fileID: 11400000, guid: d4326516c878d964ca4e7d6e299e9d1b, type: 2}
+    Amount: 1
+    CraftTime: 8
+    Tool: {fileID: 11400000, guid: 5c93440d8680fa54ab25874be2305a30, type: 2}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: ae67205ae68579c47b37b28cc9763f65, type: 2}
+      Amount: 1
+    - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+      Amount: 1
+  - Key: rugzak
+    Category: Kleding
+    Result: {fileID: 11400000, guid: 7405c4968be66b74891b215e4dd3be0a, type: 2}
+    Amount: 1
+    CraftTime: 20
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: a93bafc3099fbf1468cb5d49df308033, type: 2}
+      Amount: 1
+    - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+      Amount: 2
+    - Item: {fileID: 11400000, guid: 2e728c55ad395154da91ce3a3b135a78, type: 2}
+      Amount: 2
+  PickupPrefab: {fileID: 811908925727417509, guid: 80dc3526dcf510946b8071d924d12991, type: 3}

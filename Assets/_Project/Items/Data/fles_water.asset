@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
+  m_Name: fles_water
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
+  Id: 16
+  Key: fles_water
+  DisplayName: Fles water
+  Description: Schoon water. Drie slokken.
+  Category: 3
+  MaxStack: 1
+  Weight: 0.5
+  Model: {fileID: 2738132621669842056, guid: b861f8b876202414b8bae4ff241a1150, type: 3}
+  Picture: {fileID: 2800000, guid: 8047900155a444c408319345c54cca60, type: 3}
+  PictureRotation: {x: 20, y: -35, z: 0}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Uses: 3
+  UseTime: 1.5
+  Energy: 0
+  Water: 15
+  Heal: 0
+  StopBleeding: 0
+  Sickness: 0
+  EmptyResult: {fileID: 11400000, guid: 0e7a7769794d31947836647bc75e1233, type: 2}
+  Spoils: 0
+  FreshMinutes: 30
+  Wear: 0
+  ExtraSlots: 0
+  WearOffset: {x: 0, y: -0.3, z: -0.15}
+  WearRotation: {x: 0, y: 0, z: 0}

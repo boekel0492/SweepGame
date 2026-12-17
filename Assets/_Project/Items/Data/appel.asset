@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
+  m_Name: appel
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
+  Id: 7
+  Key: appel
+  DisplayName: Appel
+  Description: Een rode appel. Vult een beetje en lest een beetje dorst.
+  Category: 2
+  MaxStack: 5
+  Weight: 0.15
+  Model: {fileID: 7002226447590861159, guid: dee46ec381b2b0f40a15ba85545a4a42, type: 3}
+  Picture: {fileID: 2800000, guid: b29762695824e1f4baebadf052640107, type: 3}
+  PictureRotation: {x: 20, y: -35, z: 0}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Uses: 1
+  UseTime: 1.5
+  Energy: 12
+  Water: 4
+  Heal: 0
+  StopBleeding: 0
+  Sickness: 0
+  EmptyResult: {fileID: 0}
+  Spoils: 1
+  FreshMinutes: 40
+  Wear: 0
+  ExtraSlots: 0
+  WearOffset: {x: 0, y: -0.3, z: -0.15}
+  WearRotation: {x: 0, y: 0, z: 0}

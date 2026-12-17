@@ -2,6 +2,7 @@
     <Style src="../Styles/SweepTheme.uss" />
     <Style src="../Styles/Screens.uss" />
     <Style src="../Styles/Gameplay.uss" />
+    <Style src="../Styles/Inventory.uss" />
     <ui:VisualElement name="root" class="sweep-root hud-root" picking-mode="Ignore">
         <ui:VisualElement name="damage-flash" class="hud-damage" picking-mode="Ignore" />
         <ui:VisualElement name="scope" class="hud-scope" picking-mode="Ignore">
@@ -54,15 +55,19 @@
                 <ui:Label text="Herladen" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
-                <ui:Label text="1 / 2" class="key-chip hud-hint__key" picking-mode="Ignore" />
-                <ui:Label text="Wapen wisselen" class="hud-hint__label" picking-mode="Ignore" />
+                <ui:Label text="1 - 6" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Hotbar" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
                 <ui:Label text="E / G" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Oppakken / laten vallen" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
-                <ui:Label text="TAB" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="TAB / Q" class="key-chip hud-hint__key" picking-mode="Ignore" />
+                <ui:Label text="Inventory / crafting" class="hud-hint__label" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="hud-hint" picking-mode="Ignore">
+                <ui:Label text="P" class="key-chip hud-hint__key" picking-mode="Ignore" />
                 <ui:Label text="Spelers" class="hud-hint__label" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="hud-hint" picking-mode="Ignore">
@@ -84,15 +89,72 @@
                 <ui:Button name="respawn" text="RESPAWN" class="btn btn--primary hud-death__button" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="pause" class="dialog-backdrop dialog-backdrop--hidden">
-            <ui:VisualElement class="dialog">
-                <ui:Label text="PAUZE" class="t-eyebrow" />
-                <ui:Label text="Sweep Play-test" class="hud-pause__title" />
-                <ui:Label text="Je bent nog steeds in de wereld. Klik op Verder om door te spelen." class="t-body hud-pause__text" />
-                <ui:Label name="server-code" text="" class="hud-pause__code" />
-                <ui:VisualElement class="row hud-pause__buttons">
-                    <ui:Button name="resume" text="VERDER" class="btn btn--primary hud-pause__button" />
-                    <ui:Button name="leave" text="SERVER VERLATEN" class="btn btn--ghost hud-pause__button" />
+        <ui:VisualElement name="pause" class="pm pm--hidden">
+            <ui:VisualElement class="pm__dim" picking-mode="Ignore" />
+            <ui:VisualElement name="pause-home" picking-mode="Ignore">
+                <ui:VisualElement class="home__gradient" picking-mode="Ignore" />
+                <ui:VisualElement class="home__logo" picking-mode="Ignore" />
+                <ui:VisualElement name="pause-nav" class="home__nav" picking-mode="Ignore">
+                    <ui:Button name="resume" class="nav-item nav-item--primary">
+                        <ui:Label text="01" class="nav-item__num" />
+                        <ui:Label text="VERDER SPELEN" class="nav-item__label" />
+                        <ui:VisualElement class="nav-item__arrow" />
+                    </ui:Button>
+                    <ui:Button name="pause-settings" class="nav-item">
+                        <ui:Label text="02" class="nav-item__num" />
+                        <ui:Label text="INSTELLINGEN" class="nav-item__label" />
+                        <ui:VisualElement class="nav-item__arrow" />
+                    </ui:Button>
+                    <ui:Button name="leave" class="nav-item">
+                        <ui:Label text="03" class="nav-item__num" />
+                        <ui:Label text="SERVER VERLATEN" class="nav-item__label" />
+                        <ui:VisualElement class="nav-item__arrow" />
+                    </ui:Button>
+                    <ui:Button name="quit" class="nav-item">
+                        <ui:Label text="04" class="nav-item__num" />
+                        <ui:Label text="SPEL AFSLUITEN" class="nav-item__label" />
+                        <ui:VisualElement class="nav-item__arrow" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:VisualElement class="home__news pm__server">
+                    <ui:Label text="SERVER" class="t-eyebrow" />
+                    <ui:Label name="pause-server" text="" class="home__news-title" />
+                    <ui:Label name="pause-players" text="" class="t-body pm__line" />
+                    <ui:Label name="server-code" text="" class="hud-pause__code" />
+                </ui:VisualElement>
+                <ui:VisualElement class="pm__footer" picking-mode="Ignore">
+                    <ui:Label text="ESC" class="key-chip" />
+                    <ui:Label text="Terug naar het spel" class="pm__footer-text" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="screen-settings" picking-mode="Ignore">
+                <ui:VisualElement class="overlay-dim" picking-mode="Ignore" />
+                <ui:Button name="settings-back" class="btn-back sub__back">
+                    <ui:VisualElement class="btn-back__icon" />
+                    <ui:Label text="BACK" class="btn-back__label" />
+                    <ui:Label text="ESC" class="key-chip" />
+                </ui:Button>
+                <ui:VisualElement class="sub__wordmark" picking-mode="Ignore" />
+                <ui:VisualElement class="sub__heading" picking-mode="Ignore">
+                    <ui:Label text="OPTIONS" class="t-eyebrow" />
+                    <ui:Label text="SETTINGS" class="t-title" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settings-dirty" class="st__dirty" picking-mode="Ignore">
+                    <ui:VisualElement class="st__dirty-dot" />
+                    <ui:Label text="Unsaved changes" class="st__dirty-text" />
+                </ui:VisualElement>
+                <ui:VisualElement name="settings-tabs" class="st__tabs" />
+                <ui:VisualElement class="panel st__panel">
+                    <ui:ScrollView name="settings-scroll" class="st__scroll">
+                        <ui:VisualElement name="settings-content" class="st__content" />
+                    </ui:ScrollView>
+                </ui:VisualElement>
+                <ui:VisualElement class="st__footer-left">
+                    <ui:Button name="settings-reset" text="RESET TO DEFAULT" class="btn btn--ghost" />
+                </ui:VisualElement>
+                <ui:VisualElement class="st__footer-right">
+                    <ui:Button name="settings-cancel" text="CANCEL" class="btn btn--ghost" />
+                    <ui:Button name="settings-apply" text="APPLY" class="btn btn--primary st__apply" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

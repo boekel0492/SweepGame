@@ -154,7 +154,14 @@ namespace Sweep.UI
             root.style.top = 0;
             root.style.bottom = 0;
 
+            Font regular = Resources.Load<Font>("Sweep/Fonts/ConsoleRegular");
+            Font bold = Resources.Load<Font>("Sweep/Fonts/ConsoleBold");
             panel = new VisualElement();
+            if (regular != null)
+            {
+                panel.style.unityFontDefinition = FontDefinition.FromFont(regular);
+            }
+
             panel.style.position = Position.Absolute;
             panel.style.left = 0;
             panel.style.right = 0;
@@ -169,10 +176,14 @@ namespace Sweep.UI
             panel.style.paddingBottom = 10;
             root.Add(panel);
 
-            Label title = new Label("SWEEP CONSOLE  ·  typ 'help' voor commando's  ·  ` of F1 om te sluiten");
+            Label title = new Label(Loc.T("SWEEP CONSOLE  ·  typ 'help' voor commando's  ·  ` of F1 om te sluiten"));
             title.style.color = new Color(1f, 0.416f, 0f);
             title.style.fontSize = 12;
-            title.style.unityFontStyleAndWeight = FontStyle.Bold;
+            title.style.letterSpacing = 1.2f;
+            if (bold != null)
+            {
+                title.style.unityFontDefinition = FontDefinition.FromFont(bold);
+            }
             title.style.marginBottom = 6;
             panel.Add(title);
 
@@ -182,7 +193,50 @@ namespace Sweep.UI
 
             input = new TextField();
             input.style.marginTop = 8;
-            input.style.fontSize = 14;
+            input.style.marginLeft = 0;
+            input.style.marginRight = 0;
+            input.style.fontSize = 15;
+            VisualElement field = input.Q<VisualElement>(className: TextField.inputUssClassName);
+            if (field != null)
+            {
+                field.style.backgroundColor = new Color(0.925f, 0.918f, 0.902f, 0.04f);
+                field.style.borderTopWidth = 1;
+                field.style.borderBottomWidth = 1;
+                field.style.borderLeftWidth = 1;
+                field.style.borderRightWidth = 1;
+                Color border = new Color(0.925f, 0.918f, 0.902f, 0.12f);
+                field.style.borderTopColor = border;
+                field.style.borderBottomColor = border;
+                field.style.borderLeftColor = border;
+                field.style.borderRightColor = border;
+                field.style.borderTopLeftRadius = 7;
+                field.style.borderTopRightRadius = 7;
+                field.style.borderBottomLeftRadius = 7;
+                field.style.borderBottomRightRadius = 7;
+                field.style.height = 40;
+                field.style.paddingLeft = 12;
+                field.style.paddingRight = 12;
+                field.style.color = new Color(0.925f, 0.918f, 0.902f);
+                if (regular != null)
+                {
+                    field.style.unityFontDefinition = FontDefinition.FromFont(regular);
+                }
+            }
+
+            input.Query<TextElement>().ForEach(text =>
+            {
+                text.style.color = new Color(0.925f, 0.918f, 0.902f);
+                if (regular != null)
+                {
+                    text.style.unityFontDefinition = FontDefinition.FromFont(regular);
+                }
+            });
+#pragma warning disable CS0618 // USS-variant werkt niet voor inline-gebouwde velden
+            input.textSelection.cursorColor = new Color(1f, 0.416f, 0f);
+            input.textSelection.selectionColor = new Color(1f, 0.416f, 0f, 0.35f);
+#pragma warning restore CS0618
+            input.RegisterCallback<FocusInEvent>(evt => SetFieldFocus(field, true));
+            input.RegisterCallback<FocusOutEvent>(evt => SetFieldFocus(field, false));
             input.RegisterCallback<KeyDownEvent>(OnInputKey, TrickleDown.TrickleDown);
             input.RegisterValueChangedCallback(evt =>
             {
@@ -192,6 +246,20 @@ namespace Sweep.UI
                 }
             });
             panel.Add(input);
+        }
+
+        private static void SetFieldFocus(VisualElement field, bool focused)
+        {
+            if (field == null)
+            {
+                return;
+            }
+
+            Color border = focused ? new Color(1f, 0.416f, 0f, 0.8f) : new Color(0.925f, 0.918f, 0.902f, 0.12f);
+            field.style.borderTopColor = border;
+            field.style.borderBottomColor = border;
+            field.style.borderLeftColor = border;
+            field.style.borderRightColor = border;
         }
 
         private void SetOpen(bool open, string prefill)
@@ -311,6 +379,7 @@ namespace Sweep.UI
 
         private static void Add(string text, Color color)
         {
+            text = Loc.T(text);
             if (lines.Count > 0 && lines[lines.Count - 1].Raw == text)
             {
                 Line last = lines[lines.Count - 1];
@@ -479,8 +548,12 @@ namespace Sweep.UI
             RegisterServerCommand("noclip", "noclip [speler]", "Admin: vliegen door muren aan/uit.");
             RegisterServerCommand("whitelist", "whitelist on|off|add|remove|list", "Admin: alleen toegestane spelers toelaten.");
             RegisterServerCommand("admin", "admin add|remove|list <speler/steamid>", "Host: admins beheren.");
-            RegisterServerCommand("give", "give <ak47|pistol|sniper> [speler]", "Admin: wapen + munitie geven.");
-            RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen.");
+            RegisterServerCommand("give", "give <item> [aantal] [speler]", "Admin: item geven (wapens krijgen 3 magazijnen).");
+            RegisterServerCommand("items", "items", "Admin: lijst met alle items.");
+            RegisterServerCommand("world", "world [naam]", "Admin: wereld bekijken of wisselen (opslag per server).");
+            RegisterServerCommand("seed", "seed [getal|random]", "Admin: wereld-seed bekijken of instellen (na herstart).");
+            RegisterServerCommand("save", "save", "Admin: alle spelers nu opslaan.");
+            RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen, eten en drinken vol.");
             RegisterServerCommand("kill", "kill [speler]", "Admin: speler doden.");
 
             Register("fps", "fps", "Laat de huidige fps zien.", args =>

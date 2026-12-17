@@ -1,0 +1,663 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Sweep.Combat;
+using Sweep.Player;
+using UnityEngine;
+using UnityEngine.Rendering;
+using Debug = UnityEngine.Debug;
+
+namespace Sweep.WorldGen
+{
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
+    public sealed class SweepWorld : MonoBehaviour
+    {
+        [SerializeField] private WorldSettings settings;
+
+        private WorldData data;
+        private WorldGenerator generator;
+        private Terrain terrain;
+        private TerrainData terrainData;
+        private readonly List<GameObject> created = new List<GameObject>();
+        private readonly List<Mesh> roadMeshes = new List<Mesh>();
+        private readonly List<Transform> wreckLoot = new List<Transform>();
+
+        public static SweepWorld Instance { get; private set; }
+
+        public event Action Built;
+
+        public bool Ready => data != null;
+        public int Seed => data != null ? data.Seed : 0;
+        public WorldData Data => data;
+        public Terrain Terrain => terrain;
+        public WorldSettings Settings => settings;
+
+        private void Awake()
+        {
+            Instance = this;
+            if (settings == null)
+            {
+                settings = WorldSettings.Load();
+            }
+
+            ApplyAtmosphere();
+        }
+
+        private void ApplyAtmosphere()
+        {
+            if (settings == null)
+            {
+                return;
+            }
+
+            Light sun = RenderSettings.sun;
+            if (sun == null)
+            {
+                foreach (Light light in FindObjectsByType<Light>())
+                {
+                    if (light.type == LightType.Directional)
+                    {
+                        sun = light;
+                        break;
+                    }
+                }
+            }
+
+            if (sun != null)
+            {
+                sun.color = settings.SunColor;
+                sun.intensity = settings.SunIntensity;
+                RenderSettings.sun = sun;
+            }
+
+            if (settings.SkyMaterial != null)
+            {
+                Material sky = new Material(settings.SkyMaterial);
+                if (sun != null)
+                {
+                    sky.SetVector("_SunDirection", -sun.transform.forward);
+                    sky.SetColor("_SunColor", settings.SunColor);
+                }
+
+                RenderSettings.skybox = sky;
+            }
+
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = settings.AmbientSky;
+            RenderSettings.ambientEquatorColor = settings.AmbientEquator;
+            RenderSettings.ambientGroundColor = settings.AmbientGround;
+
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = settings.FogColor;
+            RenderSettings.fogStartDistance = settings.FogStart;
+            RenderSettings.fogEndDistance = settings.FogEnd;
+
+            if (settings.PostProcess != null && GetComponent<Volume>() == null)
+            {
+                Volume volume = gameObject.AddComponent<Volume>();
+                volume.isGlobal = true;
+                volume.priority = 10f;
+                volume.sharedProfile = settings.PostProcess;
+            }
+        }
+
+        private void OnDestroy()
+        {
+            Clear();
+            if (Instance == this)
+            {
+                Instance = null;
+            }
+        }
+
+        public void Build(int seed)
+        {
+            if (settings == null)
+            {
+                Debug.LogError("[Sweep] Geen WorldSettings gevonden. Bouw de map opnieuw via Sweep > Build Play-Test Map.");
+                return;
+            }
+
+            if (data != null && data.Seed == seed)
+            {
+                return;
+            }
+
+            Clear();
+            Stopwatch watch = Stopwatch.StartNew();
+            generator = new WorldGenerator(settings, seed);
+            data = generator.Generate();
+            long generated = watch.ElapsedMilliseconds;
+
+            CreateTerrain();
+            CreateRoads();
+            CreateRocks();
+            CreateProps();
+            CreateWater();
+            CreateBounds();
+            Shader.SetGlobalVector("_R3DWindVector", new Vector4(0.3f, 0f, 0.2f, 0f));
+
+            Debug.Log("[Sweep] Wereld gemaakt met seed " + seed + ": " + data.Trees.Count + " bomen, " + data.Rocks.Count + " rotsen, " + data.Props.Count + " props, " + data.Roads.Count + " wegen, " + generated + " ms genereren, " + watch.ElapsedMilliseconds + " ms totaal.");
+            foreach (WorldRoad road in data.Roads)
+            {
+                if (road.Paved && road.Points.Count > 10)
+                {
+                    Vector3 middle = road.Points[road.Points.Count / 2];
+                    Debug.Log("[Sweep] Voorbeeldweg: tp " + Mathf.RoundToInt(middle.x) + " " + Mathf.RoundToInt(middle.y + 2f) + " " + Mathf.RoundToInt(middle.z));
+                    break;
+                }
+            }
+
+            LogFirst(PropKind.Wreck, "Voorbeeldwrak");
+            LogFirst(PropKind.Sign, "Voorbeeldbord");
+            Built?.Invoke();
+        }
+
+        private void Clear()
+        {
+            foreach (GameObject item in created)
+            {
+                if (item != null)
+                {
+                    Destroy(item);
+                }
+            }
+
+            created.Clear();
+            foreach (Mesh mesh in roadMeshes)
+            {
+                if (mesh != null)
+                {
+                    Destroy(mesh);
+                }
+            }
+
+            roadMeshes.Clear();
+            wreckLoot.Clear();
+            if (terrainData != null)
+            {
+                Destroy(terrainData);
+                terrainData = null;
+            }
+
+            terrain = null;
+            data = null;
+            generator = null;
+        }
+
+        // Paved roads are mesh strips that follow the (already flattened) terrain; the crumbled edges come
+        // from the asphalt texture's alpha. Dirt trails are only painted into the terrain.
+        private void CreateRoads()
+        {
+            if (data.Roads == null || settings.RoadMaterial == null)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("Roads");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            const int columns = 6;
+            const int chunk = 48;
+            int roadIndex = 0;
+            foreach (WorldRoad road in data.Roads)
+            {
+                roadIndex++;
+                if (!road.Paved || road.Points.Count < 2)
+                {
+                    continue;
+                }
+
+                float lift = 0.05f + (roadIndex % 4) * 0.008f;
+                float distance = 0f;
+                for (int start = 0; start < road.Points.Count - 1; start += chunk)
+                {
+                    int end = Mathf.Min(road.Points.Count - 1, start + chunk);
+                    int rows = end - start + 1;
+                    Vector3[] vertices = new Vector3[rows * columns];
+                    Vector2[] uvs = new Vector2[rows * columns];
+                    int[] triangles = new int[(rows - 1) * (columns - 1) * 6];
+                    float rowDistance = distance;
+                    for (int r = 0; r < rows; r++)
+                    {
+                        int i = start + r;
+                        Vector3 point = road.Points[i];
+                        Vector3 prev = road.Points[Mathf.Max(0, i - 1)];
+                        Vector3 next = road.Points[Mathf.Min(road.Points.Count - 1, i + 1)];
+                        Vector3 tangent = next - prev;
+                        tangent.y = 0f;
+                        tangent.Normalize();
+                        Vector3 right = new Vector3(tangent.z, 0f, -tangent.x);
+                        if (r > 0)
+                        {
+                            Vector3 step = point - road.Points[i - 1];
+                            step.y = 0f;
+                            rowDistance += step.magnitude;
+                        }
+
+                        for (int c = 0; c < columns; c++)
+                        {
+                            float u = c / (float)(columns - 1);
+                            Vector3 world = point + right * ((u - 0.5f) * road.Width);
+                            float ground = WorldGenerator.SampleHeight(data, world.x, world.z);
+                            float crown = (1f - Mathf.Abs(u - 0.5f) * 2f) * 0.04f;
+                            world.y = Mathf.Max(ground, point.y - 0.08f) + lift + crown;
+                            vertices[r * columns + c] = world;
+                            uvs[r * columns + c] = new Vector2(u, rowDistance / settings.RoadTileLength);
+                        }
+                    }
+
+                    int t = 0;
+                    for (int r = 0; r < rows - 1; r++)
+                    {
+                        for (int c = 0; c < columns - 1; c++)
+                        {
+                            int a = r * columns + c;
+                            int b = a + columns;
+                            triangles[t++] = a;
+                            triangles[t++] = b;
+                            triangles[t++] = a + 1;
+                            triangles[t++] = a + 1;
+                            triangles[t++] = b;
+                            triangles[t++] = b + 1;
+                        }
+                    }
+
+                    distance = rowDistance;
+                    Mesh mesh = new Mesh { name = "Road" };
+                    mesh.vertices = vertices;
+                    mesh.uv = uvs;
+                    mesh.triangles = triangles;
+                    mesh.RecalculateNormals();
+                    mesh.RecalculateTangents();
+                    mesh.RecalculateBounds();
+
+                    GameObject piece = new GameObject("Road");
+                    piece.transform.SetParent(parent.transform, false);
+                    piece.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    MeshRenderer renderer = piece.AddComponent<MeshRenderer>();
+                    renderer.sharedMaterial = settings.RoadMaterial;
+                    renderer.shadowCastingMode = ShadowCastingMode.Off;
+                    created.Add(piece);
+                    roadMeshes.Add(mesh);
+                }
+            }
+        }
+
+        private void CreateRocks()
+        {
+            if (data.Rocks == null || data.Rocks.Count == 0)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("Rocks");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            Transform root = parent.transform;
+            foreach (RockSpot spot in data.Rocks)
+            {
+                GameObject prefab = settings.Rocks[spot.Prefab].Prefab;
+                if (prefab == null)
+                {
+                    continue;
+                }
+
+                GameObject rock = Instantiate(prefab, spot.Position, spot.Rotation, root);
+                rock.transform.localScale = Vector3.one * spot.Scale;
+            }
+        }
+
+        private void LogFirst(PropKind kind, string label)
+        {
+            foreach (PropSpot spot in data.Props)
+            {
+                if (spot.Kind == kind)
+                {
+                    Vector3 p = spot.Position;
+                    Debug.Log("[Sweep] " + label + ": tp " + Mathf.RoundToInt(p.x + 6f) + " " + Mathf.RoundToInt(p.y + 3f) + " " + Mathf.RoundToInt(p.z + 6f));
+                    return;
+                }
+            }
+        }
+
+        private void CreateProps()
+        {
+            if (data.Props == null || data.Props.Count == 0)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("Props");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            Transform root = parent.transform;
+            foreach (PropSpot spot in data.Props)
+            {
+                List<GameObject> list = spot.Kind == PropKind.Sign ? settings.SignPrefabs : settings.WreckPrefabs;
+                GameObject prefab = list != null && spot.Prefab < list.Count ? list[spot.Prefab] : null;
+                if (prefab == null)
+                {
+                    continue;
+                }
+
+                GameObject prop = Instantiate(prefab, spot.Position, spot.Rotation, root);
+                if (spot.Kind == PropKind.Wreck)
+                {
+                    Transform loot = prop.transform.Find("LootPoint");
+                    if (loot != null)
+                    {
+                        wreckLoot.Add(loot);
+                    }
+                }
+            }
+        }
+
+        private void CreateTerrain()
+        {
+            terrainData = new TerrainData();
+            terrainData.heightmapResolution = data.HeightResolution;
+            terrainData.alphamapResolution = data.AlphaResolution;
+            terrainData.baseMapResolution = 1024;
+            terrainData.SetDetailResolution(data.DetailResolution, 64);
+            terrainData.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
+            terrainData.size = new Vector3(data.Size, data.MaxHeight, data.Size);
+            terrainData.SetHeights(0, 0, data.Heights);
+            terrainData.terrainLayers = settings.Layers;
+            terrainData.SetAlphamaps(0, 0, data.Alphas);
+
+            int bushCount = settings.BushPrefabs != null ? settings.BushPrefabs.Count : 0;
+            TreePrototype[] prototypes = new TreePrototype[settings.Trees.Count + bushCount];
+            for (int i = 0; i < settings.Trees.Count; i++)
+            {
+                prototypes[i] = new TreePrototype { prefab = settings.Trees[i].Prefab };
+            }
+
+            for (int i = 0; i < bushCount; i++)
+            {
+                // Missing bush prefabs fall back to the first tree so instance indices stay valid.
+                GameObject bush = settings.BushPrefabs[i] != null ? settings.BushPrefabs[i] : settings.Trees[0].Prefab;
+                prototypes[settings.Trees.Count + i] = new TreePrototype { prefab = bush };
+            }
+
+            terrainData.treePrototypes = prototypes;
+            terrainData.SetTreeInstances(data.Trees.ToArray(), false);
+
+            List<DetailPrototype> details = new List<DetailPrototype>();
+            List<int[,]> layers = new List<int[,]>();
+            AddDetail(details, layers, settings.GroundPlant, data.GroundDetail, 0.7f, 1.2f);
+            AddDetail(details, layers, settings.ShorePlant, data.ShoreDetail, 0.8f, 1.3f);
+            AddGrass(details, layers, settings.GrassTexture, data.GrassDetail, new Color(1f, 1f, 0.94f), new Color(0.88f, 0.92f, 0.76f), 0.75f, 1.25f, 0.35f, 0.65f);
+            AddGrass(details, layers, settings.DryGrassTexture, data.DryGrassDetail, new Color(1f, 1f, 0.92f), new Color(0.92f, 0.9f, 0.78f), 0.75f, 1.2f, 0.4f, 0.75f);
+            AddGrass(details, layers, settings.FlowerTexture, data.FlowerDetail, Color.white, new Color(0.95f, 0.95f, 0.9f), 0.4f, 0.65f, 0.35f, 0.6f);
+            terrainData.wavingGrassStrength = 0.35f;
+            terrainData.wavingGrassSpeed = 0.45f;
+            terrainData.wavingGrassAmount = 0.35f;
+            terrainData.wavingGrassTint = Color.white;
+            terrainData.detailPrototypes = details.ToArray();
+            for (int i = 0; i < layers.Count; i++)
+            {
+                terrainData.SetDetailLayer(0, 0, i, layers[i]);
+            }
+
+            GameObject terrainObject = Terrain.CreateTerrainGameObject(terrainData);
+            terrainObject.name = "Terrain_" + data.Seed;
+            terrainObject.transform.SetParent(transform, false);
+            terrainObject.transform.position = new Vector3(-data.Size * 0.5f, 0f, -data.Size * 0.5f);
+            created.Add(terrainObject);
+
+            terrain = terrainObject.GetComponent<Terrain>();
+            if (settings.TerrainMaterial != null)
+            {
+                terrain.materialTemplate = settings.TerrainMaterial;
+            }
+
+            terrain.drawInstanced = true;
+            terrain.heightmapPixelError = 4f;
+            terrain.basemapDistance = 600f;
+            terrain.treeDistance = settings.TreeDistance;
+            terrain.treeBillboardDistance = 250f;
+            terrain.treeCrossFadeLength = 20f;
+            terrain.treeMaximumFullLODCount = 200;
+            terrain.detailObjectDistance = settings.DetailDistance;
+            terrain.detailObjectDensity = 1f;
+            terrain.shadowCastingMode = ShadowCastingMode.On;
+        }
+
+        private static void AddDetail(List<DetailPrototype> details, List<int[,]> layers, GameObject prefab, int[,] layer, float minScale, float maxScale)
+        {
+            if (prefab == null || layer == null)
+            {
+                return;
+            }
+
+            DetailPrototype prototype = new DetailPrototype
+            {
+                prototype = prefab,
+                usePrototypeMesh = true,
+                renderMode = DetailRenderMode.VertexLit,
+                useInstancing = true,
+                minWidth = minScale,
+                maxWidth = maxScale,
+                minHeight = minScale,
+                maxHeight = maxScale,
+                noiseSpread = 0.3f,
+                alignToGround = 0.6f
+            };
+
+            details.Add(prototype);
+            layers.Add(layer);
+        }
+
+        private static void AddGrass(List<DetailPrototype> details, List<int[,]> layers, Texture2D texture, int[,] layer, Color healthy, Color dry, float minWidth, float maxWidth, float minHeight, float maxHeight)
+        {
+            if (texture == null || layer == null)
+            {
+                return;
+            }
+
+            DetailPrototype prototype = new DetailPrototype
+            {
+                prototypeTexture = texture,
+                usePrototypeMesh = false,
+                renderMode = DetailRenderMode.Grass,
+                useInstancing = false,
+                minWidth = minWidth,
+                maxWidth = maxWidth,
+                minHeight = minHeight,
+                maxHeight = maxHeight,
+                noiseSpread = 0.15f,
+                healthyColor = healthy,
+                dryColor = dry
+            };
+
+            details.Add(prototype);
+            layers.Add(layer);
+        }
+
+        private void CreateWater()
+        {
+            GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
+            water.name = "Sea";
+            Destroy(water.GetComponent<Collider>());
+            water.transform.SetParent(transform, false);
+            water.transform.position = new Vector3(0f, data.SeaLevel, 0f);
+            water.transform.localScale = new Vector3(data.Size * 0.4f, 1f, data.Size * 0.4f);
+            MeshRenderer renderer = water.GetComponent<MeshRenderer>();
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = true;
+            if (settings.WaterMaterial != null)
+            {
+                renderer.sharedMaterial = settings.WaterMaterial;
+            }
+
+            created.Add(water);
+        }
+
+        private void CreateBounds()
+        {
+            GameObject bounds = new GameObject("WorldBounds");
+            bounds.transform.SetParent(transform, false);
+            float half = data.Size * 0.5f;
+            float height = data.MaxHeight * 2f;
+            Wall(bounds.transform, new Vector3(0f, height * 0.5f, half + 0.5f), new Vector3(data.Size + 2f, height, 1f));
+            Wall(bounds.transform, new Vector3(0f, height * 0.5f, -half - 0.5f), new Vector3(data.Size + 2f, height, 1f));
+            Wall(bounds.transform, new Vector3(half + 0.5f, height * 0.5f, 0f), new Vector3(1f, height, data.Size + 2f));
+            Wall(bounds.transform, new Vector3(-half - 0.5f, height * 0.5f, 0f), new Vector3(1f, height, data.Size + 2f));
+            created.Add(bounds);
+        }
+
+        private static void Wall(Transform parent, Vector3 position, Vector3 size)
+        {
+            GameObject wall = new GameObject("Wall");
+            wall.transform.SetParent(parent, false);
+            wall.transform.localPosition = position;
+            wall.AddComponent<BoxCollider>().size = size;
+        }
+
+        public float HeightAt(float x, float z)
+        {
+            return data != null ? WorldGenerator.SampleHeight(data, x, z) : 0f;
+        }
+
+        public SurfaceType SurfaceAt(Vector3 position)
+        {
+            if (data == null)
+            {
+                return SurfaceType.Default;
+            }
+
+            int resolution = data.AlphaResolution;
+            int x = Mathf.Clamp((int)((position.x / data.Size + 0.5f) * resolution), 0, resolution - 1);
+            int z = Mathf.Clamp((int)((position.z / data.Size + 0.5f) * resolution), 0, resolution - 1);
+            int best = 0;
+            float bestWeight = -1f;
+            for (int layer = 0; layer < data.Alphas.GetLength(2); layer++)
+            {
+                float weight = data.Alphas[z, x, layer];
+                if (weight > bestWeight)
+                {
+                    bestWeight = weight;
+                    best = layer;
+                }
+            }
+
+            return best < settings.LayerSurfaces.Length ? settings.LayerSurfaces[best] : SurfaceType.Default;
+        }
+
+        public Pose FindSpawn()
+        {
+            System.Random random = new System.Random();
+            float range = data.Size * 0.45f;
+            for (int attempt = 0; attempt < 600; attempt++)
+            {
+                float x = (float)(random.NextDouble() * 2.0 - 1.0) * range;
+                float z = (float)(random.NextDouble() * 2.0 - 1.0) * range;
+                float height = WorldGenerator.SampleHeight(data, x, z);
+                float above = height - data.SeaLevel;
+                if (above < 1.2f || above > 9f || WorldGenerator.SampleSlope(data, x, z) > 14f)
+                {
+                    continue;
+                }
+
+                float yaw = Mathf.Atan2(-x, -z) * Mathf.Rad2Deg;
+                return new Pose(new Vector3(x, height + 0.2f, z), Quaternion.Euler(0f, yaw, 0f));
+            }
+
+            return new Pose(new Vector3(0f, WorldGenerator.SampleHeight(data, 0f, 0f) + 2f, 0f), Quaternion.identity);
+        }
+
+        public List<LootSpawnPoint> CreateLoot(Transform parent)
+        {
+            List<LootSpawnPoint> points = new List<LootSpawnPoint>();
+            if (data == null || settings.Loot == null)
+            {
+                return points;
+            }
+
+            System.Random random = new System.Random(data.Seed ^ 0x5EED);
+            float range = data.Size * 0.47f;
+            foreach (WorldLootSpot spot in settings.Loot)
+            {
+                if (spot == null || spot.Table == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < spot.Count; i++)
+                {
+                    for (int attempt = 0; attempt < 80; attempt++)
+                    {
+                        float x = (float)(random.NextDouble() * 2.0 - 1.0) * range;
+                        float z = (float)(random.NextDouble() * 2.0 - 1.0) * range;
+                        float height = WorldGenerator.SampleHeight(data, x, z);
+                        if (height - data.SeaLevel < 3f || WorldGenerator.SampleSlope(data, x, z) > 20f)
+                        {
+                            continue;
+                        }
+
+                        if (spot.ForestOnly && generator.ForestMask(x, z) < 0.5f)
+                        {
+                            continue;
+                        }
+
+                        GameObject pointObject = new GameObject("Loot_" + spot.Name + "_" + (i + 1));
+                        pointObject.transform.SetParent(parent, false);
+                        pointObject.transform.position = new Vector3(x, height + 0.3f, z);
+                        pointObject.transform.rotation = Quaternion.Euler(0f, (float)(random.NextDouble() * 360.0), 0f);
+                        LootSpawnPoint point = pointObject.AddComponent<LootSpawnPoint>();
+                        point.Table = spot.Table;
+                        point.Crate = spot.Crate;
+                        point.CrateRolls = spot.Rolls;
+                        point.RespawnSeconds = spot.RespawnSeconds;
+                        points.Add(point);
+                        break;
+                    }
+                }
+            }
+
+            AddWreckLoot(parent, points);
+            return points;
+        }
+
+        // Pickup wrecks carry a crate in the bed, filled from the civilian table.
+        private void AddWreckLoot(Transform parent, List<LootSpawnPoint> points)
+        {
+            WorldLootSpot civilian = null;
+            foreach (WorldLootSpot spot in settings.Loot)
+            {
+                if (spot != null && spot.Table != null && spot.Crate && (civilian == null || spot.Name == "Huis"))
+                {
+                    civilian = spot;
+                }
+            }
+
+            if (civilian == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < wreckLoot.Count; i++)
+            {
+                Transform bed = wreckLoot[i];
+                if (bed == null)
+                {
+                    continue;
+                }
+
+                GameObject pointObject = new GameObject("Loot_Wreck_" + (i + 1));
+                pointObject.transform.SetParent(parent, false);
+                pointObject.transform.SetPositionAndRotation(bed.position, bed.rotation);
+                LootSpawnPoint point = pointObject.AddComponent<LootSpawnPoint>();
+                point.Table = civilian.Table;
+                point.Crate = true;
+                point.CrateRolls = Mathf.Max(2, civilian.Rolls - 1);
+                point.RespawnSeconds = civilian.RespawnSeconds;
+                points.Add(point);
+            }
+        }
+    }
+}

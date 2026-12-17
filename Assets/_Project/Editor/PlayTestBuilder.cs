@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Sweep.Combat;
+using Sweep.Items;
 using Sweep.Player;
 using Sweep.UI.PlayTest;
+using Sweep.WorldGen;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEditor;
@@ -45,6 +47,8 @@ namespace Sweep.EditorTools
         private const string CharacterControllerPath = CharacterDir + "/Survivor.controller";
         private const string ViewmodelControllerPath = CharacterDir + "/ViewmodelArms.controller";
         private const string CorpsePath = Root + "/Prefabs/Network/Corpse.prefab";
+        private const string CratePath = Root + "/Prefabs/Network/LootCrate.prefab";
+        private static ItemBuilder.Result items;
         private static RuntimeAnimatorController viewmodelController;
         private const float CharacterHeight = 1.8f;
 
@@ -87,9 +91,13 @@ namespace Sweep.EditorTools
             SetupCharacterMaterials();
             RuntimeAnimatorController characterController = SetupCharacterModel(movement);
             WeaponBuilder.Result weapons = WeaponBuilder.Build(interactLayer);
+            items = ItemBuilder.Build(weapons);
+            SoundBuilder.Build();
             GameObject corpse = BuildCorpsePrefab(characterController, interactLayer);
+            GameObject crate = BuildCratePrefab(interactLayer);
             GameObject prefab = BuildPlayerPrefab(movement, footsteps, viewmodelLayer, playerLayer, characterController, weapons);
-            BuildScene(prefab, weapons, corpse);
+            WorldSettings worldSettings = WorldBuilder.Build(items);
+            BuildScene(prefab, weapons, corpse, crate, worldSettings);
             AddToBuildSettings();
 
             AssetDatabase.SaveAssets();
@@ -227,7 +235,7 @@ namespace Sweep.EditorTools
             SurfaceType[] surfaces =
             {
                 SurfaceType.Grass, SurfaceType.Dirt, SurfaceType.Gravel,
-                SurfaceType.Concrete, SurfaceType.Wood, SurfaceType.Metal
+                SurfaceType.Concrete, SurfaceType.Wood, SurfaceType.Metal, SurfaceType.Sand
             };
 
             foreach (SurfaceType surface in surfaces)
@@ -282,6 +290,10 @@ namespace Sweep.EditorTools
             PlayerHealth playerHealth = root.AddComponent<PlayerHealth>();
             PlayerWeapons playerWeapons = root.AddComponent<PlayerWeapons>();
             root.AddComponent<PlayerInteraction>();
+            root.AddComponent<PlayerInventory>();
+            root.AddComponent<PlayerVitals>();
+            root.AddComponent<PlayerCrafting>();
+            root.AddComponent<PlayerAppearance>();
 
             GameObject weaponAudioObject = new GameObject("WeaponAudio");
             weaponAudioObject.transform.SetParent(root.transform, false);
@@ -300,13 +312,14 @@ namespace Sweep.EditorTools
             cameraObject.transform.SetParent(pivot, false);
             Camera playerCamera = cameraObject.AddComponent<Camera>();
             playerCamera.nearClipPlane = 0.05f;
-            playerCamera.farClipPlane = 1000f;
+            playerCamera.farClipPlane = 1600f;
             playerCamera.fieldOfView = Camera.HorizontalToVerticalFieldOfView(90f, 16f / 9f);
             playerCamera.cullingMask = ~(1 << viewmodelLayer);
             cameraObject.AddComponent<AudioListener>();
             UniversalAdditionalCameraData baseData = playerCamera.GetUniversalAdditionalCameraData();
             baseData.renderType = CameraRenderType.Base;
-            baseData.renderPostProcessing = false;
+            baseData.renderPostProcessing = true;
+            baseData.antialiasing = AntialiasingMode.SubpixelMorphologicalAntiAliasing;
 
             GameObject viewmodelCameraObject = new GameObject("ViewmodelCamera");
             viewmodelCameraObject.transform.SetParent(cameraObject.transform, false);
@@ -1098,6 +1111,7 @@ namespace Sweep.EditorTools
             trigger.isTrigger = true;
             trigger.center = new Vector3(0f, 0.25f, -0.8f);
             trigger.size = new Vector3(0.9f, 0.5f, 2f);
+            root.AddComponent<ItemContainer>();
             root.AddComponent<Corpse>();
 
             Transform body = new GameObject("Body").transform;
@@ -1133,6 +1147,45 @@ namespace Sweep.EditorTools
             }
 
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, CorpsePath);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        private static GameObject BuildCratePrefab(int interactLayer)
+        {
+            GameObject root = new GameObject("LootCrate");
+            root.layer = interactLayer;
+            root.AddComponent<NetworkObject>();
+            BoxCollider solid = root.AddComponent<BoxCollider>();
+            solid.center = new Vector3(0f, 0.3f, 0f);
+            solid.size = new Vector3(1f, 0.6f, 0.6f);
+            BoxCollider trigger = root.AddComponent<BoxCollider>();
+            trigger.isTrigger = true;
+            trigger.center = new Vector3(0f, 0.35f, 0f);
+            trigger.size = new Vector3(1.2f, 0.8f, 0.8f);
+            root.AddComponent<ItemContainer>();
+            root.AddComponent<LootCrate>();
+
+            Material wood = Materials.ContainsKey("Wood") ? Materials["Wood"] : null;
+            GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            box.name = "Box";
+            Object.DestroyImmediate(box.GetComponent<Collider>());
+            box.transform.SetParent(root.transform, false);
+            box.transform.localPosition = new Vector3(0f, 0.27f, 0f);
+            box.transform.localScale = new Vector3(1f, 0.54f, 0.6f);
+            GameObject lid = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            lid.name = "Lid";
+            Object.DestroyImmediate(lid.GetComponent<Collider>());
+            lid.transform.SetParent(root.transform, false);
+            lid.transform.localPosition = new Vector3(0f, 0.57f, 0f);
+            lid.transform.localScale = new Vector3(1.04f, 0.06f, 0.64f);
+            if (wood != null)
+            {
+                box.GetComponent<Renderer>().sharedMaterial = wood;
+                lid.GetComponent<Renderer>().sharedMaterial = wood;
+            }
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, CratePath);
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -1228,42 +1281,41 @@ namespace Sweep.EditorTools
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void BuildScene(GameObject playerPrefab, WeaponBuilder.Result weapons, GameObject corpsePrefab)
+        private static void BuildScene(GameObject playerPrefab, WeaponBuilder.Result weapons, GameObject corpsePrefab, GameObject cratePrefab, WorldSettings worldSettings)
         {
             Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
-            RenderSettings.skybox = AssetDatabase.GetBuiltinExtraResource<Material>("Default-Skybox.mat");
-            RenderSettings.ambientMode = AmbientMode.Skybox;
+            RenderSettings.skybox = worldSettings.SkyMaterial != null ? worldSettings.SkyMaterial : AssetDatabase.GetBuiltinExtraResource<Material>("Default-Skybox.mat");
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = worldSettings.AmbientSky;
+            RenderSettings.ambientEquatorColor = worldSettings.AmbientEquator;
+            RenderSettings.ambientGroundColor = worldSettings.AmbientGround;
             RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.62f, 0.68f, 0.74f);
-            RenderSettings.fogDensity = 0.008f;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = worldSettings.FogColor;
+            RenderSettings.fogStartDistance = worldSettings.FogStart;
+            RenderSettings.fogEndDistance = worldSettings.FogEnd;
 
             GameObject sun = new GameObject("Sun");
             Light light = sun.AddComponent<Light>();
             light.type = LightType.Directional;
-            light.intensity = 1.2f;
-            light.color = new Color(1f, 0.96f, 0.9f);
+            light.intensity = worldSettings.SunIntensity;
+            light.color = worldSettings.SunColor;
             light.shadows = LightShadows.Soft;
             sun.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
             RenderSettings.sun = light;
 
-            Transform world = new GameObject("World").transform;
-            BuildTerrain(world);
-            BuildMovementCourse(world);
-            BuildBuilding(world, new Vector3(0f, 0f, 30f));
-            BuildTrees(world);
-            BuildBoundary(world);
+            GameObject worldObject = new GameObject("World");
+            SweepWorld sweepWorld = worldObject.AddComponent<SweepWorld>();
+            SetReference(sweepWorld, "settings", worldSettings);
+            GameObject wind = new GameObject("Wind");
+            wind.transform.SetParent(worldObject.transform, false);
+            wind.transform.rotation = Quaternion.Euler(0f, 35f, 0f);
+            WindZone windZone = wind.AddComponent<WindZone>();
+            windZone.windMain = 0.35f;
+            windZone.windTurbulence = 0.3f;
 
-            Transform spawns = new GameObject("SpawnPoints").transform;
-            Transform[] points = new Transform[8];
-            for (int i = 0; i < points.Length; i++)
-            {
-                float angle = i * Mathf.PI * 2f / points.Length;
-                points[i] = SpawnPoint(spawns, "SpawnPoint_" + (i + 1), new Vector3(Mathf.Sin(angle) * 4f, 0.1f, -8f + Mathf.Cos(angle) * 4f));
-            }
-
-            BuildLoot(weapons, corpsePrefab);
+            BuildLoot(weapons, corpsePrefab, cratePrefab);
 
             GameObject networkObject = new GameObject("NetworkManager");
             NetworkManager networkManager = networkObject.AddComponent<NetworkManager>();
@@ -1283,15 +1335,7 @@ namespace Sweep.EditorTools
             PlayTestNetwork playTestNetwork = networkObject.AddComponent<PlayTestNetwork>();
             SetReference(playTestNetwork, "networkManager", networkManager);
             SetReference(playTestNetwork, "playerPrefab", playerPrefab);
-            SerializedObject serializedNetwork = new SerializedObject(playTestNetwork);
-            SerializedProperty pointsProperty = serializedNetwork.FindProperty("spawnPoints");
-            pointsProperty.arraySize = points.Length;
-            for (int i = 0; i < points.Length; i++)
-            {
-                pointsProperty.GetArrayElementAtIndex(i).objectReferenceValue = points[i];
-            }
-            serializedNetwork.ApplyModifiedPropertiesWithoutUndo();
-            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab });
+            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab });
 
             GameObject hudObject = new GameObject("HUD");
             UIDocument document = hudObject.AddComponent<UIDocument>();
@@ -1302,212 +1346,13 @@ namespace Sweep.EditorTools
             EditorSceneManager.SaveScene(scene, ScenePath);
         }
 
-        private static void BuildLoot(WeaponBuilder.Result weapons, GameObject corpsePrefab)
+        private static void BuildLoot(WeaponBuilder.Result weapons, GameObject corpsePrefab, GameObject cratePrefab)
         {
             GameObject lootObject = new GameObject("WorldLoot");
             WorldLoot loot = lootObject.AddComponent<WorldLoot>();
             SetReference(loot, "pickupPrefab", weapons.PickupPrefab);
             SetReference(loot, "corpsePrefab", corpsePrefab);
-
-            WeaponDefinition ak = weapons.Weapons.Find(w => w.name == "AK47");
-            WeaponDefinition pistol = weapons.Weapons.Find(w => w.name == "Pistol");
-            WeaponDefinition sniper = weapons.Weapons.Find(w => w.name == "Sniper");
-
-            LootPoint(loot.transform, "AK47_1", new Vector3(-4f, 0f, -2f), ak, AmmoType.None, 30);
-            LootPoint(loot.transform, "AK47_2", new Vector3(4f, 0f, -2f), ak, AmmoType.None, 30);
-            LootPoint(loot.transform, "AK47_3", new Vector3(-1.5f, 0.1f, 28f), ak, AmmoType.None, 30);
-            LootPoint(loot.transform, "AK47_4", new Vector3(20f, 0.05f, 20f), ak, AmmoType.None, 30);
-            LootPoint(loot.transform, "Pistol_1", new Vector3(-2f, 0f, -3f), pistol, AmmoType.None, 12);
-            LootPoint(loot.transform, "Pistol_2", new Vector3(2f, 0f, -3f), pistol, AmmoType.None, 12);
-            LootPoint(loot.transform, "Pistol_3", new Vector3(14f, 0.05f, 10f), pistol, AmmoType.None, 12);
-            LootPoint(loot.transform, "Sniper_1", new Vector3(-10f, 1.8f, 16.5f), sniper, AmmoType.None, 5);
-            LootPoint(loot.transform, "Sniper_2", new Vector3(2f, 0.1f, 32f), sniper, AmmoType.None, 5);
-            LootPoint(loot.transform, "Ammo_Rifle_1", new Vector3(-4f, 0f, 0f), null, AmmoType.Rifle762, 60);
-            LootPoint(loot.transform, "Ammo_Rifle_2", new Vector3(4f, 0f, 0f), null, AmmoType.Rifle762, 60);
-            LootPoint(loot.transform, "Ammo_Rifle_3", new Vector3(1.5f, 0.1f, 28f), null, AmmoType.Rifle762, 60);
-            LootPoint(loot.transform, "Ammo_Pistol_1", new Vector3(0f, 0f, 0f), null, AmmoType.Pistol9mm, 36);
-            LootPoint(loot.transform, "Ammo_Sniper_1", new Vector3(-9f, 1.8f, 17.5f), null, AmmoType.Sniper308, 10);
-            LootPoint(loot.transform, "Ammo_Sniper_2", new Vector3(3f, 0.1f, 33f), null, AmmoType.Sniper308, 10);
-        }
-
-        private static void LootPoint(Transform parent, string name, Vector3 position, WeaponDefinition weapon, AmmoType ammo, int amount)
-        {
-            GameObject point = new GameObject("Loot_" + name);
-            point.transform.SetParent(parent, false);
-            point.transform.position = position;
-            point.transform.rotation = Quaternion.Euler(0f, (name.GetHashCode() & 0xff) * 1.4f, 0f);
-            LootSpawnPoint spawn = point.AddComponent<LootSpawnPoint>();
-            spawn.Weapon = weapon;
-            spawn.Ammo = ammo;
-            spawn.Amount = amount;
-            spawn.RespawnSeconds = weapon != null ? 90f : 60f;
-        }
-
-        private static void BuildTerrain(Transform world)
-        {
-            Block("Ground", world, new Vector3(0f, -0.5f, 0f), new Vector3(200f, 1f, 200f), "Ground", SurfaceType.Grass);
-            Block("Road", world, new Vector3(-20f, 0.01f, 0f), new Vector3(6f, 0.02f, 200f), "Gravel", SurfaceType.Gravel);
-            Block("Yard", world, new Vector3(20f, 0.025f, 15f), new Vector3(30f, 0.05f, 30f), "Concrete", SurfaceType.Concrete);
-        }
-
-        private static void BuildMovementCourse(Transform world)
-        {
-            Transform course = new GameObject("MovementCourse").transform;
-            course.SetParent(world, false);
-
-            float[] boxHeights = { 0.5f, 1f, 1.5f };
-            for (int i = 0; i < boxHeights.Length; i++)
-            {
-                float height = boxHeights[i];
-                Block("JumpBox_" + height.ToString("0.0").Replace(',', '.'), course,
-                    new Vector3(10f + i * 3f, 0.05f + height * 0.5f, 6f), new Vector3(1.5f, height, 1.5f), "Prop", SurfaceType.Wood);
-            }
-
-            float[] rampAngles = { 15f, 30f, 45f };
-            for (int i = 0; i < rampAngles.Length; i++)
-            {
-                float angle = rampAngles[i];
-                float length = 6f;
-                float radians = angle * Mathf.Deg2Rad;
-                Vector3 position = new Vector3(30f + i * 4.5f, Mathf.Sin(radians) * length * 0.5f, -12f + Mathf.Cos(radians) * length * 0.5f);
-                GameObject ramp = Block("Ramp_" + angle, course, position, new Vector3(3f, 0.3f, length), "Concrete", SurfaceType.Concrete);
-                ramp.transform.localRotation = Quaternion.Euler(-angle, 0f, 0f);
-            }
-
-            float rise = 0.18f;
-            float depth = 0.3f;
-            int steps = 10;
-            for (int i = 0; i < steps; i++)
-            {
-                float height = rise * (i + 1);
-                Block("Step_" + (i + 1), course, new Vector3(-10f, height * 0.5f, 12f + i * depth),
-                    new Vector3(2f, height, depth), "Wood", SurfaceType.Wood);
-            }
-
-            float platformHeight = rise * steps;
-            float platformZ = 12f + steps * depth - depth * 0.5f + 2f;
-            Block("PlatformBase", course, new Vector3(-10f, (platformHeight - 0.05f) * 0.5f, platformZ),
-                new Vector3(4f, platformHeight - 0.05f, 4f), "Wall", SurfaceType.Concrete);
-            Block("PlatformTop", course, new Vector3(-10f, platformHeight - 0.025f, platformZ),
-                new Vector3(4f, 0.05f, 4f), "Metal", SurfaceType.Metal);
-
-            float tunnelHeight = 1.3f;
-            Block("TunnelWallLeft", course, new Vector3(-31.15f, tunnelHeight * 0.5f, 0f), new Vector3(0.3f, tunnelHeight, 6f), "Wall", SurfaceType.Concrete);
-            Block("TunnelWallRight", course, new Vector3(-28.85f, tunnelHeight * 0.5f, 0f), new Vector3(0.3f, tunnelHeight, 6f), "Wall", SurfaceType.Concrete);
-            Block("TunnelRoof", course, new Vector3(-30f, tunnelHeight + 0.15f, 0f), new Vector3(2.6f, 0.3f, 6f), "Wall", SurfaceType.Concrete);
-
-            Block("CoverLow_1", course, new Vector3(6f, 0.6f, -18f), new Vector3(3f, 1.2f, 0.4f), "Wall", SurfaceType.Concrete);
-            Block("CoverLow_2", course, new Vector3(-6f, 0.6f, -22f), new Vector3(3f, 1.2f, 0.4f), "Wall", SurfaceType.Concrete);
-            Block("CoverHigh_1", course, new Vector3(0f, 1.25f, -26f), new Vector3(4f, 2.5f, 0.4f), "Wall", SurfaceType.Concrete);
-            Block("CoverHigh_2", course, new Vector3(10f, 1.25f, -30f), new Vector3(0.4f, 2.5f, 4f), "Wall", SurfaceType.Concrete);
-
-            Block("Container", course, new Vector3(15f, 1.3f, -25f), new Vector3(2.4f, 2.6f, 6f), "Container", SurfaceType.Metal);
-        }
-
-        private static void BuildBuilding(Transform world, Vector3 center)
-        {
-            Transform building = new GameObject("Building").transform;
-            building.SetParent(world, false);
-            building.localPosition = center;
-
-            float size = 8f;
-            float height = 3f;
-            float wall = 0.25f;
-            float half = size * 0.5f;
-            float doorWidth = 1.2f;
-            float doorHeight = 2.2f;
-            float sideWidth = (size - doorWidth) * 0.5f;
-
-            Block("Floor", building, new Vector3(0f, 0.05f, 0f), new Vector3(size, 0.1f, size), "Wood", SurfaceType.Wood);
-            Block("WallBack", building, new Vector3(0f, height * 0.5f, half - wall * 0.5f), new Vector3(size, height, wall), "Wall", SurfaceType.Concrete);
-            Block("WallLeft", building, new Vector3(-half + wall * 0.5f, height * 0.5f, 0f), new Vector3(wall, height, size), "Wall", SurfaceType.Concrete);
-            Block("WallRight", building, new Vector3(half - wall * 0.5f, height * 0.5f, 0f), new Vector3(wall, height, size), "Wall", SurfaceType.Concrete);
-            Block("WallFrontLeft", building, new Vector3(-half + sideWidth * 0.5f, height * 0.5f, -half + wall * 0.5f), new Vector3(sideWidth, height, wall), "Wall", SurfaceType.Concrete);
-            Block("WallFrontRight", building, new Vector3(half - sideWidth * 0.5f, height * 0.5f, -half + wall * 0.5f), new Vector3(sideWidth, height, wall), "Wall", SurfaceType.Concrete);
-            Block("WallFrontTop", building, new Vector3(0f, doorHeight + (height - doorHeight) * 0.5f, -half + wall * 0.5f), new Vector3(doorWidth, height - doorHeight, wall), "Wall", SurfaceType.Concrete);
-            Block("Roof", building, new Vector3(0f, height + 0.1f, 0f), new Vector3(size + 0.4f, 0.2f, size + 0.4f), "Metal", SurfaceType.Metal);
-        }
-
-        private static void BuildTrees(Transform world)
-        {
-            Transform trees = new GameObject("Trees").transform;
-            trees.SetParent(world, false);
-            Random.State previous = Random.state;
-            Random.InitState(1337);
-
-            for (int i = 0; i < 40; i++)
-            {
-                float angle = Random.Range(0f, Mathf.PI * 2f);
-                float distance = Random.Range(45f, 92f);
-                Vector3 position = new Vector3(Mathf.Cos(angle) * distance, 0f, Mathf.Sin(angle) * distance);
-                float scale = Random.Range(0.8f, 1.3f);
-
-                Transform tree = new GameObject("Tree_" + (i + 1)).transform;
-                tree.SetParent(trees, false);
-                tree.localPosition = position;
-
-                GameObject trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-                trunk.name = "Trunk";
-                trunk.transform.SetParent(tree, false);
-                trunk.transform.localPosition = new Vector3(0f, 1.5f * scale, 0f);
-                trunk.transform.localScale = new Vector3(0.4f * scale, 1.5f * scale, 0.4f * scale);
-                trunk.GetComponent<Renderer>().sharedMaterial = Materials["Trunk"];
-                trunk.AddComponent<SurfaceMaterial>().Surface = SurfaceType.Wood;
-
-                GameObject leaves = GameObject.CreatePrimitive(PrimitiveType.Sphere);
-                leaves.name = "Leaves";
-                Object.DestroyImmediate(leaves.GetComponent<Collider>());
-                leaves.transform.SetParent(tree, false);
-                leaves.transform.localPosition = new Vector3(0f, 4f * scale, 0f);
-                leaves.transform.localScale = Vector3.one * 3f * scale;
-                leaves.GetComponent<Renderer>().sharedMaterial = Materials["Leaves"];
-
-                GameObjectUtility.SetStaticEditorFlags(trunk, StaticEditorFlags.BatchingStatic);
-                GameObjectUtility.SetStaticEditorFlags(leaves, StaticEditorFlags.BatchingStatic);
-            }
-
-            Random.state = previous;
-        }
-
-        private static void BuildBoundary(Transform world)
-        {
-            Transform boundary = new GameObject("Boundary").transform;
-            boundary.SetParent(world, false);
-            Invisible("BoundaryNorth", boundary, new Vector3(0f, 5f, 100.5f), new Vector3(202f, 12f, 1f));
-            Invisible("BoundarySouth", boundary, new Vector3(0f, 5f, -100.5f), new Vector3(202f, 12f, 1f));
-            Invisible("BoundaryEast", boundary, new Vector3(100.5f, 5f, 0f), new Vector3(1f, 12f, 202f));
-            Invisible("BoundaryWest", boundary, new Vector3(-100.5f, 5f, 0f), new Vector3(1f, 12f, 202f));
-        }
-
-        private static void Invisible(string name, Transform parent, Vector3 position, Vector3 size)
-        {
-            GameObject wall = new GameObject(name);
-            wall.transform.SetParent(parent, false);
-            wall.transform.localPosition = position;
-            BoxCollider collider = wall.AddComponent<BoxCollider>();
-            collider.size = size;
-        }
-
-        private static GameObject Block(string name, Transform parent, Vector3 localPosition, Vector3 size, string material, SurfaceType surface)
-        {
-            GameObject block = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            block.name = name;
-            block.transform.SetParent(parent, false);
-            block.transform.localPosition = localPosition;
-            block.transform.localScale = size;
-            block.GetComponent<Renderer>().sharedMaterial = Materials[material];
-            block.AddComponent<SurfaceMaterial>().Surface = surface;
-            GameObjectUtility.SetStaticEditorFlags(block, StaticEditorFlags.BatchingStatic);
-            return block;
-        }
-
-        private static Transform SpawnPoint(Transform parent, string name, Vector3 position)
-        {
-            Transform point = new GameObject(name).transform;
-            point.SetParent(parent, false);
-            point.localPosition = position;
-            point.localRotation = Quaternion.identity;
-            return point;
+            SetReference(loot, "cratePrefab", cratePrefab);
         }
 
         private static void AddToBuildSettings()

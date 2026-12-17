@@ -2,6 +2,7 @@ using System;
 using Sweep.Combat;
 using Sweep.Core;
 using Sweep.Networking;
+using Sweep.WorldGen;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
 using UnityEngine;
@@ -113,6 +114,7 @@ namespace Sweep.Player
 
                     networkManager.NetworkConfig.ConnectionData = BuildPayload(null);
                     gate = new ServerGate(networkManager, NextSpawnPose);
+                    BuildServerWorld();
                     gameObject.AddComponent<ServerBallistics>();
                     started = networkManager.StartHost();
                     if (started)
@@ -199,8 +201,35 @@ namespace Sweep.Player
             gate.Approve(request, response);
         }
 
+        private void BuildServerWorld()
+        {
+            SweepWorld world = SweepWorld.Instance;
+            if (world == null)
+            {
+                return;
+            }
+
+            ServerConfigData config = gate.Config.Data;
+            if (config.worldSeed == 0)
+            {
+                config.worldSeed = new System.Random().Next(1, int.MaxValue);
+                gate.Config.Save();
+            }
+
+            world.Build(config.worldSeed);
+            if (world.Ready && WorldLoot.Instance != null)
+            {
+                WorldLoot.Instance.AddPoints(world.CreateLoot(WorldLoot.Instance.transform));
+            }
+        }
+
         public Pose NextSpawnPose()
         {
+            if (SweepWorld.Instance != null && SweepWorld.Instance.Ready)
+            {
+                return SweepWorld.Instance.FindSpawn();
+            }
+
             if (spawnPoints == null || spawnPoints.Length == 0)
             {
                 return new Pose(Vector3.up, Quaternion.identity);

@@ -10,7 +10,8 @@ namespace Sweep.Player
         Gravel,
         Concrete,
         Wood,
-        Metal
+        Metal,
+        Sand
     }
 
     public sealed class SurfaceMaterial : MonoBehaviour

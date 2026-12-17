@@ -57,6 +57,7 @@ namespace Sweep.Player
         public static PlayerController Local { get; private set; }
 
         public PlayerMotor Motor => motor;
+        public Transform BodyRoot => bodyRoot;
         public FirstPersonLook Look => look;
         public float LookPitch => IsOwner || IsServer ? pitch : proxyState.Pitch;
         public Vector3 ServerEyePosition => transform.position + Vector3.up * motor.EyeHeight;

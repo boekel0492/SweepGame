@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using Sweep.Items;
 using Sweep.Player;
 using Unity.Netcode;
 using UnityEngine;
@@ -14,17 +14,18 @@ namespace Sweep.Combat
         private const float AngleTolerance = 25f;
         private const float MaxRewind = 0.35f;
         private const float InterpolationDelay = 0.1f;
-        private const int MaxAmmo = 999;
 
         [SerializeField] private ViewmodelWeapon viewmodel;
         [SerializeField] private BodyWeapon bodyWeapon;
         [SerializeField] private AudioSource audioSource;
 
-        private readonly NetworkVariable<WeaponLoadout> loadout = new NetworkVariable<WeaponLoadout>(
+        private readonly NetworkVariable<WeaponState> loadout = new NetworkVariable<WeaponState>(
             default, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
         private PlayerController controller;
         private PlayerHealth health;
+        private PlayerInventory inventory;
+        private PlayerVitals vitals;
         private uint shotSequence;
         private float nextFireTime;
         private float localReloadEnd;
@@ -32,8 +33,10 @@ namespace Sweep.Combat
         private float fireCredits = 2f;
         private float serverReloadEnd;
 
-        public WeaponLoadout Loadout => loadout.Value;
-        public WeaponDefinition ActiveWeapon => WeaponDatabase.Get(loadout.Value.ActiveId);
+        public WeaponState State => loadout.Value;
+        public WeaponDefinition ActiveWeapon => WeaponDatabase.Get(loadout.Value.WeaponId);
+        public int ActiveSlot => loadout.Value.Slot - 1;
+        public ItemStack ActiveItem => inventory != null && ActiveSlot >= 0 ? inventory.GetSlot(ActiveSlot) : ItemStack.Empty;
         public bool IsAiming { get; private set; }
         public float AimBlend => aimBlend;
         public bool IsReloading => loadout.Value.Reloading || Time.time < localReloadEnd;
@@ -46,9 +49,9 @@ namespace Sweep.Combat
         {
             get
             {
-                WeaponLoadout current = loadout.Value;
+                WeaponState current = loadout.Value;
                 int pending = IsOwner ? (int)(shotSequence - current.LastShot) : 0;
-                return Mathf.Max(0, current.GetMagazine(current.ActiveSlot) - Mathf.Max(0, pending));
+                return Mathf.Max(0, current.Magazine - Mathf.Max(0, pending));
             }
         }
 
@@ -56,8 +59,7 @@ namespace Sweep.Combat
         {
             get
             {
-                WeaponDefinition weapon = ActiveWeapon;
-                return weapon != null ? loadout.Value.GetAmmo(weapon.Ammo) : 0;
+                return CountAmmo(ActiveWeapon);
             }
         }
 
@@ -74,6 +76,14 @@ namespace Sweep.Combat
         {
             controller = GetComponent<PlayerController>();
             health = GetComponent<PlayerHealth>();
+            inventory = GetComponent<PlayerInventory>();
+            vitals = GetComponent<PlayerVitals>();
+        }
+
+        private int CountAmmo(WeaponDefinition weapon)
+        {
+            ItemDefinition ammoItem = weapon != null ? ItemDatabase.ForAmmo(weapon.Ammo) : null;
+            return ammoItem != null && inventory != null ? inventory.CountItem(ammoItem.Id) : 0;
         }
 
         public override void OnNetworkSpawn()
@@ -90,6 +100,41 @@ namespace Sweep.Combat
             {
                 shotSequence = loadout.Value.LastShot;
             }
+
+            if (IsServer && inventory != null)
+            {
+                inventory.ServerChanged += ServerSync;
+            }
+        }
+
+        public override void OnNetworkDespawn()
+        {
+            if (IsServer && inventory != null)
+            {
+                inventory.ServerChanged -= ServerSync;
+            }
+        }
+
+        private void ServerSync()
+        {
+            WeaponState current = loadout.Value;
+            ItemStack stack = current.Slot > 0 ? inventory.GetSlot(current.Slot - 1) : ItemStack.Empty;
+            ItemDefinition definition = stack.Definition;
+            byte weaponId = definition != null && definition.Weapon != null ? definition.Weapon.Id : (byte)0;
+            byte magazine = weaponId != 0 ? (byte)Mathf.Min(stack.Data, 255) : (byte)0;
+            if (weaponId != current.WeaponId)
+            {
+                current.Reloading = false;
+            }
+
+            if (weaponId == current.WeaponId && magazine == current.Magazine && !(weaponId == 0 && current.Reloading))
+            {
+                return;
+            }
+
+            current.WeaponId = weaponId;
+            current.Magazine = magazine;
+            loadout.Value = current;
         }
 
         private void Update()
@@ -121,18 +166,33 @@ namespace Sweep.Combat
 
             if (!blocked)
             {
-                if (keyboard.digit1Key.wasPressedThisFrame)
+                for (int i = 0; i < PlayerInventory.HotbarSize; i++)
                 {
-                    RequestSlot(1);
-                }
-                else if (keyboard.digit2Key.wasPressedThisFrame)
-                {
-                    RequestSlot(2);
+                    if (keyboard[Key.Digit1 + i].wasPressedThisFrame)
+                    {
+                        RequestSlot(i + 1);
+                    }
                 }
 
-                if (keyboard.gKey.wasPressedThisFrame && weapon != null)
+                if (keyboard.gKey.wasPressedThisFrame && ActiveSlot >= 0 && !ActiveItem.IsEmpty)
                 {
-                    DropRpc();
+                    inventory.RequestDrop(PlayerInventory.SideSelf, ActiveSlot, 0);
+                }
+
+                if (weapon == null && ActiveSlot >= 0 && mouse.leftButton.wasPressedThisFrame && vitals != null)
+                {
+                    ItemDefinition activeDefinition = ActiveItem.Definition;
+                    if (activeDefinition != null && activeDefinition.IsUsable)
+                    {
+                        if (vitals.IsUsing)
+                        {
+                            vitals.RequestCancel();
+                        }
+                        else
+                        {
+                            vitals.RequestUse(ActiveSlot);
+                        }
+                    }
                 }
 
                 if (keyboard.rKey.wasPressedThisFrame)
@@ -170,14 +230,14 @@ namespace Sweep.Combat
 
         private void RequestSlot(int slot)
         {
-            WeaponLoadout current = loadout.Value;
-            if (current.GetId(slot) == 0)
+            WeaponState current = loadout.Value;
+            localReloadEnd = 0f;
+            if (vitals != null)
             {
-                return;
+                vitals.RequestCancel();
             }
 
-            localReloadEnd = 0f;
-            SelectRpc((byte)(current.ActiveSlot == slot ? 0 : slot));
+            SelectRpc((byte)(current.Slot == slot ? 0 : slot));
         }
 
         private void TryReload(WeaponDefinition weapon)
@@ -205,7 +265,7 @@ namespace Sweep.Combat
 
             float speed = controller.Motor.HorizontalVelocity.magnitude;
             float moveFactor = Mathf.Clamp01(speed / Mathf.Max(0.1f, controller.Motor.Settings.WalkSpeed));
-            float spread = Mathf.Lerp(weapon.HipSpread, weapon.AimSpread, aimBlend) + weapon.MoveSpreadBonus * moveFactor;
+            float spread = (Mathf.Lerp(weapon.HipSpread, weapon.AimSpread, aimBlend) + weapon.MoveSpreadBonus * moveFactor) * (vitals != null ? vitals.AimShake : 1f);
             if (!controller.Motor.IsGrounded)
             {
                 spread += weapon.MoveSpreadBonus * 2f;
@@ -296,18 +356,18 @@ namespace Sweep.Combat
                 return;
             }
 
-            WeaponLoadout current = loadout.Value;
+            WeaponState current = loadout.Value;
             if (sequence <= current.LastShot)
             {
                 return;
             }
 
             current.LastShot = sequence;
-            WeaponDefinition weapon = WeaponDatabase.Get(current.ActiveId);
+            WeaponDefinition weapon = WeaponDatabase.Get(current.WeaponId);
             bool valid = weapon != null
                 && !health.IsDead
                 && !current.Reloading
-                && current.GetMagazine(current.ActiveSlot) > 0
+                && current.Magazine > 0
                 && fireCredits >= 1f
                 && IsFinite(origin)
                 && IsFinite(direction)
@@ -318,7 +378,8 @@ namespace Sweep.Combat
             if (valid)
             {
                 fireCredits -= 1f;
-                current.SetMagazine(current.ActiveSlot, current.GetMagazine(current.ActiveSlot) - 1);
+                current.Magazine--;
+                WriteMagazine(current.Slot - 1, current.Magazine);
                 float rewind = 0f;
                 if (OwnerClientId != NetworkManager.ServerClientId)
                 {
@@ -369,9 +430,9 @@ namespace Sweep.Combat
                 return;
             }
 
-            WeaponLoadout current = loadout.Value;
-            WeaponDefinition weapon = WeaponDatabase.Get(current.ActiveId);
-            if (weapon == null || current.Reloading || current.GetMagazine(current.ActiveSlot) >= weapon.MagazineSize || current.GetAmmo(weapon.Ammo) <= 0)
+            WeaponState current = loadout.Value;
+            WeaponDefinition weapon = WeaponDatabase.Get(current.WeaponId);
+            if (weapon == null || current.Reloading || current.Magazine >= weapon.MagazineSize || CountAmmo(weapon) <= 0)
             {
                 return;
             }
@@ -384,45 +445,33 @@ namespace Sweep.Combat
         [Rpc(SendTo.Server)]
         private void SelectRpc(byte slot, RpcParams rpcParams = default)
         {
-            if (rpcParams.Receive.SenderClientId != OwnerClientId || health.IsDead || slot > 2)
+            if (rpcParams.Receive.SenderClientId != OwnerClientId || health.IsDead || slot > PlayerInventory.HotbarSize)
             {
                 return;
             }
 
-            WeaponLoadout current = loadout.Value;
-            if (slot != 0 && current.GetId(slot) == 0)
-            {
-                return;
-            }
-
-            current.ActiveSlot = slot;
-            current.Reloading = false;
-            loadout.Value = current;
+            ServerSelect(slot);
         }
 
-        [Rpc(SendTo.Server)]
-        private void DropRpc(RpcParams rpcParams = default)
+        private void ServerSelect(int slot)
         {
-            if (rpcParams.Receive.SenderClientId != OwnerClientId || health.IsDead)
-            {
-                return;
-            }
-
-            WeaponLoadout current = loadout.Value;
-            int slot = current.ActiveSlot;
-            WeaponDefinition weapon = WeaponDatabase.Get(current.GetId(slot));
-            if (weapon == null)
-            {
-                return;
-            }
-
-            DropWeapon(weapon, current.GetMagazine(slot));
-            current.SetId(slot, 0);
-            current.SetMagazine(slot, 0);
+            WeaponState current = loadout.Value;
+            current.Slot = (byte)slot;
             current.Reloading = false;
-            int other = slot == 1 ? 2 : 1;
-            current.ActiveSlot = (byte)(current.GetId(other) != 0 ? other : 0);
+            current.WeaponId = 0;
+            current.Magazine = 0;
             loadout.Value = current;
+            ServerSync();
+        }
+
+        private void WriteMagazine(int slot, int magazine)
+        {
+            ItemStack stack = inventory.GetSlot(slot);
+            if (stack.Definition != null && stack.Definition.IsWeapon)
+            {
+                stack.Data = (ushort)Mathf.Max(0, magazine);
+                inventory.SetSlot(slot, stack);
+            }
         }
 
         [Rpc(SendTo.Owner)]
@@ -453,8 +502,8 @@ namespace Sweep.Combat
 
         private void ServerTick()
         {
-            WeaponLoadout current = loadout.Value;
-            WeaponDefinition weapon = WeaponDatabase.Get(current.ActiveId);
+            WeaponState current = loadout.Value;
+            WeaponDefinition weapon = WeaponDatabase.Get(current.WeaponId);
             fireCredits = weapon != null ? Mathf.Min(fireCredits + Time.deltaTime / weapon.FireInterval, 2f) : 2f;
 
             if (!current.Reloading || Time.time < serverReloadEnd)
@@ -465,11 +514,14 @@ namespace Sweep.Combat
             current.Reloading = false;
             if (weapon != null)
             {
-                int slot = current.ActiveSlot;
-                int needed = weapon.MagazineSize - current.GetMagazine(slot);
-                int taken = Mathf.Min(needed, current.GetAmmo(weapon.Ammo));
-                current.SetMagazine(slot, current.GetMagazine(slot) + taken);
-                current.SetAmmo(weapon.Ammo, current.GetAmmo(weapon.Ammo) - taken);
+                ItemDefinition ammoItem = ItemDatabase.ForAmmo(weapon.Ammo);
+                int needed = weapon.MagazineSize - current.Magazine;
+                int taken = ammoItem != null ? Mathf.Min(needed, inventory.CountItem(ammoItem.Id)) : 0;
+                if (taken > 0 && inventory.ServerRemove(ammoItem.Id, taken))
+                {
+                    current.Magazine = (byte)(current.Magazine + taken);
+                    WriteMagazine(current.Slot - 1, current.Magazine);
+                }
             }
 
             loadout.Value = current;
@@ -477,109 +529,52 @@ namespace Sweep.Combat
 
         public void ServerGive(WeaponDefinition weapon, int magazine, bool select)
         {
-            if (!IsServer || weapon == null)
+            ItemDefinition item = ItemDatabase.ForWeapon(weapon);
+            if (!IsServer || item == null)
             {
                 return;
             }
 
-            WeaponLoadout current = loadout.Value;
-            int slot = (int)weapon.Slot;
-            WeaponDefinition existing = WeaponDatabase.Get(current.GetId(slot));
-            if (existing != null)
+            ItemStack stack = item.Create(1);
+            stack.Data = (ushort)Mathf.Clamp(magazine, 0, weapon.MagazineSize);
+            inventory.ServerAddOrDrop(stack);
+            if (!select)
             {
-                DropWeapon(existing, current.GetMagazine(slot));
+                return;
             }
 
-            current.SetId(slot, weapon.Id);
-            current.SetMagazine(slot, Mathf.Min(magazine, weapon.MagazineSize));
-            if (select || current.ActiveSlot == 0 || current.ActiveSlot == slot)
+            for (int i = 0; i < PlayerInventory.HotbarSize; i++)
             {
-                current.ActiveSlot = (byte)slot;
-                current.Reloading = false;
+                if (inventory.GetSlot(i).Id == item.Id)
+                {
+                    ServerSelect(i + 1);
+                    return;
+                }
             }
-
-            loadout.Value = current;
         }
 
         public void ServerAddAmmo(AmmoType type, int amount)
         {
-            if (!IsServer || type == AmmoType.None || amount <= 0)
+            ItemDefinition item = ItemDatabase.ForAmmo(type);
+            if (!IsServer || item == null)
             {
                 return;
             }
 
-            WeaponLoadout current = loadout.Value;
-            current.SetAmmo(type, Mathf.Min(current.GetAmmo(type) + amount, MaxAmmo));
-            loadout.Value = current;
-        }
-
-        public bool ServerHasFreeSlot(WeaponDefinition weapon)
-        {
-            return weapon != null && loadout.Value.GetId((int)weapon.Slot) == 0;
-        }
-
-        public List<LootItem> ServerTakeLoot(List<LootItem> items)
-        {
-            List<LootItem> remaining = new List<LootItem>();
-            foreach (LootItem item in items)
+            while (amount > 0)
             {
-                if (item.Kind == LootKind.Ammo)
-                {
-                    ServerAddAmmo(item.Ammo, item.Amount);
-                    continue;
-                }
-
-                WeaponDefinition weapon = WeaponDatabase.Get(item.WeaponId);
-                if (weapon != null && ServerHasFreeSlot(weapon))
-                {
-                    ServerGive(weapon, item.Magazine, false);
-                }
-                else
-                {
-                    remaining.Add(item);
-                }
-            }
-
-            return remaining;
-        }
-
-        public List<LootItem> ServerStripAll()
-        {
-            List<LootItem> items = new List<LootItem>();
-            WeaponLoadout current = loadout.Value;
-            for (int slot = 1; slot <= 2; slot++)
-            {
-                if (current.GetId(slot) != 0)
-                {
-                    items.Add(LootItem.ForWeapon(current.GetId(slot), current.GetMagazine(slot)));
-                }
-            }
-
-            AddAmmoItem(items, AmmoType.Rifle762, current.RifleAmmo);
-            AddAmmoItem(items, AmmoType.Pistol9mm, current.PistolAmmo);
-            AddAmmoItem(items, AmmoType.Sniper308, current.SniperAmmo);
-
-            loadout.Value = new WeaponLoadout { LastShot = current.LastShot };
-            return items;
-        }
-
-        private static void AddAmmoItem(List<LootItem> items, AmmoType type, int amount)
-        {
-            if (amount > 0)
-            {
-                items.Add(LootItem.ForAmmo(type, amount));
+                int part = Mathf.Min(amount, item.MaxStack);
+                inventory.ServerAddOrDrop(item.Create(part));
+                amount -= part;
             }
         }
 
-        private void DropWeapon(WeaponDefinition weapon, int magazine)
+        public void ServerResetState()
         {
-            if (WorldLoot.Instance == null)
+            if (IsServer)
             {
-                return;
+                loadout.Value = new WeaponState { LastShot = loadout.Value.LastShot };
             }
-
-            Vector3 position = transform.position + transform.forward * 0.8f + Vector3.up * 0.5f;
-            WorldLoot.Instance.SpawnDropped(LootItem.ForWeapon(weapon.Id, magazine), position, transform.rotation);
         }
 
         private static bool IsFinite(Vector3 value)

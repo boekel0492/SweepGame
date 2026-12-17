@@ -1,0 +1,578 @@
+using System.Collections.Generic;
+using System.IO;
+using Sweep.Combat;
+using Sweep.Items;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Sweep.EditorTools
+{
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
+    public static class ItemBuilder
+    {
+        private const string Root = "Assets/_Project";
+        private const string ItemDir = Root + "/Items";
+        private const string ModelDir = ItemDir + "/Models";
+        private const string PrefabDir = ItemDir + "/Prefabs";
+        private const string DataDir = ItemDir + "/Data";
+        private const string LootDir = ItemDir + "/Loot";
+        private const string PictureDir = ItemDir + "/Pictures";
+        private const string MaterialDir = ItemDir + "/Materials";
+        private const string DatabasePath = Root + "/Resources/Sweep/ItemDatabase.asset";
+        private const int PictureSize = 256;
+        private const int PictureLayer = 31;
+
+        public sealed class Result
+        {
+            public ItemDatabase Database;
+            public readonly Dictionary<string, ItemDefinition> Items = new Dictionary<string, ItemDefinition>();
+            public readonly Dictionary<string, LootTable> Tables = new Dictionary<string, LootTable>();
+        }
+
+        private sealed class Spec
+        {
+            public string Key;
+            public string Name;
+            public string Description;
+            public ItemCategory Category;
+            public string Model;
+            public float Size;
+            public int Stack = 1;
+            public float Weight = 0.2f;
+            public Vector3 Rotation = new Vector3(20f, -35f, 0f);
+            public WeaponDefinition Weapon;
+            public AmmoType Ammo = AmmoType.None;
+            public int Uses = 1;
+            public float UseTime = 2f;
+            public float Energy;
+            public float Water;
+            public float Heal;
+            public int StopBleeding;
+            public float Sickness;
+            public string Empty;
+            public float Fresh;
+            public WearSlot Wear = WearSlot.None;
+            public int Extra;
+        }
+
+        private static Material pallet;
+        private static Material campfire;
+
+        public static Result Build(WeaponBuilder.Result weapons)
+        {
+            EnsureFolder(PrefabDir);
+            EnsureFolder(DataDir);
+            EnsureFolder(LootDir);
+            EnsureFolder(PictureDir);
+            EnsureFolder(MaterialDir);
+            EnsureFolder(Root + "/Resources/Sweep");
+
+            pallet = CreateMaterial("Item_Pallet", ModelDir + "/T_Pallet.png");
+            campfire = CreateMaterial("Item_Campfire", ModelDir + "/T_Campfire.png");
+
+            List<Spec> specs = CreateSpecs(weapons);
+            Result result = new Result();
+            ushort id = 1;
+            foreach (Spec spec in specs)
+            {
+                ItemDefinition item = CreateItem(spec, id++);
+                result.Items[spec.Key] = item;
+            }
+
+            foreach (Spec spec in specs)
+            {
+                if (!string.IsNullOrEmpty(spec.Empty) && result.Items.TryGetValue(spec.Empty, out ItemDefinition empty))
+                {
+                    result.Items[spec.Key].EmptyResult = empty;
+                    EditorUtility.SetDirty(result.Items[spec.Key]);
+                }
+            }
+
+            RenderPictures(result);
+
+            ItemDatabase database = AssetDatabase.LoadAssetAtPath<ItemDatabase>(DatabasePath);
+            if (database == null)
+            {
+                database = ScriptableObject.CreateInstance<ItemDatabase>();
+                AssetDatabase.CreateAsset(database, DatabasePath);
+            }
+
+            database.Items = new List<ItemDefinition>(result.Items.Values);
+            database.Recipes = CreateRecipes(result.Items);
+            database.PickupPrefab = weapons.PickupPrefab;
+            EditorUtility.SetDirty(database);
+            result.Database = database;
+
+            CreateTables(result);
+            AssetDatabase.SaveAssets();
+            return result;
+        }
+
+        private static List<Spec> CreateSpecs(WeaponBuilder.Result weapons)
+        {
+            List<Spec> specs = new List<Spec>();
+            foreach (WeaponDefinition weapon in weapons.Weapons)
+            {
+                string key = weapon.name.ToLowerInvariant();
+                specs.Add(new Spec
+                {
+                    Key = key,
+                    Name = weapon.DisplayName,
+                    Description = WeaponText(weapon),
+                    Category = ItemCategory.Wapen,
+                    Weapon = weapon,
+                    Weight = key == "pistol" ? 1f : key == "sniper" ? 5f : 3.5f,
+                    Rotation = new Vector3(4f, 90f, 0f)
+                });
+            }
+
+            specs.Add(Ammo("munitie_9mm", "9mm munitie", "Kogels voor het pistool.", "Ammo9mm", AmmoType.Pistol9mm, 60));
+            specs.Add(Ammo("munitie_762", "7.62mm munitie", "Kogels voor de AK-47.", "Ammo308", AmmoType.Rifle762, 60));
+            specs.Add(Ammo("munitie_308", ".308 munitie", "Zware kogels voor het sniper geweer.", "Ammo308", AmmoType.Sniper308, 30));
+
+            specs.Add(Food("appel", "Appel", "Een rode appel. Vult een beetje en lest een beetje dorst.", "Apple", 0.08f, 5, 12f, 4f, 40f));
+            specs.Add(Food("groene_appel", "Groene appel", "Zuur maar sappig.", "AppleGreen", 0.08f, 5, 10f, 5f, 40f));
+            Spec can = Food("blik_voedsel", "Blik voedsel", "Bonen in tomatensaus. Bederft niet. Twee happen.", "Foodcan", 0.12f, 3, 22f, 2f, 0f);
+            can.Uses = 2;
+            can.UseTime = 2.5f;
+            specs.Add(can);
+            Spec meat = Food("rauw_vlees", "Rauw vlees", "Rauw eten maakt je misselijk. Beter eerst bakken.", "Meat", 0.18f, 5, 8f, 0f, 20f);
+            meat.Sickness = 60f;
+            specs.Add(meat);
+            Spec fish = Food("vis", "Vis", "Een hele vis. Fileer hem met een mes.", "Fish", 0.3f, 3, 6f, 0f, 25f);
+            fish.Sickness = 45f;
+            fish.Rotation = new Vector3(15f, -60f, 0f);
+            specs.Add(fish);
+            Spec fillet = Food("visfilet", "Visfilet", "Rauwe visfilet. Bak hem voordat je hem eet.", "FishFile", 0.18f, 5, 6f, 0f, 20f);
+            fillet.Sickness = 30f;
+            specs.Add(fillet);
+            specs.Add(Food("gebakken_visfilet", "Gebakken visfilet", "Goed doorbakken. Vult flink.", "FishFileCoocked", 0.18f, 5, 25f, 0f, 45f));
+            specs.Add(Food("paddenstoel", "Paddenstoel", "Een eetbare bospaddenstoel.", "Mushroom001", 0.08f, 10, 5f, 2f, 30f));
+            Spec toxic = Food("giftige_paddenstoel", "Rode paddenstoel", "Ziet er lekker uit...", "Mushroom003", 0.08f, 10, 3f, 0f, 30f);
+            toxic.Sickness = 120f;
+            specs.Add(toxic);
+
+            specs.Add(Drink("fles_water", "Fles water", "Schoon water. Drie slokken.", "PlasticBottle", 0.25f, 1, 3, 15f, 0f, "lege_fles"));
+            specs.Add(Drink("veldfles", "Veldfles", "Een volle veldfles. Vijf slokken.", "Canteen", 0.2f, 1, 5, 12f, 0f, null));
+            specs.Add(Drink("frisdrank", "Frisdrank", "Zoet en koolzuurhoudend. Geeft ook wat energie.", "Bottle", 0.25f, 3, 2, 10f, 6f, null));
+            specs.Add(new Spec { Key = "lege_fles", Name = "Lege fles", Description = "Kan later bijgevuld worden.", Category = ItemCategory.Grondstof, Model = "PlasticBottle", Size = 0.25f, Stack = 3, Weight = 0.05f });
+
+            specs.Add(new Spec { Key = "verband", Name = "Verband", Description = "Stopt één bloeding en geeft een klein beetje health terug.", Category = ItemCategory.Medisch, Model = "Bandage", Size = 0.12f, Stack = 5, Weight = 0.05f, UseTime = 3f, StopBleeding = 1, Heal = 5f });
+            specs.Add(new Spec { Key = "verbanddoos", Name = "Verbanddoos", Description = "Stopt alle bloedingen en herstelt flink wat health.", Category = ItemCategory.Medisch, Model = "FirstAid", Size = 0.3f, Stack = 1, Weight = 0.6f, UseTime = 6f, StopBleeding = -1, Heal = 40f });
+
+            specs.Add(Resource("hout", "Hout", "Gehakt hout. Basis voor veel recepten.", "ChopedWood", 0.45f, 50, 0.5f));
+            specs.Add(Resource("tak", "Tak", "Een droge tak.", "Branch001", 0.6f, 20, 0.2f));
+            specs.Add(Resource("steen", "Steen", "Een handzame steen.", "Rock001", 0.2f, 30, 0.4f));
+            specs.Add(Resource("ducttape", "Ducttape", "Plakt alles aan elkaar.", "DuckTape", 0.12f, 5, 0.1f));
+            specs.Add(Resource("slaapzak", "Slaapzak", "Oude slaapzak. Goede stof voor verband.", "SleepingBag", 0.5f, 1, 1.5f));
+            specs.Add(Resource("karabiner", "Karabiner", "Metalen haak.", "Karabiner001", 0.08f, 10, 0.05f));
+
+            specs.Add(Tool("bijl", "Bijl", "Een kleine bijl.", "Hatchet", 0.45f, 1.2f));
+            specs.Add(Tool("mes", "Mes", "Nodig om vis te fileren.", "Knife", 0.25f, 0.3f));
+            specs.Add(Tool("zaklamp", "Zaklamp", "Een zaklamp.", "Flashlight", 0.22f, 0.4f));
+            specs.Add(Tool("aansteker", "Aansteker", "Nodig om eten te bakken.", "Lighter", 0.07f, 0.05f));
+            specs.Add(Tool("fakkel", "Fakkel", "Een zelfgemaakte fakkel.", "Torch", 0.5f, 0.6f));
+            Spec fire = Tool("kampvuur", "Kampvuur", "Een set om een kampvuur te bouwen.", "Campfire", 0.8f, 4f);
+            fire.Category = ItemCategory.Grondstof;
+            specs.Add(fire);
+
+            specs.Add(new Spec { Key = "laarzen", Name = "Laarzen", Description = "Stevige wandelschoenen.", Category = ItemCategory.Kleding, Model = "Boots", Size = 0.3f, Weight = 1.2f, Wear = WearSlot.Voeten });
+            specs.Add(new Spec { Key = "rugzak", Name = "Rugzak", Description = "Kleine rugzak. Geeft 6 extra vakken.", Category = ItemCategory.Kleding, Model = "Backpack", Size = 0.55f, Weight = 0.8f, Wear = WearSlot.Rug, Extra = 6 });
+            specs.Add(new Spec { Key = "voedseltas", Name = "Voedseltas", Description = "Tas met veel ruimte. Geeft 9 extra vakken.", Category = ItemCategory.Kleding, Model = "FoodBackpack", Size = 0.55f, Weight = 1f, Wear = WearSlot.Rug, Extra = 9 });
+            specs.Add(new Spec { Key = "grote_rugzak", Name = "Grote rugzak", Description = "Militaire rugzak. Geeft 12 extra vakken.", Category = ItemCategory.Kleding, Model = "Backpack2", Size = 0.7f, Weight = 1.6f, Wear = WearSlot.Rug, Extra = 12 });
+            return specs;
+        }
+
+        private static string WeaponText(WeaponDefinition weapon)
+        {
+            return "Magazijn van " + weapon.MagazineSize + " kogels. Gebruikt " + WeaponDefinition.AmmoName(weapon.Ammo) + ".";
+        }
+
+        private static Spec Ammo(string key, string name, string description, string model, AmmoType ammo, int stack)
+        {
+            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Munitie, Model = model, Size = 0.14f, Stack = stack, Weight = 0.01f, Ammo = ammo };
+        }
+
+        private static Spec Food(string key, string name, string description, string model, float size, int stack, float energy, float water, float fresh)
+        {
+            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Eten, Model = model, Size = size, Stack = stack, Weight = 0.15f, Energy = energy, Water = water, Fresh = fresh, UseTime = 1.5f };
+        }
+
+        private static Spec Drink(string key, string name, string description, string model, float size, int stack, int uses, float water, float energy, string empty)
+        {
+            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Drinken, Model = model, Size = size, Stack = stack, Weight = 0.5f, Uses = uses, Water = water, Energy = energy, Empty = empty, UseTime = 1.5f };
+        }
+
+        private static Spec Resource(string key, string name, string description, string model, float size, int stack, float weight)
+        {
+            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Grondstof, Model = model, Size = size, Stack = stack, Weight = weight };
+        }
+
+        private static Spec Tool(string key, string name, string description, string model, float size, float weight)
+        {
+            return new Spec { Key = key, Name = name, Description = description, Category = ItemCategory.Gereedschap, Model = model, Size = size, Weight = weight, Rotation = new Vector3(20f, -55f, 0f) };
+        }
+
+        private static ItemDefinition CreateItem(Spec spec, ushort id)
+        {
+            string path = DataDir + "/" + spec.Key + ".asset";
+            ItemDefinition item = AssetDatabase.LoadAssetAtPath<ItemDefinition>(path);
+            if (item == null)
+            {
+                item = ScriptableObject.CreateInstance<ItemDefinition>();
+                AssetDatabase.CreateAsset(item, path);
+            }
+
+            item.Id = id;
+            item.Key = spec.Key;
+            item.DisplayName = spec.Name;
+            item.Description = spec.Description;
+            item.Category = spec.Category;
+            item.MaxStack = spec.Stack;
+            item.Weight = spec.Weight;
+            item.PictureRotation = spec.Rotation;
+            item.Weapon = spec.Weapon;
+            item.Ammo = spec.Ammo;
+            item.Uses = spec.Uses;
+            item.UseTime = spec.UseTime;
+            item.Energy = spec.Energy;
+            item.Water = spec.Water;
+            item.Heal = spec.Heal;
+            item.StopBleeding = spec.StopBleeding;
+            item.Sickness = spec.Sickness;
+            item.EmptyResult = null;
+            item.Spoils = spec.Fresh > 0f;
+            item.FreshMinutes = spec.Fresh > 0f ? spec.Fresh : 30f;
+            item.Wear = spec.Wear;
+            item.ExtraSlots = spec.Extra;
+            if (spec.Wear == WearSlot.Rug)
+            {
+                item.WearOffset = new Vector3(0f, -0.27f, -0.22f);
+                item.WearRotation = new Vector3(0f, -90f, 0f);
+            }
+            item.Model = spec.Weapon != null ? spec.Weapon.VisualPrefab : BuildModelPrefab(spec);
+            EditorUtility.SetDirty(item);
+            return item;
+        }
+
+        private static Material CreateMaterial(string name, string texturePath)
+        {
+            string path = MaterialDir + "/" + name + ".mat";
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            material.shader = shader;
+            Texture2D texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", Color.white);
+            material.SetFloat("_Smoothness", 0.15f);
+            material.SetFloat("_Metallic", 0f);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static GameObject BuildModelPrefab(Spec spec)
+        {
+            string modelPath = ModelDir + "/" + spec.Model + ".fbx";
+            ModelImporter importer = AssetImporter.GetAtPath(modelPath) as ModelImporter;
+            if (importer == null)
+            {
+                Debug.LogError("[Sweep] Itemmodel niet gevonden: " + modelPath);
+                return null;
+            }
+
+            if (importer.materialImportMode != ModelImporterMaterialImportMode.None || importer.importAnimation || !importer.bakeAxisConversion)
+            {
+                importer.materialImportMode = ModelImporterMaterialImportMode.None;
+                importer.importAnimation = false;
+                importer.animationType = ModelImporterAnimationType.None;
+                importer.importCameras = false;
+                importer.importLights = false;
+                importer.addCollider = false;
+                importer.bakeAxisConversion = true;
+                importer.SaveAndReimport();
+            }
+
+            GameObject asset = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+            if (asset == null)
+            {
+                return null;
+            }
+
+            GameObject root = new GameObject("Item_" + spec.Key);
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(asset);
+            PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            model.transform.SetParent(root.transform, false);
+            Material material = spec.Model == "Campfire" ? campfire : pallet;
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                Material[] shared = new Material[Mathf.Max(1, renderer.sharedMaterials.Length)];
+                for (int i = 0; i < shared.Length; i++)
+                {
+                    shared[i] = material;
+                }
+
+                renderer.sharedMaterials = shared;
+                renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+            }
+
+            foreach (Collider collider in model.GetComponentsInChildren<Collider>(true))
+            {
+                Object.DestroyImmediate(collider);
+            }
+
+            Bounds bounds = BoundsOf(root);
+            float largest = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            if (largest > 0.0001f && spec.Size > 0f)
+            {
+                model.transform.localScale *= spec.Size / largest;
+            }
+
+            bounds = BoundsOf(root);
+            model.transform.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+
+            string path = PrefabDir + "/" + spec.Key + ".prefab";
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        private static Bounds BoundsOf(GameObject root)
+        {
+            Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
+            if (renderers.Length == 0)
+            {
+                return new Bounds(root.transform.position, Vector3.zero);
+            }
+
+            Bounds bounds = renderers[0].bounds;
+            for (int i = 1; i < renderers.Length; i++)
+            {
+                bounds.Encapsulate(renderers[i].bounds);
+            }
+
+            return bounds;
+        }
+
+        private static void RenderPictures(Result result)
+        {
+            Scene preview = EditorSceneManager.NewPreviewScene();
+            GameObject cameraObject = new GameObject("PictureCamera");
+            SceneManager.MoveGameObjectToScene(cameraObject, preview);
+            Camera camera = cameraObject.AddComponent<Camera>();
+            camera.scene = preview;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0f, 0f, 0f, 0f);
+            camera.orthographic = true;
+            camera.nearClipPlane = 0.01f;
+            camera.farClipPlane = 50f;
+            camera.cullingMask = 1 << PictureLayer;
+            camera.allowHDR = false;
+            camera.allowMSAA = true;
+            camera.transform.SetPositionAndRotation(new Vector3(0f, 0f, -10f), Quaternion.identity);
+
+            CreateLight(preview, "Key", Quaternion.Euler(35f, -40f, 0f), 1.25f, new Color(1f, 0.96f, 0.9f));
+            CreateLight(preview, "Fill", Quaternion.Euler(10f, 150f, 0f), 0.55f, new Color(0.8f, 0.85f, 1f));
+            CreateLight(preview, "Rim", Quaternion.Euler(-20f, 20f, 0f), 0.35f, Color.white);
+
+            RenderTexture target = new RenderTexture(PictureSize, PictureSize, 24, RenderTextureFormat.ARGB32) { antiAliasing = 8 };
+            camera.targetTexture = target;
+
+            Color ambient = RenderSettings.ambientLight;
+            UnityEngine.Rendering.AmbientMode ambientMode = RenderSettings.ambientMode;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.42f, 0.42f, 0.44f);
+            try
+            {
+                foreach (ItemDefinition item in result.Items.Values)
+                {
+                    if (item.Model == null)
+                    {
+                        continue;
+                    }
+
+                    GameObject instance = Object.Instantiate(item.Model);
+                    SceneManager.MoveGameObjectToScene(instance, preview);
+                    foreach (Transform child in instance.GetComponentsInChildren<Transform>(true))
+                    {
+                        child.gameObject.layer = PictureLayer;
+                    }
+
+                    foreach (Behaviour behaviour in instance.GetComponentsInChildren<Behaviour>(true))
+                    {
+                        behaviour.enabled = false;
+                    }
+
+                    foreach (ParticleSystem particles in instance.GetComponentsInChildren<ParticleSystem>(true))
+                    {
+                        particles.gameObject.SetActive(false);
+                    }
+
+                    instance.transform.rotation = Quaternion.Euler(item.PictureRotation);
+                    Bounds bounds = BoundsOf(instance);
+                    instance.transform.position -= bounds.center;
+                    camera.orthographicSize = Mathf.Max(bounds.extents.x, bounds.extents.y) * 1.12f;
+                    camera.Render();
+
+                    RenderTexture previous = RenderTexture.active;
+                    RenderTexture.active = target;
+                    Texture2D texture = new Texture2D(PictureSize, PictureSize, TextureFormat.RGBA32, false);
+                    texture.ReadPixels(new Rect(0, 0, PictureSize, PictureSize), 0, 0);
+                    texture.Apply();
+                    RenderTexture.active = previous;
+
+                    string path = PictureDir + "/" + item.Key + ".png";
+                    File.WriteAllBytes(path, texture.EncodeToPNG());
+                    Object.DestroyImmediate(texture);
+                    Object.DestroyImmediate(instance);
+                }
+            }
+            finally
+            {
+                RenderSettings.ambientLight = ambient;
+                RenderSettings.ambientMode = ambientMode;
+                camera.targetTexture = null;
+                target.Release();
+                Object.DestroyImmediate(target);
+                EditorSceneManager.ClosePreviewScene(preview);
+            }
+
+            AssetDatabase.Refresh();
+            foreach (ItemDefinition item in result.Items.Values)
+            {
+                string path = PictureDir + "/" + item.Key + ".png";
+                TextureImporter importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (importer == null)
+                {
+                    continue;
+                }
+
+                importer.textureType = TextureImporterType.Default;
+                importer.alphaIsTransparency = true;
+                importer.mipmapEnabled = false;
+                importer.wrapMode = TextureWrapMode.Clamp;
+                importer.textureCompression = TextureImporterCompression.Uncompressed;
+                importer.SaveAndReimport();
+                item.Picture = AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+                EditorUtility.SetDirty(item);
+            }
+        }
+
+        private static void CreateLight(Scene scene, string name, Quaternion rotation, float intensity, Color color)
+        {
+            GameObject lightObject = new GameObject(name);
+            SceneManager.MoveGameObjectToScene(lightObject, scene);
+            Light light = lightObject.AddComponent<Light>();
+            light.type = LightType.Directional;
+            light.intensity = intensity;
+            light.color = color;
+            light.cullingMask = 1 << PictureLayer;
+            light.shadows = LightShadows.None;
+            lightObject.transform.rotation = rotation;
+        }
+
+        private static List<Recipe> CreateRecipes(Dictionary<string, ItemDefinition> items)
+        {
+            List<Recipe> recipes = new List<Recipe>();
+            recipes.Add(Recipe(items, "verband", 4, 4f, "Medisch", null, ("slaapzak", 1)));
+            recipes.Add(Recipe(items, "verbanddoos", 1, 8f, "Medisch", null, ("verband", 3), ("ducttape", 1)));
+            recipes.Add(Recipe(items, "hout", 2, 2f, "Grondstoffen", null, ("tak", 3)));
+            recipes.Add(Recipe(items, "kampvuur", 1, 10f, "Grondstoffen", null, ("hout", 5), ("steen", 3)));
+            recipes.Add(Recipe(items, "fakkel", 1, 3f, "Gereedschap", null, ("tak", 1), ("ducttape", 1)));
+            recipes.Add(Recipe(items, "bijl", 1, 10f, "Gereedschap", null, ("hout", 2), ("steen", 1), ("ducttape", 1)));
+            recipes.Add(Recipe(items, "visfilet", 2, 3f, "Eten", "mes", ("vis", 1)));
+            recipes.Add(Recipe(items, "gebakken_visfilet", 1, 8f, "Eten", "aansteker", ("visfilet", 1), ("hout", 1)));
+            recipes.Add(Recipe(items, "rugzak", 1, 20f, "Kleding", null, ("slaapzak", 1), ("ducttape", 2), ("karabiner", 2)));
+            recipes.RemoveAll(r => r == null);
+            return recipes;
+        }
+
+        private static Recipe Recipe(Dictionary<string, ItemDefinition> items, string result, int amount, float time, string category, string tool, params (string key, int amount)[] ingredients)
+        {
+            if (!items.TryGetValue(result, out ItemDefinition item))
+            {
+                return null;
+            }
+
+            Recipe recipe = new Recipe { Key = result, Category = category, Result = item, Amount = amount, CraftTime = time };
+            if (!string.IsNullOrEmpty(tool) && items.TryGetValue(tool, out ItemDefinition toolItem))
+            {
+                recipe.Tool = toolItem;
+            }
+
+            foreach ((string key, int count) in ingredients)
+            {
+                if (items.TryGetValue(key, out ItemDefinition ingredient))
+                {
+                    recipe.Ingredients.Add(new Ingredient { Item = ingredient, Amount = count });
+                }
+            }
+
+            return recipe;
+        }
+
+        private static void CreateTables(Result result)
+        {
+            result.Tables["militair"] = Table(result.Items, "militair", "Militaire kist",
+                ("ak47", 4, 1, 1), ("pistol", 6, 1, 1), ("sniper", 2, 1, 1),
+                ("munitie_762", 14, 15, 45), ("munitie_9mm", 14, 12, 36), ("munitie_308", 6, 5, 15),
+                ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
+            result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
+                ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 8, 1, 2), ("frisdrank", 8, 1, 2), ("fles_water", 8, 1, 1),
+                ("veldfles", 4, 1, 1), ("vis", 5, 1, 1), ("rauw_vlees", 5, 1, 2), ("paddenstoel", 6, 1, 4), ("giftige_paddenstoel", 3, 1, 3),
+                ("ducttape", 8, 1, 2), ("slaapzak", 6, 1, 1), ("karabiner", 6, 1, 3), ("tak", 8, 2, 6), ("steen", 6, 1, 4), ("hout", 6, 2, 6),
+                ("mes", 4, 1, 1), ("aansteker", 4, 1, 1), ("zaklamp", 3, 1, 1), ("bijl", 2, 1, 1), ("rugzak", 3, 1, 1), ("voedseltas", 2, 1, 1),
+                ("laarzen", 3, 1, 1), ("munitie_9mm", 4, 6, 18));
+            result.Tables["natuur"] = Table(result.Items, "natuur", "Wilde natuur",
+                ("tak", 12, 1, 4), ("steen", 10, 1, 3), ("paddenstoel", 8, 1, 3), ("giftige_paddenstoel", 4, 1, 2),
+                ("appel", 6, 1, 2), ("groene_appel", 5, 1, 2), ("hout", 4, 1, 3));
+            result.Tables["medisch"] = Table(result.Items, "medisch", "Medische kist",
+                ("verband", 20, 1, 4), ("verbanddoos", 6, 1, 1), ("fles_water", 8, 1, 1), ("blik_voedsel", 5, 1, 1), ("slaapzak", 4, 1, 1));
+        }
+
+        private static LootTable Table(Dictionary<string, ItemDefinition> items, string key, string title, params (string item, int weight, int min, int max)[] entries)
+        {
+            string path = LootDir + "/Loot_" + key + ".asset";
+            LootTable table = AssetDatabase.LoadAssetAtPath<LootTable>(path);
+            if (table == null)
+            {
+                table = ScriptableObject.CreateInstance<LootTable>();
+                AssetDatabase.CreateAsset(table, path);
+            }
+
+            table.DisplayName = title;
+            table.Entries = new List<LootEntry>();
+            foreach ((string item, int weight, int min, int max) in entries)
+            {
+                if (items.TryGetValue(item, out ItemDefinition definition))
+                {
+                    table.Entries.Add(new LootEntry { Item = definition, Weight = weight, Min = min, Max = max });
+                }
+            }
+
+            EditorUtility.SetDirty(table);
+            return table;
+        }
+
+        private static void EnsureFolder(string path)
+        {
+            if (AssetDatabase.IsValidFolder(path))
+            {
+                return;
+            }
+
+            string parent = Path.GetDirectoryName(path).Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+    }
+}

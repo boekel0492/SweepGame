@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Sweep.SceneManagement
@@ -17,6 +18,13 @@ namespace Sweep.SceneManagement
         public string Subtitle = "";
         /// <summary>Optional tips shown while loading. Empty = default tips.</summary>
         public IReadOnlyList<string> Tips;
+        /// <summary>
+        /// Optional: keeps the loading screen up after the scene is active until this returns true
+        /// (world built, player spawned), then fades into gameplay.
+        /// </summary>
+        public Func<bool> ReadyCheck;
+        /// <summary>Longest time to wait for <see cref="ReadyCheck"/>, in seconds.</summary>
+        public float ReadyTimeout = 60f;
 
         public LoadingRequest(string targetScene)
         {

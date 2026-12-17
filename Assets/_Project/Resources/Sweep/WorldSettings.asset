@@ -1,0 +1,178 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 644a835827fc24046a24c14085e9a773, type: 3}
+  m_Name: WorldSettings
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.WorldGen.WorldSettings
+  Size: 3000
+  HeightmapResolution: 2049
+  AlphamapResolution: 1024
+  DetailResolution: 2048
+  MaxHeight: 320
+  SeaLevel: 24
+  Layers:
+  - {fileID: 8574412962073106934, guid: 4224c8f7994d387429b077a1fa4b8bcc, type: 2}
+  - {fileID: 8574412962073106934, guid: c22b36de957717844864dbdae751e340, type: 2}
+  - {fileID: 8574412962073106934, guid: 14bcdc6b22d009d4ba1a10d10a488946, type: 2}
+  - {fileID: 8574412962073106934, guid: 7529e3f0d9f59a6428e473e8dd5ad3da, type: 2}
+  - {fileID: 8574412962073106934, guid: 7a521ac2c55c0a04f8a0115f55b8d582, type: 2}
+  - {fileID: 8574412962073106934, guid: 8a25ccc9be80ce146bd4939d69d29d7c, type: 2}
+  - {fileID: 8574412962073106934, guid: 3744549d3266bc44d988958929ace1d0, type: 2}
+  LayerSurfaces: 01000000010000000100000002000000070000000300000001000000i
+  TerrainMaterial: {fileID: 2100000, guid: 3349dbdb5f50a4f4097c5db1fd56235a, type: 2}
+  WaterMaterial: {fileID: 2100000, guid: 9bd09c138f3357149b65315c168a7f03, type: 2}
+  Trees:
+  - Prefab: {fileID: 2977085213835107346, guid: 5b40e701ab1c61b47944918fdbe5f900, type: 3}
+    Weight: 4
+    MinScale: 0.75
+    MaxScale: 1.35
+  - Prefab: {fileID: 1578182474254198789, guid: 53ca0cf83cc2ad341aaa060482c14788, type: 3}
+    Weight: 4
+    MinScale: 0.7
+    MaxScale: 1.3
+  - Prefab: {fileID: 8644498192210579118, guid: 4784a2c3f22244a4db336b4646f43b1c, type: 3}
+    Weight: 2
+    MinScale: 0.7
+    MaxScale: 1.4
+  ForestSpacing: 6.5
+  TreeDistance: 900
+  RoadMaterial: {fileID: 2100000, guid: 17fe15f986e6c8548ad819172971351a, type: 2}
+  RoadTileLength: 14
+  Rocks:
+  - Prefab: {fileID: 8720402054821821390, guid: 7df0bdf8e0d561f47b6108decd9e476d, type: 3}
+    Mossy: 0
+    Weight: 1
+  - Prefab: {fileID: 6991853817067113355, guid: 2d5f260eacbdf8347bda2b30b960cfb2, type: 3}
+    Mossy: 1
+    Weight: 1
+  - Prefab: {fileID: 6985701113220587309, guid: 0e4a05b58c21bcc4c8e49208833d83d8, type: 3}
+    Mossy: 0
+    Weight: 1
+  - Prefab: {fileID: 7593918675057783285, guid: 067dea29d76c8384ca6daca7c521eef8, type: 3}
+    Mossy: 1
+    Weight: 1
+  - Prefab: {fileID: 641161120457384977, guid: 60c2aa0324fa0d04b904922856106832, type: 3}
+    Mossy: 0
+    Weight: 1
+  - Prefab: {fileID: 5572536450950026535, guid: 177d3de86e5e96244a21a5c396d84049, type: 3}
+    Mossy: 1
+    Weight: 1
+  - Prefab: {fileID: 2271854417763367552, guid: 3bf557bac7a1df84e93e18e7a49134cd, type: 3}
+    Mossy: 0
+    Weight: 1
+  - Prefab: {fileID: 5014495572746583746, guid: d6f21aa1a0ab45747969002329fab5de, type: 3}
+    Mossy: 1
+    Weight: 1
+  - Prefab: {fileID: 5529645011789675600, guid: 4ddc3c894a85701428b105f13a0b1fb1, type: 3}
+    Mossy: 0
+    Weight: 1
+  - Prefab: {fileID: 5774672222490207262, guid: 1e7a4fb4f809f9d42a2c44faed7dd3fb, type: 3}
+    Mossy: 1
+    Weight: 1
+  - Prefab: {fileID: 5021453437030273189, guid: 469b724588265df4e91c13b8b2c09675, type: 3}
+    Mossy: 0
+    Weight: 1
+  - Prefab: {fileID: 1944802360965891061, guid: 72404286754065741b5bfac7ef60f7a4, type: 3}
+    Mossy: 1
+    Weight: 1
+  RockSpacing: 9
+  RockCullHeight: 0.012
+  SignPrefabs:
+  - {fileID: 337415316313681668, guid: c9366b59567d105418f18136757684d4, type: 3}
+  - {fileID: 8551810085813369855, guid: fb9845eeaa52a5e49956a60e379fae7b, type: 3}
+  - {fileID: 5901914902913224844, guid: a42a7325506c86946a1de908e51c1481, type: 3}
+  - {fileID: 7367804916002915149, guid: 2d7a76723ad3e064a8d296b3572d8783, type: 3}
+  - {fileID: 8001215028180782469, guid: 1e0585161df49904ca5fb610b235751b, type: 3}
+  - {fileID: 6177688032184811554, guid: 98ffaaa2ad3f579469f84eaa5ec0759f, type: 3}
+  - {fileID: 3826023700241219907, guid: 8c61eb24647a5864abc6be9a97557694, type: 3}
+  - {fileID: 483874275657582214, guid: ebcb89bfd92d29345b4b9eb03f945bcb, type: 3}
+  - {fileID: 1750959097888802575, guid: 5c0374934f6ec89479233a3f646879f6, type: 3}
+  - {fileID: 7281251803491783497, guid: 7c1e13f7d787fd14291853f98cc8ff4a, type: 3}
+  - {fileID: 7899311229573518647, guid: a0e8acc226a063c49984eecdbd0e8ad5, type: 3}
+  - {fileID: 7747474571069886033, guid: d8bdc38918547a6488a63ae9b844c61d, type: 3}
+  SignYawOffset: 0
+  WreckPrefabs:
+  - {fileID: 8186737434454758022, guid: 30e7a0f2f93f9c9489f0fb105e83f110, type: 3}
+  - {fileID: 2838217674159953325, guid: 2864b2bf854950747ad72518cf52e11f, type: 3}
+  - {fileID: 8596141725451557612, guid: 2bff8f84569835747bfbfd71cc93252c, type: 3}
+  - {fileID: 8403849772974346176, guid: bde4f96f18f08b34ca16e695301a3f44, type: 3}
+  - {fileID: 5280122629088497784, guid: 186053ec373f6254eb147833a2d86808, type: 3}
+  - {fileID: 3523889756401620619, guid: 2c204f894e5461b41a4e75fe1633c1c3, type: 3}
+  - {fileID: 3553446061497245623, guid: 8ad6e7dccbeeee04088018ce247b6f89, type: 3}
+  - {fileID: 6610649319631610872, guid: a3b7f99324c7ea34aa77bd45c9becf61, type: 3}
+  - {fileID: 4032809838649798985, guid: 6a470e7686aae3c4b86333adf1cd1040, type: 3}
+  - {fileID: 8558593154345921684, guid: 751a540e0ec4d394c9acf32938fa7aa9, type: 3}
+  BushPrefabs:
+  - {fileID: 1504637639713009961, guid: 0ef6fa0d0ffda8b41af6a9d137b382e1, type: 3}
+  - {fileID: 3778641465652107860, guid: 646ae3b26668e9c4ea7b27c5ec794643, type: 3}
+  - {fileID: 8840526026533283481, guid: 04b3d2831535aae4a87abd36a3c02e4a, type: 3}
+  - {fileID: 7107156296916838313, guid: 721d578ed31083141a9f5d0159af66cf, type: 3}
+  PolePrefab: {fileID: 0}
+  WireMaterial: {fileID: 0}
+  GroundPlant: {fileID: 612423806210099406, guid: 912e45b1b439ab34bb8dea9cf14853b7, type: 3}
+  ShorePlant: {fileID: 9046295209281226417, guid: fd466abb10c619c42adce3a20ec18058, type: 3}
+  GrassTexture: {fileID: 2800000, guid: c45fbd9be7620d2459f5d628efffef92, type: 3}
+  DryGrassTexture: {fileID: 2800000, guid: 6bfa8fdb6077a4944af11cc620fdb455, type: 3}
+  FlowerTexture: {fileID: 2800000, guid: d9997d590079da64f9d167a6cc5bd3e2, type: 3}
+  DetailDistance: 80
+  SkyMaterial: {fileID: 2100000, guid: 6ec65f1423f79ad409ccc47adb1d114e, type: 2}
+  PostProcess: {fileID: 11400000, guid: a692f8a8e22ad2b4a84fa2aaa933e61f, type: 2}
+  SunColor: {r: 1, g: 0.95, b: 0.84, a: 1}
+  SunIntensity: 1.5
+  AmbientSky: {r: 0.55, g: 0.66, b: 0.86, a: 1}
+  AmbientEquator: {r: 0.5, g: 0.56, b: 0.56, a: 1}
+  AmbientGround: {r: 0.3, g: 0.29, b: 0.23, a: 1}
+  FogColor: {r: 0.66, g: 0.79, b: 0.93, a: 1}
+  FogStart: 120
+  FogEnd: 1550
+  Loot:
+  - Name: Militair
+    Table: {fileID: 11400000, guid: d7e0349e73a8b3945980a2e4bc87c0f5, type: 2}
+    Crate: 1
+    Rolls: 4
+    Count: 14
+    RespawnSeconds: 240
+    ForestOnly: 0
+  - Name: Huis
+    Table: {fileID: 11400000, guid: 3ce7b42629be064429834b08bddb2b0c, type: 2}
+    Crate: 1
+    Rolls: 5
+    Count: 45
+    RespawnSeconds: 180
+    ForestOnly: 0
+  - Name: Medisch
+    Table: {fileID: 11400000, guid: 0c5461882ebd5794a8a34c453ba1891b, type: 2}
+    Crate: 1
+    Rolls: 3
+    Count: 18
+    RespawnSeconds: 180
+    ForestOnly: 0
+  - Name: MilitairLos
+    Table: {fileID: 11400000, guid: d7e0349e73a8b3945980a2e4bc87c0f5, type: 2}
+    Crate: 0
+    Rolls: 1
+    Count: 25
+    RespawnSeconds: 240
+    ForestOnly: 0
+  - Name: HuisLos
+    Table: {fileID: 11400000, guid: 3ce7b42629be064429834b08bddb2b0c, type: 2}
+    Crate: 0
+    Rolls: 1
+    Count: 80
+    RespawnSeconds: 150
+    ForestOnly: 0
+  - Name: Natuur
+    Table: {fileID: 11400000, guid: dc3b56e97bdb11b41b1130da5de39dae, type: 2}
+    Crate: 0
+    Rolls: 1
+    Count: 180
+    RespawnSeconds: 120
+    ForestOnly: 1

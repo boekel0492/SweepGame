@@ -336,3 +336,50 @@
     margin-top: 28px;
     min-width: 220px;
 }
+
+.sweep-root .hud-crosshair--interact {
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    margin-top: -5px;
+    border-radius: 5px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.35);
+}
+
+.sweep-root .hud-crosshair {
+    transition-property: width, height, margin-left, margin-top, border-radius;
+    transition-duration: 0.08s;
+}
+
+/* ---------- Pause menu (Rust / DayZ style) ---------- */
+.sweep-root .pm {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    opacity: 1;
+    transition-property: opacity; transition-duration: 0.2s; transition-timing-function: ease-out;
+}
+.sweep-root .pm--hidden { opacity: 0; }
+.sweep-root .pm__dim {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(6, 7, 8, 0.58);
+}
+.sweep-root .pm__server { top: auto; bottom: 96px; }
+.sweep-root .pm__line { margin-bottom: 6px; }
+.sweep-root .pm__footer {
+    position: absolute; left: 120px; bottom: 72px;
+    flex-direction: row; align-items: center;
+}
+.sweep-root .pm__footer-text { margin-left: 10px; font-size: 13px; color: var(--c-muted); }
+
+.sweep-root .pm__dim {
+    background-color: rgba(5, 6, 7, 0.55);
+}
+
+.sweep-root.pm-open .hud-hints,
+.sweep-root.pm-open .hud-status,
+.sweep-root.pm-open .sv-hotbar,
+.sweep-root.pm-open .sv-vitals,
+.sweep-root.pm-open .hud-crosshair,
+.sweep-root.pm-open .hud-prompt {
+    display: none;
+}

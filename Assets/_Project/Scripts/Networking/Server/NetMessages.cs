@@ -1,5 +1,6 @@
 using System;
 using Sweep.UI;
+using Sweep.WorldGen;
 using Unity.Collections;
 using Unity.Netcode;
 
@@ -9,6 +10,7 @@ namespace Sweep.Networking
     {
         private const string PrintMessage = "sweep.print";
         private const string CommandMessage = "sweep.cmd";
+        private const string WorldMessage = "sweep.world";
         private const int MaxCommandLength = 512;
 
         public static void Register(NetworkManager manager, Action<ulong, string> onCommand)
@@ -37,6 +39,19 @@ namespace Sweep.Networking
                     reader.ReadValueSafe(out string text);
                     DevConsole.Print(text);
                 });
+                messaging.RegisterNamedMessageHandler(WorldMessage, (sender, reader) =>
+                {
+                    if (sender != NetworkManager.ServerClientId)
+                    {
+                        return;
+                    }
+
+                    reader.ReadValueSafe(out int seed);
+                    if (SweepWorld.Instance != null)
+                    {
+                        SweepWorld.Instance.Build(seed);
+                    }
+                });
             }
         }
 
@@ -49,6 +64,22 @@ namespace Sweep.Networking
 
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(CommandMessage);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(PrintMessage);
+            manager.CustomMessagingManager.UnregisterNamedMessageHandler(WorldMessage);
+        }
+
+        public static void SendWorld(ulong clientId, int seed)
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager == null || !manager.IsServer || seed == 0 || clientId == manager.LocalClientId)
+            {
+                return;
+            }
+
+            using (FastBufferWriter writer = new FastBufferWriter(16, Allocator.Temp))
+            {
+                writer.WriteValueSafe(seed);
+                manager.CustomMessagingManager.SendNamedMessage(WorldMessage, clientId, writer, NetworkDelivery.ReliableSequenced);
+            }
         }
 
         public static void SendPrint(ulong clientId, string text)

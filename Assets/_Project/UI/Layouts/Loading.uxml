@@ -4,21 +4,25 @@
     <ui:VisualElement name="root" class="sweep-root">
         <ui:VisualElement name="background" class="bg-scene ld__bg" picking-mode="Ignore" />
         <ui:VisualElement class="ld__gradient" picking-mode="Ignore" />
-        <ui:VisualElement class="ld__info" picking-mode="Ignore">
-            <ui:Label name="caption" text="LOADING" class="t-eyebrow" />
-            <ui:Label name="title" text="" class="ld__title" />
-            <ui:Label name="subtitle" text="" class="ld__subtitle" />
-            <ui:Label name="tip" text="" class="ld__tip" />
-        </ui:VisualElement>
+        <ui:VisualElement class="ld__logo" picking-mode="Ignore" />
         <ui:VisualElement class="ld__bottom" picking-mode="Ignore">
-            <ui:VisualElement class="ld__status-row">
-                <ui:VisualElement name="spinner-slot" class="row">
-                    <ui:Label name="stage" text="Loading…" class="ld__stage" />
+            <ui:VisualElement class="ld__head">
+                <ui:VisualElement class="ld__info">
+                    <ui:Label name="caption" text="LOADING" class="ld__caption" />
+                    <ui:Label name="title" text="" class="ld__title" />
+                    <ui:Label name="subtitle" text="" class="ld__subtitle" />
                 </ui:VisualElement>
-                <ui:Label name="percent" text="0%" class="ld__pct" />
+                <ui:VisualElement class="ld__pct-box">
+                    <ui:Label name="percent" text="0" class="ld__pct" />
+                    <ui:Label text="%" class="ld__pct-sign" />
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="sw-progress">
-                <ui:VisualElement name="progress-fill" class="sw-progress__fill" />
+            <ui:VisualElement class="ld__bar">
+                <ui:VisualElement name="progress-fill" class="ld__bar-fill" />
+            </ui:VisualElement>
+            <ui:VisualElement class="ld__foot">
+                <ui:Label name="tip" text="" class="ld__tip" />
+                <ui:Label name="stage" text="Please wait" class="ld__wait" />
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

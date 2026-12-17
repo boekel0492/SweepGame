@@ -384,6 +384,11 @@ namespace Sweep.Networking
             }
 
             Debug.Log("[Sweep] " + player.Name + " (" + player.SteamId + ") is verbonden.");
+            if (Sweep.WorldGen.SweepWorld.Instance != null)
+            {
+                NetMessages.SendWorld(clientId, Sweep.WorldGen.SweepWorld.Instance.Seed);
+            }
+
             NetMessages.Broadcast(player.Name + " is de server binnengekomen.");
             SyncPresence();
         }

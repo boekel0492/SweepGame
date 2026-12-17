@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using Sweep.Combat;
+using Sweep.Items;
 using Sweep.Player;
 using Unity.Netcode;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace Sweep.Networking
 {
     public static class ServerCommands
     {
-        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill" };
+        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save" };
 
         public static void Execute(ServerGate gate, ServerPlayer sender, string line)
         {
@@ -51,6 +52,10 @@ namespace Sweep.Networking
                 case "give": Give(gate, sender, args); break;
                 case "heal": HealOrKill(gate, sender, args, true); break;
                 case "kill": HealOrKill(gate, sender, args, false); break;
+                case "items": Items(sender); break;
+                case "world": World(gate, sender, args); break;
+                case "seed": Seed(gate, sender, args); break;
+                case "save": PlayerSaveSystem.ServerSaveAll(); Reply(sender, "Alle spelers opgeslagen."); break;
             }
         }
 
@@ -335,33 +340,110 @@ namespace Sweep.Networking
 
         private static void Give(ServerGate gate, ServerPlayer sender, string[] args)
         {
-            WeaponDefinition weapon = args.Length > 0 ? WeaponDatabase.Find(args[0]) : null;
-            if (weapon == null)
+            ItemDefinition item = args.Length > 0 ? ItemDatabase.Find(args[0]) : null;
+            if (item == null)
             {
-                StringBuilder names = new StringBuilder();
-                if (WeaponDatabase.Instance != null)
-                {
-                    foreach (WeaponDefinition entry in WeaponDatabase.Instance.Weapons)
-                    {
-                        names.Append(names.Length > 0 ? ", " : "").Append(entry.name.ToLowerInvariant());
-                    }
-                }
-
-                Reply(sender, "Gebruik: give <wapen> [speler]. Wapens: " + names);
+                Reply(sender, "Gebruik: give <item> [aantal] [speler]. Typ 'items' voor alle items.");
                 return;
             }
 
-            ServerPlayer target = args.Length > 1 ? Find(gate, sender, args[1]) : sender;
+            int amount = 1;
+            int playerArg = 1;
+            if (args.Length > 1 && int.TryParse(args[1], out int parsed))
+            {
+                amount = Mathf.Clamp(parsed, 1, 1000);
+                playerArg = 2;
+            }
+
+            ServerPlayer target = args.Length > playerArg ? Find(gate, sender, args[playerArg]) : sender;
             PlayerController controller = target != null ? ControllerOf(target) : null;
             if (controller == null)
             {
                 return;
             }
 
+            PlayerInventory inventory = controller.GetComponent<PlayerInventory>();
             PlayerWeapons weapons = controller.GetComponent<PlayerWeapons>();
-            weapons.ServerGive(weapon, weapon.MagazineSize, true);
-            weapons.ServerAddAmmo(weapon.Ammo, weapon.MagazineSize * 3);
-            Reply(sender, weapon.DisplayName + " gegeven aan " + target.Name + ".");
+            if (item.Weapon != null)
+            {
+                for (int i = 0; i < amount; i++)
+                {
+                    weapons.ServerGive(item.Weapon, item.Weapon.MagazineSize, i == 0);
+                }
+
+                weapons.ServerAddAmmo(item.Weapon.Ammo, item.Weapon.MagazineSize * 3);
+            }
+            else
+            {
+                int left = amount;
+                while (left > 0)
+                {
+                    int part = Mathf.Min(left, Mathf.Max(1, item.MaxStack));
+                    inventory.ServerAddOrDrop(item.Create(part));
+                    left -= part;
+                }
+            }
+
+            Reply(sender, item.DisplayName + (amount > 1 ? " x" + amount : "") + " gegeven aan " + target.Name + ".");
+        }
+
+        private static void Items(ServerPlayer sender)
+        {
+            ItemDatabase database = ItemDatabase.Instance;
+            if (database == null)
+            {
+                return;
+            }
+
+            StringBuilder names = new StringBuilder();
+            foreach (ItemDefinition item in database.Items)
+            {
+                if (item != null)
+                {
+                    names.Append(names.Length > 0 ? ", " : "").Append(item.Key);
+                }
+            }
+
+            Reply(sender, "Items: " + names);
+        }
+
+        private static void World(ServerGate gate, ServerPlayer sender, string[] args)
+        {
+            if (args.Length == 0)
+            {
+                Reply(sender, "Wereld: " + gate.Config.Data.worldId + ". Spelers worden opgeslagen in " + PlayerSaveSystem.WorldFolder);
+                return;
+            }
+
+            PlayerSaveSystem.ServerSaveAll();
+            gate.Config.Data.worldId = args[0].ToLowerInvariant();
+            gate.Config.Save();
+            Reply(sender, "Wereld is nu '" + gate.Config.Data.worldId + "'. Geldt voor spelers die opnieuw verbinden.");
+        }
+
+        private static void Seed(ServerGate gate, ServerPlayer sender, string[] args)
+        {
+            int current = Sweep.WorldGen.SweepWorld.Instance != null ? Sweep.WorldGen.SweepWorld.Instance.Seed : 0;
+            if (args.Length == 0)
+            {
+                Reply(sender, "Wereld-seed: " + current + ". Na herstart: " + gate.Config.Data.worldSeed + ".");
+                return;
+            }
+
+            int seed;
+            if (args[0].ToLowerInvariant() == "random")
+            {
+                seed = new System.Random().Next(1, int.MaxValue);
+            }
+            else if (!int.TryParse(args[0], out seed) || seed <= 0)
+            {
+                Reply(sender, "Gebruik: seed <getal> of seed random");
+                return;
+            }
+
+            gate.Config.Data.worldSeed = seed;
+            gate.Config.Save();
+            Reply(sender, "Nieuwe seed " + seed + " opgeslagen. De wereld verandert na een herstart van de server.");
         }
 
         private static void HealOrKill(ServerGate gate, ServerPlayer sender, string[] args, bool heal)
@@ -377,6 +459,12 @@ namespace Sweep.Networking
             if (heal)
             {
                 health.ServerHeal();
+                PlayerVitals vitals = controller.GetComponent<PlayerVitals>();
+                if (vitals != null)
+                {
+                    vitals.ServerReset(PlayerVitals.Max, PlayerVitals.Max);
+                }
+
                 Reply(sender, target.Name + " is genezen.");
             }
             else

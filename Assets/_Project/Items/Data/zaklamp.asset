@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
+  m_Name: zaklamp
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
+  Id: 30
+  Key: zaklamp
+  DisplayName: Zaklamp
+  Description: Een zaklamp.
+  Category: 7
+  MaxStack: 1
+  Weight: 0.4
+  Model: {fileID: 5732003499198641293, guid: c3f453588a138a9429b2834418a0542b, type: 3}
+  Picture: {fileID: 2800000, guid: f36b28cf0074e3249a185b1a450ef67c, type: 3}
+  PictureRotation: {x: 20, y: -55, z: 0}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  Uses: 1
+  UseTime: 2
+  Energy: 0
+  Water: 0
+  Heal: 0
+  StopBleeding: 0
+  Sickness: 0
+  EmptyResult: {fileID: 0}
+  Spoils: 0
+  FreshMinutes: 30
+  Wear: 0
+  ExtraSlots: 0
+  WearOffset: {x: 0, y: -0.3, z: -0.15}
+  WearRotation: {x: 0, y: 0, z: 0}

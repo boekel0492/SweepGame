@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8795039354a9b254e9193f8abf033c76, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Core.SoundLibrary
+  Entries:
+  - Key: amb.outdoor
+    Clips:
+    - {fileID: 8300000, guid: c38a5a7811a52ab4d95a4f34441cda11, type: 3}
+    Volume: 0.8
+    PitchJitter: 0
+  - Key: craft.done
+    Clips:
+    - {fileID: 8300000, guid: 52d6eadda694ce74fa17955fff5a83e1, type: 3}
+    Volume: 0.55
+    PitchJitter: 0.06
+  - Key: craft.start
+    Clips:
+    - {fileID: 8300000, guid: d2485a1ec6ee87249a62c02a5ea71cdb, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: item.drop
+    Clips:
+    - {fileID: 8300000, guid: 720a4de803702de4b96ace1c4edaa3af, type: 3}
+    - {fileID: 8300000, guid: b1ef80ea63f82804988b390b534ec7ce, type: 3}
+    - {fileID: 8300000, guid: fda95bde205cd1246af3bf2e24fbeeea, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: item.equip
+    Clips:
+    - {fileID: 8300000, guid: d4d32b99321150b4c8f1b64e30bc97d1, type: 3}
+    - {fileID: 8300000, guid: 358cc6bbc123e6747a1d8c9cbfe3b507, type: 3}
+    - {fileID: 8300000, guid: 775c231beb6a68d48a134b45fb7993b1, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: item.move
+    Clips:
+    - {fileID: 8300000, guid: 2cc8c2ff4cf747a42b8c0898a0eef57f, type: 3}
+    - {fileID: 8300000, guid: 7d7d9203f3afb6d458d0fc604910dc16, type: 3}
+    - {fileID: 8300000, guid: 0c0503cf24804ff4db5eef2b7f88fd73, type: 3}
+    - {fileID: 8300000, guid: b739b5c3b8e8de8439f8bfe4899d92f8, type: 3}
+    Volume: 0.6
+    PitchJitter: 0.06
+  - Key: item.pickup
+    Clips:
+    - {fileID: 8300000, guid: 6b915bc652be8a54b8674e6fe6d38c0a, type: 3}
+    - {fileID: 8300000, guid: 8a9191ea0ab91b243a167886cf647958, type: 3}
+    - {fileID: 8300000, guid: f0c301967d614234c9340ad033f51fdd, type: 3}
+    Volume: 0.7
+    PitchJitter: 0.06
+  - Key: ui.click
+    Clips:
+    - {fileID: 8300000, guid: ac97ff3e589c255448084299cb8a9552, type: 3}
+    - {fileID: 8300000, guid: 8136e90039a021b4c98e7cce7476e1cd, type: 3}
+    Volume: 0.35
+    PitchJitter: 0.06
+  - Key: ui.close
+    Clips:
+    - {fileID: 8300000, guid: ed7b2bd489e95d54d937691f9c2e5f59, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: ui.error
+    Clips:
+    - {fileID: 8300000, guid: b3a80c609bbc46d4cae650ff69a777a1, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: ui.open
+    Clips:
+    - {fileID: 8300000, guid: 24447a8acab7fb348af4b59e175b6a0c, type: 3}
+    - {fileID: 8300000, guid: f4b455d0551adb64ab3b972791375ff3, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: ui.tab
+    Clips:
+    - {fileID: 8300000, guid: 0729cfe48851e204fa3cbc2ec1570bfc, type: 3}
+    - {fileID: 8300000, guid: ae33484248254214a9493ddb835914c1, type: 3}
+    Volume: 0.45
+    PitchJitter: 0.06
+  - Key: use.bandage
+    Clips:
+    - {fileID: 8300000, guid: 4f592fe346de4474aa57e93eb388cf38, type: 3}
+    Volume: 0.8
+    PitchJitter: 0.06
+  - Key: vital.warn
+    Clips:
+    - {fileID: 8300000, guid: 4e440f8504dea3b41b65418cc962089b, type: 3}
+    Volume: 0.5
+    PitchJitter: 0.06

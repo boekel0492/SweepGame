@@ -1,17 +1,28 @@
 using System.Collections.Generic;
 using Sweep.Combat;
+using Sweep.Core;
 using Sweep.Networking;
 using Sweep.Player;
 using Sweep.UI.Core;
+using Sweep.UI.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 namespace Sweep.UI.PlayTest
 {
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public sealed class PlayTestHud : SceneUIController
     {
         private VisualElement pauseDialog;
+        private readonly ScreenStack pauseStack = new ScreenStack();
+        private UIScreen pauseHome;
+        private SettingsScreen pauseSettings;
+        private Label pauseServer;
+        private Label pausePlayers;
+        private int pauseVersion;
         private bool paused;
         private bool leaving;
         private bool hintsFilled;
@@ -37,12 +48,31 @@ namespace Sweep.UI.PlayTest
         private Button respawn;
         private bool wasDead;
 
+        public static bool IsPaused { get; private set; }
+
         protected override void Build(VisualElement root)
         {
             pauseDialog = root.Require<VisualElement>("pause");
+            pauseHome = new SimpleScreen(root.Require<VisualElement>("pause-home"));
+            if (Game != null)
+            {
+                pauseSettings = new SettingsScreen(root.Require<VisualElement>("screen-settings"), Game.Settings, () => pauseStack.Back());
+            }
+
             root.Require<Button>("resume").clicked += () => SetPaused(false);
+            root.Require<Button>("pause-settings").clicked += () =>
+            {
+                if (pauseSettings != null)
+                {
+                    pauseStack.Push(pauseSettings);
+                }
+            };
             root.Require<Button>("leave").clicked += Leave;
+            root.Require<Button>("quit").clicked += Quit;
+            pauseServer = root.Q<Label>("pause-server");
+            pausePlayers = root.Q<Label>("pause-players");
             hudRoot = root;
+            Loc.TranslateTree(root);
             serverCode = root.Q<Label>("server-code");
             playersPanel = root.Q<VisualElement>("players");
             playersList = root.Q<VisualElement>("players-list");
@@ -72,6 +102,11 @@ namespace Sweep.UI.PlayTest
                 scope.RegisterCallback<GeometryChangedEvent>(evt => scopeLens.style.width = scope.resolvedStyle.height);
             }
             hintsFilled = false;
+            if (GetComponent<SurvivalHud>() == null)
+            {
+                gameObject.AddComponent<SurvivalHud>();
+            }
+
             SetPaused(false);
         }
 
@@ -89,8 +124,38 @@ namespace Sweep.UI.PlayTest
                 return true;
             }
 
+            if (SurvivalHud.IsOpen && SurvivalHud.Instance != null)
+            {
+                SurvivalHud.Instance.Close();
+                return true;
+            }
+
+            if (Game != null && Game.Scenes.IsBusy)
+            {
+                return true;
+            }
+
+            if (paused && pauseStack.Back())
+            {
+                return true;
+            }
+
             SetPaused(!paused);
             return true;
+        }
+
+        protected override bool OnKey(KeyDownEvent evt)
+        {
+            return paused && pauseSettings != null && pauseSettings.IsVisible && pauseSettings.HandleKey(evt);
+        }
+
+        private static void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
         }
 
         protected override void Update()
@@ -100,7 +165,7 @@ namespace Sweep.UI.PlayTest
             PlayerController player = PlayerController.Local;
             if (player != null)
             {
-                player.InputBlocked = paused || leaving || DevConsole.IsOpen;
+                player.InputBlocked = paused || leaving || DevConsole.IsOpen || SurvivalHud.IsOpen || (Game != null && Game.Scenes.IsBusy);
 
                 if (!hintsFilled && hudRoot != null)
                 {
@@ -112,7 +177,7 @@ namespace Sweep.UI.PlayTest
             UpdatePlayerList();
             UpdateCombat(player);
 
-            if (!IsLocalDead() && !paused && !leaving && !DevConsole.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
+            if (!IsLocalDead() && !paused && !leaving && (Game == null || !Game.Scenes.IsBusy) && !DevConsole.IsOpen && !SurvivalHud.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
             {
                 Mouse mouse = Mouse.current;
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame)
@@ -140,10 +205,15 @@ namespace Sweep.UI.PlayTest
                 {
                     LockCursor(false);
                 }
-                else if (!paused)
+                else if (!paused && !SurvivalHud.IsOpen)
                 {
                     LockCursor(true);
                 }
+            }
+
+            if (dead && !DevConsole.IsOpen && UnityEngine.Cursor.lockState == CursorLockMode.Locked)
+            {
+                LockCursor(false);
             }
 
             if (death != null)
@@ -155,9 +225,9 @@ namespace Sweep.UI.PlayTest
                     float wait = PlayerHealth.RespawnDelay - (Time.time - health.DeathTime);
                     respawn.SetEnabled(wait <= 0f);
                     respawn.text = wait > 0f ? "RESPAWN (" + Mathf.CeilToInt(wait) + ")" : "RESPAWN";
-                    deathInfo.text = string.IsNullOrEmpty(health.KillerName)
-                        ? "Je bent doodgegaan."
-                        : "Gedood door " + health.KillerName + " met " + health.KillerWeapon + " (" + health.KillDistance + " m" + (health.KilledByHeadshot ? ", headshot" : "") + ")";
+                    deathInfo.text = Loc.T(string.IsNullOrEmpty(health.KillerName)
+                        ? (string.IsNullOrEmpty(health.DeathCause) ? "Je bent doodgegaan." : "Je " + health.DeathCause.Replace("is ", "bent ") + ".")
+                        : "Gedood door " + health.KillerName + " met " + health.KillerWeapon + " (" + health.KillDistance + " m" + (health.KilledByHeadshot ? ", headshot" : "") + ")");
                 }
             }
 
@@ -171,6 +241,7 @@ namespace Sweep.UI.PlayTest
             if (crosshair != null)
             {
                 crosshair.style.display = dead || weapons.AimBlend > 0.5f ? DisplayStyle.None : DisplayStyle.Flex;
+                crosshair.EnableInClassList("hud-crosshair--interact", !dead && interaction != null && interaction.Current != null);
             }
 
             if (hitmarker != null)
@@ -191,8 +262,8 @@ namespace Sweep.UI.PlayTest
                 status.style.display = weapon != null ? DisplayStyle.Flex : DisplayStyle.None;
                 if (weapon != null)
                 {
-                    weaponName.text = weapon.DisplayName.ToUpperInvariant();
-                    ammo.text = weapons.IsReloading ? "HERLADEN" : weapons.DisplayedMagazine + " / " + weapons.ReserveAmmo;
+                    weaponName.text = Loc.T(weapon.DisplayName).ToUpperInvariant();
+                    ammo.text = weapons.IsReloading ? Loc.T("HERLADEN") : weapons.DisplayedMagazine + " / " + weapons.ReserveAmmo;
                 }
             }
 
@@ -207,7 +278,7 @@ namespace Sweep.UI.PlayTest
             if (prompt != null)
             {
                 IInteractable current = interaction != null ? interaction.Current : null;
-                prompt.text = current != null && !dead ? current.Prompt : "";
+                prompt.text = current != null && !dead ? Loc.T(current.Prompt) : "";
             }
         }
 
@@ -264,7 +335,7 @@ namespace Sweep.UI.PlayTest
             }
 
             Keyboard keyboard = Keyboard.current;
-            bool show = keyboard != null && keyboard.tabKey.isPressed && !paused && !leaving && !DevConsole.IsOpen;
+            bool show = keyboard != null && keyboard.pKey.isPressed && !SurvivalHud.IsOpen && !paused && !leaving && !DevConsole.IsOpen;
             playersPanel.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
             if (!show)
             {
@@ -298,7 +369,7 @@ namespace Sweep.UI.PlayTest
                 row.AddToClassList("hud-player--self");
             }
 
-            string name = string.IsNullOrEmpty(identity.DisplayName) ? "Speler" : identity.DisplayName;
+            string name = string.IsNullOrEmpty(identity.DisplayName) ? Loc.T("Speler") : identity.DisplayName;
             VisualElement avatar = new VisualElement { pickingMode = PickingMode.Ignore };
             avatar.AddToClassList("hud-player__avatar");
             Texture2D picture = SteamService.GetAvatar(identity.SteamId);
@@ -334,19 +405,78 @@ namespace Sweep.UI.PlayTest
 
         private void SetPaused(bool value)
         {
+            if (value != paused)
+            {
+                MenuBlur.Request(value);
+            }
+
             paused = value;
+            IsPaused = value;
             if (serverCode != null)
             {
                 bool hasCode = !string.IsNullOrEmpty(NetworkSession.HostCode);
-                serverCode.text = hasCode ? "SERVERCODE: " + NetworkSession.HostCode : "";
+                serverCode.text = hasCode ? Loc.T("SERVERCODE: " + NetworkSession.HostCode) : "";
                 serverCode.style.display = hasCode ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
-            pauseDialog.style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
+            int version = ++pauseVersion;
+            VisualElement sweepRoot = pauseDialog;
+            while (sweepRoot != null && !sweepRoot.ClassListContains("sweep-root"))
+            {
+                sweepRoot = sweepRoot.parent;
+            }
+
+            sweepRoot?.EnableInClassList("pm-open", value);
             if (value)
             {
-                pauseDialog.AddToClassList("dialog-backdrop--hidden");
-                pauseDialog.schedule.Execute(() => pauseDialog.RemoveFromClassList("dialog-backdrop--hidden")).StartingIn(16);
+                pauseStack.SetRoot(pauseHome);
+                if (pauseServer != null)
+                {
+                    ServerInfo server = Game != null ? Game.Connection.CurrentServer : null;
+                    pauseServer.text = server != null ? server.Name : "Sweep";
+                }
+
+                if (pausePlayers != null)
+                {
+                    int count = 0;
+                    foreach (PlayerIdentity unused in PlayerIdentity.All)
+                    {
+                        count++;
+                    }
+
+                    pausePlayers.text = Loc.T("Spelers") + ": " + count + " / " + NetworkSession.MaxPlayers;
+                }
+
+                pauseDialog.style.display = DisplayStyle.Flex;
+                pauseDialog.BringToFront();
+                pauseDialog.AddToClassList("pm--hidden");
+                pauseDialog.schedule.Execute(() =>
+                {
+                    if (version == pauseVersion)
+                    {
+                        pauseDialog.RemoveFromClassList("pm--hidden");
+                    }
+                }).StartingIn(16);
+                int index = 0;
+                VisualElement nav = pauseDialog.Q<VisualElement>("pause-nav");
+                if (nav != null)
+                {
+                    foreach (VisualElement item in nav.Children())
+                    {
+                        UIUtil.AnimateIn(item, "nav-item--enter", 60 + 40 * index++);
+                    }
+                }
+            }
+            else
+            {
+                pauseDialog.AddToClassList("pm--hidden");
+                pauseDialog.schedule.Execute(() =>
+                {
+                    if (version == pauseVersion)
+                    {
+                        pauseDialog.style.display = DisplayStyle.None;
+                    }
+                }).StartingIn(200);
             }
 
             LockCursor(!value && !IsLocalDead());

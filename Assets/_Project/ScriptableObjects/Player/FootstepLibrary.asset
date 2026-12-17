@@ -56,3 +56,10 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 76548d236650d634298495a312d090dc, type: 3}
     - {fileID: 8300000, guid: fee92599400507549a88af62455316e2, type: 3}
     Volume: 0.5
+  - Surface: 7
+    Clips:
+    - {fileID: 8300000, guid: f5b20546d7e7e454997217afe8463a67, type: 3}
+    - {fileID: 8300000, guid: 852f6c0b5a65653448b7d8b30b1c0278, type: 3}
+    - {fileID: 8300000, guid: 29e5651197a2e394f92be274a4af223d, type: 3}
+    - {fileID: 8300000, guid: 9e39e6533fded224e8b239629a55965b, type: 3}
+    Volume: 0.6

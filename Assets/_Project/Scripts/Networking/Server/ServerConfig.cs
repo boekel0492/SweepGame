@@ -18,6 +18,8 @@ namespace Sweep.Networking
     [Serializable]
     public sealed class ServerConfigData
     {
+        public string worldId = "playtest";
+        public int worldSeed;
         public bool whitelistEnabled;
         public List<string> whitelist = new List<string>();
         public List<string> admins = new List<string>();

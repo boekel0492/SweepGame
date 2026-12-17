@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using Sweep.SceneManagement;
 using Sweep.UI.Components;
@@ -11,6 +13,9 @@ namespace Sweep.UI.Loading
     /// Reusable loading screen. Shows the active LoadingRequest and the real async progress from SceneLoader.
     /// The bar eases toward the real value for smoothness but never runs ahead of it.
     /// </summary>
+#if UNITY_6000_7_OR_NEWER
+    [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
+#endif
     public sealed class LoadingScreenController : SceneUIController
     {
         [SerializeField, Tooltip("Optional background per map later; empty = default forest.")]
@@ -24,7 +29,8 @@ namespace Sweep.UI.Loading
             "Keep valuables in a storage box inside your base.",
         };
 
-        Label _percent, _stage, _tip;
+        Label _percent, _stage, _tip, _subtitle;
+        string _subtitleBase = "";
         VisualElement _fill;
         IReadOnlyList<string> _tips = DefaultTips;
         int _tipIndex;
@@ -32,13 +38,58 @@ namespace Sweep.UI.Loading
         float _target;
         bool _orphan;
         float _orphanTime;
+        bool _kept;
+
+        /// <summary>The loading screen that is showing right now, if any.</summary>
+        public static LoadingScreenController Current { get; private set; }
+
+        protected override void Awake()
+        {
+            base.Awake();
+            Current = this;
+        }
+
+        void OnDestroy()
+        {
+            if (Current == this) Current = null;
+        }
+
+        /// <summary>Keeps this loading screen alive and on top while the next scene starts underneath.</summary>
+        public void KeepAlive()
+        {
+            if (_kept) return;
+            _kept = true;
+            _orphan = false;
+            transform.SetParent(null, false);
+            DontDestroyOnLoad(gameObject);
+            if (Document != null) Document.sortingOrder = 500;
+        }
+
+        /// <summary>Fades the whole loading screen out, then removes it. Reports 0..1 visibility gone.</summary>
+        public IEnumerator FadeAway(float duration, Action<float> progress)
+        {
+            float t = 0f;
+            while (t < duration)
+            {
+                t += Time.unscaledDeltaTime;
+                float k = Mathf.Clamp01(t / duration);
+                k = k * k * (3f - 2f * k);
+                if (Root != null) Root.style.opacity = 1f - k;
+                progress?.Invoke(k);
+                yield return null;
+            }
+
+            progress?.Invoke(1f);
+            Destroy(gameObject);
+        }
 
         protected override void Build(VisualElement root)
         {
             var request = Game != null ? Game.Scenes.ActiveRequest : null;
-            root.Require<Label>("caption").text = request?.Caption ?? "LOADING";
-            root.Require<Label>("title").text = request?.Title ?? "";
-            root.Require<Label>("subtitle").text = request?.Subtitle ?? "";
+            root.Require<Label>("caption").text = Sweep.Core.Loc.T(request?.Caption ?? "LOADING");
+            root.Require<Label>("title").text = Sweep.Core.Loc.T(request?.Title ?? "").ToUpperInvariant();
+            _subtitle = root.Require<Label>("subtitle");
+            _subtitleBase = request?.Subtitle ?? "";
             if (request?.Tips != null && request.Tips.Count > 0) _tips = request.Tips;
             if (backgroundOverride != null) root.Require<VisualElement>("background").style.backgroundImage = new StyleBackground(backgroundOverride);
 
@@ -46,9 +97,8 @@ namespace Sweep.UI.Loading
             _stage = root.Require<Label>("stage");
             _tip = root.Require<Label>("tip");
             _fill = root.Require<VisualElement>("progress-fill");
-            root.Require<VisualElement>("spinner-slot").Insert(0, new Spinner());
 
-            _tipIndex = Random.Range(0, _tips.Count);
+            _tipIndex = UnityEngine.Random.Range(0, _tips.Count);
             _tip.text = "TIP  ·  " + _tips[_tipIndex];
             _tip.schedule.Execute(NextTip).Every(4500).StartingIn(4500);
 
@@ -85,11 +135,10 @@ namespace Sweep.UI.Loading
             if (_fill == null) return;
             int pct = Mathf.RoundToInt(_shown * 100f);
             _fill.style.width = Length.Percent(pct);
-            _percent.text = pct + "%";
-            _stage.text = _shown < 0.25f ? "Connecting…"
-                : _shown < 0.6f ? "Loading world…"
-                : _shown < 0.95f ? "Loading terrain…"
-                : "Almost there…";
+            _percent.text = pct.ToString();
+            string stage = _shown < 0.2f ? "Connecting" : _shown < 0.6f ? "Loading world" : _shown < 0.85f ? "Generating world" : _shown < 0.99f ? "Spawning" : "Almost there";
+            _subtitle.text = string.IsNullOrEmpty(_subtitleBase) ? stage : _subtitleBase + "  ·  " + stage;
+            _stage.text = "Please wait";
         }
 
         void NextTip()

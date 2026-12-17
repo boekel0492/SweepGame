@@ -1,5 +1,6 @@
 using Sweep.Core;
 using Sweep.Settings;
+using Sweep.WorldGen;
 using UnityEngine;
 
 namespace Sweep.Player
@@ -102,6 +103,11 @@ namespace Sweep.Player
                 if (surface != null)
                 {
                     return surface.Surface;
+                }
+
+                if (hit.collider is TerrainCollider && SweepWorld.Instance != null && SweepWorld.Instance.Ready)
+                {
+                    return SweepWorld.Instance.SurfaceAt(hit.point);
                 }
             }
 

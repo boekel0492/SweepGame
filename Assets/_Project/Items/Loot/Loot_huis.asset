@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632de2a1fe9998b428f110074ff00f73, type: 3}
+  m_Name: Loot_huis
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.LootTable
+  DisplayName: Houten kist
+  Entries:
+  - Item: {fileID: 11400000, guid: 9eb5072b4fac41944a0e85ec7088e516, type: 2}
+    Weight: 10
+    Min: 1
+    Max: 3
+  - Item: {fileID: 11400000, guid: f6b4b4062b38f48419f6032238e2a748, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 3
+  - Item: {fileID: 11400000, guid: ceb433a9575cef24fa27b33dbb82f88a, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 2
+  - Item: {fileID: 11400000, guid: a062bec86972eb842907a90196ec27da, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 2
+  - Item: {fileID: 11400000, guid: 848a88b51751a384bab6791587c8c538, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 1b67686bf470ac04e9c16d29d63905ff, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 1caae73e0d8823345be2997554d132b8, type: 2}
+    Weight: 5
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 6a5c51802572b0f4e9328452739d572b, type: 2}
+    Weight: 5
+    Min: 1
+    Max: 2
+  - Item: {fileID: 11400000, guid: 0f437c4da4e92ed4da94fdfce580c31c, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 4
+  - Item: {fileID: 11400000, guid: 74380d6b7769d604091970d0a93d1cd0, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 3
+  - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 2
+  - Item: {fileID: 11400000, guid: a93bafc3099fbf1468cb5d49df308033, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 2e728c55ad395154da91ce3a3b135a78, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 3
+  - Item: {fileID: 11400000, guid: dbc7802364fb867419e814351d6a98ad, type: 2}
+    Weight: 8
+    Min: 2
+    Max: 6
+  - Item: {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 4
+  - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+    Weight: 6
+    Min: 2
+    Max: 6
+  - Item: {fileID: 11400000, guid: e27a1fd8d0045a641bcd9f3e1a0e293e, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 5c93440d8680fa54ab25874be2305a30, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 1e1db991d9e86d346ad472859cff57a7, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 5bcc7011b4b68054fb73b9d85b8ca15a, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 7405c4968be66b74891b215e4dd3be0a, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 466955b2a5b4f6c4da8d8d111eec4f7a, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 0811ebef6f09ed446967eecc44640aa4, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 42e0027db7b28a64499427aa740451eb, type: 2}
+    Weight: 4
+    Min: 6
+    Max: 18

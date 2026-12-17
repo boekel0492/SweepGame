@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sweep.Items;
 using Sweep.Networking;
 using Sweep.Player;
 using Unity.Collections;
@@ -33,6 +34,7 @@ namespace Sweep.Combat
         private PlayerWeapons weapons;
         private CharacterController characterController;
         private float serverDeathTime;
+        private string deathCause = "";
 
         public float Current => health.Value;
         public bool IsDead => dead.Value;
@@ -42,6 +44,7 @@ namespace Sweep.Combat
         public string KillerWeapon { get; private set; } = "";
         public int KillDistance { get; private set; }
         public bool KilledByHeadshot { get; private set; }
+        public string DeathCause { get; private set; } = "";
 
         private void Awake()
         {
@@ -111,11 +114,49 @@ namespace Sweep.Combat
             health.Value = remaining;
             if (remaining > 0f)
             {
+                PlayerVitals vitals = GetComponent<PlayerVitals>();
+                if (vitals != null && weapon != null)
+                {
+                    vitals.ServerOnHit(amount);
+                }
+
                 return false;
             }
 
             ServerDie(attacker, weapon, zone == HitZone.Head, distance);
             return true;
+        }
+
+        public void ServerDamageOverTime(float amount, string cause)
+        {
+            if (!IsServer || dead.Value || amount <= 0f)
+            {
+                return;
+            }
+
+            float remaining = Mathf.Max(0f, health.Value - amount);
+            health.Value = remaining;
+            if (remaining <= 0f)
+            {
+                deathCause = cause;
+                ServerDie(null, null, false, 0f);
+            }
+        }
+
+        public void ServerAddHealth(float amount)
+        {
+            if (IsServer && !dead.Value && amount > 0f)
+            {
+                health.Value = Mathf.Min(MaxHealth, health.Value + amount);
+            }
+        }
+
+        public void ServerLoadHealth(float value)
+        {
+            if (IsServer && !dead.Value)
+            {
+                health.Value = Mathf.Clamp(value, 1f, MaxHealth);
+            }
         }
 
         public void ServerHeal()
@@ -140,7 +181,18 @@ namespace Sweep.Combat
             dead.Value = true;
             serverDeathTime = Time.time;
 
-            List<LootItem> items = weapons != null ? weapons.ServerStripAll() : new List<LootItem>();
+            PlayerInventory inventory = GetComponent<PlayerInventory>();
+            List<ItemStack> items = inventory != null ? inventory.ServerTakeAll() : new List<ItemStack>();
+            PlayerCrafting crafting = GetComponent<PlayerCrafting>();
+            if (crafting != null)
+            {
+                crafting.ServerClear();
+            }
+
+            if (weapons != null)
+            {
+                weapons.ServerResetState();
+            }
             string victimName = weapons != null ? weapons.DisplayName : "Speler";
             if (WorldLoot.Instance != null)
             {
@@ -156,15 +208,21 @@ namespace Sweep.Combat
             }
             else
             {
-                NetMessages.Broadcast(victimName + " is doodgegaan.");
+                NetMessages.Broadcast(victimName + " " + (string.IsNullOrEmpty(deathCause) ? "is doodgegaan" : deathCause) + ".");
             }
 
-            DeathInfoRpc(killerName, weaponName, meters, headshot);
+            DeathInfoRpc(killerName, weaponName, meters, headshot, deathCause);
+            deathCause = "";
+            if (inventory != null)
+            {
+                PlayerSaveSystem.ServerSave(inventory);
+            }
         }
 
         [Rpc(SendTo.Owner)]
-        private void DeathInfoRpc(FixedString64Bytes killer, FixedString64Bytes weapon, int distance, bool headshot)
+        private void DeathInfoRpc(FixedString64Bytes killer, FixedString64Bytes weapon, int distance, bool headshot, FixedString64Bytes cause)
         {
+            DeathCause = cause.ToString();
             KillerName = killer.ToString();
             KillerWeapon = weapon.ToString();
             KillDistance = distance;
@@ -207,6 +265,11 @@ namespace Sweep.Combat
             }
 
             controller.ServerTeleport(pose.position);
+            PlayerVitals vitals = GetComponent<PlayerVitals>();
+            if (vitals != null)
+            {
+                vitals.ServerReset(70f, 70f);
+            }
         }
     }
 }

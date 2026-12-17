@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Sweep.Items;
 using Unity.Netcode;
 using UnityEngine;
 
@@ -9,18 +10,16 @@ namespace Sweep.Combat
 #endif
     public sealed class WorldLoot : MonoBehaviour
     {
-        private const float DroppedLifetime = 300f;
+        private const float DroppedLifetime = 600f;
 
         [SerializeField] private GameObject pickupPrefab;
         [SerializeField] private GameObject corpsePrefab;
+        [SerializeField] private GameObject cratePrefab;
 
         private readonly List<LootSpawnPoint> points = new List<LootSpawnPoint>();
         private bool running;
 
         public static WorldLoot Instance { get; private set; }
-
-        public GameObject PickupPrefab => pickupPrefab;
-        public GameObject CorpsePrefab => corpsePrefab;
 
         private void Awake()
         {
@@ -33,6 +32,17 @@ namespace Sweep.Combat
             if (Instance == this)
             {
                 Instance = null;
+            }
+        }
+
+        public void AddPoints(IEnumerable<LootSpawnPoint> added)
+        {
+            foreach (LootSpawnPoint point in added)
+            {
+                if (point != null && !points.Contains(point))
+                {
+                    points.Add(point);
+                }
             }
         }
 
@@ -60,37 +70,46 @@ namespace Sweep.Combat
                     continue;
                 }
 
-                point.Current = null;
-                if (Time.time >= point.RespawnAt)
-                {
-                    point.Current = Spawn(point.CreateItem(), Ground(point.transform.position + Vector3.up), point.transform.rotation, 0f);
-                    point.RespawnAt = float.MaxValue;
-                }
-            }
-        }
-
-        public void OnPickupTaken(ItemPickup pickup)
-        {
-            foreach (LootSpawnPoint point in points)
-            {
-                if (point.Current == pickup)
+                if (point.Current != null)
                 {
                     point.Current = null;
                     point.RespawnAt = Time.time + point.RespawnSeconds;
+                    continue;
+                }
+
+                if (Time.time < point.RespawnAt)
+                {
+                    continue;
+                }
+
+                point.RespawnAt = float.MaxValue;
+                if (point.Crate)
+                {
+                    point.Current = SpawnCrate(point);
+                }
+                else
+                {
+                    ItemStack stack = point.CreateItem();
+                    ItemPickup pickup = stack.IsEmpty ? null : Spawn(stack, Ground(point.transform.position + Vector3.up), point.transform.rotation, 0f);
+                    point.Current = pickup != null ? pickup.NetworkObject : null;
+                    if (point.Current == null)
+                    {
+                        point.RespawnAt = Time.time + point.RespawnSeconds;
+                    }
                 }
             }
         }
 
-        public ItemPickup SpawnDropped(LootItem item, Vector3 position, Quaternion rotation)
+        public ItemPickup SpawnDropped(ItemStack stack, Vector3 position, Quaternion rotation)
         {
-            return Spawn(item, Ground(position), Quaternion.Euler(0f, rotation.eulerAngles.y + 90f, 0f), DroppedLifetime);
+            return Spawn(stack, Ground(position), Quaternion.Euler(0f, rotation.eulerAngles.y + 90f, 0f), DroppedLifetime);
         }
 
-        public void SpawnCorpse(Vector3 position, Quaternion rotation, string ownerName, List<LootItem> items)
+        public void SpawnCorpse(Vector3 position, Quaternion rotation, string ownerName, List<ItemStack> items)
         {
             if (corpsePrefab == null)
             {
-                foreach (LootItem item in items)
+                foreach (ItemStack item in items)
                 {
                     SpawnDropped(item, position + Random.insideUnitSphere * 0.5f + Vector3.up, rotation);
                 }
@@ -99,21 +118,34 @@ namespace Sweep.Combat
             }
 
             GameObject instance = Instantiate(corpsePrefab, Ground(position + Vector3.up), Quaternion.Euler(0f, rotation.eulerAngles.y, 0f));
-            Corpse corpse = instance.GetComponent<Corpse>();
-            corpse.ServerSetup(ownerName, items);
+            instance.GetComponent<Corpse>().ServerSetup(ownerName, items);
             instance.GetComponent<NetworkObject>().Spawn(true);
         }
 
-        private ItemPickup Spawn(LootItem item, Vector3 position, Quaternion rotation, float lifetime)
+        private NetworkObject SpawnCrate(LootSpawnPoint point)
         {
-            if (pickupPrefab == null)
+            if (cratePrefab == null)
+            {
+                return null;
+            }
+
+            GameObject instance = Instantiate(cratePrefab, Ground(point.transform.position + Vector3.up), point.transform.rotation);
+            instance.GetComponent<ItemContainer>().ServerSetup(point.Table != null && !string.IsNullOrEmpty(point.Table.DisplayName) ? point.Table.DisplayName : "Houten kist", point.CreateCrateContents(), 12);
+            NetworkObject networkObject = instance.GetComponent<NetworkObject>();
+            networkObject.Spawn(true);
+            return networkObject;
+        }
+
+        private ItemPickup Spawn(ItemStack stack, Vector3 position, Quaternion rotation, float lifetime)
+        {
+            if (pickupPrefab == null || stack.IsEmpty)
             {
                 return null;
             }
 
             GameObject instance = Instantiate(pickupPrefab, position, rotation);
             ItemPickup pickup = instance.GetComponent<ItemPickup>();
-            pickup.ServerSetup(item, lifetime);
+            pickup.ServerSetup(stack, lifetime);
             instance.GetComponent<NetworkObject>().Spawn(true);
             return pickup;
         }
