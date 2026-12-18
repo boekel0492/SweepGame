@@ -614,13 +614,13 @@ namespace Sweep.EditorTools
                 // PoseHipOffset/Rotation = plek en draaiing van de greep in camera-ruimte (af te stellen met 'vm hip/rot/lh/lr').
                 weapon.OneHanded = false;
                 weapon.PistolStance = true;
-                weapon.PoseHipOffset = new Vector3(0.075f, -0.105f, 0.42f);
+                weapon.PoseHipOffset = new Vector3(0.09f, -0.12f, 0.42f);
                 weapon.PoseHipRotation = new Vector3(0f, -3f, 0f);
                 weapon.AimOffset = Vector3.zero;
                 weapon.ReloadPoseOffset = Vector3.zero;
                 weapon.PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
                 weapon.PistolLeftRotation = new Vector3(0f, 0f, -90f);
-                weapon.PistolArmsOffset = new Vector3(0.02f, -0.1f, 0.08f);
+                weapon.PistolArmsOffset = new Vector3(0.04f, -0.12f, 0.07f);
             }
             else if (name == "Sniper")
             {
@@ -634,7 +634,8 @@ namespace Sweep.EditorTools
                 // Met de FPS-armen is de houding die van de animatie; dit zijn alleen kleine extra's (vm hip/rot).
                 weapon.PoseHipOffset = new Vector3(0.03f, -0.015f, 0.01f);
                 weapon.PoseHipRotation = Vector3.zero;
-                weapon.ReloadPoseOffset = new Vector3(-0.03f, 0.07f, 0.02f);
+                // Reload: armen iets naar voren i.p.v. omhoog, anders vult de gekantelde AK het hele beeld.
+                weapon.ReloadPoseOffset = new Vector3(-0.05f, 0.03f, 0.14f);
             }
             weapon.BodyYaw = name == "Pistol" ? 10f : 30f;
             weapon.ShoulderDrop = name == "Pistol" ? 0.07f : 0.15f;
@@ -644,7 +645,7 @@ namespace Sweep.EditorTools
             {
                 case "Pistol":
                     weapon.HipPosition = new Vector3(0.1f, -0.13f, 0.42f);
-                    weapon.AimDistance = 0.42f;
+                    weapon.AimDistance = 0.5f;
                     weapon.RightWristOffset = new Vector3(0.035f, -0.015f, -0.065f);
                     weapon.RightFingers = new Vector3(-0.3f, -0.15f, 0.95f);
                     weapon.RightThumbSide = new Vector3(0f, 1f, 0.15f);

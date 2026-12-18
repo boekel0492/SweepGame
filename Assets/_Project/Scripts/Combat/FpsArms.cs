@@ -161,6 +161,13 @@ namespace Sweep.Combat
             }
 
             int hash = Animator.StringToHash(state);
+            if (state == ReloadEmpty && !animator.HasState(0, hash))
+            {
+                // Geen lege-reload-clip in de controller: gewone reload.
+                state = Reload;
+                hash = Animator.StringToHash(state);
+            }
+
             if (!animator.HasState(0, hash))
             {
                 Debug.LogWarning("[Sweep] FPS-armen: animatie-state '" + state + "' bestaat niet in de controller.");

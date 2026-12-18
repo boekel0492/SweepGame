@@ -38,6 +38,7 @@ namespace Sweep.EditorTools
 
             ConfigureImporter();
             Dictionary<string, AnimationClip> clips = LoadClips();
+            Debug.Log("[Sweep] FPS-armen takes: " + string.Join(", ", clips.Keys));
             if (!clips.ContainsKey(FpsArms.Idle))
             {
                 Debug.LogError("[Sweep] FPS-armen: geen Idle-clip gevonden. Takes: " + string.Join(", ", clips.Keys));
@@ -313,12 +314,26 @@ namespace Sweep.EditorTools
 
         private static string ClipName(string take)
         {
-            if (take.Contains("|Reload_Empty|")) return FpsArms.ReloadEmpty;
-            if (take.Contains("|Reload|")) return FpsArms.Reload;
-            if (take.Contains("|Idle|")) return FpsArms.Idle;
-            if (take.Contains("|Fire|")) return FpsArms.Fire;
-            if (take.Contains("|Draw|")) return FpsArms.Draw;
-            if (take.Contains("|Holster|")) return "Holster";
+            // Take-namen zijn "Armature|<Naam>|..." of "Armature|<Naam>": kijk naar de losse delen.
+            string[] parts = take.Split('|');
+            foreach (string raw in parts)
+            {
+                string part = raw.Trim();
+                if (part == "Reload_Empty" || part == "ReloadEmpty") return FpsArms.ReloadEmpty;
+            }
+
+            foreach (string raw in parts)
+            {
+                switch (raw.Trim())
+                {
+                    case "Reload": return FpsArms.Reload;
+                    case "Idle": return FpsArms.Idle;
+                    case "Fire": return FpsArms.Fire;
+                    case "Draw": return FpsArms.Draw;
+                    case "Holster": return "Holster";
+                }
+            }
+
             return null;
         }
 
@@ -329,7 +344,8 @@ namespace Sweep.EditorTools
             {
                 if (asset is AnimationClip clip && !clip.name.StartsWith("__preview__"))
                 {
-                    clips[clip.name] = clip;
+                    // De take heet in de FBX "Reload_Empty"; onze state heet "ReloadEmpty".
+                    clips[clip.name == "Reload_Empty" ? FpsArms.ReloadEmpty : clip.name] = clip;
                 }
             }
 

@@ -37,7 +37,7 @@ MonoBehaviour:
   RecoilKick: 0.05
   AimHorizontalFov: 75
   Scoped: 0
-  AimDistance: 0.42
+  AimDistance: 0.5
   VisualPrefab: {fileID: 5069843982531109767, guid: 04831efaa7c50a6498bd3291800e3e3c, type: 3}
   HipPosition: {x: 0.1, y: -0.13, z: 0.42}
   HoldPose: {fileID: -5400972257812136986, guid: 3f87473daa144ff458556ecb32b05ba7, type: 3}
@@ -46,13 +46,13 @@ MonoBehaviour:
   PistolStance: 1
   PistolLeftOffset: {x: -0.035, y: -0.03, z: 0}
   PistolLeftRotation: {x: 0, y: 0, z: -90}
-  PistolArmsOffset: {x: 0.02, y: -0.1, z: 0.08}
+  PistolArmsOffset: {x: 0.04, y: -0.12, z: 0.07}
   PoseGripOffset: {x: 0, y: -0.025, z: 0}
   PoseRotationOffset: {x: 0, y: 0, z: -12}
   PoseFromRightHand: 1
   AimOffset: {x: 0, y: 0, z: 0}
   PoseHipRotation: {x: 0, y: -3, z: 0}
-  PoseHipOffset: {x: 0.075, y: -0.105, z: 0.42}
+  PoseHipOffset: {x: 0.09, y: -0.12, z: 0.42}
   ReloadPoseOffset: {x: 0, y: 0, z: 0}
   ReloadPoseRotation: {x: -12, y: 20, z: -20}
   BodyYaw: 10
