@@ -62,6 +62,8 @@ namespace Sweep.WorldGen
         private Matrix4x4[] matrices;
         private int[] prototypeOf;
         private float[] scales;
+        private bool[] hidden;           // felled trees (WorldHarvest)
+        private Matrix4x4[] baseMatrices; // untouched matrices, for the hit shake
         private int[] order;
         private Cell[] cells;
         private int cellsPerSide;
@@ -132,9 +134,154 @@ namespace Sweep.WorldGen
                 matrices[i] = Matrix4x4.TRS(position, rotation, new Vector3(tree.widthScale, tree.heightScale, tree.widthScale));
             }
 
+            hidden = new bool[count];
+            baseMatrices = (Matrix4x4[])matrices.Clone();
+
             BuildCells(size);
             worldBounds = new Bounds(origin + size * 0.5f, size + Vector3.up * 200f);
             RenderPipelineManager.beginCameraRendering += OnBeginCamera;
+        }
+
+        public Vector3 PositionOf(int index) => positions[index];
+        public float ScaleOf(int index) => scales[index];
+        public int PrototypeOf(int index) => prototypeOf[index];
+        public Matrix4x4 MatrixOf(int index) => baseMatrices[index];
+        public bool IsHidden(int index) => hidden != null && index >= 0 && index < hidden.Length && hidden[index];
+
+        public void SetHidden(int index, bool value)
+        {
+            if (hidden != null && index >= 0 && index < hidden.Length)
+            {
+                hidden[index] = value;
+                matrices[index] = baseMatrices[index];
+            }
+        }
+
+        /// <summary>Leans a tree around its base (hit shake); identity puts it back.</summary>
+        public void SetTilt(int index, Quaternion tilt)
+        {
+            if (baseMatrices == null || index < 0 || index >= baseMatrices.Length)
+            {
+                return;
+            }
+
+            Vector3 root = positions[index];
+            matrices[index] = Matrix4x4.Translate(root) * Matrix4x4.Rotate(tilt) * Matrix4x4.Translate(-root) * baseMatrices[index];
+        }
+
+        /// <summary>
+        /// Ray against tree trunks (vertical cylinders of radiusPerScale * tree scale, trunkHeight * scale high).
+        /// Independent of colliders, so every tree prototype can be chopped. Returns the tree index or -1.
+        /// </summary>
+        public int RaycastTrunk(Vector3 from, Vector3 direction, float maxDistance, float radiusPerScale, float trunkHeight, int maxPrototype, out float hitDistance)
+        {
+            hitDistance = maxDistance;
+            if (positions == null)
+            {
+                return -1;
+            }
+
+            Vector3 to = from + direction * maxDistance;
+            float pad = radiusPerScale * 3f;
+            int minX = Mathf.Clamp((int)((Mathf.Min(from.x, to.x) - pad - origin.x) / CellSize), 0, cellsPerSide - 1);
+            int maxX = Mathf.Clamp((int)((Mathf.Max(from.x, to.x) + pad - origin.x) / CellSize), 0, cellsPerSide - 1);
+            int minZ = Mathf.Clamp((int)((Mathf.Min(from.z, to.z) - pad - origin.z) / CellSize), 0, cellsPerSide - 1);
+            int maxZ = Mathf.Clamp((int)((Mathf.Max(from.z, to.z) + pad - origin.z) / CellSize), 0, cellsPerSide - 1);
+            Vector2 d = new Vector2(direction.x, direction.z);
+            float a = Vector2.Dot(d, d);
+            int best = -1;
+            for (int cz = minZ; cz <= maxZ; cz++)
+            {
+                for (int cx = minX; cx <= maxX; cx++)
+                {
+                    Cell cell = cells[cz * cellsPerSide + cx];
+                    int end = cell.Start + cell.Count;
+                    for (int k = cell.Start; k < end; k++)
+                    {
+                        int tree = order[k];
+                        if (hidden[tree] || prototypeOf[tree] >= maxPrototype || a < 1e-6f)
+                        {
+                            continue;
+                        }
+
+                        Vector3 root = positions[tree];
+                        float radius = radiusPerScale * scales[tree];
+                        Vector2 m = new Vector2(from.x - root.x, from.z - root.z);
+                        float b = Vector2.Dot(m, d);
+                        float c = Vector2.Dot(m, m) - radius * radius;
+                        float discriminant = b * b - a * c;
+                        if (discriminant < 0f)
+                        {
+                            continue;
+                        }
+
+                        float t = (-b - Mathf.Sqrt(discriminant)) / a;
+                        if (t < 0f)
+                        {
+                            t = 0f; // starting inside the trunk
+                        }
+
+                        if (t >= hitDistance)
+                        {
+                            continue;
+                        }
+
+                        float y = from.y + direction.y * t;
+                        if (y < root.y - 0.5f || y > root.y + trunkHeight * scales[tree])
+                        {
+                            continue;
+                        }
+
+                        hitDistance = t;
+                        best = tree;
+                    }
+                }
+            }
+
+            return best;
+        }
+
+        /// <summary>Nearest visible tree whose trunk is within radius (horizontal) of point; prototypes >= maxPrototype are skipped. -1 if none.</summary>
+        public int FindNearest(Vector3 point, float radius, int maxPrototype)
+        {
+            if (positions == null)
+            {
+                return -1;
+            }
+
+            int minX = Mathf.Clamp((int)((point.x - radius - origin.x) / CellSize), 0, cellsPerSide - 1);
+            int maxX = Mathf.Clamp((int)((point.x + radius - origin.x) / CellSize), 0, cellsPerSide - 1);
+            int minZ = Mathf.Clamp((int)((point.z - radius - origin.z) / CellSize), 0, cellsPerSide - 1);
+            int maxZ = Mathf.Clamp((int)((point.z + radius - origin.z) / CellSize), 0, cellsPerSide - 1);
+            int best = -1;
+            float bestSqr = radius * radius;
+            for (int cz = minZ; cz <= maxZ; cz++)
+            {
+                for (int cx = minX; cx <= maxX; cx++)
+                {
+                    Cell cell = cells[cz * cellsPerSide + cx];
+                    int end = cell.Start + cell.Count;
+                    for (int k = cell.Start; k < end; k++)
+                    {
+                        int tree = order[k];
+                        if (hidden[tree] || prototypeOf[tree] >= maxPrototype)
+                        {
+                            continue;
+                        }
+
+                        float dx = positions[tree].x - point.x;
+                        float dz = positions[tree].z - point.z;
+                        float sqr = dx * dx + dz * dz;
+                        if (sqr < bestSqr)
+                        {
+                            bestSqr = sqr;
+                            best = tree;
+                        }
+                    }
+                }
+            }
+
+            return best;
         }
 
         private void OnDestroy()
@@ -457,6 +604,11 @@ namespace Sweep.WorldGen
                     for (int k = cell.Start; k < end; k++)
                     {
                         int tree = order[k];
+                        if (hidden[tree])
+                        {
+                            continue;
+                        }
+
                         float sqr = (positions[tree] - eye).sqrMagnitude;
                         if (sqr > maxSqr)
                         {

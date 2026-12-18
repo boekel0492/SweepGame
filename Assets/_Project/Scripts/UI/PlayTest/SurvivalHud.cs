@@ -1262,6 +1262,13 @@ namespace Sweep.UI.PlayTest
                 DetailRow(L("Bloeding"), definition.StopBleeding < 0 ? L("Stopt alle bloedingen") : L("Stopt " + definition.StopBleeding + " bloeding"));
             }
 
+            if (definition.HasDurability)
+            {
+                DetailRow(L("Staat"), Mathf.RoundToInt(definition.Condition(stack) * 100f) + "%");
+                fraction = definition.Condition(stack);
+                barColor = Color.Lerp(new Color(0.8f, 0.36f, 0.3f), new Color(0.5f, 0.77f, 0.54f), fraction);
+            }
+
             if (definition.Uses > 1 && !definition.IsWeapon)
             {
                 DetailRow(L("Over"), stack.Data + " / " + definition.Uses);

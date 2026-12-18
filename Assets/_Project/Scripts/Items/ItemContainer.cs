@@ -6,6 +6,17 @@ using UnityEngine;
 
 namespace Sweep.Items
 {
+    /// <summary>
+    /// Optional component next to an ItemContainer that decides who may open it, what it takes and what it says
+    /// (building deployables: storage boxes, the territory core). Without one the container is open to all.
+    /// </summary>
+    public interface IContainerHost
+    {
+        string ContainerPrompt(ItemContainer container);
+        bool ServerAllowOpen(ItemContainer container, PlayerInventory user);
+        bool Accepts(ItemContainer container, int slot, ItemStack stack);
+    }
+
 #if UNITY_6000_7_OR_NEWER
     [Unity.Scripting.LifecycleManagement.NoAutoStaticsCleanup]
 #endif
@@ -23,6 +34,7 @@ namespace Sweep.Items
 
         private NetworkList<ItemStack> slots;
         private List<ItemStack> pending;
+        private IContainerHost host;
 
         public NetworkList<ItemStack> Slots => slots;
         public string Title => titleValue.Value.ToString();
@@ -44,10 +56,11 @@ namespace Sweep.Items
         }
 
         public bool CanInteract => IsSpawned;
-        public string Prompt => "[E] " + Title + (IsEmptyContainer ? " (leeg)" : " doorzoeken");
+        public string Prompt => host != null ? host.ContainerPrompt(this) : "[E] " + Title + (IsEmptyContainer ? " (leeg)" : " doorzoeken");
 
         private void Awake()
         {
+            host = GetComponent<IContainerHost>();
             slots = new NetworkList<ItemStack>(null, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
         }
 
@@ -110,12 +123,12 @@ namespace Sweep.Items
 
         public bool Accepts(int slot, ItemStack stack)
         {
-            return true;
+            return host == null || stack.IsEmpty || host.Accepts(this, slot, stack);
         }
 
         public void ServerInteract(PlayerInventory user)
         {
-            if (IsSpawned && user != null)
+            if (IsSpawned && user != null && (host == null || host.ServerAllowOpen(this, user)))
             {
                 user.ServerOpenContainer(this);
             }

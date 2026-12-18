@@ -24,12 +24,27 @@ namespace Sweep.Core
         public const string CraftStart = "craft.start";
         public const string CraftDone = "craft.done";
         public const string VitalWarn = "vital.warn";
+        public const string GatherWood = "gather.wood";
+        public const string GatherStone = "gather.stone";
+        public const string GatherHand = "gather.hand";
+        public const string GatherSwing = "gather.swing";
+        public const string GatherBreak = "gather.break";
+        public const string BuildPlace = "build.place";
+        public const string BuildUpgrade = "build.upgrade";
+        public const string BuildRepair = "build.repair";
+        public const string BuildRemove = "build.remove";
+        public const string BuildDeny = "build.deny";
+        public const string DoorOpen = "door.open";
+        public const string DoorClose = "door.close";
+        private const int WorldSourceCount = 10;
 
         private static readonly Dictionary<string, SoundEntry> entries = new Dictionary<string, SoundEntry>();
         private static readonly Dictionary<string, AudioClip> fallback = new Dictionary<string, AudioClip>();
         private static readonly Dictionary<string, float> lastPlayed = new Dictionary<string, float>();
         private static bool loaded;
         private static AudioSource source;
+        private static AudioSource[] worldSources;
+        private static int nextWorldSource;
         private static float effects = 0.85f;
         private static GameRoot subscribedRoot;
 
@@ -136,6 +151,66 @@ namespace Sweep.Core
             source.PlayOneShot(clip, Mathf.Clamp01(volume * clipVolume) * effects);
         }
 
+        /// <summary>A one-shot at a place in the world (3D, fades with distance).</summary>
+        public static void PlayAt(string key, Vector3 position, float volume = 1f, float maxDistance = 60f)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return;
+            }
+
+            Ensure();
+            AudioClip clip = null;
+            float clipVolume = 1f;
+            float jitter = 0.08f;
+            if (entries.TryGetValue(key, out SoundEntry entry) && entry.Clips.Count > 0)
+            {
+                clip = entry.Clips[Random.Range(0, entry.Clips.Count)];
+                clipVolume = entry.Volume;
+                jitter = entry.PitchJitter;
+            }
+
+            if (clip == null)
+            {
+                clip = Fallback(key);
+            }
+
+            if (clip == null)
+            {
+                return;
+            }
+
+            if (worldSources == null)
+            {
+                worldSources = new AudioSource[WorldSourceCount];
+                for (int i = 0; i < WorldSourceCount; i++)
+                {
+                    GameObject host = new GameObject("SweepSound3D");
+                    host.hideFlags = HideFlags.HideAndDontSave;
+                    Object.DontDestroyOnLoad(host);
+                    AudioSource world = host.AddComponent<AudioSource>();
+                    world.playOnAwake = false;
+                    world.spatialBlend = 1f;
+                    world.rolloffMode = AudioRolloffMode.Logarithmic;
+                    world.minDistance = 2f;
+                    world.dopplerLevel = 0f;
+                    worldSources[i] = world;
+                }
+            }
+
+            AudioSource target = worldSources[nextWorldSource];
+            nextWorldSource = (nextWorldSource + 1) % WorldSourceCount;
+            if (target == null)
+            {
+                return;
+            }
+
+            target.transform.position = position;
+            target.maxDistance = maxDistance;
+            target.pitch = 1f + Random.Range(-jitter, jitter);
+            target.PlayOneShot(clip, Mathf.Clamp01(volume * clipVolume) * effects);
+        }
+
         private static void Ensure()
         {
             GameRoot root = GameRoot.Instance;
@@ -207,6 +282,18 @@ namespace Sweep.Core
                 case CraftStart: clip = Synth(key, 0.1f, 700f, 0.3f, 0.3f, 0.4f); break;
                 case CraftDone: clip = Synth(key, 0.25f, 1100f, 0.0f, 0.2f, 0.45f); break;
                 case VitalWarn: clip = Synth(key, 0.3f, 330f, 0.0f, 0.15f, 0.35f); break;
+                case GatherWood: clip = Synth(key, 0.2f, 150f, 0.55f, 0.9f, 0.7f); break;
+                case GatherStone: clip = Synth(key, 0.16f, 1250f, 0.8f, 0.95f, 0.55f); break;
+                case GatherHand: clip = Synth(key, 0.1f, 110f, 0.5f, 0.9f, 0.5f); break;
+                case GatherSwing: clip = Synth(key, 0.22f, 240f, 1f, 0.6f, 0.2f); break;
+                case GatherBreak: clip = Synth(key, 0.35f, 700f, 0.9f, 0.7f, 0.6f); break;
+                case BuildPlace: clip = Synth(key, 0.3f, 120f, 0.65f, 0.85f, 0.7f); break;
+                case BuildUpgrade: clip = Synth(key, 0.55f, 420f, 0.75f, 0.6f, 0.6f); break;
+                case BuildRepair: clip = Synth(key, 0.14f, 900f, 0.6f, 0.95f, 0.55f); break;
+                case BuildRemove: clip = Synth(key, 0.4f, 90f, 0.85f, 0.7f, 0.65f); break;
+                case BuildDeny: clip = Synth(key, 0.14f, 160f, 0.15f, 0.2f, 0.35f); break;
+                case DoorOpen: clip = Synth(key, 0.35f, 210f, 0.5f, 0.5f, 0.45f); break;
+                case DoorClose: clip = Synth(key, 0.22f, 130f, 0.6f, 0.9f, 0.6f); break;
             }
 
             fallback[key] = clip;

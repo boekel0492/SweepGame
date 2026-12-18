@@ -87,6 +87,23 @@ namespace Sweep.Items
         public bool Spoils;
         public float FreshMinutes = 30f;
 
+        [Header("Verzamelen")]
+        [Tooltip("Schade per slag op bomen en steen/erts. 0 = geen verzamelgereedschap.")]
+        public float GatherPower;
+        [Tooltip("Hoe goed het gereedschap op hout werkt (vermenigvuldigt schade en opbrengst).")]
+        public float WoodEfficiency = 1f;
+        [Tooltip("Hoe goed het gereedschap op steen en erts werkt.")]
+        public float StoneEfficiency = 1f;
+        [Tooltip("Extra opbrengst per slag (1 = normaal).")]
+        public float YieldMultiplier = 1f;
+        [Tooltip("Seconden tussen twee slagen.")]
+        public float SwingInterval = 1f;
+        [Tooltip("Aantal slagen voordat het gereedschap breekt. 0 = onbreekbaar.")]
+        public int ToolDurability;
+        [Tooltip("Plek en draaiing van het model in de first-person hand.")]
+        public Vector3 HoldOffset;
+        public Vector3 HoldRotation;
+
         [Header("Dragen")]
         public WearSlot Wear = WearSlot.None;
         public int ExtraSlots;
@@ -98,8 +115,17 @@ namespace Sweep.Items
         public bool IsWeapon => Weapon != null;
         public bool IsUsable => Energy != 0f || Water != 0f || Heal != 0f || StopBleeding != 0 || Sickness != 0f;
         public bool IsMagazine => MagazineCapacity > 0;
+        public bool IsGatherTool => GatherPower > 0f;
+        public bool HasDurability => ToolDurability > 0;
         // Wapens en magazijnen beginnen leeg: kogels moet je zelf in een magazijn stoppen.
-        public int StartData => IsWeapon || IsMagazine ? 0 : Mathf.Max(1, Uses);
+        // Tools store their wear (slagen gebruikt) in ItemStack.Data, so 0 means brand new.
+        public int StartData => IsWeapon || IsMagazine || HasDurability ? 0 : Mathf.Max(1, Uses);
+
+        /// <summary>Condition 0..1 of a tool stack (1 = new).</summary>
+        public float Condition(ItemStack stack)
+        {
+            return HasDurability ? Mathf.Clamp01(1f - stack.Data / (float)ToolDurability) : 1f;
+        }
 
         /// <summary>Past dit magazijn in dit wapen?</summary>
         public bool FitsWeapon(WeaponDefinition weapon)

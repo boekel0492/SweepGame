@@ -92,6 +92,7 @@ namespace Sweep.EditorTools
             RuntimeAnimatorController characterController = SetupCharacterModel(movement);
             WeaponBuilder.Result weapons = WeaponBuilder.Build(interactLayer);
             items = ItemBuilder.Build(weapons);
+            BuildingBuilder.Build();
             SoundBuilder.Build();
             GameObject corpse = BuildCorpsePrefab(characterController, interactLayer);
             GameObject crate = BuildCratePrefab(interactLayer);
@@ -290,6 +291,8 @@ namespace Sweep.EditorTools
             PlayerHealth playerHealth = root.AddComponent<PlayerHealth>();
             PlayerWeapons playerWeapons = root.AddComponent<PlayerWeapons>();
             root.AddComponent<PlayerInteraction>();
+            root.AddComponent<PlayerGather>();
+            root.AddComponent<Sweep.Building.PlayerBuilding>();
             root.AddComponent<PlayerInventory>();
             root.AddComponent<PlayerVitals>();
             root.AddComponent<PlayerCrafting>();
@@ -1405,7 +1408,7 @@ namespace Sweep.EditorTools
             PlayTestNetwork playTestNetwork = networkObject.AddComponent<PlayTestNetwork>();
             SetReference(playTestNetwork, "networkManager", networkManager);
             SetReference(playTestNetwork, "playerPrefab", playerPrefab);
-            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab });
+            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab, AssetDatabase.LoadAssetAtPath<GameObject>(BuildingBuilder.LogicPrefabPath) });
 
             GameObject hudObject = new GameObject("HUD");
             UIDocument document = hudObject.AddComponent<UIDocument>();

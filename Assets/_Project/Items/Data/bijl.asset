@@ -15,7 +15,7 @@ MonoBehaviour:
   Id: 31
   Key: bijl
   DisplayName: Bijl
-  Description: Een kleine bijl.
+  Description: Een kleine bijl. Hakt bomen veel sneller dan met je handen.
   Category: 7
   MaxStack: 1
   Weight: 1.2
@@ -36,6 +36,14 @@ MonoBehaviour:
   EmptyResult: {fileID: 0}
   Spoils: 0
   FreshMinutes: 30
+  GatherPower: 14
+  WoodEfficiency: 1
+  StoneEfficiency: 0.3
+  YieldMultiplier: 1
+  SwingInterval: 0.85
+  ToolDurability: 600
+  HoldOffset: {x: -0.02, y: 0.1, z: 0.02}
+  HoldRotation: {x: 0, y: 0, z: -35}
   Wear: 0
   ExtraSlots: 0
   WearOffset: {x: 0, y: -0.3, z: -0.15}

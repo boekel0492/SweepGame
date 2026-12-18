@@ -46,6 +46,7 @@ namespace Sweep.UI.PlayTest
         private VisualElement death;
         private Label deathInfo;
         private Button respawn;
+        private Button respawnBag;
         private bool wasDead;
 
         public static bool IsPaused { get; private set; }
@@ -94,6 +95,18 @@ namespace Sweep.UI.PlayTest
             if (respawn != null)
             {
                 respawn.clicked += OnRespawnClicked;
+                respawnBag = new Button(OnRespawnBagClicked) { name = "respawn-bag" };
+                foreach (string cls in respawn.GetClasses())
+                {
+                    respawnBag.AddToClassList(cls);
+                }
+
+                respawnBag.style.marginTop = 10;
+                respawnBag.style.display = DisplayStyle.None;
+                if (respawn.parent != null)
+                {
+                    respawn.parent.Insert(respawn.parent.IndexOf(respawn) + 1, respawnBag);
+                }
             }
 
             if (scope != null && scopeLens != null)
@@ -110,6 +123,11 @@ namespace Sweep.UI.PlayTest
             if (GetComponent<WorldMapHud>() == null)
             {
                 gameObject.AddComponent<WorldMapHud>();
+            }
+
+            if (GetComponent<BuildingHud>() == null)
+            {
+                gameObject.AddComponent<BuildingHud>();
             }
 
             SetPaused(false);
@@ -132,6 +150,12 @@ namespace Sweep.UI.PlayTest
             if (WorldMapHud.IsOpen && WorldMapHud.Instance != null)
             {
                 WorldMapHud.Instance.Close();
+                return true;
+            }
+
+            if (BuildingHud.IsOpen)
+            {
+                BuildingHud.Instance.Close();
                 return true;
             }
 
@@ -177,7 +201,7 @@ namespace Sweep.UI.PlayTest
             if (player != null)
             {
                 player.InputBlocked = paused || leaving || DevConsole.IsOpen || (Game != null && Game.Scenes.IsBusy);
-                player.MovementOnly = SurvivalHud.IsOpen || WorldMapHud.IsOpen;
+                player.MovementOnly = SurvivalHud.IsOpen || WorldMapHud.IsOpen || BuildingHud.IsOpen;
 
                 if (!hintsFilled && hudRoot != null)
                 {
@@ -189,7 +213,7 @@ namespace Sweep.UI.PlayTest
             UpdatePlayerList();
             UpdateCombat(player);
 
-            if (!IsLocalDead() && !paused && !leaving && (Game == null || !Game.Scenes.IsBusy) && !DevConsole.IsOpen && !SurvivalHud.IsOpen && !WorldMapHud.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
+            if (!IsLocalDead() && !paused && !leaving && (Game == null || !Game.Scenes.IsBusy) && !DevConsole.IsOpen && !SurvivalHud.IsOpen && !WorldMapHud.IsOpen && !BuildingHud.IsOpen && UnityEngine.Cursor.lockState != CursorLockMode.Locked)
             {
                 Mouse mouse = Mouse.current;
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame)
@@ -237,6 +261,7 @@ namespace Sweep.UI.PlayTest
                     float wait = PlayerHealth.RespawnDelay - (Time.time - health.DeathTime);
                     respawn.SetEnabled(wait <= 0f);
                     respawn.text = wait > 0f ? "RESPAWN (" + Mathf.CeilToInt(wait) + ")" : "RESPAWN";
+                    UpdateBagButton(player, health, wait);
                     deathInfo.text = Loc.T(string.IsNullOrEmpty(health.KillerName)
                         ? (string.IsNullOrEmpty(health.DeathCause) ? "Je bent doodgegaan." : "Je " + health.DeathCause.Replace("is ", "bent ") + ".")
                         : "Gedood door " + health.KillerName + " met " + health.KillerWeapon + " (" + health.KillDistance + " m" + (health.KilledByHeadshot ? ", headshot" : "") + ")");
@@ -252,7 +277,7 @@ namespace Sweep.UI.PlayTest
 
             if (crosshair != null)
             {
-                crosshair.style.display = dead || SurvivalHud.IsOpen || WorldMapHud.IsOpen || weapons.AimBlend > 0.5f ? DisplayStyle.None : DisplayStyle.Flex;
+                crosshair.style.display = dead || SurvivalHud.IsOpen || WorldMapHud.IsOpen || BuildingHud.IsOpen || weapons.AimBlend > 0.5f ? DisplayStyle.None : DisplayStyle.Flex;
                 crosshair.EnableInClassList("hud-crosshair--interact", !dead && interaction != null && interaction.Current != null);
             }
 
@@ -290,8 +315,22 @@ namespace Sweep.UI.PlayTest
             if (prompt != null)
             {
                 IInteractable current = interaction != null ? interaction.Current : null;
-                prompt.text = current != null && !dead ? Loc.T(current.Prompt).Replace("[E]", "[" + Keybinds.Label("Interact", Key.E) + "]") : "";
+                // A despawned target (a corpse that just vanished) may still be Current this frame: its lists are gone.
+                string text = current != null && (current as UnityEngine.Object) != null && current.CanInteract ? current.Prompt : DoorPrompt(player);
+                prompt.text = text != null && !dead ? Loc.T(text).Replace("[E]", "[" + Keybinds.Label("Interact", Key.E) + "]") : "";
             }
+        }
+
+        private static string DoorPrompt(PlayerController player)
+        {
+            Sweep.Building.PlayerBuilding building = player != null ? player.GetComponent<Sweep.Building.PlayerBuilding>() : null;
+            Sweep.Building.BuildingManager manager = Sweep.Building.BuildingManager.Instance;
+            if (building == null || building.DoorTarget == 0 || manager == null || !manager.TryGet(building.DoorTarget, out Sweep.Building.BuildingRecord record))
+            {
+                return null;
+            }
+
+            return record.DoorOpen ? "[E] Deur sluiten" : "[E] Deur openen";
         }
 
         private static bool IsLocalDead()
@@ -299,6 +338,38 @@ namespace Sweep.UI.PlayTest
             PlayerController player = PlayerController.Local;
             PlayerHealth health = player != null ? player.GetComponent<PlayerHealth>() : null;
             return health != null && health.IsDead;
+        }
+
+        private void UpdateBagButton(PlayerController player, PlayerHealth health, float wait)
+        {
+            if (respawnBag == null)
+            {
+                return;
+            }
+
+            Sweep.Building.PlayerBuilding building = player.GetComponent<Sweep.Building.PlayerBuilding>();
+            Sweep.Building.BuildingManager manager = Sweep.Building.BuildingManager.Instance;
+            bool hasBag = building != null && manager != null && manager.FindSleepingBag(building.OwnerKey, out _);
+            respawnBag.style.display = hasBag ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!hasBag)
+            {
+                return;
+            }
+
+            float left = Mathf.Max(wait, health.BagCooldownLeft);
+            respawnBag.SetEnabled(left <= 0f);
+            string label = Loc.T("RESPAWN BIJ SLAAPZAK");
+            respawnBag.text = left > 0f ? label + " (" + Mathf.CeilToInt(left) + ")" : label;
+        }
+
+        private void OnRespawnBagClicked()
+        {
+            PlayerController player = PlayerController.Local;
+            PlayerHealth health = player != null ? player.GetComponent<PlayerHealth>() : null;
+            if (health != null)
+            {
+                health.RequestRespawn(true);
+            }
         }
 
         private void OnRespawnClicked()

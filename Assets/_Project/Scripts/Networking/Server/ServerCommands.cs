@@ -12,7 +12,7 @@ namespace Sweep.Networking
 {
     public static class ServerCommands
     {
-        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time" };
+        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time", "harvest" };
 
         public static void Execute(ServerGate gate, ServerPlayer sender, string line)
         {
@@ -57,6 +57,7 @@ namespace Sweep.Networking
                 case "seed": Seed(gate, sender, args); break;
                 case "save": PlayerSaveSystem.ServerSaveAll(); Reply(sender, "Alle spelers opgeslagen."); break;
                 case "time": SetTime(sender, args); break;
+                case "harvest": Harvest(sender, args); break;
             }
         }
 
@@ -420,6 +421,73 @@ namespace Sweep.Networking
             gate.Config.Data.worldId = args[0].ToLowerInvariant();
             gate.Config.Save();
             Reply(sender, "Wereld is nu '" + gate.Config.Data.worldId + "'. Geldt voor spelers die opnieuw verbinden.");
+        }
+
+        // Test aid: go to the nearest stone/ore rock or tree, or let everything grow back.
+        private static void Harvest(ServerPlayer sender, string[] args)
+        {
+            Sweep.WorldGen.WorldHarvest harvest = Sweep.WorldGen.WorldHarvest.Instance;
+            PlayerController self = ControllerOf(sender);
+            string mode = args.Length > 0 ? args[0].ToLowerInvariant() : "";
+            if (harvest == null || self == null)
+            {
+                return;
+            }
+
+            if (mode == "regrow")
+            {
+                harvest.ServerRegrowAll();
+                Reply(sender, "Alle bomen en rotsen zijn terug.");
+                return;
+            }
+
+            if (mode != "stone" && mode != "ore" && mode != "tree")
+            {
+                Reply(sender, "Gebruik: harvest stone|ore|tree|regrow");
+                return;
+            }
+
+            Vector3 here = self.transform.position;
+            Vector3 best = Vector3.zero;
+            float bestSqr = float.MaxValue;
+            if (mode == "tree")
+            {
+                int tree = harvest.Trees != null ? harvest.Trees.FindNearest(here, 400f, harvest.TreePrototypeCount) : -1;
+                if (tree >= 0)
+                {
+                    best = harvest.Trees.PositionOf(tree);
+                    bestSqr = 0f;
+                }
+            }
+            else
+            {
+                Sweep.WorldGen.NodeKind kind = mode == "ore" ? Sweep.WorldGen.NodeKind.Ore : Sweep.WorldGen.NodeKind.Stone;
+                for (int i = 0; harvest.Node(i) != null; i++)
+                {
+                    Sweep.WorldGen.ResourceNode node = harvest.Node(i);
+                    float sqr = (node.transform.position - here).sqrMagnitude;
+                    if (node.Kind == kind && !harvest.IsNodeDown(i) && sqr < bestSqr)
+                    {
+                        bestSqr = sqr;
+                        best = node.transform.position;
+                    }
+                }
+            }
+
+            if (bestSqr == float.MaxValue)
+            {
+                Reply(sender, "Niets gevonden.");
+                return;
+            }
+
+            // Put the player in front of it, looking at it.
+            Vector3 forward = self.transform.forward;
+            forward.y = 0f;
+            forward = forward.sqrMagnitude > 0.01f ? forward.normalized : Vector3.forward;
+            Vector3 target = best - forward * (mode == "tree" ? 1.6f : 2.4f);
+            target.y = Sweep.WorldGen.SweepWorld.Instance.HeightAt(target.x, target.z) + 0.5f;
+            self.ServerTeleport(target);
+            Reply(sender, "Geteleporteerd naar " + mode + " (recht voor je).");
         }
 
         private static void SetTime(ServerPlayer sender, string[] args)

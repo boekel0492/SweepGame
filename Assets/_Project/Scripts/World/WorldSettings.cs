@@ -143,6 +143,54 @@ namespace Sweep.WorldGen
         public float MountainRockChance = 0.16f;
     }
 
+    /// <summary>Gathering: tree chopping, stone and ore nodes, hand gathering and regrowth.</summary>
+    [Serializable]
+    public sealed class WorldGatherSettings
+    {
+        [Header("Bereik")]
+        public float Range = 2.6f;
+        public float ServerTolerance = 1.5f;
+
+        [Header("Met de hand")]
+        public float HandPower = 5f;
+        public float HandWoodEfficiency = 1f;
+        public float HandStoneEfficiency = 0.5f;
+        public float HandYield = 0.5f;
+        public float HandInterval = 0.8f;
+
+        [Header("Bomen")]
+        public float TreeHealth = 150f;       // at tree scale 1; scales with tree size
+        public float WoodPerDamage = 1.5f;
+        public float FellBonus = 0.25f;       // share of the tree's total wood added when it falls
+        public float TrunkSearchRadius = 1.4f;
+        public float TrunkRadius = 0.32f;     // at tree scale 1, for aiming at trunks
+        public float TrunkHeight = 6f;
+        public float TreeRegrowMinutes = 40f;
+        public float FallSeconds = 3.2f;
+
+        [Header("Steen- en ertsrotsen")]
+        public float NodeSpacing = 30f;
+        public float StoneNodeChance = 0.07f;
+        public float StoneNodeFieldChance = 0.12f;
+        public float OreNodeChance = 0.35f;    // scaled by the mountain mask
+        public float OreMinMountain = 0.25f;
+        public float NodeSizeMin = 1.3f;
+        public float NodeSizeMax = 1.9f;
+        public float NodeMaxSlope = 30f;
+        public float StoneNodeHealth = 300f;
+        public float OreNodeHealth = 360f;
+        public float StonePerDamage = 1.2f;
+        public float OrePerDamage = 0.6f;
+        public float StoneFromOre = 0.5f;     // ore rocks also give some stone per hit
+        public float NodeRespawnMinutes = 25f;
+        public Color OreTint = new Color(0.9f, 0.55f, 0.36f);
+        public Color StoneTint = new Color(1.18f, 1.17f, 1.2f); // paler than decorative rocks
+
+        [Header("Teruggroeien")]
+        public float RespawnClearRadius = 30f; // nothing grows back while a player is this close
+        public float SaveIntervalSeconds = 30f;
+    }
+
     public sealed class WorldSettings : ScriptableObject
     {
         public const string ResourcePath = "Sweep/WorldSettings";
@@ -183,6 +231,7 @@ namespace Sweep.WorldGen
         public float RockCullHeight = 0.012f;
         public WorldRockSettings RockShape = new WorldRockSettings();
         public List<GameObject> DeadwoodPrefabs = new List<GameObject>();
+        public WorldGatherSettings Gather = new WorldGatherSettings();
 
         public List<GameObject> SignPrefabs = new List<GameObject>();
         public float SignYawOffset;

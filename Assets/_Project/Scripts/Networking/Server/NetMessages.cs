@@ -1,8 +1,10 @@
 using System;
+using System.Collections.Generic;
 using Sweep.UI;
 using Sweep.WorldGen;
 using Unity.Collections;
 using Unity.Netcode;
+using UnityEngine;
 
 namespace Sweep.Networking
 {
@@ -12,6 +14,8 @@ namespace Sweep.Networking
         private const string CommandMessage = "sweep.cmd";
         private const string WorldMessage = "sweep.world";
         private const string TimeMessage = "sweep.time";
+        private const string HarvestMessage = "sweep.harvest";
+        private const int HarvestEntryBytes = 10;
         private const int MaxCommandLength = 512;
 
         public static void Register(NetworkManager manager, Action<ulong, string> onCommand)
@@ -64,6 +68,37 @@ namespace Sweep.Networking
                     reader.ReadValueSafe(out float cycle);
                     WorldClock.Apply(referenceTime, cycle);
                 });
+                messaging.RegisterNamedMessageHandler(HarvestMessage, (sender, reader) =>
+                {
+                    if (sender != NetworkManager.ServerClientId)
+                    {
+                        return;
+                    }
+
+                    reader.ReadValueSafe(out int count);
+                    for (int i = 0; i < count; i++)
+                    {
+                        reader.ReadValueSafe(out byte flags);
+                        reader.ReadValueSafe(out int index);
+                        reader.ReadValueSafe(out short yaw);
+                        HarvestChange change = new HarvestChange
+                        {
+                            Kind = (flags & 1) != 0 ? HarvestKind.Node : HarvestKind.Tree,
+                            Down = (flags & 2) != 0,
+                            Animate = (flags & 4) != 0,
+                            Index = index,
+                            FallYaw = yaw
+                        };
+                        WorldHarvest.Instance?.Apply(change);
+                    }
+                });
+                messaging.RegisterNamedMessageHandler(Sweep.Building.BuildingManager.MessageName, (sender, reader) =>
+                {
+                    if (sender == NetworkManager.ServerClientId)
+                    {
+                        Sweep.Building.BuildingManager.Receive(reader);
+                    }
+                });
             }
         }
 
@@ -78,6 +113,8 @@ namespace Sweep.Networking
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(PrintMessage);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(WorldMessage);
             manager.CustomMessagingManager.UnregisterNamedMessageHandler(TimeMessage);
+            manager.CustomMessagingManager.UnregisterNamedMessageHandler(HarvestMessage);
+            manager.CustomMessagingManager.UnregisterNamedMessageHandler(Sweep.Building.BuildingManager.MessageName);
         }
 
         /// <summary>Server: tell a client the time of day (reference point of the shared clock).</summary>
@@ -108,6 +145,47 @@ namespace Sweep.Networking
             foreach (ulong clientId in manager.ConnectedClientsIds)
             {
                 SendTime(clientId);
+            }
+        }
+
+        /// <summary>Server: felled trees / mined rocks (or their return) for one client.</summary>
+        public static void SendHarvest(ulong clientId, List<HarvestChange> changes)
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager == null || !manager.IsServer || clientId == manager.LocalClientId || changes == null || changes.Count == 0)
+            {
+                return;
+            }
+
+            int size = 8 + changes.Count * HarvestEntryBytes;
+            using (FastBufferWriter writer = new FastBufferWriter(size, Allocator.Temp, Math.Max(size, 1 << 20)))
+            {
+                writer.WriteValueSafe(changes.Count);
+                foreach (HarvestChange change in changes)
+                {
+                    byte flags = (byte)((change.Kind == HarvestKind.Node ? 1 : 0) | (change.Down ? 2 : 0) | (change.Animate ? 4 : 0));
+                    writer.WriteValueSafe(flags);
+                    writer.WriteValueSafe(change.Index);
+                    writer.WriteValueSafe((short)Mathf.RoundToInt(change.FallYaw));
+                }
+
+                NetworkDelivery delivery = size > 1000 ? NetworkDelivery.ReliableFragmentedSequenced : NetworkDelivery.ReliableSequenced;
+                manager.CustomMessagingManager.SendNamedMessage(HarvestMessage, clientId, writer, delivery);
+            }
+        }
+
+        public static void BroadcastHarvest(HarvestChange change)
+        {
+            NetworkManager manager = NetworkManager.Singleton;
+            if (manager == null || !manager.IsServer)
+            {
+                return;
+            }
+
+            List<HarvestChange> single = new List<HarvestChange> { change };
+            foreach (ulong clientId in manager.ConnectedClientsIds)
+            {
+                SendHarvest(clientId, single);
             }
         }
 

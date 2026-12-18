@@ -156,6 +156,17 @@ namespace Sweep.Player
             aimHorizontalFov = Mathf.Clamp(horizontalFov, 5f, 120f);
         }
 
+        /// <summary>Points the view straight at a pitch/yaw (admin console `look`, testing).</summary>
+        public void SetLook(float newPitch, float newYaw)
+        {
+            pitch = Mathf.Clamp(newPitch, -maxPitch, maxPitch);
+            yaw = newYaw;
+            recoilPendingPitch = 0f;
+            recoilPendingYaw = 0f;
+            recoilRecoverPitch = 0f;
+            recoilRecoverYaw = 0f;
+        }
+
         /// <summary>Terugslag toevoegen. recovery = deel dat daarna vanzelf terugzakt (0..1).</summary>
         public void AddRecoil(float up, float sideways, float recovery = 0.6f)
         {

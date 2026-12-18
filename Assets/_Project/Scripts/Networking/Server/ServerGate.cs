@@ -403,6 +403,15 @@ namespace Sweep.Networking
             }
 
             NetMessages.SendTime(clientId);
+            if (Sweep.WorldGen.WorldHarvest.Instance != null)
+            {
+                Sweep.WorldGen.WorldHarvest.Instance.ServerSendState(clientId);
+            }
+
+            if (Sweep.Building.BuildingManager.Instance != null)
+            {
+                Sweep.Building.BuildingManager.Instance.ServerSendAll(clientId);
+            }
 
             NetMessages.Broadcast(player.Name + " is de server binnengekomen.");
             SyncPresence();
