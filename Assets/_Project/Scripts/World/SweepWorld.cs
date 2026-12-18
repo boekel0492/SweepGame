@@ -27,6 +27,9 @@ namespace Sweep.WorldGen
         private readonly List<GameObject> created = new List<GameObject>();
         private readonly List<Mesh> roadMeshes = new List<Mesh>();
         private readonly List<Transform> wreckLoot = new List<Transform>();
+        private readonly List<ResourceNode> resourceNodes = new List<ResourceNode>();
+        private readonly Dictionary<Material, Material> oreMaterials = new Dictionary<Material, Material>();
+        private readonly Dictionary<Material, Material> stoneMaterials = new Dictionary<Material, Material>();
 
         public static SweepWorld Instance { get; private set; }
 
@@ -37,6 +40,7 @@ namespace Sweep.WorldGen
         public WorldData Data => data;
         public Terrain Terrain => terrain;
         public WorldSettings Settings => settings;
+        public TreeRenderer Trees => treeRenderer;
 
         private void Awake()
         {
@@ -201,6 +205,7 @@ namespace Sweep.WorldGen
             CreateRoads();
             CreateRocks();
             CreateDeadwood();
+            CreateNodes();
             CreateProps();
             CreateWater();
             CreateBridges();
@@ -225,6 +230,14 @@ namespace Sweep.WorldGen
             LogFirst(PropKind.Sign, "Voorbeeldbord");
             LogFirst(PropKind.Pole, "Voorbeeldpaal");
             LogWater();
+            WorldHarvest harvest = GetComponent<WorldHarvest>();
+            if (harvest == null)
+            {
+                harvest = gameObject.AddComponent<WorldHarvest>();
+            }
+
+            harvest.Init(this, terrain, treeRenderer, settings.Trees.Count, resourceNodes.ToArray());
+            Sweep.Building.BuildingManager.Ensure().Init(this);
             Built?.Invoke();
         }
 
@@ -249,6 +262,7 @@ namespace Sweep.WorldGen
 
             roadMeshes.Clear();
             wreckLoot.Clear();
+            resourceNodes.Clear();
             if (terrainData != null)
             {
                 Destroy(terrainData);
@@ -417,6 +431,99 @@ namespace Sweep.WorldGen
 
             RockSpot sample = data.Deadwood[data.Deadwood.Count / 2];
             Debug.Log("[Sweep] Omgevallen bomen: " + data.Deadwood.Count + ", voorbeeld: tp " + Mathf.RoundToInt(sample.Position.x + 4f) + " " + Mathf.RoundToInt(sample.Position.y + 3f) + " " + Mathf.RoundToInt(sample.Position.z + 4f));
+        }
+
+        // Stone and metal ore rocks that players can mine (see WorldHarvest / PlayerGather).
+        private void CreateNodes()
+        {
+            if (data.Nodes == null || data.Nodes.Count == 0)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("ResourceNodes");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            WorldGatherSettings gather = settings.Gather ?? new WorldGatherSettings();
+            int ore = 0;
+            Vector3 sampleStone = Vector3.zero;
+            Vector3 sampleOre = Vector3.zero;
+            for (int i = 0; i < data.Nodes.Count; i++)
+            {
+                NodeSpot spot = data.Nodes[i];
+                GameObject prefab = spot.Prefab < settings.Rocks.Count ? settings.Rocks[spot.Prefab].Prefab : null;
+                GameObject rock = prefab != null ? Instantiate(prefab, spot.Position, spot.Rotation, parent.transform) : new GameObject();
+                rock.name = (spot.Kind == NodeKind.Ore ? "OreNode_" : "StoneNode_") + i;
+                rock.transform.SetParent(parent.transform, false);
+                rock.transform.SetPositionAndRotation(spot.Position, spot.Rotation);
+                rock.transform.localScale = Vector3.one * spot.Scale;
+                if (rock.GetComponentInChildren<Collider>() == null)
+                {
+                    rock.AddComponent<SphereCollider>().radius = 0.5f;
+                }
+
+                ResourceNode node = rock.AddComponent<ResourceNode>();
+                node.Index = i;
+                node.Kind = spot.Kind;
+                resourceNodes.Add(node);
+                bool isOre = spot.Kind == NodeKind.Ore;
+                if (isOre)
+                {
+                    ore++;
+                    sampleOre = spot.Position;
+                }
+                else
+                {
+                    sampleStone = spot.Position;
+                }
+
+                foreach (Renderer renderer in rock.GetComponentsInChildren<Renderer>())
+                {
+                    Material[] shared = renderer.sharedMaterials;
+                    for (int m = 0; m < shared.Length; m++)
+                    {
+                        shared[m] = NodeMaterial(shared[m], isOre ? gather.OreTint : gather.StoneTint, isOre);
+                    }
+
+                    renderer.sharedMaterials = shared;
+                }
+            }
+
+            Debug.Log("[Sweep] Grondstofrotsen: " + (data.Nodes.Count - ore) + " steen, " + ore + " erts. Steen: tp " + Mathf.RoundToInt(sampleStone.x + 3f) + " " + Mathf.RoundToInt(sampleStone.y + 2f) + " " + Mathf.RoundToInt(sampleStone.z) + ", erts: tp " + Mathf.RoundToInt(sampleOre.x + 3f) + " " + Mathf.RoundToInt(sampleOre.y + 2f) + " " + Mathf.RoundToInt(sampleOre.z));
+        }
+
+        // Mineable rocks use the same rock models with their own material copies (one per source material and kind):
+        // paler stone, rusty and slightly metallic ore.
+        private Material NodeMaterial(Material source, Color tint, bool isOre)
+        {
+            if (source == null)
+            {
+                return null;
+            }
+
+            Dictionary<Material, Material> cache = isOre ? oreMaterials : stoneMaterials;
+            if (!cache.TryGetValue(source, out Material ore) || ore == null)
+            {
+                ore = new Material(source) { name = source.name + (isOre ? "_Ore" : "_Stone") };
+                if (ore.HasProperty("_BaseColor"))
+                {
+                    ore.SetColor("_BaseColor", ore.GetColor("_BaseColor") * tint);
+                }
+
+                if (isOre && ore.HasProperty("_Metallic"))
+                {
+                    ore.SetFloat("_Metallic", 0.35f);
+                }
+
+                if (isOre && ore.HasProperty("_Smoothness"))
+                {
+                    ore.SetFloat("_Smoothness", Mathf.Max(ore.GetFloat("_Smoothness"), 0.35f));
+                }
+
+                cache[source] = ore;
+            }
+
+            return ore;
         }
 
         private void LogWater()

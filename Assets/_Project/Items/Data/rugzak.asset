@@ -34,6 +34,14 @@ MonoBehaviour:
   EmptyResult: {fileID: 0}
   Spoils: 0
   FreshMinutes: 30
+  GatherPower: 0
+  WoodEfficiency: 1
+  StoneEfficiency: 1
+  YieldMultiplier: 1
+  SwingInterval: 1
+  ToolDurability: 0
+  HoldOffset: {x: 0, y: -0.11, z: -0.05}
+  HoldRotation: {x: 0, y: -90, z: -35}
   Wear: 6
   ExtraSlots: 6
   WearOffset: {x: 0, y: -0.27, z: -0.22}

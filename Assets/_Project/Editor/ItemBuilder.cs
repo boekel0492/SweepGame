@@ -57,6 +57,17 @@ namespace Sweep.EditorTools
             public float Fresh;
             public WearSlot Wear = WearSlot.None;
             public int Extra;
+            public float GatherPower;
+            public float WoodEfficiency = 1f;
+            public float StoneEfficiency = 1f;
+            public float YieldMultiplier = 1f;
+            public float SwingInterval = 1f;
+            public int Durability;
+            public Color Tint = Color.white;
+            public float Metallic;
+            public float Smoothness = 0.15f;
+            public Vector3 HoldOffset = new Vector3(0f, -0.11f, -0.05f);
+            public Vector3 HoldRotation = new Vector3(0f, -90f, -35f);
         }
 
         private static Material pallet;
@@ -164,14 +175,18 @@ namespace Sweep.EditorTools
             specs.Add(new Spec { Key = "verband", Name = "Verband", Description = "Stopt één bloeding en geeft een klein beetje health terug.", Category = ItemCategory.Medisch, Model = "Bandage", Size = 0.12f, Stack = 5, Weight = 0.05f, UseTime = 3f, StopBleeding = 1, Heal = 5f });
             specs.Add(new Spec { Key = "verbanddoos", Name = "Verbanddoos", Description = "Stopt alle bloedingen en herstelt flink wat health.", Category = ItemCategory.Medisch, Model = "FirstAid", Size = 0.3f, Stack = 1, Weight = 0.6f, UseTime = 6f, StopBleeding = -1, Heal = 40f });
 
-            specs.Add(Resource("hout", "Hout", "Gehakt hout. Basis voor veel recepten.", "ChopedWood", 0.45f, 50, 0.5f));
+            specs.Add(Resource("hout", "Hout", "Gehakt hout. Basis voor veel recepten.", "ChopedWood", 0.45f, 1000, 0.02f));
             specs.Add(Resource("tak", "Tak", "Een droge tak.", "Branch001", 0.6f, 20, 0.2f));
-            specs.Add(Resource("steen", "Steen", "Een handzame steen.", "Rock001", 0.2f, 30, 0.4f));
+            specs.Add(Resource("steen", "Steen", "Een handzame steen.", "Rock001", 0.2f, 1000, 0.03f));
             specs.Add(Resource("ducttape", "Ducttape", "Plakt alles aan elkaar.", "DuckTape", 0.12f, 5, 0.1f));
             specs.Add(Resource("slaapzak", "Slaapzak", "Oude slaapzak. Goede stof voor verband.", "SleepingBag", 0.5f, 1, 1.5f));
             specs.Add(Resource("karabiner", "Karabiner", "Metalen haak.", "Karabiner001", 0.08f, 10, 0.05f));
 
-            specs.Add(Tool("bijl", "Bijl", "Een kleine bijl.", "Hatchet", 0.45f, 1.2f));
+            Spec hatchet = Tool("bijl", "Bijl", "Een kleine bijl. Hakt bomen veel sneller dan met je handen.", "Hatchet", 0.45f, 1.2f);
+            Gather(hatchet, 14f, 1f, 0.3f, 1f, 0.85f, 600);
+            hatchet.HoldOffset = new Vector3(-0.02f, 0.1f, 0.02f);
+            hatchet.HoldRotation = new Vector3(0f, 0f, -35f);
+            specs.Add(hatchet);
             specs.Add(Tool("mes", "Mes", "Nodig om vis te fileren.", "Knife", 0.25f, 0.3f));
             specs.Add(Tool("zaklamp", "Zaklamp", "Een zaklamp.", "Flashlight", 0.22f, 0.4f));
             specs.Add(Tool("aansteker", "Aansteker", "Nodig om eten te bakken.", "Lighter", 0.07f, 0.05f));
@@ -184,7 +199,47 @@ namespace Sweep.EditorTools
             specs.Add(new Spec { Key = "rugzak", Name = "Rugzak", Description = "Kleine rugzak. Geeft 6 extra vakken.", Category = ItemCategory.Kleding, Model = "Backpack", Size = 0.55f, Weight = 0.8f, Wear = WearSlot.Rug, Extra = 6 });
             specs.Add(new Spec { Key = "voedseltas", Name = "Voedseltas", Description = "Tas met veel ruimte. Geeft 9 extra vakken.", Category = ItemCategory.Kleding, Model = "FoodBackpack", Size = 0.55f, Weight = 1f, Wear = WearSlot.Rug, Extra = 9 });
             specs.Add(new Spec { Key = "grote_rugzak", Name = "Grote rugzak", Description = "Militaire rugzak. Geeft 12 extra vakken.", Category = ItemCategory.Kleding, Model = "Backpack2", Size = 0.7f, Weight = 1.6f, Wear = WearSlot.Rug, Extra = 12 });
+            // New items always go at the end: ids follow this order and are stored in player saves.
+            Spec pickaxe = Tool("houweel", "Houweel", "Hakt steen en metaalerts uit rotsen.", ToolMeshBuilder.PickaxeModel, 0.75f, 2f);
+            pickaxe.Rotation = new Vector3(15f, -30f, -35f);
+            Gather(pickaxe, 14f, 0.3f, 1f, 1f, 1f, 600);
+            specs.Add(pickaxe);
+            Spec ore = Resource("metaalerts", "Metaalerts", "Ruw erts uit een ertsrots. Smelt het om tot metaalfragmenten.", "Rock001", 0.2f, 1000, 0.05f);
+            ore.Tint = new Color(0.78f, 0.52f, 0.36f);
+            ore.Metallic = 0.25f;
+            ore.Smoothness = 0.3f;
+            specs.Add(ore);
+            Spec fragments = Resource("metaalfragmenten", "Metaalfragmenten", "Gesmolten metaal. Nodig voor metalen bouwdelen en gereedschap.", "Rock001", 0.16f, 1000, 0.03f);
+            fragments.Tint = new Color(0.62f, 0.64f, 0.68f);
+            fragments.Metallic = 0.85f;
+            fragments.Smoothness = 0.55f;
+            specs.Add(fragments);
+            Spec plan = Tool("bouwplan", "Bouwplan", "Houd vast en druk op de rechtermuisknop om te kiezen wat je bouwt. Linkermuisknop plaatst het.", ToolMeshBuilder.PlanModel, 0.4f, 0.1f);
+            plan.Rotation = new Vector3(55f, -20f, 0f);
+            plan.HoldOffset = new Vector3(0f, 0f, 0f);
+            plan.HoldRotation = new Vector3(-60f, 0f, 0f);
+            specs.Add(plan);
+            Spec hammer = Tool("hamer", "Hamer", "Slaan repareert een bouwdeel. Rechtermuisknop op een bouwdeel: upgraden, repareren of weghalen.", ToolMeshBuilder.HammerModel, 0.4f, 0.8f);
+            hammer.Rotation = new Vector3(15f, -30f, -35f);
+            hammer.HoldOffset = new Vector3(0f, -0.06f, 0f);
+            hammer.HoldRotation = new Vector3(0f, 0f, -30f);
+            specs.Add(hammer);
+            Spec advanced = Resource("hoogwaardig_metaal", "Hoogwaardig metaal", "Zuiver, hard staal. Nodig voor gepantserde bouwdelen.", "Rock001", 0.14f, 100, 0.05f);
+            advanced.Tint = new Color(0.55f, 0.6f, 0.68f);
+            advanced.Metallic = 0.95f;
+            advanced.Smoothness = 0.7f;
+            specs.Add(advanced);
             return specs;
+        }
+
+        private static void Gather(Spec spec, float power, float wood, float stone, float yield, float interval, int durability)
+        {
+            spec.GatherPower = power;
+            spec.WoodEfficiency = wood;
+            spec.StoneEfficiency = stone;
+            spec.YieldMultiplier = yield;
+            spec.SwingInterval = interval;
+            spec.Durability = durability;
         }
 
         private static string WeaponText(WeaponDefinition weapon)
@@ -249,6 +304,14 @@ namespace Sweep.EditorTools
             item.FreshMinutes = spec.Fresh > 0f ? spec.Fresh : 30f;
             item.Wear = spec.Wear;
             item.ExtraSlots = spec.Extra;
+            item.GatherPower = spec.GatherPower;
+            item.WoodEfficiency = spec.WoodEfficiency;
+            item.StoneEfficiency = spec.StoneEfficiency;
+            item.YieldMultiplier = spec.YieldMultiplier;
+            item.SwingInterval = spec.SwingInterval;
+            item.ToolDurability = spec.Durability;
+            item.HoldOffset = spec.HoldOffset;
+            item.HoldRotation = spec.HoldRotation;
             if (spec.Wear == WearSlot.Rug)
             {
                 item.WearOffset = new Vector3(0f, -0.27f, -0.22f);
@@ -282,6 +345,21 @@ namespace Sweep.EditorTools
 
         private static GameObject BuildModelPrefab(Spec spec)
         {
+            if (spec.Model == ToolMeshBuilder.PickaxeModel)
+            {
+                return BuildProceduralPrefab(spec, ToolMeshBuilder.Pickaxe(ModelDir + "/Pickaxe_Mesh.asset"));
+            }
+
+            if (spec.Model == ToolMeshBuilder.HammerModel)
+            {
+                return BuildProceduralPrefab(spec, ToolMeshBuilder.Hammer(ModelDir + "/Hammer_Mesh.asset"));
+            }
+
+            if (spec.Model == ToolMeshBuilder.PlanModel)
+            {
+                return BuildProceduralPrefab(spec, ToolMeshBuilder.Plan(ModelDir + "/Plan_Mesh.asset"));
+            }
+
             string modelPath = ModelDir + "/" + spec.Model + ".fbx";
             ModelImporter importer = AssetImporter.GetAtPath(modelPath) as ModelImporter;
             if (importer == null)
@@ -312,7 +390,7 @@ namespace Sweep.EditorTools
             GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(asset);
             PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
             model.transform.SetParent(root.transform, false);
-            Material material = spec.Model == "Campfire" ? campfire : pallet;
+            Material material = spec.Model == "Campfire" ? campfire : spec.Tint != Color.white || spec.Metallic > 0f ? TintedPallet(spec) : pallet;
             foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
             {
                 Material[] shared = new Material[Mathf.Max(1, renderer.sharedMaterials.Length)];
@@ -340,6 +418,50 @@ namespace Sweep.EditorTools
             bounds = BoundsOf(root);
             model.transform.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
 
+            string path = PrefabDir + "/" + spec.Key + ".prefab";
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        // Same palette texture, other colour: used for items that share a model (ore, fragments).
+        private static Material TintedPallet(Spec spec)
+        {
+            Material material = CreateMaterial("Item_Pallet_" + spec.Key, ModelDir + "/T_Pallet.png");
+            material.SetColor("_BaseColor", spec.Tint);
+            material.SetFloat("_Metallic", spec.Metallic);
+            material.SetFloat("_Smoothness", spec.Smoothness);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static GameObject BuildProceduralPrefab(Spec spec, Mesh mesh)
+        {
+            if (mesh == null)
+            {
+                return null;
+            }
+
+            GameObject root = new GameObject("Item_" + spec.Key);
+            GameObject model = new GameObject("Model");
+            model.transform.SetParent(root.transform, false);
+            model.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer renderer = model.AddComponent<MeshRenderer>();
+            Material[] toolMaterials = ToolMeshBuilder.Materials(MaterialDir);
+            Material[] used = new Material[Mathf.Clamp(mesh.subMeshCount, 1, toolMaterials.Length)];
+            System.Array.Copy(toolMaterials, used, used.Length);
+            renderer.sharedMaterials = used;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+
+            Bounds bounds = BoundsOf(root);
+            float largest = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            if (largest > 0.0001f && spec.Size > 0f)
+            {
+                model.transform.localScale *= spec.Size / largest;
+            }
+
+            bounds = BoundsOf(root);
+            model.transform.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
             string path = PrefabDir + "/" + spec.Key + ".prefab";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
             Object.DestroyImmediate(root);
@@ -488,7 +610,10 @@ namespace Sweep.EditorTools
             recipes.Add(Recipe(items, "hout", 2, 2f, "Grondstoffen", null, ("tak", 3)));
             recipes.Add(Recipe(items, "kampvuur", 1, 10f, "Grondstoffen", null, ("hout", 5), ("steen", 3)));
             recipes.Add(Recipe(items, "fakkel", 1, 3f, "Gereedschap", null, ("tak", 1), ("ducttape", 1)));
-            recipes.Add(Recipe(items, "bijl", 1, 10f, "Gereedschap", null, ("hout", 2), ("steen", 1), ("ducttape", 1)));
+            recipes.Add(Recipe(items, "bijl", 1, 10f, "Gereedschap", null, ("hout", 120), ("steen", 60)));
+            recipes.Add(Recipe(items, "houweel", 1, 12f, "Gereedschap", null, ("hout", 120), ("steen", 90)));
+            recipes.Add(Recipe(items, "bouwplan", 1, 3f, "Gereedschap", null, ("hout", 20)));
+            recipes.Add(Recipe(items, "hamer", 1, 6f, "Gereedschap", null, ("hout", 100)));
             recipes.Add(Recipe(items, "visfilet", 2, 3f, "Eten", "mes", ("vis", 1)));
             recipes.Add(Recipe(items, "gebakken_visfilet", 1, 8f, "Eten", "aansteker", ("visfilet", 1), ("hout", 1)));
             recipes.Add(Recipe(items, "rugzak", 1, 20f, "Kleding", null, ("slaapzak", 1), ("ducttape", 2), ("karabiner", 2)));

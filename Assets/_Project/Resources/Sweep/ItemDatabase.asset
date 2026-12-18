@@ -50,6 +50,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7405c4968be66b74891b215e4dd3be0a, type: 2}
   - {fileID: 11400000, guid: 466955b2a5b4f6c4da8d8d111eec4f7a, type: 2}
   - {fileID: 11400000, guid: 4c02f7564d9f012488e24fd1ac4d9c19, type: 2}
+  - {fileID: 11400000, guid: f0ec084457023974dbe895eae071caea, type: 2}
+  - {fileID: 11400000, guid: 4f564f49c46b0bd41b61dbf130bd4cbe, type: 2}
+  - {fileID: 11400000, guid: b0f97bb5e521ba842b8049a63ee478d1, type: 2}
+  - {fileID: 11400000, guid: f350f88f66928224f81d05d62d1c912d, type: 2}
+  - {fileID: 11400000, guid: 758ab22a67db46042a42f25c14061594, type: 2}
+  - {fileID: 11400000, guid: 48576ffbe0f26bc4caf2b3da757c4cd3, type: 2}
   Recipes:
   - Key: verband
     Category: Medisch
@@ -110,11 +116,38 @@ MonoBehaviour:
     Tool: {fileID: 0}
     Ingredients:
     - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
-      Amount: 2
+      Amount: 120
     - Item: {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
-      Amount: 1
-    - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
-      Amount: 1
+      Amount: 60
+  - Key: houweel
+    Category: Gereedschap
+    Result: {fileID: 11400000, guid: f0ec084457023974dbe895eae071caea, type: 2}
+    Amount: 1
+    CraftTime: 12
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+      Amount: 120
+    - Item: {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
+      Amount: 90
+  - Key: bouwplan
+    Category: Gereedschap
+    Result: {fileID: 11400000, guid: f350f88f66928224f81d05d62d1c912d, type: 2}
+    Amount: 1
+    CraftTime: 3
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+      Amount: 20
+  - Key: hamer
+    Category: Gereedschap
+    Result: {fileID: 11400000, guid: 758ab22a67db46042a42f25c14061594, type: 2}
+    Amount: 1
+    CraftTime: 6
+    Tool: {fileID: 0}
+    Ingredients:
+    - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+      Amount: 100
   - Key: visfilet
     Category: Eten
     Result: {fileID: 11400000, guid: ae67205ae68579c47b37b28cc9763f65, type: 2}

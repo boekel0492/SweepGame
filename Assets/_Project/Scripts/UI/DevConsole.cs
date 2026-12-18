@@ -553,6 +553,7 @@ namespace Sweep.UI
             RegisterServerCommand("world", "world [naam]", "Admin: wereld bekijken of wisselen (opslag per server).");
             RegisterServerCommand("seed", "seed [getal|random]", "Admin: wereld-seed bekijken of instellen (na herstart).");
             RegisterServerCommand("time", "time [uur]", "Admin: tijd van de dag bekijken of zetten (0-24).");
+            RegisterServerCommand("harvest", "harvest stone|ore|tree|regrow", "Admin: naar de dichtstbijzijnde rots/boom, of alles laten teruggroeien.");
             RegisterServerCommand("save", "save", "Admin: alle spelers nu opslaan.");
             RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen, eten en drinken vol.");
             RegisterServerCommand("kill", "kill [speler]", "Admin: speler doden.");
@@ -583,6 +584,39 @@ namespace Sweep.UI
 
                 local.SetThirdPerson(!local.ThirdPerson);
                 Print("Third person " + (local.ThirdPerson ? "on" : "off"));
+            });
+
+            Register("look", "look <pitch> [yaw]", "Admin: point your view at a pitch (down = positive) and optional yaw.", args =>
+            {
+                PlayerController local = PlayerController.Local;
+                PlayerIdentity me = null;
+                foreach (PlayerIdentity identity in PlayerIdentity.All)
+                {
+                    if (identity.IsOwner)
+                    {
+                        me = identity;
+                    }
+                }
+
+                if (local == null || me == null || !me.IsAdmin)
+                {
+                    Print(local == null ? "Not in a game." : "Admins only.");
+                    return;
+                }
+
+                if (args.Length < 1 || !float.TryParse(args[0], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float pitch))
+                {
+                    Print("Pitch " + local.Look.Pitch.ToString("0") + "  yaw " + local.Look.Yaw.ToString("0"));
+                    return;
+                }
+
+                float yaw = local.Look.Yaw;
+                if (args.Length > 1)
+                {
+                    float.TryParse(args[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out yaw);
+                }
+
+                local.Look.SetLook(pitch, yaw);
             });
 
             Register("fps", "fps", "Laat de huidige fps zien.", args =>

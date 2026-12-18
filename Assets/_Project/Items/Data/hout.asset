@@ -17,8 +17,8 @@ MonoBehaviour:
   DisplayName: Hout
   Description: Gehakt hout. Basis voor veel recepten.
   Category: 5
-  MaxStack: 50
-  Weight: 0.5
+  MaxStack: 1000
+  Weight: 0.02
   Model: {fileID: 5610543998894784220, guid: e080673ae6849c54fa5c7eb4d66f2170, type: 3}
   Picture: {fileID: 2800000, guid: d8761ea943d3cb8498bd50aa1b300494, type: 3}
   PictureRotation: {x: 20, y: -35, z: 0}
@@ -34,6 +34,14 @@ MonoBehaviour:
   EmptyResult: {fileID: 0}
   Spoils: 0
   FreshMinutes: 30
+  GatherPower: 0
+  WoodEfficiency: 1
+  StoneEfficiency: 1
+  YieldMultiplier: 1
+  SwingInterval: 1
+  ToolDurability: 0
+  HoldOffset: {x: 0, y: -0.11, z: -0.05}
+  HoldRotation: {x: 0, y: -90, z: -35}
   Wear: 0
   ExtraSlots: 0
   WearOffset: {x: 0, y: -0.3, z: -0.15}

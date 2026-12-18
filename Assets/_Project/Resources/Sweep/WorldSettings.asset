@@ -162,6 +162,40 @@ MonoBehaviour:
     MountainRockChance: 0.16
   DeadwoodPrefabs:
   - {fileID: 1743353957770956, guid: 82a6bf9ca38d9d443997ccec084ba669, type: 3}
+  Gather:
+    Range: 2.6
+    ServerTolerance: 1.5
+    HandPower: 5
+    HandWoodEfficiency: 1
+    HandStoneEfficiency: 0.5
+    HandYield: 0.5
+    HandInterval: 0.8
+    TreeHealth: 150
+    WoodPerDamage: 1.5
+    FellBonus: 0.25
+    TrunkSearchRadius: 1.4
+    TrunkRadius: 0.32
+    TrunkHeight: 6
+    TreeRegrowMinutes: 40
+    FallSeconds: 3.2
+    NodeSpacing: 30
+    StoneNodeChance: 0.07
+    StoneNodeFieldChance: 0.12
+    OreNodeChance: 0.35
+    OreMinMountain: 0.25
+    NodeSizeMin: 1.3
+    NodeSizeMax: 1.9
+    NodeMaxSlope: 30
+    StoneNodeHealth: 300
+    OreNodeHealth: 360
+    StonePerDamage: 1.2
+    OrePerDamage: 0.6
+    StoneFromOre: 0.5
+    NodeRespawnMinutes: 25
+    OreTint: {r: 0.9, g: 0.55, b: 0.36, a: 1}
+    StoneTint: {r: 1.18, g: 1.17, b: 1.2, a: 1}
+    RespawnClearRadius: 30
+    SaveIntervalSeconds: 30
   SignPrefabs:
   - {fileID: 337415316313681668, guid: c9366b59567d105418f18136757684d4, type: 3}
   - {fileID: 8551810085813369855, guid: fb9845eeaa52a5e49956a60e379fae7b, type: 3}

@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5f750ee784ef3f4b85b771283df58d4, type: 3}
+  m_Name: pillar
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Building.BuildingPieceDefinition
+  Id: 20
+  Key: pillar
+  DisplayName: Pilaar
+  Description: Staander op de hoek van een fundering of vloer.
+  Category: 8
+  Kind: 5
+  Shape: 0
+  Height: 3
+  Opening: 0
+  BoundsCenter: {x: 0, y: 1.5, z: 0}
+  BoundsSize: {x: 0.3, y: 3, z: 0.3}
+  Cost:
+  - Item: hout
+    Amount: 13
+  CostScale: 0.25
+  HealthScale: 0.4
+  Upgradeable: 1
+  FixedTier: 0
+  Logic: 0
+  StorageSlots: 0
+  AllowGround: 0
+  NeedsWorkbench: 0
+  Lockable: 0
+  TierPrefabs:
+  - {fileID: 4831562612953274783, guid: f3d59138609a1324f8f835909d594012, type: 3}
+  - {fileID: 6054996709052676902, guid: 236c1dc34acc0454dafd70e2a0bdd113, type: 3}
+  - {fileID: 2846066868117944031, guid: 518ad0421b0d0194d92b138a7da26394, type: 3}
+  - {fileID: 5620893991038942921, guid: fb15bb427ea7a3b4a8908884ee57617d, type: 3}
+  - {fileID: 5796833330972597361, guid: f1b4e942b23467c44a50b8bb3c51267c, type: 3}
+  DrawingLines:
+  - {x: -0.14, y: 0, z: -0.14}
+  - {x: 0.14, y: 0, z: -0.14}
+  - {x: 0.14, y: 0, z: -0.14}
+  - {x: 0.14, y: 0, z: 0.14}
+  - {x: 0.14, y: 0, z: 0.14}
+  - {x: -0.14, y: 0, z: 0.14}
+  - {x: -0.14, y: 0, z: 0.14}
+  - {x: -0.14, y: 0, z: -0.14}
+  - {x: 0.14, y: 0, z: -0.14}
+  - {x: 0.14, y: 3, z: -0.14}
+  - {x: 0.14, y: 3, z: -0.14}
+  - {x: 0.14, y: 3, z: 0.14}
+  - {x: 0.14, y: 3, z: 0.14}
+  - {x: 0.14, y: 0, z: 0.14}
+  - {x: 0.14, y: 3, z: -0.14}
+  - {x: -0.14, y: 3, z: -0.14}
+  - {x: -0.14, y: 3, z: -0.14}
+  - {x: -0.14, y: 3, z: 0.14}
+  - {x: -0.14, y: 3, z: 0.14}
+  - {x: 0.14, y: 3, z: 0.14}
+  - {x: -0.14, y: 3, z: -0.14}
+  - {x: -0.14, y: 0, z: -0.14}
+  - {x: -0.14, y: 0, z: 0.14}
+  - {x: -0.14, y: 3, z: 0.14}
+  DrawingNormals:
+  - {x: 0, y: -1, z: 0}
+  - {x: -0, y: -0, z: -1}
+  - {x: 0, y: -1, z: 0}
+  - {x: 1, y: 0, z: 0}
+  - {x: 0, y: -1, z: 0}
+  - {x: 0, y: 0, z: 1}
+  - {x: 0, y: -1, z: 0}
+  - {x: -1, y: 0, z: 0}
+  - {x: 1, y: 0, z: 0}
+  - {x: -0, y: -0, z: -1}
+  - {x: 1, y: 0, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 1, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -0, z: -1}
+  - {x: 0, y: 1, z: 0}
+  - {x: -1, y: 0, z: 0}
+  - {x: 0, y: 1, z: 0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -1, y: 0, z: 0}
+  - {x: -0, y: -0, z: -1}
+  - {x: -1, y: 0, z: 0}
+  - {x: 0, y: 0, z: 1}
+  DrawingSize: {x: 0.28, y: 3, z: 0.28}

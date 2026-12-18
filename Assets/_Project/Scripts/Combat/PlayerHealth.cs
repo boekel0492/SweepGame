@@ -30,6 +30,10 @@ namespace Sweep.Combat
         private readonly NetworkVariable<bool> dead = new NetworkVariable<bool>(
             false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
+        // Server time from which this player may respawn at their sleeping bag again.
+        private readonly NetworkVariable<double> bagReadyAt = new NetworkVariable<double>(
+            0d, NetworkVariableReadPermission.Owner, NetworkVariableWritePermission.Server);
+
         private PlayerController controller;
         private PlayerWeapons weapons;
         private CharacterController characterController;
@@ -45,6 +49,9 @@ namespace Sweep.Combat
         public int KillDistance { get; private set; }
         public bool KilledByHeadshot { get; private set; }
         public string DeathCause { get; private set; } = "";
+
+        /// <summary>Owner: seconds until the sleeping bag can be used again (0 when ready).</summary>
+        public float BagCooldownLeft => NetworkManager != null ? Mathf.Max(0f, (float)(bagReadyAt.Value - NetworkManager.ServerTime.Time)) : 0f;
 
         private void Awake()
         {
@@ -230,19 +237,34 @@ namespace Sweep.Combat
             DeathTime = Time.time;
         }
 
-        public void RequestRespawn()
+        public void RequestRespawn(bool atSleepingBag = false)
         {
             if (IsOwner && dead.Value)
             {
-                RespawnRpc();
+                RespawnRpc(atSleepingBag);
             }
         }
 
         [Rpc(SendTo.Server)]
-        private void RespawnRpc(RpcParams rpcParams = default)
+        private void RespawnRpc(bool atSleepingBag, RpcParams rpcParams = default)
         {
             if (rpcParams.Receive.SenderClientId != OwnerClientId || !dead.Value || Time.time - serverDeathTime < RespawnDelay)
             {
+                return;
+            }
+
+            if (atSleepingBag)
+            {
+                Sweep.Building.BuildingManager manager = Sweep.Building.BuildingManager.Instance;
+                ulong key = Sweep.Building.PlayerBuilding.KeyFor(OwnerClientId);
+                double now = NetworkManager.ServerTime.Time;
+                if (manager == null || !manager.FindSleepingBag(key, out Sweep.Building.BuildingRecord bag) || now < bagReadyAt.Value)
+                {
+                    return;
+                }
+
+                bagReadyAt.Value = now + Sweep.Building.BuildingDatabase.RulesOrDefault.SleepingBagCooldown;
+                ServerRespawn(bag.Position + Vector3.up * 0.6f);
                 return;
             }
 
@@ -251,12 +273,17 @@ namespace Sweep.Combat
 
         public void ServerRespawn()
         {
+            Pose pose = PlayTestNetwork.Instance != null ? PlayTestNetwork.Instance.NextSpawnPose() : new Pose(Vector3.up, Quaternion.identity);
+            ServerRespawn(pose.position);
+        }
+
+        public void ServerRespawn(Vector3 position)
+        {
             if (!IsServer)
             {
                 return;
             }
 
-            Pose pose = PlayTestNetwork.Instance != null ? PlayTestNetwork.Instance.NextSpawnPose() : new Pose(Vector3.up, Quaternion.identity);
             health.Value = MaxHealth;
             dead.Value = false;
             if (characterController != null)
@@ -264,7 +291,7 @@ namespace Sweep.Combat
                 characterController.enabled = true;
             }
 
-            controller.ServerTeleport(pose.position);
+            controller.ServerTeleport(position);
             PlayerVitals vitals = GetComponent<PlayerVitals>();
             if (vitals != null)
             {

@@ -1,0 +1,152 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 183d44929d7a48941912edbabca2a663, type: 3}
+  m_Name: BuildingDatabase
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Building.BuildingDatabase
+  Pieces:
+  - {fileID: 11400000, guid: c7bc064a52907ec4f9f56ff5c3ae4333, type: 2}
+  - {fileID: 11400000, guid: 913dcbc5bef54fd41a0e1590d596c948, type: 2}
+  - {fileID: 11400000, guid: 3d26a3756c650624f802b61b8f3f465f, type: 2}
+  - {fileID: 11400000, guid: 85d75165e25283f44a4a6846853edc2f, type: 2}
+  - {fileID: 11400000, guid: bbd9e3337bf59644483b1790d23e8974, type: 2}
+  - {fileID: 11400000, guid: 9a77c7119c2183e4f90c534ef866e54c, type: 2}
+  - {fileID: 11400000, guid: d0dbb0e325d787d4db06d027018582ac, type: 2}
+  - {fileID: 11400000, guid: 21a7d983e106bd84fb4cc2de729d20e4, type: 2}
+  - {fileID: 11400000, guid: c7f7a0afe1e7d364ba0906c025c8244f, type: 2}
+  - {fileID: 11400000, guid: 5637f8239e215b14bbc646b0ddd92f99, type: 2}
+  - {fileID: 11400000, guid: 77347f7f6853bd74d99079196a76dcf6, type: 2}
+  - {fileID: 11400000, guid: e26937edd303d174594dc82ad26d97c5, type: 2}
+  - {fileID: 11400000, guid: 48988f2dcc75d9a42963c58f7e7119b7, type: 2}
+  - {fileID: 11400000, guid: c278dc384237f3e42af61ae4408a727a, type: 2}
+  - {fileID: 11400000, guid: 174373e4b8978624d8ff06ead46b3e8c, type: 2}
+  - {fileID: 11400000, guid: 6978dd79eaef14f4a8ace9d9f79b6b1d, type: 2}
+  - {fileID: 11400000, guid: 0269f15af4604b143a3bd451f7543052, type: 2}
+  - {fileID: 11400000, guid: 12a9b3550481c7f4c8be184e4103074e, type: 2}
+  - {fileID: 11400000, guid: 211430497c786394bb0f6851ff91a219, type: 2}
+  - {fileID: 11400000, guid: f136f3cf8bc90304cba9b8f44a85d69a, type: 2}
+  - {fileID: 11400000, guid: f47592f36b3fdd14a892e01bf8ac8f17, type: 2}
+  - {fileID: 11400000, guid: 6d7bcbe3c660be543a281c20a7b12f21, type: 2}
+  - {fileID: 11400000, guid: 12ce704851b344945a5359f9e2cf3fe7, type: 2}
+  - {fileID: 11400000, guid: 63859bd3f73f5634e8e128b467ee2d2d, type: 2}
+  - {fileID: 11400000, guid: def419d5b8ab7fc4c87d5bddfb36d88d, type: 2}
+  - {fileID: 11400000, guid: 2074ecd4861e20e4dbd5e4c40eaab867, type: 2}
+  - {fileID: 11400000, guid: 2aee4d4be24a930498ebf895d9279777, type: 2}
+  - {fileID: 11400000, guid: 7714f3097c1e8bf408675643fbac13d4, type: 2}
+  - {fileID: 11400000, guid: 0b0d2ef60666f3d47b755871673023ef, type: 2}
+  - {fileID: 11400000, guid: 43ff054b659ddc0448408a21eb4d5205, type: 2}
+  - {fileID: 11400000, guid: b04784ac83876224d8f33565ab7783a9, type: 2}
+  - {fileID: 11400000, guid: b2356e7c70510854d813b8ba4cb6bcdb, type: 2}
+  - {fileID: 11400000, guid: 51a8d25bd6c64bd488fcc42c12a22dcd, type: 2}
+  - {fileID: 11400000, guid: 69c7bf1bb9cd69e4d916387d645fd307, type: 2}
+  Tiers:
+  - Tier: 0
+    DisplayName: Twijgen
+    Description: Een wankel frame van takken. Snel neer te zetten, valt bij de eerste klap om.
+    Health: 10
+    UpgradeCost: []
+    RepairCostFraction: 0.25
+    UpkeepPerHour: 0.004
+    DecayHours: 1
+    NeedsWorkbench: 0
+    BlueprintTint: {r: 0.75, g: 0.8, b: 0.85, a: 1}
+  - Tier: 1
+    DisplayName: Hout
+    Description: Planken op balken. Houdt handen en kleine wapens tegen.
+    Health: 250
+    UpgradeCost:
+    - Item: hout
+      Amount: 200
+    RepairCostFraction: 0.25
+    UpkeepPerHour: 0.004
+    DecayHours: 3
+    NeedsWorkbench: 0
+    BlueprintTint: {r: 0.95, g: 0.8, b: 0.55, a: 1}
+  - Tier: 2
+    DisplayName: Steen
+    Description: Gemetselde muur. Sterk tegen bijna alles behalve explosieven.
+    Health: 500
+    UpgradeCost:
+    - Item: steen
+      Amount: 300
+    RepairCostFraction: 0.25
+    UpkeepPerHour: 0.004
+    DecayHours: 5
+    NeedsWorkbench: 0
+    BlueprintTint: {r: 0.82, g: 0.86, b: 0.9, a: 1}
+  - Tier: 3
+    DisplayName: Metaal
+    Description: Plaatstaal in een stalen frame.
+    Health: 1000
+    UpgradeCost:
+    - Item: metaalfragmenten
+      Amount: 200
+    RepairCostFraction: 0.25
+    UpkeepPerHour: 0.004
+    DecayHours: 8
+    NeedsWorkbench: 1
+    BlueprintTint: {r: 0.9, g: 0.62, b: 0.45, a: 1}
+  - Tier: 4
+    DisplayName: Gepantserd
+    Description: Dikke stalen platen op een kern van staal. Het sterkste dat je kunt bouwen.
+    Health: 2000
+    UpgradeCost:
+    - Item: hoogwaardig_metaal
+      Amount: 25
+    RepairCostFraction: 0.25
+    UpkeepPerHour: 0.004
+    DecayHours: 12
+    NeedsWorkbench: 1
+    BlueprintTint: {r: 0.65, g: 0.85, b: 1, a: 1}
+  Rules:
+    CellSize: 3
+    PlaceRange: 6
+    ServerTolerance: 1.5
+    FoundationDepth: 2.5
+    FoundationMaxGap: 2.3
+    FoundationMinLift: 0.15
+    RemoveWindowMinutes: 10
+    RemoveRefund: 0.5
+    RepairPerHit: 0.1
+    HammerInterval: 0.6
+    RecentDamageBlock: 30
+    TerritoryRadius: 30
+    MaxAuthorized: 16
+    UpkeepTickSeconds: 60
+    DecayDelayMinutes: 30
+    UpkeepItems:
+    - hout
+    - steen
+    - metaalfragmenten
+    - hoogwaardig_metaal
+    WorkbenchKey: workbench
+    SleepingBagKey: sleeping_bag
+    WorkbenchRange: 30
+    LockCost:
+    - Item: metaalfragmenten
+      Amount: 75
+    SleepingBagCooldown: 120
+    FuelItem: hout
+    FuelSeconds: 2
+    Smelting:
+    - Input: metaalerts
+      InputAmount: 1
+      Output: metaalfragmenten
+      OutputAmount: 1
+      Seconds: 2
+    - Input: metaalfragmenten
+      InputAmount: 10
+      Output: hoogwaardig_metaal
+      OutputAmount: 1
+      Seconds: 10
+    SaveIntervalSeconds: 30
+  GhostMaterial: {fileID: 2100000, guid: a0835fe10c40edc4092f167ebd71555a, type: 2}
+  LogicPrefab: {fileID: 2398063121507928535, guid: 8bf4ca70a71b9c547982924e5b10213b, type: 3}

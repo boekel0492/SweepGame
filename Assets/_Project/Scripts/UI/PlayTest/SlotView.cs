@@ -117,6 +117,11 @@ namespace Sweep.UI.PlayTest
                 fraction = stack.Fresh / (float)ItemStack.FullFresh;
                 color = Color.Lerp(new Color(0.55f, 0.45f, 0.25f), new Color(0.5f, 0.77f, 0.54f), fraction);
             }
+            else if (definition.HasDurability)
+            {
+                fraction = definition.Condition(stack);
+                color = Color.Lerp(new Color(0.8f, 0.36f, 0.3f), new Color(0.5f, 0.77f, 0.54f), fraction);
+            }
             else if (definition.Uses > 1)
             {
                 fraction = stack.Data / (float)definition.Uses;

@@ -89,6 +89,7 @@ namespace Sweep.EditorTools
             settings.RoadMaterial = RoadMaterial();
             settings.RoadTileLength = 14f;
             settings.RockSpacing = 9f;
+            settings.Gather = new WorldGatherSettings(); // tuned in code (WorldSettings.cs)
             settings.ForestSpacing = 6.5f;
             settings.TreeDistance = 900f;
 

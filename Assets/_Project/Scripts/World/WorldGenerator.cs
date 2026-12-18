@@ -18,6 +18,7 @@ namespace Sweep.WorldGen
         public List<TreeInstance> Trees;
         public List<RockSpot> Rocks;
         public List<RockSpot> Deadwood; // fallen dead trees; Prefab indexes WorldSettings.DeadwoodPrefabs
+        public List<NodeSpot> Nodes;    // stone and metal ore rocks that can be mined; index = node id
         public List<PropSpot> Props;
         public List<WorldRoad> Roads;
         public List<WorldRiver> Rivers;
@@ -40,6 +41,21 @@ namespace Sweep.WorldGen
     public struct RockSpot
     {
         public int Prefab;
+        public Vector3 Position;
+        public Quaternion Rotation;
+        public float Scale;
+    }
+
+    public enum NodeKind : byte
+    {
+        Stone = 0,
+        Ore = 1
+    }
+
+    public struct NodeSpot
+    {
+        public NodeKind Kind;
+        public int Prefab; // WorldSettings.Rocks index (never a mossy one)
         public Vector3 Position;
         public Quaternion Rotation;
         public float Scale;
@@ -122,6 +138,7 @@ namespace Sweep.WorldGen
             GenerateTrees();
             GenerateRocks();
             GenerateDeadwood();
+            GenerateNodes();
             WorldProps.Generate(data, settings, seed, ForestMask, SnowMask);
             GenerateDetails();
             data.Landmarks = WorldLandmarks.Generate(data, SnowMask);
@@ -784,6 +801,106 @@ namespace Sweep.WorldGen
                         Prefab = Mathf.Min(settings.DeadwoodPrefabs.Count - 1, Mathf.FloorToInt(WorldNoise.Hash01(ix, iz, seed + 66) * settings.DeadwoodPrefabs.Count)),
                         Position = new Vector3(x, height + f.FallenTreeLift * scale, z),
                         Rotation = Quaternion.Euler(0f, yaw, 0f) * Quaternion.Euler(pitch, 0f, 0f) * Quaternion.Euler(0f, WorldNoise.Hash01(ix, iz, seed + 67) * 360f, 0f),
+                        Scale = scale
+                    });
+                }
+            }
+        }
+
+        // Mineable rocks: stone everywhere on open ground, metal ore mostly in the mountains.
+        private void GenerateNodes()
+        {
+            List<NodeSpot> nodes = new List<NodeSpot>();
+            data.Nodes = nodes;
+            WorldGatherSettings g = settings.Gather ?? new WorldGatherSettings();
+            if (settings.Rocks == null || settings.Rocks.Count == 0 || g.NodeSpacing <= 0f)
+            {
+                return;
+            }
+
+            bool anyBare = false;
+            foreach (WorldRock rock in settings.Rocks)
+            {
+                anyBare |= !rock.Mossy && rock.Prefab != null;
+            }
+
+            const float grid = 4f;
+            int gridCells = Mathf.CeilToInt(size / grid);
+            HashSet<int> treeCells = new HashSet<int>();
+            foreach (TreeInstance tree in data.Trees)
+            {
+                treeCells.Add(Mathf.FloorToInt(tree.position.z * size / grid) * gridCells + Mathf.FloorToInt(tree.position.x * size / grid));
+            }
+
+            // Keep mineable rocks apart from decorative ones, so players can tell them apart.
+            foreach (RockSpot rock in data.Rocks)
+            {
+                treeCells.Add(Mathf.FloorToInt((rock.Position.z + half) / grid) * gridCells + Mathf.FloorToInt((rock.Position.x + half) / grid));
+            }
+
+            float spacing = Mathf.Max(8f, g.NodeSpacing);
+            int cells = Mathf.FloorToInt(size / spacing);
+            for (int iz = 0; iz < cells; iz++)
+            {
+                for (int ix = 0; ix < cells; ix++)
+                {
+                    float x = (ix + 0.15f + WorldNoise.Hash01(ix, iz, seed + 81) * 0.7f) * spacing - half;
+                    float z = (iz + 0.15f + WorldNoise.Hash01(ix, iz, seed + 82) * 0.7f) * spacing - half;
+                    float height = HeightAt(x, z);
+                    float above = height - sea;
+                    float slope = SlopeAt(x, z);
+                    if (above < 1.5f || slope > g.NodeMaxSlope)
+                    {
+                        continue;
+                    }
+
+                    float mountain = MountainMask(x, z);
+                    float field = SmoothStep(0.62f, 0.78f, detailNoise.Fbm(x / 55f - 410f, z / 55f + 770f, 3));
+                    float oreChance = mountain > g.OreMinMountain ? g.OreNodeChance * SmoothStep(g.OreMinMountain, 0.8f, mountain) : 0f;
+                    float stoneChance = g.StoneNodeChance + field * g.StoneNodeFieldChance + mountain * g.StoneNodeChance;
+                    float roll = WorldNoise.Hash01(ix, iz, seed + 83);
+                    NodeKind kind;
+                    if (roll < oreChance)
+                    {
+                        kind = NodeKind.Ore;
+                    }
+                    else if (roll < oreChance + stoneChance)
+                    {
+                        kind = NodeKind.Stone;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+
+                    float scale = Mathf.Lerp(g.NodeSizeMin, g.NodeSizeMax, WorldNoise.Hash01(ix, iz, seed + 84));
+                    if (WorldRoads.EdgeDistance(data, x, z) < 2f + scale || WorldWater.InWater(data, x, z, 1f))
+                    {
+                        continue;
+                    }
+
+                    int tx = Mathf.FloorToInt((x + half) / grid);
+                    int tz = Mathf.FloorToInt((z + half) / grid);
+                    bool blocked = false;
+                    for (int oz = -1; oz <= 1 && !blocked; oz++)
+                    {
+                        for (int ox = -1; ox <= 1 && !blocked; ox++)
+                        {
+                            blocked = treeCells.Contains((tz + oz) * gridCells + tx + ox);
+                        }
+                    }
+
+                    if (blocked)
+                    {
+                        continue;
+                    }
+
+                    nodes.Add(new NodeSpot
+                    {
+                        Kind = kind,
+                        Prefab = PickRock(!anyBare, WorldNoise.Hash01(ix, iz, seed + 85)),
+                        Position = new Vector3(x, height - scale * 0.18f, z),
+                        Rotation = Quaternion.Euler((WorldNoise.Hash01(ix, iz, seed + 86) - 0.5f) * 10f, WorldNoise.Hash01(ix, iz, seed + 87) * 360f, (WorldNoise.Hash01(ix, iz, seed + 88) - 0.5f) * 10f),
                         Scale = scale
                     });
                 }
