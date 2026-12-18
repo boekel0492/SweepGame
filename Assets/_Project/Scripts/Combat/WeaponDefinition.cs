@@ -98,6 +98,14 @@ namespace Sweep.Combat
         public bool UseFpsArms;
         [Tooltip("FPS-armen: alleen de rechterhand (linkerarm uit beeld), voor wapens zonder eigen animaties.")]
         public bool OneHanded;
+        [Tooltip("FPS-armen: pistool-houding (beide handen om het pistool, eigen draw/reload). PoseHipOffset/Rotation = plek van de greep in camera-ruimte.")]
+        public bool PistolStance;
+        [Tooltip("Pistool: linkerhand t.o.v. de rechterhand (wapen-ruimte: X rechts, Y omhoog, Z vooruit).")]
+        public Vector3 PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
+        [Tooltip("Pistool: extra draaiing van de linkerhand (graden, wapen-ruimte).")]
+        public Vector3 PistolLeftRotation;
+        [Tooltip("Pistool: armen (schouders) naar voren/omlaag schuiven zodat de handen het pistool op armlengte halen (camera-ruimte).")]
+        public Vector3 PistolArmsOffset = new Vector3(0.02f, -0.1f, 0.08f);
         public Vector3 PoseGripOffset;
         public Vector3 PoseRotationOffset;
         public bool PoseFromRightHand;

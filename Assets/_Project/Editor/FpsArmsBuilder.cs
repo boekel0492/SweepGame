@@ -93,7 +93,18 @@ namespace Sweep.EditorTools
             so.FindProperty("leftUpper").objectReferenceValue = Find(model.transform, "LeftArm");
             so.FindProperty("leftLower").objectReferenceValue = Find(model.transform, "LeftForeArm");
             so.FindProperty("leftHand").objectReferenceValue = Find(model.transform, "LeftHand");
+            so.FindProperty("rightUpper").objectReferenceValue = Find(model.transform, "RightArm");
+            so.FindProperty("rightLower").objectReferenceValue = Find(model.transform, "RightForeArm");
+            so.FindProperty("rightHand").objectReferenceValue = Find(model.transform, "RightHand");
             so.FindProperty("armsRenderer").objectReferenceValue = arms;
+            Renderer[] hidden = model.GetComponentsInChildren<Renderer>(true).Where(r => HiddenParts.Contains(r.name)).ToArray();
+            SerializedProperty hiddenList = so.FindProperty("hiddenParts");
+            hiddenList.arraySize = hidden.Length;
+            for (int i = 0; i < hidden.Length; i++)
+            {
+                hiddenList.GetArrayElementAtIndex(i).objectReferenceValue = hidden[i];
+            }
+
             so.FindProperty("skinArm").objectReferenceValue = skin;
             so.FindProperty("sleeve").objectReferenceValue = sleeve;
             so.FindProperty("glove").objectReferenceValue = glove;
@@ -113,7 +124,7 @@ namespace Sweep.EditorTools
         /// (de viewmodel-root) en hangt de wapens eraan: greep op de M4-greep, loop langs de M4-loop,
         /// magazijn aan Mag1_j en een kopie aan Mag2_j (het nieuwe magazijn in de reload).
         /// </summary>
-        public static void Align(FpsArms arms, AnimationClip idle, IEnumerable<WeaponVisual> visuals)
+        public static void Align(FpsArms arms, AnimationClip idle, IEnumerable<WeaponVisual> visuals, ICollection<WeaponVisual> ownMagazine = null)
         {
             Transform root = arms.transform;
             Transform view = root.parent;
@@ -156,6 +167,9 @@ namespace Sweep.EditorTools
                 Vector3 up = Vector3.ProjectOnPlane(authored.transform.up, barrel).normalized;
                 Transform mag1 = Find(root, "Mag1_j");
                 Transform mag2 = Find(root, "Mag2_j");
+                List<GameObject> spares = new List<GameObject>();
+                List<GameObject> magazines = new List<GameObject>();
+                List<GameObject> owners = new List<GameObject>();
                 foreach (WeaponVisual visual in visuals)
                 {
                     if (visual == null || visual.GripRight == null)
@@ -174,7 +188,8 @@ namespace Sweep.EditorTools
                     t.SetParent(weaponBone, true);
 
                     Transform magazine = visual.Magazine;
-                    if (magazine != null && mag1 != null && mag2 != null)
+                    // Pistool: magazijn blijft in de greep (eigen reload), niet aan de M4-magazijnbotten.
+                    if (magazine != null && mag1 != null && mag2 != null && (ownMagazine == null || !ownMagazine.Contains(visual)))
                     {
                         magazine.SetParent(mag1, true);
                         Vector3 localPosition = magazine.localPosition;
@@ -184,12 +199,37 @@ namespace Sweep.EditorTools
                         spare.transform.localPosition = localPosition;
                         spare.transform.localRotation = localRotation;
                         spare.transform.localScale = magazine.localScale;
+                        spare.SetActive(false);
+                        spares.Add(spare);
+                        magazines.Add(magazine.gameObject);
+                        owners.Add(visual.gameObject);
                     }
                 }
+
+                SerializedObject spareSo = new SerializedObject(arms);
+                SerializedProperty list = spareSo.FindProperty("spareMagazines");
+                list.arraySize = spares.Count;
+                for (int i = 0; i < spares.Count; i++)
+                {
+                    list.GetArrayElementAtIndex(i).objectReferenceValue = spares[i];
+                }
+
+                WriteList(spareSo.FindProperty("weaponMagazines"), magazines);
+                WriteList(spareSo.FindProperty("magazineOwners"), owners);
+                spareSo.ApplyModifiedPropertiesWithoutUndo();
             }
             finally
             {
                 AnimationMode.StopAnimationMode();
+            }
+        }
+
+        private static void WriteList(SerializedProperty list, List<GameObject> items)
+        {
+            list.arraySize = items.Count;
+            for (int i = 0; i < items.Count; i++)
+            {
+                list.GetArrayElementAtIndex(i).objectReferenceValue = items[i];
             }
         }
 

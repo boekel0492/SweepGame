@@ -69,7 +69,8 @@ namespace Sweep.Combat
                 if (currentVisual != null && UsesFps)
                 {
                     fpsArms.SetLeftTarget(currentVisual.GripLeft);
-                    fpsArms.SetLeftHidden(weapon.OneHanded);
+                    fpsArms.SetLeftHidden(weapon.OneHanded && !weapon.PistolStance);
+                    fpsArms.SetPistol(weapon.PistolStance ? currentVisual : null, weapon);
                     fpsArms.Play(FpsArms.Draw);
                 }
             }
@@ -252,7 +253,16 @@ namespace Sweep.Combat
             Vector3 position = hipPosition;
             Quaternion rotation = hipRotation;
 
-            if (aim > 0.001f && currentVisual.Sight != null)
+            if (current.PistolStance)
+            {
+                // Pistool: de armen blijven in rust; FpsArms zet het pistool zelf (heup/richten).
+                hipRotation = fpsArms.RootInCameraRotation;
+                hipPosition = fpsArms.RootInCameraPosition + current.PistolArmsOffset;
+                position = hipPosition;
+                rotation = hipRotation;
+                fpsArms.SetPistolAim(aim);
+            }
+            else if (aim > 0.001f && currentVisual.Sight != null)
             {
                 // Vizier op de middellijn, loop recht vooruit (in de ruimte van de viewmodel-root = camera).
                 Vector3 sightInRig = rig.InverseTransformPoint(currentVisual.Sight.position);

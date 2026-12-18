@@ -610,10 +610,17 @@ namespace Sweep.EditorTools
             weapon.UseFpsArms = true;
             if (pistol)
             {
-                weapon.OneHanded = true;
-                weapon.PoseHipOffset = new Vector3(-0.02f, 0.03f, 0.08f);
-                weapon.PoseHipRotation = Vector3.zero;
-                weapon.ReloadPoseOffset = new Vector3(-0.02f, 0.06f, 0.02f);
+                // Pistool-houding op de M4-armen: beide handen om het pistool, eigen draw/reload.
+                // PoseHipOffset/Rotation = plek en draaiing van de greep in camera-ruimte (af te stellen met 'vm hip/rot/lh/lr').
+                weapon.OneHanded = false;
+                weapon.PistolStance = true;
+                weapon.PoseHipOffset = new Vector3(0.075f, -0.105f, 0.42f);
+                weapon.PoseHipRotation = new Vector3(0f, -3f, 0f);
+                weapon.AimOffset = Vector3.zero;
+                weapon.ReloadPoseOffset = Vector3.zero;
+                weapon.PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
+                weapon.PistolLeftRotation = new Vector3(0f, 0f, -90f);
+                weapon.PistolArmsOffset = new Vector3(0.02f, -0.1f, 0.08f);
             }
             else if (name == "Sniper")
             {

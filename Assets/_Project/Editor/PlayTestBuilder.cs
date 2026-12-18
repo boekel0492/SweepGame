@@ -1111,15 +1111,20 @@ namespace Sweep.EditorTools
                 fpsObject.name = "FpsArms";
                 FpsArms fpsArms = fpsObject.GetComponent<FpsArms>();
                 List<WeaponVisual> fpsVisuals = new List<WeaponVisual>();
+                List<WeaponVisual> pistolVisuals = new List<WeaponVisual>();
                 for (int i = 0; i < definitions.Count; i++)
                 {
                     if (((WeaponDefinition)definitions[i]).UseFpsArms)
                     {
                         fpsVisuals.Add((WeaponVisual)visuals[i]);
+                        if (((WeaponDefinition)definitions[i]).PistolStance)
+                        {
+                            pistolVisuals.Add((WeaponVisual)visuals[i]);
+                        }
                     }
                 }
 
-                Sweep.EditorTools.FpsArmsBuilder.Align(fpsArms, fps.Idle, fpsVisuals);
+                Sweep.EditorTools.FpsArmsBuilder.Align(fpsArms, fps.Idle, fpsVisuals, pistolVisuals);
                 fpsObject.SetActive(false);
                 SetReference(viewmodelWeapon, "fpsArms", fpsArms);
             }

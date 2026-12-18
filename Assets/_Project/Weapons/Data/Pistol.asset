@@ -42,14 +42,18 @@ MonoBehaviour:
   HipPosition: {x: 0.1, y: -0.13, z: 0.42}
   HoldPose: {fileID: -5400972257812136986, guid: 3f87473daa144ff458556ecb32b05ba7, type: 3}
   UseFpsArms: 1
-  OneHanded: 1
+  OneHanded: 0
+  PistolStance: 1
+  PistolLeftOffset: {x: -0.035, y: -0.03, z: 0}
+  PistolLeftRotation: {x: 0, y: 0, z: -90}
+  PistolArmsOffset: {x: 0.02, y: -0.1, z: 0.08}
   PoseGripOffset: {x: 0, y: -0.025, z: 0}
   PoseRotationOffset: {x: 0, y: 0, z: -12}
   PoseFromRightHand: 1
-  AimOffset: {x: 0, y: -0.005, z: -0.03}
-  PoseHipRotation: {x: 0, y: 0, z: 0}
-  PoseHipOffset: {x: -0.02, y: 0.03, z: 0.08}
-  ReloadPoseOffset: {x: -0.02, y: 0.06, z: 0.02}
+  AimOffset: {x: 0, y: 0, z: 0}
+  PoseHipRotation: {x: 0, y: -3, z: 0}
+  PoseHipOffset: {x: 0.075, y: -0.105, z: 0.42}
+  ReloadPoseOffset: {x: 0, y: 0, z: 0}
   ReloadPoseRotation: {x: -12, y: 20, z: -20}
   BodyYaw: 10
   ShoulderDrop: 0.07

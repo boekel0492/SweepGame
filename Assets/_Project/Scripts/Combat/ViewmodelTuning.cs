@@ -22,7 +22,7 @@ namespace Sweep.Combat
         {
             ForceAim = -1f;
             ForcePhase = -1f;
-            DevConsole.Register("vm", "vm [hip|rot|aimoff|rl|rr x y z] [dist d] [aim 0-1|off] [phase 0-1|off [empty]]", "Dev: houding van het wapen in beeld afstellen.", Run);
+            DevConsole.Register("vm", "vm [hip|rot|aimoff|rl|rr|lh|lr|arms x y z] [dump] [dist d] [aim 0-1|off] [phase 0-1|off [empty]]", "Dev: houding van het wapen in beeld afstellen.", Run);
         }
 
         private static void Run(string[] args)
@@ -39,6 +39,12 @@ namespace Sweep.Combat
             if (args.Length >= 1)
             {
                 string what = args[0].ToLowerInvariant();
+                if (what == "dump")
+                {
+                    Dump(local);
+                    return;
+                }
+
                 if (what == "aim" && args.Length >= 2)
                 {
                     ForceAim = args[1] == "off" ? -1f : Mathf.Clamp01(F(args[1]));
@@ -62,6 +68,9 @@ namespace Sweep.Combat
                         case "aimoff": weapon.AimOffset = value; break;
                         case "rl": weapon.ReloadPoseOffset = value; break;
                         case "rr": weapon.ReloadPoseRotation = value; break;
+                        case "lh": weapon.PistolLeftOffset = value; break;
+                        case "lr": weapon.PistolLeftRotation = value; break;
+                        case "arms": weapon.PistolArmsOffset = value; break;
                         default: DevConsole.Print("Onbekend: " + what); return;
                     }
                 }
@@ -69,7 +78,64 @@ namespace Sweep.Combat
 
             DevConsole.Print(weapon.name + "  hip " + V(weapon.PoseHipOffset) + "  rot " + V(weapon.PoseHipRotation)
                 + "  aimoff " + V(weapon.AimOffset) + "  rl " + V(weapon.ReloadPoseOffset) + "  rr " + V(weapon.ReloadPoseRotation) + "  dist " + weapon.AimDistance.ToString("0.###", CultureInfo.InvariantCulture)
+                + (weapon.PistolStance ? "  lh " + V(weapon.PistolLeftOffset) + "  lr " + V(weapon.PistolLeftRotation) + "  arms " + V(weapon.PistolArmsOffset) : "")
                 + "  aim " + (ForceAim < 0f ? "muis" : ForceAim.ToString("0.##", CultureInfo.InvariantCulture)));
+        }
+
+        /// <summary>Schrijft alle zichtbare renderers van je viewmodel (met plek t.o.v. de camera) naar Logs/vm_dump.txt.</summary>
+        private static void Dump(PlayerController local)
+        {
+            Camera cam = Camera.main;
+            System.Text.StringBuilder text = new System.Text.StringBuilder();
+            foreach (Renderer r in local.GetComponentsInChildren<Renderer>(false))
+            {
+                if (!r.enabled || !r.gameObject.activeInHierarchy)
+                {
+                    continue;
+                }
+
+                Vector3 c = cam != null ? cam.transform.InverseTransformPoint(r.bounds.center) : r.bounds.center;
+                if (c.magnitude > 1.5f)
+                {
+                    continue;
+                }
+
+                string path = r.name;
+                for (Transform t = r.transform.parent; t != null && t != local.transform; t = t.parent)
+                {
+                    path = t.name + "/" + path;
+                }
+
+                text.AppendLine(path + "  cam " + V(c) + "  size " + V(r.bounds.size) + "  lossy " + V(r.transform.lossyScale));
+            }
+
+            FpsArms fps = local.GetComponentInChildren<FpsArms>(false);
+            if (fps != null && cam != null)
+            {
+                Transform view = fps.transform.parent;
+                text.AppendLine("FpsArms pistol=" + fps.PistolMode + " state=" + fps.State + "  view in cam " + V(cam.transform.InverseTransformPoint(view.position))
+                    + " rot " + V((Quaternion.Inverse(cam.transform.rotation) * view.rotation).eulerAngles) + " lossy " + V(view.lossyScale)
+                    + "  rig local " + V(fps.transform.localPosition) + " rot " + V(fps.transform.localEulerAngles) + " scale " + V(fps.transform.localScale)
+                    + "  rest " + V(fps.RootInCameraPosition));
+                text.AppendLine(fps.Diagnose());
+                ViewmodelWeapon vmw = local.GetComponentInChildren<ViewmodelWeapon>(true);
+                WeaponVisual visual = vmw != null ? vmw.CurrentVisual : null;
+                if (visual != null && visual.GripRight != null)
+                {
+                    text.AppendLine("grip in cam " + V(cam.transform.InverseTransformPoint(visual.GripRight.position)) + "  visual in cam " + V(cam.transform.InverseTransformPoint(visual.transform.position))
+                        + "  bone in cam " + V(cam.transform.InverseTransformPoint(fps.WeaponBone.position)) + "  visual parent " + visual.transform.parent.name);
+                }
+
+                WeaponDefinition def = local.GetComponent<PlayerWeapons>() != null ? local.GetComponent<PlayerWeapons>().ActiveWeapon : null;
+                if (def != null)
+                {
+                    text.AppendLine(def.name + " pistol=" + def.PistolStance + " hip " + V(def.PoseHipOffset) + " rot " + V(def.PoseHipRotation) + " aimdist " + def.AimDistance);
+                }
+            }
+
+            string file = System.IO.Path.Combine(Application.dataPath, "..", "Logs", "vm_dump.txt");
+            System.IO.File.WriteAllText(file, text.ToString());
+            DevConsole.Print("Viewmodel gedumpt naar " + file);
         }
 
         private static float F(string text)

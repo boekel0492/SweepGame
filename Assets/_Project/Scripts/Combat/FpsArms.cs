@@ -21,7 +21,18 @@ namespace Sweep.Combat
         [SerializeField] private Transform leftUpper;
         [SerializeField] private Transform leftLower;
         [SerializeField] private Transform leftHand;
+        [SerializeField] private Transform rightUpper;
+        [SerializeField] private Transform rightLower;
+        [SerializeField] private Transform rightHand;
         [SerializeField] private SkinnedMeshRenderer armsRenderer;
+        [Tooltip("Kopieën van onze magazijnen aan Mag2_j (het nieuwe magazijn in de reload). Alleen zichtbaar tijdens de reload.")]
+        [SerializeField] private GameObject[] spareMagazines = new GameObject[0];
+        [Tooltip("Onze magazijnen aan Mag1_j (geweren). Index gelijk aan magazineOwners.")]
+        [SerializeField] private GameObject[] weaponMagazines = new GameObject[0];
+        [Tooltip("Het wapen (visual) waar elk magazijn bij hoort; ook voor spareMagazines.")]
+        [SerializeField] private GameObject[] magazineOwners = new GameObject[0];
+        [Tooltip("Onderdelen van de M4 zelf die nooit zichtbaar mogen zijn.")]
+        [SerializeField] private Renderer[] hiddenParts = new Renderer[0];
 
         [Header("Uitlijning (gezet door de builder, in Idle)")]
         [SerializeField] private Vector3 rootInCameraPosition;
@@ -49,6 +60,13 @@ namespace Sweep.Combat
         private bool hasGloves;
         private bool clothingSet;
         private bool leftHidden;
+
+        // Pistool: eigen houding op dezelfde armen (de M4-animatie is voor een geweer).
+        private WeaponVisual pistolVisual;
+        private WeaponDefinition pistolDef;
+        private float pistolAim;
+        private float stateStart;
+        private float stateDuration;
 
         public Transform WeaponBone => weaponBone;
         public Vector3 RootInCameraPosition => rootInCameraPosition;
@@ -89,10 +107,63 @@ namespace Sweep.Combat
             }
         }
 
+        /// <summary>
+        /// Pistool-houding aan (visual + definitie) of uit (null). De armen blijven in Idle (ademhaling, vingers);
+        /// het pistool staat vast in beeld, beide handen eromheen, en draw/reload/terugslag doen we zelf.
+        /// </summary>
+        public void SetPistol(WeaponVisual visual, WeaponDefinition definition)
+        {
+            pistolVisual = visual;
+            pistolDef = visual != null ? definition : null;
+            pistolAim = 0f;
+            if (visual != null)
+            {
+                visual.ResetMovingParts();
+            }
+        }
+
+        public bool PistolMode => pistolVisual != null && pistolDef != null;
+
+        /// <summary>Voor 'vm dump': welke onderdelen er zijn.</summary>
+        public string Diagnose()
+        {
+            return "bone=" + (weaponBone != null) + " rU=" + (rightUpper != null) + " rL=" + (rightLower != null) + " rH=" + (rightHand != null)
+                + " lU=" + (leftUpper != null) + " lL=" + (leftLower != null) + " lH=" + (leftHand != null)
+                + " grip=" + (pistolVisual != null && pistolVisual.GripRight != null) + " hidden=" + hiddenParts.Length + " mags=" + weaponMagazines.Length
+                + " lastPistolFrame=" + lastPistolFrame + " frame=" + Time.frameCount
+                + " gripAfterPlace=" + debugGrip.ToString("F3") + " target=" + debugTarget.ToString("F3") + " animMode=" + (animator != null ? animator.updateMode.ToString() : "-");
+        }
+
+        private int lastPistolFrame = -1;
+        private Vector3 debugGrip;
+        private Vector3 debugTarget;
+
+        /// <summary>0 = heup, 1 = richten (vizier op het midden).</summary>
+        public void SetPistolAim(float aim)
+        {
+            pistolAim = Mathf.Clamp01(aim);
+        }
+
         public void Play(string state, float duration = 0f)
         {
             if (animator == null || !animator.isActiveAndEnabled)
             {
+                return;
+            }
+
+            if (PistolMode)
+            {
+                // Geen geweer-clips: de pistool-animatie doen we zelf in LateUpdate.
+                State = state == Fire ? Idle : state;
+                stateStart = Time.time;
+                stateDuration = duration > 0.01f ? duration : state == Draw ? 0.45f : 0f;
+                return;
+            }
+
+            int hash = Animator.StringToHash(state);
+            if (!animator.HasState(0, hash))
+            {
+                Debug.LogWarning("[Sweep] FPS-armen: animatie-state '" + state + "' bestaat niet in de controller.");
                 return;
             }
 
@@ -150,6 +221,38 @@ namespace Sweep.Combat
 
         private void LateUpdate()
         {
+            // De M4 zelf blijft altijd verborgen (iets anders kan renderers weer aanzetten).
+            for (int i = 0; i < hiddenParts.Length; i++)
+            {
+                if (hiddenParts[i] != null && hiddenParts[i].enabled)
+                {
+                    hiddenParts[i].enabled = false;
+                }
+            }
+
+            // Magazijnen hangen aan de M4-botten, niet onder hun wapen: alleen die van het wapen in je hand tonen,
+            // en het reservemagazijn (Mag2_j) alleen tijdens de reload.
+            bool reloading = State == Reload || State == ReloadEmpty;
+            for (int i = 0; i < weaponMagazines.Length; i++)
+            {
+                bool owned = i < magazineOwners.Length && magazineOwners[i] != null && magazineOwners[i].activeSelf;
+                SetActive(weaponMagazines[i], owned);
+                SetActive(i < spareMagazines.Length ? spareMagazines[i] : null, owned && reloading && !PistolMode);
+            }
+
+            // De animatie zet elk frame de schaal van de botten terug: verberg de linkerarm (eenhandig) daarom hier opnieuw.
+            if (leftHidden && leftUpper != null)
+            {
+                leftUpper.localScale = Vector3.one * 0.001f;
+            }
+
+            if (PistolMode && weaponBone != null && rightUpper != null && rightLower != null && rightHand != null
+                && leftUpper != null && leftLower != null && leftHand != null && pistolVisual.GripRight != null)
+            {
+                UpdatePistol();
+                return;
+            }
+
             if (leftHidden || leftTarget == null || weaponBone == null || leftUpper == null || leftLower == null || leftHand == null)
             {
                 return;
@@ -170,30 +273,143 @@ namespace Sweep.Combat
             }
 
             Quaternion handRotation = leftHand.rotation;
-            Solve(leftHand.position + delta * leftWeight, leftLower.position - transform.up * 0.1f);
+            Solve(leftUpper, leftLower, leftHand, leftHand.position + delta * leftWeight, leftLower.position - transform.up * 0.1f);
             leftHand.rotation = handRotation;
         }
 
-        private void Solve(Vector3 goal, Vector3 hint)
+        private void UpdatePistol()
         {
-            Vector3 shoulder = leftUpper.position;
-            float upperLength = Vector3.Distance(shoulder, leftLower.position);
-            float lowerLength = Vector3.Distance(leftLower.position, leftHand.position);
+            lastPistolFrame = Time.frameCount;
+            Transform view = transform.parent;
+            if (view == null)
+            {
+                return;
+            }
+
+            // 1. Hoe de handen het wapen-bot vasthouden in dit frame van de Idle-animatie.
+            Vector3 rightInWeapon = weaponBone.InverseTransformPoint(rightHand.position);
+            Quaternion rightRotInWeapon = Quaternion.Inverse(weaponBone.rotation) * rightHand.rotation;
+            Quaternion leftRotInWeapon = Quaternion.Inverse(weaponBone.rotation) * leftHand.rotation;
+            Vector3 rightElbow = rightLower.position;
+            Vector3 leftElbow = leftLower.position;
+
+            // 2. Wat ViewmodelWeapon met de armen deed t.o.v. de rust (terugslag, reload-lift): dat krijgt het pistool ook.
+            Matrix4x4 rest = Matrix4x4.TRS(rootInCameraPosition + pistolDef.PistolArmsOffset, rootInCameraRotation, transform.localScale);
+            Matrix4x4 now = Matrix4x4.TRS(transform.localPosition, transform.localRotation, transform.localScale);
+            Matrix4x4 delta = now * rest.inverse;
+            Quaternion deltaRotation = delta.rotation;
+
+            float t = stateDuration > 0f ? Mathf.Clamp01((Time.time - stateStart) / stateDuration) : 1f;
+            bool reloading = State == Reload || State == ReloadEmpty;
+            bool drawing = State == Draw && t < 1f;
+
+            // 3. Houding van de greep in camera-ruimte: heup (PoseHipOffset/Rotation) of richten (vizier op het midden).
+            Quaternion visualRotation = pistolVisual.transform.rotation;
+            Vector3 sightFromGrip = pistolVisual.Sight != null
+                ? Quaternion.Inverse(visualRotation) * (pistolVisual.Sight.position - pistolVisual.GripRight.position)
+                : new Vector3(0f, 0.1f, 0.05f);
+            Vector3 hipGrip = pistolDef.PoseHipOffset;
+            Quaternion hipRotation = Quaternion.Euler(pistolDef.PoseHipRotation);
+            Vector3 aimGrip = new Vector3(0f, 0f, pistolDef.AimDistance) + pistolDef.AimOffset - sightFromGrip;
+            float aim = reloading || drawing ? 0f : pistolAim;
+            Vector3 grip = Vector3.Lerp(hipGrip, aimGrip, aim);
+            Quaternion rotation = Quaternion.Slerp(hipRotation, Quaternion.identity, aim);
+
+            if (drawing)
+            {
+                // Draw: van onder uit beeld omhoog, loop eerst naar beneden.
+                float down = 1f - Mathf.SmoothStep(0f, 1f, t);
+                grip += new Vector3(0.02f, -0.16f, -0.06f) * down;
+                rotation = rotation * Quaternion.Euler(45f * down, 0f, -15f * down);
+            }
+
+            if (reloading)
+            {
+                // Reload: pistool kantelt met de magazijnkant naar je toe en iets omhoog.
+                float tilt = Seg(t, 0f, 0.14f) * (1f - Seg(t, 0.84f, 1f));
+                grip += new Vector3(-0.03f, 0.03f, -0.02f) * tilt;
+                rotation = rotation * Quaternion.Euler(-12f * tilt, 18f * tilt, 28f * tilt);
+            }
+
+            Quaternion worldRotation = view.rotation * deltaRotation * rotation;
+            Vector3 worldGrip = view.TransformPoint(delta.MultiplyPoint3x4(grip));
+
+            // 4. Wapen-bot zo zetten dat onze greep daar staat (het pistool hangt aan dat bot).
+            weaponBone.rotation = worldRotation * Quaternion.Inverse(pistolVisual.transform.localRotation);
+            weaponBone.position += worldGrip - pistolVisual.GripRight.position;
+            debugGrip = view.InverseTransformPoint(pistolVisual.GripRight.position);
+            debugTarget = grip;
+
+            // 5. Magazijn: eruit, uit beeld, nieuw magazijn erin.
+            if (reloading)
+            {
+                float outAmount = Seg(t, 0.16f, 0.36f);
+                float inAmount = Seg(t, 0.5f, 0.72f);
+                float depth = outAmount * (1f - inAmount) * 0.35f;
+                pistolVisual.PoseMagazine(new Vector3(0f, -depth, -depth * 0.2f), Quaternion.Euler(-20f * depth, 0f, 0f));
+            }
+            else
+            {
+                pistolVisual.PoseMagazine(Vector3.zero, Quaternion.identity);
+            }
+
+            // 6. Rechterhand: dezelfde greep als in de animatie, nu om het pistool.
+            Vector3 rightGoal = weaponBone.TransformPoint(rightInWeapon);
+            Quaternion rightRotation = weaponBone.rotation * rightRotInWeapon;
+            Solve(rightUpper, rightLower, rightHand, rightGoal, rightElbow - view.up * 0.08f);
+            rightHand.rotation = rightRotation;
+
+            // 7. Linkerhand: om de rechterhand heen (PistolLeftOffset/Rotation, wapen-ruimte); bij de reload naar het magazijn.
+            Quaternion leftTurn = worldRotation * Quaternion.Euler(pistolDef.PistolLeftRotation) * Quaternion.Inverse(worldRotation);
+            Quaternion leftRotation = leftTurn * weaponBone.rotation * leftRotInWeapon;
+            Vector3 leftGoal = rightGoal + worldRotation * pistolDef.PistolLeftOffset;
+            if (reloading)
+            {
+                Vector3 away = rightGoal + worldRotation * new Vector3(-0.08f, -0.3f, -0.06f);
+                Vector3 magazine = pistolVisual.Magazine != null ? pistolVisual.Magazine.position : rightGoal;
+                Vector3 atMagazine = magazine + worldRotation * new Vector3(-0.03f, -0.07f, 0f);
+                leftGoal = Vector3.Lerp(leftGoal, away, Seg(t, 0.12f, 0.3f));
+                leftGoal = Vector3.Lerp(leftGoal, atMagazine, Seg(t, 0.44f, 0.54f));
+                leftGoal = Vector3.Lerp(leftGoal, rightGoal + worldRotation * pistolDef.PistolLeftOffset, Seg(t, 0.74f, 0.9f));
+            }
+
+            Solve(leftUpper, leftLower, leftHand, leftGoal, leftElbow - view.up * 0.08f);
+            leftHand.rotation = leftRotation;
+        }
+
+        private static void SetActive(GameObject target, bool active)
+        {
+            if (target != null && target.activeSelf != active)
+            {
+                target.SetActive(active);
+            }
+        }
+
+        private static float Seg(float t, float a, float b)
+        {
+            return Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(a, b, t));
+        }
+
+        private static void Solve(Transform upper, Transform lower, Transform hand, Vector3 goal, Vector3 hint)
+        {
+            Vector3 shoulder = upper.position;
+            float upperLength = Vector3.Distance(shoulder, lower.position);
+            float lowerLength = Vector3.Distance(lower.position, hand.position);
             Vector3 toGoal = goal - shoulder;
             float distance = Mathf.Clamp(toGoal.magnitude, 0.01f, (upperLength + lowerLength) * 0.999f);
             Vector3 direction = toGoal.normalized;
             Vector3 bend = Vector3.ProjectOnPlane(hint - shoulder, direction);
             if (bend.sqrMagnitude < 0.000001f)
             {
-                bend = Vector3.ProjectOnPlane(leftLower.position - shoulder, direction);
+                bend = Vector3.ProjectOnPlane(lower.position - shoulder, direction);
             }
 
             bend.Normalize();
             float cos = Mathf.Clamp((upperLength * upperLength + distance * distance - lowerLength * lowerLength) / (2f * upperLength * distance), -1f, 1f);
             float sin = Mathf.Sqrt(1f - cos * cos);
             Vector3 elbow = shoulder + direction * (upperLength * cos) + bend * (upperLength * sin);
-            leftUpper.rotation = Quaternion.FromToRotation(leftLower.position - shoulder, elbow - shoulder) * leftUpper.rotation;
-            leftLower.rotation = Quaternion.FromToRotation(leftHand.position - leftLower.position, shoulder + direction * distance - leftLower.position) * leftLower.rotation;
+            upper.rotation = Quaternion.FromToRotation(lower.position - shoulder, elbow - shoulder) * upper.rotation;
+            lower.rotation = Quaternion.FromToRotation(hand.position - lower.position, shoulder + direction * distance - lower.position) * lower.rotation;
         }
     }
 }
