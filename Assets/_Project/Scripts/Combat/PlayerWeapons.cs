@@ -218,18 +218,20 @@ namespace Sweep.Combat
             ItemDefinition definition = stack.Definition;
             byte weaponId = definition != null && definition.Weapon != null ? definition.Weapon.Id : (byte)0;
             byte magazine = weaponId != 0 ? (byte)WeaponLoad.Rounds(stack.Data) : (byte)0;
+            ushort mods = weaponId != 0 ? stack.Mods : (ushort)0;
             if (weaponId != current.WeaponId)
             {
                 current.Reloading = false;
             }
 
-            if (weaponId == current.WeaponId && magazine == current.Magazine && !(weaponId == 0 && current.Reloading))
+            if (weaponId == current.WeaponId && magazine == current.Magazine && mods == current.Mods && !(weaponId == 0 && current.Reloading))
             {
                 return;
             }
 
             current.WeaponId = weaponId;
             current.Magazine = magazine;
+            current.Mods = mods;
             loadout.Value = current;
         }
 
@@ -591,8 +593,10 @@ namespace Sweep.Combat
             AudioSource source = shotSource != null ? shotSource : audioSource;
             if (clip != null && source != null)
             {
-                source.pitch = Random.Range(0.96f, 1.04f);
-                source.PlayOneShot(clip, 1f);
+                // Demper: veel zachter en dunner, dus ook op minder afstand te horen.
+                bool suppressed = WeaponMods.HasSuppressor(loadout.Value.Mods);
+                source.pitch = Random.Range(0.96f, 1.04f) * (suppressed ? 1.35f : 1f);
+                source.PlayOneShot(clip, suppressed ? 0.22f : 1f);
             }
         }
 
@@ -630,6 +634,7 @@ namespace Sweep.Combat
                     ItemDefinition top = inventory.GetSlot(PlayerInventory.WearIndex(WearSlot.Bovenlijf)).Definition;
                     ItemDefinition hands = inventory.GetSlot(PlayerInventory.WearIndex(WearSlot.Handen)).Definition;
                     viewmodel.SetClothing(top != null, top != null ? top.WearColor : Color.gray, hands != null);
+                    viewmodel.SetMods(loadout.Value.Mods);
                     viewmodel.Tick(aimBlend, IsReloading, Time.deltaTime);
                 }
             }
@@ -637,6 +642,11 @@ namespace Sweep.Combat
             if (bodyWeapon != null)
             {
                 bodyWeapon.SetWeapon(weapon);
+                if (bodyWeapon.CurrentVisual != null)
+                {
+                    bodyWeapon.CurrentVisual.ApplyMods(loadout.Value.Mods);
+                }
+
                 bodyWeapon.Tick(controller.LookPitch, controller.Motor.CrouchBlend, loadout.Value.Reloading);
             }
         }
@@ -906,6 +916,14 @@ namespace Sweep.Combat
             fireCredits = weapon != null ? Mathf.Min(fireCredits + Time.deltaTime / weapon.FireInterval, 2f) : 2f;
             ServerFillTick();
 
+            // Onderdelen (demper/red dot/camo) van het wapen in je hand meesturen naar iedereen.
+            ushort mods = weapon != null && current.Slot > 0 ? inventory.GetSlot(current.Slot - 1).Mods : (ushort)0;
+            if (mods != current.Mods)
+            {
+                current.Mods = mods;
+                loadout.Value = current;
+            }
+
             if (current.Reloading && weapon != null && serverSingleTotal > 0 && Time.time < serverReloadEnd)
             {
                 // M24: elke kogel telt meteen. Afbreken houdt wat er al in zit.
@@ -1096,7 +1114,125 @@ namespace Sweep.Combat
                 return true;
             }
 
+            if (fromDefinition.IsAttachment && toDefinition.IsWeapon)
+            {
+                ServerAttach(fromSlot, toSlot);
+                return true;
+            }
+
             return false;
+        }
+
+        /// <summary>Demper, red dot of camo op een wapen zetten (sleep het onderdeel op het wapen).</summary>
+        private void ServerAttach(int partSlot, int weaponSlot)
+        {
+            ItemStack part = inventory.GetSlot(partSlot);
+            ItemStack weaponStack = inventory.GetSlot(weaponSlot);
+            ItemDefinition partDefinition = part.Definition;
+            WeaponDefinition weapon = weaponStack.Definition != null ? weaponStack.Definition.Weapon : null;
+            if (partDefinition == null || weapon == null)
+            {
+                return;
+            }
+
+            if (!partDefinition.FitsAttachment(weapon))
+            {
+                inventory.ServerMessage(partDefinition.DisplayName + " past niet op de " + weapon.DisplayName);
+                return;
+            }
+
+            ushort mods = weaponStack.Mods;
+            switch (partDefinition.Attachment)
+            {
+                case AttachmentKind.Demper:
+                    if (WeaponMods.HasSuppressor(mods))
+                    {
+                        inventory.ServerMessage("Er zit al een demper op");
+                        return;
+                    }
+
+                    mods |= WeaponMods.SuppressorBit;
+                    break;
+                case AttachmentKind.RedDot:
+                    if (WeaponMods.HasRedDot(mods))
+                    {
+                        inventory.ServerMessage("Er zit al een red dot op");
+                        return;
+                    }
+
+                    mods |= WeaponMods.RedDotBit;
+                    break;
+                case AttachmentKind.Camo:
+                    if (WeaponMods.Camo(mods) == partDefinition.CamoIndex)
+                    {
+                        inventory.ServerMessage("Deze camo zit er al op");
+                        return;
+                    }
+
+                    mods = WeaponMods.WithCamo(mods, partDefinition.CamoIndex);
+                    break;
+            }
+
+            weaponStack.Mods = mods;
+            inventory.SetSlot(weaponSlot, weaponStack);
+            inventory.SetSlot(partSlot, part.WithAmount(part.Amount - 1));
+            inventory.ServerMessage(partDefinition.DisplayName + " op de " + weapon.DisplayName + " gezet");
+            PickupFeedbackRpc();
+        }
+
+        /// <summary>
+        /// Onderdeel weer van het wapen halen (demper/red dot terug in je inventory; camo verdwijnt).
+        /// Wordt aangeroepen vanuit het inventory-menu.
+        /// </summary>
+        public void RequestDetach(int weaponSlot, AttachmentKind kind)
+        {
+            DetachRpc((byte)weaponSlot, (byte)kind);
+        }
+
+        [Rpc(SendTo.Server)]
+        private void DetachRpc(byte weaponSlot, byte kind, RpcParams rpcParams = default)
+        {
+            if (rpcParams.Receive.SenderClientId != OwnerClientId || health.IsDead || weaponSlot >= inventory.SlotCount)
+            {
+                return;
+            }
+
+            ItemStack weaponStack = inventory.GetSlot(weaponSlot);
+            if (weaponStack.Definition == null || !weaponStack.Definition.IsWeapon)
+            {
+                return;
+            }
+
+            ushort mods = weaponStack.Mods;
+            AttachmentKind which = (AttachmentKind)kind;
+            ItemDefinition returned = null;
+            if (which == AttachmentKind.Demper && WeaponMods.HasSuppressor(mods))
+            {
+                mods = (ushort)(mods & ~WeaponMods.SuppressorBit);
+                returned = ItemDatabase.FindAttachment(AttachmentKind.Demper, 0);
+            }
+            else if (which == AttachmentKind.RedDot && WeaponMods.HasRedDot(mods))
+            {
+                mods = (ushort)(mods & ~WeaponMods.RedDotBit);
+                returned = ItemDatabase.FindAttachment(AttachmentKind.RedDot, 0);
+            }
+            else if (which == AttachmentKind.Camo && WeaponMods.Camo(mods) > 0)
+            {
+                mods = WeaponMods.WithCamo(mods, 0);
+            }
+            else
+            {
+                return;
+            }
+
+            if (returned != null && inventory.ServerAdd(returned.Create(1)) > 0)
+            {
+                inventory.ServerMessage("Geen ruimte in je inventory");
+                return;
+            }
+
+            weaponStack.Mods = mods;
+            inventory.SetSlot(weaponSlot, weaponStack);
         }
 
         private void ServerStartFill(int magazineSlot, ushort ammoId)

@@ -16,6 +16,7 @@ namespace Sweep.Items
         public int amount;
         public int data;
         public int fresh;
+        public int mods;
     }
 
     [Serializable]
@@ -130,7 +131,7 @@ namespace Sweep.Items
                         continue;
                     }
 
-                    save.items.Add(new SavedStack { slot = i, item = definition.Key, amount = stack.Amount, data = stack.Data, fresh = stack.Fresh });
+                    save.items.Add(new SavedStack { slot = i, item = definition.Key, amount = stack.Amount, data = stack.Data, fresh = stack.Fresh, mods = stack.Mods });
                 }
             }
 
@@ -182,7 +183,8 @@ namespace Sweep.Items
                     Id = definition.Id,
                     Amount = (ushort)Mathf.Clamp(saved.amount, 1, Mathf.Max(1, definition.MaxStack)),
                     Data = (ushort)Mathf.Clamp(saved.data, 0, ushort.MaxValue),
-                    Fresh = (ushort)Mathf.Clamp(saved.fresh, 0, ItemStack.FullFresh)
+                    Fresh = (ushort)Mathf.Clamp(saved.fresh, 0, ItemStack.FullFresh),
+                    Mods = (ushort)Mathf.Clamp(saved.mods, 0, ushort.MaxValue)
                 });
             }
 

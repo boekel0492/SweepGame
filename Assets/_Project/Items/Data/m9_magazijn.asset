@@ -26,6 +26,8 @@ MonoBehaviour:
   Ammo: 0
   MagazineCapacity: 15
   MagazineAmmo: 2
+  Attachment: 0
+  CamoIndex: 0
   Uses: 1
   UseTime: 2
   Energy: 0

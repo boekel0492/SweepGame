@@ -20,6 +20,8 @@ namespace Sweep.Combat
         public byte Magazine;
         public bool Reloading;
         public uint LastShot;
+        /// <summary>Onderdelen op het wapen in je hand (WeaponMods), zodat andere spelers ze ook zien.</summary>
+        public ushort Mods;
     }
 
     /// <summary>Magazijn vullen: in welk vak (vak+1, 0 = niet bezig) en wanneer de huidige kogel begon.</summary>

@@ -609,6 +609,9 @@ namespace Sweep.EditorTools
             weapon.ReloadPoseRotation = new Vector3(-12f, 20f, -20f);
             // Alle wapens op de FPS-armen uit het M4-pack (houding + draw/fire/reload-animaties).
             weapon.UseFpsArms = true;
+            // Onderdelen: demper op alle drie, red dot alleen op de AK (de M24 heeft al een scope).
+            weapon.AllowSuppressor = true;
+            weapon.AllowRedDot = name == "AK47";
             if (pistol)
             {
                 // Pistool-houding op de M4-armen: beide handen om het pistool, eigen draw/reload.

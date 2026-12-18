@@ -77,6 +77,12 @@ namespace Sweep.Combat
         [Tooltip("Schade-factor voor de armen.")]
         public float ArmMultiplier = 0.55f;
 
+        [Header("Onderdelen")]
+        [Tooltip("Kan er een demper op?")]
+        public bool AllowSuppressor;
+        [Tooltip("Kan er een red dot op?")]
+        public bool AllowRedDot;
+
         [Header("Nauwkeurigheid (graden)")]
         public float HipSpread = 2.5f;
         public float AimSpread = 0.3f;

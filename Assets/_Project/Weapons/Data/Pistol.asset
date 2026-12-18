@@ -31,6 +31,8 @@ MonoBehaviour:
   LimbMultiplier: 0.65
   StomachMultiplier: 0.9
   ArmMultiplier: 0.55
+  AllowSuppressor: 1
+  AllowRedDot: 0
   HipSpread: 2
   AimSpread: 0.6
   MoveSpreadBonus: 1.5

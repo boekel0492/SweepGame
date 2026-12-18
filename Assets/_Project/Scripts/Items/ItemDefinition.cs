@@ -73,6 +73,12 @@ namespace Sweep.Items
         [Tooltip("Welke munitie in dit magazijn past.")]
         public AmmoType MagazineAmmo = AmmoType.None;
 
+        [Header("Wapen-onderdeel")]
+        [Tooltip("Demper, red dot of camo: sleep het in de inventory op een wapen.")]
+        public AttachmentKind Attachment = AttachmentKind.None;
+        [Tooltip("Camo: welk patroon (1-4).")]
+        public int CamoIndex;
+
         [Header("Gebruiken")]
         public int Uses = 1;
         public float UseTime = 2f;
@@ -115,6 +121,24 @@ namespace Sweep.Items
         public bool IsWeapon => Weapon != null;
         public bool IsUsable => Energy != 0f || Water != 0f || Heal != 0f || StopBleeding != 0 || Sickness != 0f;
         public bool IsMagazine => MagazineCapacity > 0;
+        public bool IsAttachment => Attachment != AttachmentKind.None;
+
+        /// <summary>Past dit onderdeel op dit wapen?</summary>
+        public bool FitsAttachment(WeaponDefinition weapon)
+        {
+            if (weapon == null)
+            {
+                return false;
+            }
+
+            switch (Attachment)
+            {
+                case AttachmentKind.Demper: return weapon.AllowSuppressor;
+                case AttachmentKind.RedDot: return weapon.AllowRedDot;
+                case AttachmentKind.Camo: return true;
+                default: return false;
+            }
+        }
         public bool IsGatherTool => GatherPower > 0f;
         public bool HasDurability => ToolDurability > 0;
         // Wapens en magazijnen beginnen leeg: kogels moet je zelf in een magazijn stoppen.

@@ -12,6 +12,8 @@ namespace Sweep.Items
         public ushort Amount;
         public ushort Data;
         public ushort Fresh;
+        /// <summary>Wapens: wat erop zit (demper, red dot, camo). Zie Sweep.Combat.WeaponMods.</summary>
+        public ushort Mods;
 
         public bool IsEmpty => Id == 0 || Amount == 0;
         public ItemDefinition Definition => ItemDatabase.Get(Id);
@@ -37,11 +39,12 @@ namespace Sweep.Items
             serializer.SerializeValue(ref Amount);
             serializer.SerializeValue(ref Data);
             serializer.SerializeValue(ref Fresh);
+            serializer.SerializeValue(ref Mods);
         }
 
         public bool Equals(ItemStack other)
         {
-            return Id == other.Id && Amount == other.Amount && Data == other.Data && Fresh == other.Fresh;
+            return Id == other.Id && Amount == other.Amount && Data == other.Data && Fresh == other.Fresh && Mods == other.Mods;
         }
 
         public override bool Equals(object obj)

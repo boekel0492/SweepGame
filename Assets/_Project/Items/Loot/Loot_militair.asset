@@ -50,6 +50,30 @@ MonoBehaviour:
     Weight: 9
     Min: 1
     Max: 2
+  - Item: {fileID: 11400000, guid: 7b7ad096f4815ce4da8e0b4d4f17c0bf, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 6a5747a88dae75744b3c6321e47acb10, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: ffbed5e95d388b341af39245a0c1119b, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 59ae338578c22ba4e8166a293d499afc, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 8af1c6864edde67489926fe7754fac36, type: 2}
+    Weight: 1
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 9ddb8cf6bf07893439b1ca24b69d376a, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1
   - Item: {fileID: 11400000, guid: 749e51dca2f2d1a41919125fe4c3da73, type: 2}
     Weight: 10
     Min: 1

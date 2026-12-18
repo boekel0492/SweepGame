@@ -101,6 +101,18 @@ namespace Sweep.Items
             return best;
         }
 
+        /// <summary>Het item voor een wapen-onderdeel (demper/red dot, of camo met patroon).</summary>
+        public static ItemDefinition FindAttachment(Sweep.Combat.AttachmentKind kind, int camo)
+        {
+            ItemDatabase database = Instance;
+            if (database == null || kind == Sweep.Combat.AttachmentKind.None)
+            {
+                return null;
+            }
+
+            return database.Items.Find(i => i != null && i.Attachment == kind && (kind != Sweep.Combat.AttachmentKind.Camo || i.CamoIndex == camo));
+        }
+
         public static Recipe GetRecipe(int index)
         {
             ItemDatabase database = Instance;

@@ -1197,7 +1197,7 @@ namespace Sweep.UI.PlayTest
                 return;
             }
 
-            string key = selectedSide + ":" + selectedSlot + ":" + stack.Id + ":" + stack.Amount + ":" + stack.Data + ":" + (stack.Fresh / 10) + ":" + FillingSelected();
+            string key = selectedSide + ":" + selectedSlot + ":" + stack.Id + ":" + stack.Amount + ":" + stack.Data + ":" + (stack.Fresh / 10) + ":" + stack.Mods + ":" + FillingSelected();
             if (key == detailKey)
             {
                 return;
@@ -1232,6 +1232,22 @@ namespace Sweep.UI.PlayTest
                 }
 
                 barColor = new Color(0.93f, 0.92f, 0.9f);
+                DetailRow(L("Onderdelen"), L(WeaponMods.Describe(stack.Mods)));
+            }
+
+            if (definition.IsAttachment)
+            {
+                string fits = string.Empty;
+                foreach (ItemDefinition item in ItemDatabase.Instance != null ? ItemDatabase.Instance.Items : new List<ItemDefinition>())
+                {
+                    if (item != null && item.IsWeapon && definition.FitsAttachment(item.Weapon))
+                    {
+                        fits += (fits.Length > 0 ? ", " : string.Empty) + item.DisplayName;
+                    }
+                }
+
+                DetailRow(L("Past op"), fits.Length > 0 ? fits : L("Geen"));
+                DetailRow(L("Gebruik"), L("Sleep het op een wapen"));
             }
 
             if (definition.IsMagazine)
@@ -1297,7 +1313,7 @@ namespace Sweep.UI.PlayTest
 
             bool own = selectedSide == PlayerInventory.SideSelf;
             bool wearing = own && selectedSlot >= PlayerInventory.WearStart;
-            string primary = own && definition.IsMagazine ? (FillingSelected() ? "STOPPEN" : "VULLEN") : own && definition.IsUsable ? "GEBRUIKEN" : definition.Wear != WearSlot.None && own ? (wearing ? "UITDOEN" : "AANTREKKEN") : own ? "VERPLAATSEN" : "PAKKEN";
+            string primary = own && definition.IsWeapon && stack.Mods != 0 ? "ONDERDEEL ERAF" : own && definition.IsMagazine ? (FillingSelected() ? "STOPPEN" : "VULLEN") : own && definition.IsUsable ? "GEBRUIKEN" : definition.Wear != WearSlot.None && own ? (wearing ? "UITDOEN" : "AANTREKKEN") : own ? "VERPLAATSEN" : "PAKKEN";
             primaryButton.text = L(primary);
             splitButton.SetEnabled(stack.Amount > 1);
             splitButton.EnableInClassList("inv-button--disabled", stack.Amount < 2);
@@ -1346,6 +1362,14 @@ namespace Sweep.UI.PlayTest
             if (selectedSide == PlayerInventory.SideSelf && definition.IsUsable)
             {
                 vitals.RequestUse(selectedSlot);
+                return;
+            }
+
+            if (selectedSide == PlayerInventory.SideSelf && definition.IsWeapon && stack.Mods != 0 && weapons != null)
+            {
+                // Eerst de red dot, dan de demper, dan de camo eraf.
+                AttachmentKind kind = WeaponMods.HasRedDot(stack.Mods) ? AttachmentKind.RedDot : WeaponMods.HasSuppressor(stack.Mods) ? AttachmentKind.Demper : AttachmentKind.Camo;
+                weapons.RequestDetach(selectedSlot, kind);
                 return;
             }
 

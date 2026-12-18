@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d0d00c5ed464aa4eaee9ab398a10201, type: 3}
+  m_Name: red_dot
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.ItemDefinition
+  Id: 48
+  Key: red_dot
+  DisplayName: Red dot
+  Description: Rood-punt vizier voor de AK. Sneller en makkelijker richten. Sleep hem op het wapen.
+  Category: 5
+  MaxStack: 1
+  Weight: 0.15
+  Model: {fileID: 5402996327831592150, guid: de6d3a57a7544ac4f9ec340ba8bfeca2, type: 3}
+  Picture: {fileID: 2800000, guid: de6177ba8a586c341ad9a7a67936a7c9, type: 3}
+  PictureRotation: {x: 15, y: -40, z: 0}
+  Weapon: {fileID: 0}
+  Ammo: 0
+  MagazineCapacity: 0
+  MagazineAmmo: 0
+  Attachment: 2
+  CamoIndex: 0
+  Uses: 1
+  UseTime: 2
+  Energy: 0
+  Water: 0
+  Heal: 0
+  StopBleeding: 0
+  Sickness: 0
+  EmptyResult: {fileID: 0}
+  Spoils: 0
+  FreshMinutes: 30
+  GatherPower: 0
+  WoodEfficiency: 1
+  StoneEfficiency: 1
+  YieldMultiplier: 1
+  SwingInterval: 1
+  ToolDurability: 0
+  HoldOffset: {x: 0, y: -0.11, z: -0.05}
+  HoldRotation: {x: 0, y: -90, z: -35}
+  Wear: 0
+  ExtraSlots: 0
+  WearOffset: {x: 0, y: -0.3, z: -0.15}
+  WearRotation: {x: 0, y: 0, z: 0}
+  WearColor: {r: 0.3, g: 0.33, b: 0.25, a: 1}

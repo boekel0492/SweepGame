@@ -83,6 +83,15 @@ namespace Sweep.Combat
             CancelReload();
         }
 
+        /// <summary>Demper / red dot / camo op het wapen in beeld.</summary>
+        public void SetMods(ushort mods)
+        {
+            if (currentVisual != null)
+            {
+                currentVisual.ApplyMods(mods);
+            }
+        }
+
         public void Kick(WeaponDefinition weapon)
         {
             kickBack += weapon.RecoilKick;

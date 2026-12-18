@@ -75,7 +75,14 @@ namespace Sweep.EditorTools
             public float Smoothness = 0.15f;
             public Vector3 HoldOffset = new Vector3(0f, -0.11f, -0.05f);
             public Vector3 HoldRotation = new Vector3(0f, -90f, -35f);
+            /// <summary>Wapen-onderdeel (demper/red dot/camo) en welk camo-patroon.</summary>
+            public AttachmentKind Attachment = AttachmentKind.None;
+            public int Camo;
         }
+
+        private const string DemperModel = "__demper";
+        private const string RedDotModel = "__reddot";
+        private const string CamoModel = "__camo";
 
         private static Material pallet;
         private static Material campfire;
@@ -249,7 +256,33 @@ namespace Sweep.EditorTools
             advanced.Metallic = 0.95f;
             advanced.Smoothness = 0.7f;
             specs.Add(advanced);
+
+            // Wapen-onderdelen: sleep ze in de inventory op een wapen.
+            specs.Add(Part("demper", "Demper", "Schroef je op de AK, M9 of M24. Veel zachter schot en geen vuurflits. Sleep hem op het wapen.", DemperModel, AttachmentKind.Demper, 0, 0.3f, new Vector3(10f, -60f, 25f)));
+            specs.Add(Part("red_dot", "Red dot", "Rood-punt vizier voor de AK. Sneller en makkelijker richten. Sleep hem op het wapen.", RedDotModel, AttachmentKind.RedDot, 0, 0.15f, new Vector3(15f, -40f, 0f)));
+            specs.Add(Part("camo_woodland", "Camo: Woodland", "Bos-camo voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 1, 0.2f, new Vector3(20f, -35f, 0f)));
+            specs.Add(Part("camo_woestijn", "Camo: Woestijn", "Zand-camo voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 2, 0.2f, new Vector3(20f, -35f, 0f)));
+            specs.Add(Part("camo_winter", "Camo: Winter", "Sneeuw-camo voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 3, 0.2f, new Vector3(20f, -35f, 0f)));
+            specs.Add(Part("camo_zwart", "Camo: Zwart", "Matzwarte afwerking voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 4, 0.2f, new Vector3(20f, -35f, 0f)));
             return specs;
+        }
+
+        private static Spec Part(string key, string name, string description, string model, AttachmentKind kind, int camo, float weight, Vector3 rotation)
+        {
+            return new Spec
+            {
+                Key = key,
+                Name = name,
+                Description = description,
+                Category = ItemCategory.Grondstof,
+                Model = model,
+                Size = kind == AttachmentKind.Camo ? 0.14f : kind == AttachmentKind.Demper ? 0.2f : 0.09f,
+                Stack = kind == AttachmentKind.Camo ? 3 : 1,
+                Weight = weight,
+                Rotation = rotation,
+                Attachment = kind,
+                Camo = camo
+            };
         }
 
         private static void Gather(Spec spec, float power, float wood, float stone, float yield, float interval, int durability)
@@ -356,6 +389,8 @@ namespace Sweep.EditorTools
             item.ToolDurability = spec.Durability;
             item.HoldOffset = spec.HoldOffset;
             item.HoldRotation = spec.HoldRotation;
+            item.Attachment = spec.Attachment;
+            item.CamoIndex = spec.Camo;
             if (spec.Wear == WearSlot.Rug)
             {
                 item.WearOffset = new Vector3(0f, -0.27f, -0.22f);
@@ -389,6 +424,11 @@ namespace Sweep.EditorTools
 
         private static GameObject BuildModelPrefab(Spec spec)
         {
+            if (spec.Model == DemperModel || spec.Model == RedDotModel || spec.Model == CamoModel)
+            {
+                return BuildPartPrefab(spec);
+            }
+
             if (spec.Model == ToolMeshBuilder.PickaxeModel)
             {
                 return BuildProceduralPrefab(spec, ToolMeshBuilder.Pickaxe(ModelDir + "/Pickaxe_Mesh.asset"));
@@ -548,6 +588,89 @@ namespace Sweep.EditorTools
             material.SetColor("_BaseColor", spec.Tint);
             material.SetFloat("_Metallic", spec.Metallic);
             material.SetFloat("_Smoothness", spec.Smoothness);
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>Model voor een wapen-onderdeel, gebouwd uit simpele vormen (geen extern model nodig).</summary>
+        private static GameObject BuildPartPrefab(Spec spec)
+        {
+            GameObject root = new GameObject("Item_" + spec.Key);
+            Material metal = PartMaterial("Part_Metaal", new Color(0.09f, 0.09f, 0.1f), 0.7f, 0.35f);
+            if (spec.Model == DemperModel)
+            {
+                AddPrimitive(root, PrimitiveType.Cylinder, new Vector3(0f, 0f, 0f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.04f, 0.085f, 0.04f), metal);
+                AddPrimitive(root, PrimitiveType.Cylinder, new Vector3(0f, 0f, 0.088f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.026f, 0.006f, 0.026f), metal);
+            }
+            else if (spec.Model == RedDotModel)
+            {
+                Material glass = PartMaterial("Part_Glas", new Color(0.55f, 0.15f, 0.12f), 0.2f, 0.9f);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(0f, -0.014f, 0f), Quaternion.identity, new Vector3(0.024f, 0.012f, 0.05f), metal);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(0f, 0.004f, 0f), Quaternion.identity, new Vector3(0.036f, 0.004f, 0.03f), metal);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(0f, 0.036f, 0f), Quaternion.identity, new Vector3(0.036f, 0.004f, 0.03f), metal);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(-0.017f, 0.02f, 0f), Quaternion.identity, new Vector3(0.004f, 0.032f, 0.03f), metal);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(0.017f, 0.02f, 0f), Quaternion.identity, new Vector3(0.004f, 0.032f, 0.03f), metal);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(0f, 0.02f, 0.012f), Quaternion.identity, new Vector3(0.03f, 0.03f, 0.002f), glass);
+            }
+            else
+            {
+                // Camo: spuitbus in de kleur van het patroon.
+                Color[] colors = { Color.gray, new Color(0.3f, 0.38f, 0.22f), new Color(0.72f, 0.62f, 0.45f), new Color(0.85f, 0.86f, 0.88f), new Color(0.08f, 0.08f, 0.09f) };
+                Material can = PartMaterial("Part_Camo_" + spec.Camo, colors[Mathf.Clamp(spec.Camo, 0, colors.Length - 1)], 0.3f, 0.45f);
+                AddPrimitive(root, PrimitiveType.Cylinder, Vector3.zero, Quaternion.identity, new Vector3(0.06f, 0.08f, 0.06f), can);
+                AddPrimitive(root, PrimitiveType.Cylinder, new Vector3(0f, 0.088f, 0f), Quaternion.identity, new Vector3(0.04f, 0.01f, 0.04f), metal);
+                AddPrimitive(root, PrimitiveType.Cube, new Vector3(0f, 0.104f, 0f), Quaternion.identity, new Vector3(0.012f, 0.012f, 0.012f), metal);
+            }
+
+            Bounds bounds = BoundsOf(root);
+            float largest = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            if (largest > 0.0001f && spec.Size > 0f)
+            {
+                foreach (Transform child in root.transform)
+                {
+                    child.localPosition *= spec.Size / largest;
+                    child.localScale *= spec.Size / largest;
+                }
+            }
+
+            bounds = BoundsOf(root);
+            foreach (Transform child in root.transform)
+            {
+                child.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            }
+
+            string path = PrefabDir + "/" + spec.Key + ".prefab";
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        private static void AddPrimitive(GameObject root, PrimitiveType type, Vector3 position, Quaternion rotation, Vector3 scale, Material material)
+        {
+            GameObject part = GameObject.CreatePrimitive(type);
+            Object.DestroyImmediate(part.GetComponent<Collider>());
+            part.transform.SetParent(root.transform, false);
+            part.transform.localPosition = position;
+            part.transform.localRotation = rotation;
+            part.transform.localScale = scale;
+            Renderer renderer = part.GetComponent<Renderer>();
+            renderer.sharedMaterial = material;
+            renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On;
+        }
+
+        private static Material PartMaterial(string name, Color color, float metallic, float smoothness)
+        {
+            string path = MaterialDir + "/" + name + ".mat";
+            Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                AssetDatabase.CreateAsset(material, path);
+            }
+
+            material.SetColor("_BaseColor", color);
+            material.SetFloat("_Metallic", metallic);
+            material.SetFloat("_Smoothness", smoothness);
             EditorUtility.SetDirty(material);
             return material;
         }
@@ -802,6 +925,7 @@ namespace Sweep.EditorTools
                 ("ak47", 4, 1, 1), ("pistol", 6, 1, 1), ("sniper", 2, 1, 1),
                 ("munitie_762", 14, 15, 45), ("munitie_9mm", 14, 12, 36), ("munitie_308", 6, 5, 15),
                 ("ak_magazijn", 10, 1, 2), ("ak_magazijn_groot", 2, 1, 1), ("m9_magazijn", 9, 1, 2),
+                ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1),
                 ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
             result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
                 ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 8, 1, 2), ("frisdrank", 8, 1, 2), ("fles_water", 8, 1, 1),
