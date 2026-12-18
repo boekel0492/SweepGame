@@ -33,6 +33,7 @@ MonoBehaviour:
   ArmMultiplier: 0.55
   AllowSuppressor: 1
   AllowRedDot: 1
+  AllowScope: 1
   HipSpread: 2.5
   AimSpread: 0.3
   MoveSpreadBonus: 1.5

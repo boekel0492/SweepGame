@@ -122,7 +122,7 @@ namespace Sweep.EditorTools
             Lit("Grey", new Color(0.45f, 0.46f, 0.45f), 0.3f, 0.2f);
             Lit("Glass", new Color(0.15f, 0.20f, 0.25f), 0.9f, 0.2f);
             Lit("AmmoBox", new Color(0.32f, 0.36f, 0.22f), 0.2f, 0f);
-            Unlit("Tracer", new Color(1f, 0.85f, 0.5f));
+            Unlit("Tracer", new Color(3f, 2.3f, 1.1f)); // HDR: gloeit met bloom
             Unlit("MuzzleFlash", new Color(1f, 0.78f, 0.4f));
             FlashMaterial("MuzzleFront", "MuzzleFlash_Front.png");
             FlashMaterial("MuzzleSide", "MuzzleFlash_Side.png");
@@ -612,19 +612,20 @@ namespace Sweep.EditorTools
             // Onderdelen: demper op alle drie, red dot alleen op de AK (de M24 heeft al een scope).
             weapon.AllowSuppressor = true;
             weapon.AllowRedDot = name == "AK47";
+            weapon.AllowScope = name == "AK47";
             if (pistol)
             {
                 // Pistool-houding op de M4-armen: beide handen om het pistool, eigen draw/reload.
                 // PoseHipOffset/Rotation = plek en draaiing van de greep in camera-ruimte (af te stellen met 'vm hip/rot/lh/lr').
                 weapon.OneHanded = false;
                 weapon.PistolStance = true;
-                weapon.PoseHipOffset = new Vector3(0.12f, -0.13f, 0.4f);
+                weapon.PoseHipOffset = new Vector3(0.13f, -0.135f, 0.42f);
                 weapon.PoseHipRotation = new Vector3(2f, -3f, -8f);
                 weapon.AimOffset = Vector3.zero;
                 weapon.ReloadPoseOffset = Vector3.zero;
                 weapon.PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
                 weapon.PistolLeftRotation = new Vector3(0f, 0f, -90f);
-                weapon.PistolArmsOffset = new Vector3(0.07f, -0.12f, 0.05f);
+                weapon.PistolArmsOffset = new Vector3(0.1f, -0.11f, 0.14f);
             }
             else if (name == "Sniper")
             {
@@ -649,7 +650,7 @@ namespace Sweep.EditorTools
             {
                 case "Pistol":
                     weapon.HipPosition = new Vector3(0.1f, -0.13f, 0.42f);
-                    weapon.AimDistance = 0.55f;
+                    weapon.AimDistance = 0.44f;
                     weapon.RightWristOffset = new Vector3(0.035f, -0.015f, -0.065f);
                     weapon.RightFingers = new Vector3(-0.3f, -0.15f, 0.95f);
                     weapon.RightThumbSide = new Vector3(0f, 1f, 0.15f);

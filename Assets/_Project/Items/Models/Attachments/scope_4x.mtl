@@ -1,0 +1,6 @@
+newmtl Metaal
+Kd 0.080 0.080 0.090
+
+newmtl Glas
+Kd 0.350 0.120 0.100
+

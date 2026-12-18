@@ -83,6 +83,8 @@ namespace Sweep.EditorTools
         private const string DemperModel = "__demper";
         private const string RedDotModel = "__reddot";
         private const string CamoModel = "__camo";
+        private const string ScopeModel = "__scope";
+        private const string AttachmentModelDir = "Assets/_Project/Items/Models/Attachments";
 
         private static Material pallet;
         private static Material campfire;
@@ -264,6 +266,7 @@ namespace Sweep.EditorTools
             specs.Add(Part("camo_woestijn", "Camo: Woestijn", "Zand-camo voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 2, 0.2f, new Vector3(20f, -35f, 0f)));
             specs.Add(Part("camo_winter", "Camo: Winter", "Sneeuw-camo voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 3, 0.2f, new Vector3(20f, -35f, 0f)));
             specs.Add(Part("camo_zwart", "Camo: Zwart", "Matzwarte afwerking voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 4, 0.2f, new Vector3(20f, -35f, 0f)));
+            specs.Add(Part("scope_4x", "4x scope", "Richtkijker voor de AK: 4x inzoomen bij richten. Sleep hem op het wapen (niet samen met een red dot).", ScopeModel, AttachmentKind.Scope, 0, 0.4f, new Vector3(10f, -55f, 0f)));
             return specs;
         }
 
@@ -276,7 +279,7 @@ namespace Sweep.EditorTools
                 Description = description,
                 Category = ItemCategory.Grondstof,
                 Model = model,
-                Size = kind == AttachmentKind.Camo ? 0.14f : kind == AttachmentKind.Demper ? 0.2f : 0.09f,
+                Size = kind == AttachmentKind.Camo ? 0.14f : kind == AttachmentKind.Demper ? 0.2f : kind == AttachmentKind.Scope ? 0.26f : 0.09f,
                 Stack = kind == AttachmentKind.Camo ? 3 : 1,
                 Weight = weight,
                 Rotation = rotation,
@@ -391,6 +394,7 @@ namespace Sweep.EditorTools
             item.HoldRotation = spec.HoldRotation;
             item.Attachment = spec.Attachment;
             item.CamoIndex = spec.Camo;
+            item.MountModel = BuildMountPrefab(spec);
             if (spec.Wear == WearSlot.Rug)
             {
                 item.WearOffset = new Vector3(0f, -0.27f, -0.22f);
@@ -424,7 +428,7 @@ namespace Sweep.EditorTools
 
         private static GameObject BuildModelPrefab(Spec spec)
         {
-            if (spec.Model == DemperModel || spec.Model == RedDotModel || spec.Model == CamoModel)
+            if (spec.Model == DemperModel || spec.Model == RedDotModel || spec.Model == CamoModel || spec.Model == ScopeModel)
             {
                 return BuildPartPrefab(spec);
             }
@@ -592,12 +596,88 @@ namespace Sweep.EditorTools
             return material;
         }
 
-        /// <summary>Model voor een wapen-onderdeel, gebouwd uit simpele vormen (geen extern model nodig).</summary>
+        /// <summary>Bestandsnaam (zonder .obj) van het model voor een onderdeel, en de grootste maat in meters.</summary>
+        private static string AttachmentFile(Spec spec, out float longest)
+        {
+            switch (spec.Model)
+            {
+                case DemperModel: longest = 0.17f; return "demper";
+                case RedDotModel: longest = 0.0718f; return "red_dot";
+                case ScopeModel: longest = 0.24f; return "scope_4x";
+                default: longest = 0f; return null;
+            }
+        }
+
+        /// <summary>Het OBJ-model van een onderdeel neerzetten met onze materialen (metaal / glas), op echte grootte.</summary>
+        private static GameObject InstantiateAttachmentModel(Spec spec)
+        {
+            string file = AttachmentFile(spec, out float longest);
+            GameObject source = file != null ? AssetDatabase.LoadAssetAtPath<GameObject>(AttachmentModelDir + "/" + file + ".obj") : null;
+            if (source == null)
+            {
+                return null;
+            }
+
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(source);
+            PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            Material metal = PartMaterial("Part_Metaal", new Color(0.09f, 0.09f, 0.1f), 0.7f, 0.35f);
+            Material glass = PartMaterial("Part_Glas", new Color(0.12f, 0.16f, 0.2f), 0.2f, 0.95f);
+            foreach (Renderer renderer in model.GetComponentsInChildren<Renderer>(true))
+            {
+                Material[] materials = renderer.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    materials[i] = materials[i] != null && materials[i].name.Contains("Glas") ? glass : metal;
+                }
+
+                renderer.sharedMaterials = materials;
+            }
+
+            // Zeker weten dat het op echte grootte staat (de OBJ-import kan een andere schaal kiezen).
+            Bounds bounds = BoundsOf(model);
+            float size = Mathf.Max(bounds.size.x, Mathf.Max(bounds.size.y, bounds.size.z));
+            if (size > 0.0001f && longest > 0f && Mathf.Abs(size - longest) > longest * 0.05f)
+            {
+                model.transform.localScale *= longest / size;
+            }
+
+            return model;
+        }
+
+        /// <summary>Model op echte grootte dat op het wapen komt (oorsprong: achterkant demper / onderkant voet van het vizier).</summary>
+        private static GameObject BuildMountPrefab(Spec spec)
+        {
+            if (spec.Attachment == AttachmentKind.None || spec.Attachment == AttachmentKind.Camo)
+            {
+                return null;
+            }
+
+            GameObject model = InstantiateAttachmentModel(spec);
+            if (model == null)
+            {
+                Debug.LogWarning("[Sweep] Geen model voor onderdeel " + spec.Key + " in " + AttachmentModelDir);
+                return null;
+            }
+
+            GameObject root = new GameObject("Mount_" + spec.Key);
+            model.transform.SetParent(root.transform, false);
+            string path = PrefabDir + "/Mount_" + spec.Key + ".prefab";
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>Model voor een wapen-onderdeel: het OBJ-model, of anders simpele vormen.</summary>
         private static GameObject BuildPartPrefab(Spec spec)
         {
             GameObject root = new GameObject("Item_" + spec.Key);
             Material metal = PartMaterial("Part_Metaal", new Color(0.09f, 0.09f, 0.1f), 0.7f, 0.35f);
-            if (spec.Model == DemperModel)
+            GameObject objModel = InstantiateAttachmentModel(spec);
+            if (objModel != null)
+            {
+                objModel.transform.SetParent(root.transform, false);
+            }
+            else if (spec.Model == DemperModel)
             {
                 AddPrimitive(root, PrimitiveType.Cylinder, new Vector3(0f, 0f, 0f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.04f, 0.085f, 0.04f), metal);
                 AddPrimitive(root, PrimitiveType.Cylinder, new Vector3(0f, 0f, 0.088f), Quaternion.Euler(90f, 0f, 0f), new Vector3(0.026f, 0.006f, 0.026f), metal);
@@ -612,7 +692,7 @@ namespace Sweep.EditorTools
                 AddPrimitive(root, PrimitiveType.Cube, new Vector3(0.017f, 0.02f, 0f), Quaternion.identity, new Vector3(0.004f, 0.032f, 0.03f), metal);
                 AddPrimitive(root, PrimitiveType.Cube, new Vector3(0f, 0.02f, 0.012f), Quaternion.identity, new Vector3(0.03f, 0.03f, 0.002f), glass);
             }
-            else
+            else if (spec.Model != ScopeModel)
             {
                 // Camo: spuitbus in de kleur van het patroon.
                 Color[] colors = { Color.gray, new Color(0.3f, 0.38f, 0.22f), new Color(0.72f, 0.62f, 0.45f), new Color(0.85f, 0.86f, 0.88f), new Color(0.08f, 0.08f, 0.09f) };
@@ -925,7 +1005,7 @@ namespace Sweep.EditorTools
                 ("ak47", 4, 1, 1), ("pistol", 6, 1, 1), ("sniper", 2, 1, 1),
                 ("munitie_762", 14, 15, 45), ("munitie_9mm", 14, 12, 36), ("munitie_308", 6, 5, 15),
                 ("ak_magazijn", 10, 1, 2), ("ak_magazijn_groot", 2, 1, 1), ("m9_magazijn", 9, 1, 2),
-                ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1),
+                ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("scope_4x", 2, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1),
                 ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
             result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
                 ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 8, 1, 2), ("frisdrank", 8, 1, 2), ("fles_water", 8, 1, 1),

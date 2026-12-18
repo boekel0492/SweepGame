@@ -23,8 +23,8 @@ namespace Sweep.Combat
             line.sharedMaterial = database.TracerMaterial;
             line.positionCount = 2;
             // Goed zichtbaar: dikker aan de kop, dun naar de staart (de staart is het begin van de lijn).
-            line.startWidth = 0.006f;
-            line.endWidth = 0.035f;
+            line.startWidth = 0.01f;
+            line.endWidth = 0.055f;
             line.numCapVertices = 2;
             line.useWorldSpace = true;
             line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
@@ -137,7 +137,7 @@ namespace Sweep.Combat
 
     public sealed class TracerProjectile : MonoBehaviour
     {
-        private const float TrailLength = 7f;
+        private const float TrailLength = 14f;
 
         private LineRenderer line;
         private Vector3 position;

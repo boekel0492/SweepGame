@@ -269,7 +269,7 @@ namespace Sweep.UI.PlayTest
             }
 
             WeaponDefinition weapon = dead ? null : weapons.ActiveWeapon;
-            bool scoped = weapon != null && weapon.Scoped && weapons.AimBlend > 0.9f;
+            bool scoped = WeaponMods.IsScoped(weapon, weapons.ActiveMods) && weapons.AimBlend > 0.9f;
             if (scope != null)
             {
                 scope.style.display = scoped ? DisplayStyle.Flex : DisplayStyle.None;

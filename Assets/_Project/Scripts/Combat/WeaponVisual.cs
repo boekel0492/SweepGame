@@ -1,3 +1,4 @@
+using Sweep.Items;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -22,6 +23,7 @@ namespace Sweep.Combat
         private Vector3 sightRestPosition;
         private GameObject suppressorObject;
         private GameObject redDotObject;
+        private GameObject scopeObject;
         private Renderer[] camoRenderers;
         private Material[][] originalMaterials;
         private Material[][] camoMaterials;
@@ -183,28 +185,24 @@ namespace Sweep.Combat
             }
 
             const float length = 0.17f;
-            const float radius = 0.019f;
             muzzle.localPosition = muzzleRestPosition;
             if (!on)
             {
-                if (suppressorObject != null)
-                {
-                    suppressorObject.SetActive(false);
-                }
-
+                SetActive(suppressorObject, false);
                 return;
             }
 
             if (suppressorObject == null)
             {
-                suppressorObject = Part(PrimitiveType.Cylinder, "Demper", AttachmentMaterial());
+                suppressorObject = MountInstance(AttachmentKind.Demper, "Demper");
             }
 
+            // Model: achterkant op de vuurmond, loopt langs de loop naar voren.
             Vector3 forward = transform.forward;
             suppressorObject.SetActive(true);
-            suppressorObject.transform.position = muzzle.position + forward * (length * 0.5f - 0.01f);
-            suppressorObject.transform.rotation = Quaternion.FromToRotation(Vector3.up, forward);
-            SetWorldScale(suppressorObject.transform, new Vector3(radius * 2f, length * 0.5f, radius * 2f));
+            suppressorObject.transform.position = muzzle.position - forward * 0.01f;
+            suppressorObject.transform.rotation = transform.rotation;
+            SetWorldScale(suppressorObject.transform, Vector3.one);
             muzzle.position += forward * (length - 0.01f);
         }
 
@@ -215,54 +213,102 @@ namespace Sweep.Combat
                 return;
             }
 
-            const float raise = 0.032f;
             sight.localPosition = sightRestPosition;
-            if (!on)
+            ApplyOptic(ref scopeObject, AttachmentKind.Scope, "Scope", WeaponMods.HasScope(appliedMods), ScopeAxisHeight, ScopeRaise, 0.03f);
+            ApplyOptic(ref redDotObject, AttachmentKind.RedDot, "RedDot", on, RedDotAxisHeight, RedDotRaise, 0.04f);
+            if (on && redDotObject != null)
             {
-                if (redDotObject != null)
+                // Rood stipje voor in de buis, precies op de zichtlijn.
+                Transform dot = redDotObject.transform.Find("Stip");
+                if (dot == null)
                 {
-                    redDotObject.SetActive(false);
+                    GameObject stip = Part(PrimitiveType.Sphere, "Stip", DotMaterial());
+                    stip.transform.SetParent(redDotObject.transform, false);
+                    dot = stip.transform;
                 }
 
+                dot.localPosition = new Vector3(0f, RedDotAxisHeight, 0.018f);
+                dot.localRotation = Quaternion.identity;
+                SetWorldScale(dot, Vector3.one * 0.0022f);
+            }
+
+            if (on)
+            {
+                sight.position += transform.up * RedDotRaise;
+            }
+            else if (WeaponMods.HasScope(appliedMods))
+            {
+                sight.position += transform.up * ScopeRaise;
+            }
+        }
+
+        private const float RedDotAxisHeight = 0.048f;
+        private const float RedDotRaise = 0.03f;
+        private const float ScopeAxisHeight = 0.042f;
+        private const float ScopeRaise = 0.034f;
+
+        /// <summary>Red dot of scope op het wapen: zichtlijn van het model op de (opgetilde) vizierlijn.</summary>
+        private void ApplyOptic(ref GameObject optic, AttachmentKind kind, string objectName, bool on, float axisHeight, float raise, float forwardOffset)
+        {
+            if (!on)
+            {
+                SetActive(optic, false);
                 return;
             }
 
-            Vector3 up = transform.up;
-            Vector3 forward = transform.forward;
-            Vector3 right = transform.right;
-            Vector3 line = sight.position + up * raise;
-            if (redDotObject == null)
+            if (optic == null)
             {
-                // Open red dot: voet, een ring van vier latjes om de zichtlijn en een rood stipje voorin.
-                redDotObject = new GameObject("RedDot");
-                redDotObject.transform.SetParent(transform, false);
-                Material metal = AttachmentMaterial();
-                GameObject foot = Part(PrimitiveType.Cube, "Voet", metal);
-                GameObject top = Part(PrimitiveType.Cube, "Boven", metal);
-                GameObject left = Part(PrimitiveType.Cube, "Links", metal);
-                GameObject rightBar = Part(PrimitiveType.Cube, "Rechts", metal);
-                GameObject bottom = Part(PrimitiveType.Cube, "Onder", metal);
-                GameObject dot = Part(PrimitiveType.Sphere, "Stip", DotMaterial());
-                foreach (GameObject piece in new[] { foot, top, left, rightBar, bottom, dot })
-                {
-                    piece.transform.SetParent(redDotObject.transform, true);
-                }
+                optic = MountInstance(kind, objectName);
             }
 
-            redDotObject.SetActive(true);
-            Transform root = redDotObject.transform;
-            root.position = line + forward * 0.05f;
-            root.rotation = transform.rotation;
-            const float half = 0.017f;
-            const float bar = 0.004f;
-            const float depth = 0.03f;
-            Place(root.Find("Voet"), line + forward * 0.05f - up * (half + 0.012f), new Vector3(0.022f, 0.02f, 0.05f));
-            Place(root.Find("Onder"), line + forward * 0.05f - up * half, new Vector3(half * 2f + bar, bar, depth));
-            Place(root.Find("Boven"), line + forward * 0.05f + up * half, new Vector3(half * 2f + bar, bar, depth));
-            Place(root.Find("Links"), line + forward * 0.05f - right * half, new Vector3(bar, half * 2f, depth));
-            Place(root.Find("Rechts"), line + forward * 0.05f + right * half, new Vector3(bar, half * 2f, depth));
-            Place(root.Find("Stip"), line + forward * 0.064f, Vector3.one * 0.0022f);
-            sight.position += up * raise;
+            optic.SetActive(true);
+            Vector3 up = transform.up;
+            optic.transform.rotation = transform.rotation;
+            optic.transform.position = sight.position + up * (raise - axisHeight) + transform.forward * forwardOffset;
+            SetWorldScale(optic.transform, Vector3.one);
+        }
+
+        /// <summary>Het model op echte grootte uit de item-database (ItemDefinition.MountModel).</summary>
+        private GameObject MountInstance(AttachmentKind kind, string objectName)
+        {
+            ItemDefinition item = ItemDatabase.FindAttachment(kind, 0);
+            GameObject instance;
+            if (item != null && item.MountModel != null)
+            {
+                instance = Instantiate(item.MountModel, transform, false);
+            }
+            else
+            {
+                // Geen model gevonden: klein blokje als noodoplossing.
+                instance = new GameObject(objectName);
+                instance.transform.SetParent(transform, false);
+                GameObject block = Part(PrimitiveType.Cube, "Blok", AttachmentMaterial());
+                block.transform.SetParent(instance.transform, false);
+                block.transform.localPosition = new Vector3(0f, 0.03f, 0f);
+                block.transform.localScale = Vector3.one * 0.03f;
+            }
+
+            instance.name = objectName;
+            Renderer reference = GetComponentInChildren<Renderer>();
+            foreach (Transform child in instance.GetComponentsInChildren<Transform>(true))
+            {
+                child.gameObject.layer = gameObject.layer;
+            }
+
+            foreach (Renderer partRenderer in instance.GetComponentsInChildren<Renderer>(true))
+            {
+                partRenderer.shadowCastingMode = reference != null ? reference.shadowCastingMode : ShadowCastingMode.On;
+            }
+
+            return instance;
+        }
+
+        private static void SetActive(GameObject target, bool active)
+        {
+            if (target != null && target.activeSelf != active)
+            {
+                target.SetActive(active);
+            }
         }
 
         private void Place(Transform piece, Vector3 position, Vector3 worldSize)
@@ -292,6 +338,7 @@ namespace Sweep.Combat
                     if ((muzzleFlash != null && candidate.transform.IsChildOf(muzzleFlash.transform))
                         || (suppressorObject != null && candidate.transform.IsChildOf(suppressorObject.transform))
                         || (redDotObject != null && candidate.transform.IsChildOf(redDotObject.transform))
+                        || (scopeObject != null && candidate.transform.IsChildOf(scopeObject.transform))
                         || candidate is ParticleSystemRenderer || candidate is LineRenderer || candidate is TrailRenderer)
                     {
                         continue;

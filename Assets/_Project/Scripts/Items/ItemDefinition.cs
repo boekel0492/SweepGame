@@ -78,6 +78,8 @@ namespace Sweep.Items
         public AttachmentKind Attachment = AttachmentKind.None;
         [Tooltip("Camo: welk patroon (1-4).")]
         public int CamoIndex;
+        [Tooltip("Model op echte grootte dat op het wapen komt (demper, red dot, scope).")]
+        public GameObject MountModel;
 
         [Header("Gebruiken")]
         public int Uses = 1;
@@ -135,6 +137,7 @@ namespace Sweep.Items
             {
                 case AttachmentKind.Demper: return weapon.AllowSuppressor;
                 case AttachmentKind.RedDot: return weapon.AllowRedDot;
+                case AttachmentKind.Scope: return weapon.AllowScope;
                 case AttachmentKind.Camo: return true;
                 default: return false;
             }

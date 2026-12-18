@@ -14,6 +14,7 @@ namespace Sweep.Combat
 
         private WeaponDefinition current;
         private WeaponVisual currentVisual;
+        private ushort currentMods;
         private float kickBack;
         private float kickPitch;
         private float kickYaw;
@@ -86,6 +87,7 @@ namespace Sweep.Combat
         /// <summary>Demper / red dot / camo op het wapen in beeld.</summary>
         public void SetMods(ushort mods)
         {
+            currentMods = mods;
             if (currentVisual != null)
             {
                 currentVisual.ApplyMods(mods);
@@ -237,7 +239,7 @@ namespace Sweep.Combat
                 arms.SetPoseOffsets(current.AimOffset * aim + current.PoseHipOffset * (1f - aim) + reloadOffset + equipOffset + new Vector3(0f, 0f, -kickBack), offsetRotation * Quaternion.Euler(equipPitch, 0f, 0f));
             }
 
-            bool hide = current.Scoped && aimBlend > 0.9f && !reloading;
+            bool hide = WeaponMods.IsScoped(current, currentMods) && aimBlend > 0.9f && !reloading;
             if (currentVisual.gameObject.activeSelf == hide)
             {
                 currentVisual.gameObject.SetActive(!hide);
@@ -326,7 +328,7 @@ namespace Sweep.Combat
                 CancelReload();
             }
 
-            bool hide = current.Scoped && aimBlend > 0.9f && !reloading;
+            bool hide = WeaponMods.IsScoped(current, currentMods) && aimBlend > 0.9f && !reloading;
             if (rig.gameObject.activeSelf == hide)
             {
                 rig.gameObject.SetActive(!hide);

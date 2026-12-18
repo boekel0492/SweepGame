@@ -63,6 +63,8 @@ namespace Sweep.Combat
         public ItemStack ActiveItem => inventory != null && ActiveSlot >= 0 ? inventory.GetSlot(ActiveSlot) : ItemStack.Empty;
         public bool IsAiming { get; private set; }
         public float AimBlend => aimBlend;
+        /// <summary>Onderdelen op het wapen in je hand (WeaponMods).</summary>
+        public ushort ActiveMods => loadout.Value.Mods;
         public bool IsReloading => loadout.Value.Reloading || Time.time < localReloadEnd;
         public float LastHitTime { get; private set; } = -10f;
         public bool LastHitKill { get; private set; }
@@ -627,7 +629,7 @@ namespace Sweep.Combat
             WeaponDefinition weapon = health.IsDead ? null : ActiveWeapon;
             if (IsOwner)
             {
-                controller.Look.SetAim(aimBlend, weapon != null ? weapon.AimHorizontalFov : 70f);
+                controller.Look.SetAim(aimBlend, WeaponMods.AimFov(weapon, loadout.Value.Mods));
                 if (viewmodel != null)
                 {
                     viewmodel.SetWeapon(weapon);
@@ -1154,13 +1156,22 @@ namespace Sweep.Combat
                     mods |= WeaponMods.SuppressorBit;
                     break;
                 case AttachmentKind.RedDot:
-                    if (WeaponMods.HasRedDot(mods))
+                    if (WeaponMods.HasRedDot(mods) || WeaponMods.HasScope(mods))
                     {
-                        inventory.ServerMessage("Er zit al een red dot op");
+                        inventory.ServerMessage(WeaponMods.HasScope(mods) ? "Haal eerst de scope eraf" : "Er zit al een red dot op");
                         return;
                     }
 
                     mods |= WeaponMods.RedDotBit;
+                    break;
+                case AttachmentKind.Scope:
+                    if (WeaponMods.HasScope(mods) || WeaponMods.HasRedDot(mods))
+                    {
+                        inventory.ServerMessage(WeaponMods.HasRedDot(mods) ? "Haal eerst de red dot eraf" : "Er zit al een scope op");
+                        return;
+                    }
+
+                    mods |= WeaponMods.ScopeBit;
                     break;
                 case AttachmentKind.Camo:
                     if (WeaponMods.Camo(mods) == partDefinition.CamoIndex)
@@ -1210,6 +1221,11 @@ namespace Sweep.Combat
             {
                 mods = (ushort)(mods & ~WeaponMods.SuppressorBit);
                 returned = ItemDatabase.FindAttachment(AttachmentKind.Demper, 0);
+            }
+            else if (which == AttachmentKind.Scope && WeaponMods.HasScope(mods))
+            {
+                mods = (ushort)(mods & ~WeaponMods.ScopeBit);
+                returned = ItemDatabase.FindAttachment(AttachmentKind.Scope, 0);
             }
             else if (which == AttachmentKind.RedDot && WeaponMods.HasRedDot(mods))
             {

@@ -42,10 +42,12 @@ namespace Sweep.UI.PlayTest
             }
 
             Dispose();
+            RemoveStalePreviews();
             source = animator.gameObject;
             root = new GameObject("CharacterPreview");
             root.SetActive(false);
-            root.hideFlags = HideFlags.HideAndDontSave;
+            // Niet DontSave: anders blijft de kloon na stoppen/herstarten bestaan en zie je twee lichamen over elkaar.
+            root.hideFlags = HideFlags.HideInHierarchy;
             root.transform.position = Origin;
             pivot = new GameObject("Pivot").transform;
             pivot.SetParent(root.transform, false);
@@ -141,6 +143,18 @@ namespace Sweep.UI.PlayTest
 
             Apply();
             return true;
+        }
+
+        /// <summary>Oude preview-klonen (van een vorige sessie of een vorige HUD) opruimen: die renderen op dezelfde plek mee.</summary>
+        private static void RemoveStalePreviews()
+        {
+            foreach (GameObject candidate in Resources.FindObjectsOfTypeAll<GameObject>())
+            {
+                if (candidate != null && candidate.name == "CharacterPreview" && candidate.transform.parent == null)
+                {
+                    Object.Destroy(candidate);
+                }
+            }
         }
 
         private void AddLight(string name, Quaternion rotation, float intensity, Color color)

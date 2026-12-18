@@ -82,6 +82,8 @@ namespace Sweep.Combat
         public bool AllowSuppressor;
         [Tooltip("Kan er een red dot op?")]
         public bool AllowRedDot;
+        [Tooltip("Kan er een 4x scope op?")]
+        public bool AllowScope;
 
         [Header("Nauwkeurigheid (graden)")]
         public float HipSpread = 2.5f;

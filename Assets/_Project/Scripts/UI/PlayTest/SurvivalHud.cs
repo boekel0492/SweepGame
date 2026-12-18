@@ -1368,7 +1368,7 @@ namespace Sweep.UI.PlayTest
             if (selectedSide == PlayerInventory.SideSelf && definition.IsWeapon && stack.Mods != 0 && weapons != null)
             {
                 // Eerst de red dot, dan de demper, dan de camo eraf.
-                AttachmentKind kind = WeaponMods.HasRedDot(stack.Mods) ? AttachmentKind.RedDot : WeaponMods.HasSuppressor(stack.Mods) ? AttachmentKind.Demper : AttachmentKind.Camo;
+                AttachmentKind kind = WeaponMods.HasScope(stack.Mods) ? AttachmentKind.Scope : WeaponMods.HasRedDot(stack.Mods) ? AttachmentKind.RedDot : WeaponMods.HasSuppressor(stack.Mods) ? AttachmentKind.Demper : AttachmentKind.Camo;
                 weapons.RequestDetach(selectedSlot, kind);
                 return;
             }
