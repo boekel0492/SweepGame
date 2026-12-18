@@ -65,6 +65,7 @@ namespace Sweep.Combat
         private WeaponVisual pistolVisual;
         private WeaponDefinition pistolDef;
         private float pistolAim;
+        private float pistolSupport;
         private float stateStart;
         private float stateDuration;
 
@@ -116,6 +117,11 @@ namespace Sweep.Combat
             pistolVisual = visual;
             pistolDef = visual != null ? definition : null;
             pistolAim = 0f;
+            pistolSupport = 0f;
+            if (visual == null && leftUpper != null && !leftHidden)
+            {
+                leftUpper.localScale = Vector3.one;
+            }
             if (visual != null)
             {
                 visual.ResetMovingParts();
@@ -369,17 +375,23 @@ namespace Sweep.Combat
             // 7. Linkerhand: om de rechterhand heen (PistolLeftOffset/Rotation, wapen-ruimte); bij de reload naar het magazijn.
             Quaternion leftTurn = worldRotation * Quaternion.Euler(pistolDef.PistolLeftRotation) * Quaternion.Inverse(worldRotation);
             Quaternion leftRotation = leftTurn * weaponBone.rotation * leftRotInWeapon;
-            Vector3 leftGoal = rightGoal + worldRotation * pistolDef.PistolLeftOffset;
+            // Heup: alleen de rechterhand; bij richten komt de linkerhand erbij (support-greep).
+            pistolSupport = Mathf.MoveTowards(pistolSupport, aim > 0.25f ? 1f : 0f, Time.deltaTime * 5f);
+            Vector3 support = rightGoal + worldRotation * pistolDef.PistolLeftOffset;
+            Vector3 away = rightGoal + view.rotation * new Vector3(-0.12f, -0.35f, -0.12f);
+            Vector3 leftGoal = Vector3.Lerp(away, support, Mathf.SmoothStep(0f, 1f, pistolSupport));
+            bool leftVisible = pistolSupport > 0.01f;
             if (reloading)
             {
-                Vector3 away = rightGoal + worldRotation * new Vector3(-0.08f, -0.3f, -0.06f);
+                // Linkerhand komt van onder uit beeld met het nieuwe magazijn en gaat daarna weer weg.
                 Vector3 magazine = pistolVisual.Magazine != null ? pistolVisual.Magazine.position : rightGoal;
                 Vector3 atMagazine = magazine + worldRotation * new Vector3(-0.03f, -0.07f, 0f);
-                leftGoal = Vector3.Lerp(leftGoal, away, Seg(t, 0.12f, 0.3f));
-                leftGoal = Vector3.Lerp(leftGoal, atMagazine, Seg(t, 0.44f, 0.54f));
-                leftGoal = Vector3.Lerp(leftGoal, rightGoal + worldRotation * pistolDef.PistolLeftOffset, Seg(t, 0.74f, 0.9f));
+                leftGoal = Vector3.Lerp(away, atMagazine, Seg(t, 0.4f, 0.54f));
+                leftGoal = Vector3.Lerp(leftGoal, away, Seg(t, 0.74f, 0.92f));
+                leftVisible = t > 0.3f && t < 0.95f;
             }
 
+            leftUpper.localScale = leftVisible ? Vector3.one : Vector3.one * 0.001f;
             Solve(leftUpper, leftLower, leftHand, leftGoal, leftElbow - view.up * 0.08f);
             leftHand.rotation = leftRotation;
         }

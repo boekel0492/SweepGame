@@ -19,8 +19,8 @@ MonoBehaviour:
   Mode: 0
   RoundsPerMinute: 600
   MagazineSize: 30
-  ReloadTime: 2.4
-  ReloadEmptyTime: 3.1
+  ReloadTime: 3.2
+  ReloadEmptyTime: 3.7
   Reload: 0
   ChamberRound: 1
   MuzzleVelocity: 715
@@ -29,6 +29,8 @@ MonoBehaviour:
   Damage: 34
   HeadMultiplier: 2.5
   LimbMultiplier: 0.65
+  StomachMultiplier: 0.9
+  ArmMultiplier: 0.55
   HipSpread: 2.5
   AimSpread: 0.3
   MoveSpreadBonus: 1.5

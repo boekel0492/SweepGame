@@ -563,16 +563,17 @@ namespace Sweep.EditorTools
             {
                 case "AK47":
                     weapon.MagazineSize = 30;
-                    weapon.ReloadTime = 2.4f;
-                    weapon.ReloadEmptyTime = 3.1f;
+                    // Afgestemd op de reload-clips van de FPS-armen (3,6 / 3,8 s): bijna op normale snelheid.
+                    weapon.ReloadTime = 3.2f;
+                    weapon.ReloadEmptyTime = 3.7f;
                     weapon.Reload = ReloadStyle.Magazine;
                     weapon.ChamberRound = true;
                     break;
                 case "Pistol":
                     weapon.DisplayName = "M9";
                     weapon.MagazineSize = 15;
-                    weapon.ReloadTime = 1.6f;
-                    weapon.ReloadEmptyTime = 2.1f;
+                    weapon.ReloadTime = 2.0f;
+                    weapon.ReloadEmptyTime = 2.4f;
                     weapon.Reload = ReloadStyle.Magazine;
                     weapon.ChamberRound = true;
                     break;
@@ -614,17 +615,17 @@ namespace Sweep.EditorTools
                 // PoseHipOffset/Rotation = plek en draaiing van de greep in camera-ruimte (af te stellen met 'vm hip/rot/lh/lr').
                 weapon.OneHanded = false;
                 weapon.PistolStance = true;
-                weapon.PoseHipOffset = new Vector3(0.09f, -0.12f, 0.42f);
-                weapon.PoseHipRotation = new Vector3(0f, -3f, 0f);
+                weapon.PoseHipOffset = new Vector3(0.12f, -0.13f, 0.4f);
+                weapon.PoseHipRotation = new Vector3(2f, -3f, -8f);
                 weapon.AimOffset = Vector3.zero;
                 weapon.ReloadPoseOffset = Vector3.zero;
                 weapon.PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
                 weapon.PistolLeftRotation = new Vector3(0f, 0f, -90f);
-                weapon.PistolArmsOffset = new Vector3(0.04f, -0.12f, 0.07f);
+                weapon.PistolArmsOffset = new Vector3(0.07f, -0.12f, 0.05f);
             }
             else if (name == "Sniper")
             {
-                weapon.PoseHipOffset = new Vector3(0.04f, -0.07f, 0.1f);
+                weapon.PoseHipOffset = new Vector3(0.08f, -0.11f, 0.06f);
                 weapon.PoseHipRotation = Vector3.zero;
                 weapon.ReloadPoseOffset = new Vector3(-0.03f, 0.07f, 0.02f);
             }
@@ -645,7 +646,7 @@ namespace Sweep.EditorTools
             {
                 case "Pistol":
                     weapon.HipPosition = new Vector3(0.1f, -0.13f, 0.42f);
-                    weapon.AimDistance = 0.5f;
+                    weapon.AimDistance = 0.55f;
                     weapon.RightWristOffset = new Vector3(0.035f, -0.015f, -0.065f);
                     weapon.RightFingers = new Vector3(-0.3f, -0.15f, 0.95f);
                     weapon.RightThumbSide = new Vector3(0f, 1f, 0.15f);

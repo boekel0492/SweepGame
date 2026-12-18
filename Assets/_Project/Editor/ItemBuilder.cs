@@ -585,6 +585,40 @@ namespace Sweep.EditorTools
             return prefab;
         }
 
+        /// <summary>
+        /// Magazijn-plaatje: de platte kant naar de camera en de lange kant omhoog (anders zie je alleen een dun streepje),
+        /// daarna iets gedraaid zodat het er 3D uitziet.
+        /// </summary>
+        private static Quaternion MagazinePictureRotation(GameObject instance)
+        {
+            instance.transform.rotation = Quaternion.identity;
+            Vector3 size = BoundsOf(instance).size;
+            Vector3[] axes = { Vector3.right, Vector3.up, Vector3.forward };
+            float[] lengths = { size.x, size.y, size.z };
+            int thin = 0;
+            int tall = 0;
+            for (int i = 1; i < 3; i++)
+            {
+                if (lengths[i] < lengths[thin])
+                {
+                    thin = i;
+                }
+
+                if (lengths[i] > lengths[tall])
+                {
+                    tall = i;
+                }
+            }
+
+            if (thin == tall)
+            {
+                return Quaternion.Euler(0f, -30f, 0f);
+            }
+
+            Quaternion face = Quaternion.Inverse(Quaternion.LookRotation(axes[thin], axes[tall]));
+            return Quaternion.Euler(8f, -28f, -18f) * face;
+        }
+
         private static Bounds BoundsOf(GameObject root)
         {
             Renderer[] renderers = root.GetComponentsInChildren<Renderer>(true);
@@ -656,7 +690,7 @@ namespace Sweep.EditorTools
                         particles.gameObject.SetActive(false);
                     }
 
-                    instance.transform.rotation = Quaternion.Euler(item.PictureRotation);
+                    instance.transform.rotation = item.IsMagazine ? MagazinePictureRotation(instance) : Quaternion.Euler(item.PictureRotation);
                     Bounds bounds = BoundsOf(instance);
                     instance.transform.position -= bounds.center;
                     camera.orthographicSize = Mathf.Max(bounds.extents.x, bounds.extents.y) * 1.12f;

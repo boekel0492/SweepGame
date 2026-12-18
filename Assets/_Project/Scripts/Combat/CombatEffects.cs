@@ -22,8 +22,10 @@ namespace Sweep.Combat
             LineRenderer line = tracer.AddComponent<LineRenderer>();
             line.sharedMaterial = database.TracerMaterial;
             line.positionCount = 2;
-            line.startWidth = 0.025f;
-            line.endWidth = 0.008f;
+            // Goed zichtbaar: dikker aan de kop, dun naar de staart (de staart is het begin van de lijn).
+            line.startWidth = 0.006f;
+            line.endWidth = 0.035f;
+            line.numCapVertices = 2;
             line.useWorldSpace = true;
             line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             line.receiveShadows = false;
@@ -36,7 +38,9 @@ namespace Sweep.Combat
 
         public static void Impact(Vector3 point, Vector3 normal)
         {
-            Emit(point, normal, new Color(0.55f, 0.5f, 0.42f, 0.9f), 10, 1.2f, 0.06f);
+            // Stofwolkje + vonkjes: zo zie je waar je kogel insloeg.
+            Emit(point, normal, new Color(0.55f, 0.5f, 0.42f, 0.9f), 16, 1.4f, 0.09f);
+            Emit(point, normal, new Color(1f, 0.8f, 0.35f, 1f), 5, 3f, 0.025f);
             WeaponDatabase database = WeaponDatabase.Instance;
             if (database != null && database.ImpactSound != null)
             {
@@ -133,7 +137,7 @@ namespace Sweep.Combat
 
     public sealed class TracerProjectile : MonoBehaviour
     {
-        private const float TrailLength = 2.5f;
+        private const float TrailLength = 7f;
 
         private LineRenderer line;
         private Vector3 position;

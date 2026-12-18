@@ -72,6 +72,10 @@ namespace Sweep.Combat
         public float Damage = 34f;
         public float HeadMultiplier = 2.5f;
         public float LimbMultiplier = 0.65f;
+        [Tooltip("Schade-factor voor de buik (borst = 1).")]
+        public float StomachMultiplier = 0.9f;
+        [Tooltip("Schade-factor voor de armen.")]
+        public float ArmMultiplier = 0.55f;
 
         [Header("Nauwkeurigheid (graden)")]
         public float HipSpread = 2.5f;
@@ -204,6 +208,19 @@ namespace Sweep.Combat
         }
 
         public const float DropReloadFactor = 0.7f;
+
+        /// <summary>Schade-factor per lichaamsdeel: hoofd, borst (1), buik, armen, benen.</summary>
+        public float ZoneMultiplier(HitZone zone)
+        {
+            switch (zone)
+            {
+                case HitZone.Head: return HeadMultiplier;
+                case HitZone.Stomach: return StomachMultiplier;
+                case HitZone.Arm: return ArmMultiplier;
+                case HitZone.Limb: return LimbMultiplier;
+                default: return 1f;
+            }
+        }
 
         /// <summary>Kogels één voor één (M24): grendel open/dicht plus een vaste tijd per kogel.</summary>
         public float SingleRoundsDuration(int rounds)

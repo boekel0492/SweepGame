@@ -529,8 +529,18 @@ namespace Sweep.Combat
                 PlayLocalDelayed(weapon.CycleSound, 0.35f);
             }
 
+            // Tracer vanaf de loop in beeld, richting het punt waar de kogel echt heen gaat (vanuit de camera).
             Vector3 visualStart = origin + view.right * 0.08f - view.up * 0.06f + direction * 0.6f;
-            CombatEffects.SpawnTracer(visualStart, direction * weapon.MuzzleVelocity, weapon.Drag, weapon.MaxLifetime);
+            if (viewmodel != null && viewmodel.CurrentVisual != null && viewmodel.CurrentVisual.Muzzle != null)
+            {
+                visualStart = viewmodel.CurrentVisual.Muzzle.position;
+            }
+
+            Vector3 target = Physics.Raycast(origin, direction, out RaycastHit aimHit, 600f, CombatEffects.WorldMask, QueryTriggerInteraction.Ignore)
+                ? aimHit.point
+                : origin + direction * 600f;
+            Vector3 tracerDirection = (target - visualStart).sqrMagnitude > 1f ? (target - visualStart).normalized : direction;
+            CombatEffects.SpawnTracer(visualStart, tracerDirection * weapon.MuzzleVelocity, weapon.Drag, weapon.MaxLifetime);
         }
 
         private static Vector3 ApplySpread(Vector3 forward, float degrees)
@@ -627,7 +637,7 @@ namespace Sweep.Combat
             if (bodyWeapon != null)
             {
                 bodyWeapon.SetWeapon(weapon);
-                bodyWeapon.Tick(controller.LookPitch, controller.Motor.CrouchBlend);
+                bodyWeapon.Tick(controller.LookPitch, controller.Motor.CrouchBlend, loadout.Value.Reloading);
             }
         }
 
@@ -696,6 +706,7 @@ namespace Sweep.Combat
             {
                 start = bodyWeapon.CurrentVisual.Muzzle.position;
                 bodyWeapon.CurrentVisual.Flash();
+                bodyWeapon.Kick();
             }
 
             PlayShot(weapon.RandomFireSound());
@@ -862,10 +873,11 @@ namespace Sweep.Combat
         }
 
         [Rpc(SendTo.Owner)]
-        public void HitConfirmRpc(bool kill, bool headshot)
+        public void HitConfirmRpc(bool kill, bool headshot, Vector3 point, float damage, byte zone)
         {
             LastHitTime = Time.time;
             LastHitKill = kill;
+            HitFeedback.Show(point, damage, (HitZone)zone, kill);
             if (WeaponDatabase.Instance != null)
             {
                 PlayLocal(WeaponDatabase.Instance.HitMarkerSound, headshot || kill ? 1f : 0.7f);

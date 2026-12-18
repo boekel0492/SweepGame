@@ -27,6 +27,7 @@ namespace Sweep.Combat
             public float Time;
             public Vector3 Position;
             public float Crouch;
+            public float Yaw;
             public bool Alive;
         }
 
@@ -121,6 +122,7 @@ namespace Sweep.Combat
                     Time = now,
                     Position = player.transform.position,
                     Crouch = controller != null ? controller.Motor.CrouchBlend : 0f,
+                    Yaw = player.transform.eulerAngles.y,
                     Alive = !player.IsDead
                 });
 
@@ -191,7 +193,7 @@ namespace Sweep.Combat
                     continue;
                 }
 
-                if (Hitboxes.Intersect(start, end, sample.Position, sample.Crouch, out float fraction, out HitZone zone))
+                if (Hitboxes.Intersect(start, end, sample.Position, sample.Crouch, sample.Yaw, out float fraction, out HitZone zone))
                 {
                     float distance = fraction * length;
                     if (distance < victimDistance)
@@ -222,10 +224,10 @@ namespace Sweep.Combat
         private void ApplyHit(Projectile projectile, PlayerHealth victim, HitZone zone, Vector3 point, Vector3 direction)
         {
             WeaponDefinition weapon = projectile.Weapon;
-            float multiplier = zone == HitZone.Head ? weapon.HeadMultiplier : zone == HitZone.Limb ? weapon.LimbMultiplier : 1f;
             float distance = Vector3.Distance(projectile.Origin, point);
-            bool killed = victim.ServerDamage(weapon.Damage * multiplier, projectile.Shooter, weapon, zone, distance);
-            projectile.Shooter.HitConfirmRpc(killed, zone == HitZone.Head);
+            float damage = weapon.Damage * weapon.ZoneMultiplier(zone);
+            bool killed = victim.ServerDamage(damage, projectile.Shooter, weapon, zone, distance);
+            projectile.Shooter.HitConfirmRpc(killed, zone == HitZone.Head, point, damage, (byte)zone);
             projectile.Shooter.BloodRpc(point, direction);
         }
 
@@ -256,6 +258,7 @@ namespace Sweep.Combat
                         Time = time,
                         Position = Vector3.Lerp(a.Position, b.Position, t),
                         Crouch = Mathf.Lerp(a.Crouch, b.Crouch, t),
+                        Yaw = Mathf.LerpAngle(a.Yaw, b.Yaw, t),
                         Alive = a.Alive && b.Alive
                     };
                     return true;

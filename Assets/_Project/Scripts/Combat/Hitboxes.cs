@@ -9,30 +9,45 @@ namespace Sweep.Combat
 
         public static bool Intersect(Vector3 start, Vector3 end, Vector3 feet, float crouch, out float fraction, out HitZone zone)
         {
+            return Intersect(start, end, feet, crouch, 0f, out fraction, out zone);
+        }
+
+        /// <summary>
+        /// Kogel (segment) tegen de hitboxen van een speler: hoofd, borst, buik, armen (links/rechts, volgen de kijkrichting) en benen.
+        /// De dichtstbijzijnde treffer telt.
+        /// </summary>
+        public static bool Intersect(Vector3 start, Vector3 end, Vector3 feet, float crouch, float yaw, out float fraction, out HitZone zone)
+        {
             fraction = float.MaxValue;
             zone = HitZone.Body;
             float scale = Mathf.Lerp(StandingHeight, CrouchHeight, crouch) / StandingHeight;
+            Quaternion facing = Quaternion.Euler(0f, yaw, 0f);
+            Vector3 right = facing * Vector3.right;
+            Vector3 forward = facing * Vector3.forward;
 
-            Vector3 head = feet + Vector3.up * (1.66f * scale);
-            if (SegmentSphere(start, end, head, 0.13f, out float headFraction) && headFraction < fraction)
-            {
-                fraction = headFraction;
-                zone = HitZone.Head;
-            }
+            Test(SegmentSphere(start, end, feet + Vector3.up * (1.66f * scale), 0.13f, out float f), f, HitZone.Head, ref fraction, ref zone);
+            Test(SegmentCapsule(start, end, feet + Vector3.up * (1.22f * scale), feet + Vector3.up * (1.48f * scale), 0.22f, out f), f, HitZone.Body, ref fraction, ref zone);
+            Test(SegmentCapsule(start, end, feet + Vector3.up * (0.96f * scale), feet + Vector3.up * (1.2f * scale), 0.2f, out f), f, HitZone.Stomach, ref fraction, ref zone);
+            Test(SegmentCapsule(start, end, feet + Vector3.up * 0.12f, feet + Vector3.up * (0.92f * scale), 0.17f, out f), f, HitZone.Limb, ref fraction, ref zone);
 
-            if (SegmentCapsule(start, end, feet + Vector3.up * (0.98f * scale), feet + Vector3.up * (1.48f * scale), 0.23f, out float bodyFraction) && bodyFraction < fraction)
+            // Armen: van de schouder naar voren-omlaag (je houdt een wapen vast).
+            for (int side = -1; side <= 1; side += 2)
             {
-                fraction = bodyFraction;
-                zone = HitZone.Body;
-            }
-
-            if (SegmentCapsule(start, end, feet + Vector3.up * 0.12f, feet + Vector3.up * (0.92f * scale), 0.17f, out float legFraction) && legFraction < fraction)
-            {
-                fraction = legFraction;
-                zone = HitZone.Limb;
+                Vector3 shoulder = feet + Vector3.up * (1.44f * scale) + right * (0.25f * side);
+                Vector3 hand = feet + Vector3.up * (1.16f * scale) + right * (0.16f * side) + forward * 0.32f;
+                Test(SegmentCapsule(start, end, hand, shoulder, 0.07f, out f), f, HitZone.Arm, ref fraction, ref zone);
             }
 
             return fraction <= 1f;
+        }
+
+        private static void Test(bool hit, float candidate, HitZone candidateZone, ref float fraction, ref HitZone zone)
+        {
+            if (hit && candidate < fraction)
+            {
+                fraction = candidate;
+                zone = candidateZone;
+            }
         }
 
         private static bool SegmentSphere(Vector3 start, Vector3 end, Vector3 center, float radius, out float fraction)

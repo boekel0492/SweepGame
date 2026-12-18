@@ -3,11 +3,14 @@ using Unity.Netcode;
 
 namespace Sweep.Combat
 {
+    /// <summary>Waar een kogel raakt. Body = borst, Limb = benen (oude namen behouden voor compatibiliteit).</summary>
     public enum HitZone : byte
     {
         Body = 0,
         Head = 1,
-        Limb = 2
+        Limb = 2,
+        Arm = 3,
+        Stomach = 4
     }
 
     public struct WeaponState : INetworkSerializeByMemcpy
