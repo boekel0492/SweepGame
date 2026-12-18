@@ -1,0 +1,22 @@
+﻿# Wapen-balans van Sweep. Pas getallen aan (komma of punt mag) en doe Sweep > Build Play-Test Map.
+# schade: schade per kogel op de borst
+# hoofd_x: factor hoofd
+# buik_x: factor buik
+# arm_x: factor armen
+# been_x: factor benen
+# schoten_per_minuut: vuursnelheid
+# magazijn: kogels in standaard magazijn
+# reload_s: reloadtijd (seconden)
+# reload_leeg_s: reloadtijd leeg magazijn
+# kogelsnelheid: m/s
+# luchtweerstand: hoe snel de kogel afremt (hoger = minder bereik)
+# max_vliegtijd_s: kogel verdwijnt na zoveel seconden (bepaalt max bereik)
+# spreiding_heup: graden
+# spreiding_richten: graden
+# terugslag_omhoog: graden per schot
+# terugslag_opzij: graden per schot (willekeurig links/rechts)
+# zoom_richten: horizontale kijkhoek bij richten (lager = meer zoom)
+wapen;schade;hoofd_x;buik_x;arm_x;been_x;schoten_per_minuut;magazijn;reload_s;reload_leeg_s;kogelsnelheid;luchtweerstand;max_vliegtijd_s;spreiding_heup;spreiding_richten;terugslag_omhoog;terugslag_opzij;zoom_richten
+AK47;34;2,5;0,9;0,55;0,65;600;30;3,2;3,7;715;0,05;3;2,5;0,3;1,1;0,45;70
+Pistol;22;2,5;0,9;0,55;0,65;400;15;2;2,4;360;0,05;3;2;0,6;1,6;0,6;75
+Sniper;85;3;0,9;0,55;0,7;40;5;3,4;4,2;850;0,05;3;4;0,02;4;1;15

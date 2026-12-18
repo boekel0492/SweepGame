@@ -463,6 +463,7 @@ namespace Sweep.EditorTools
             weapon.VisualPrefab = visual;
             ApplyHold(spec.Name, weapon);
             ApplyReload(spec.Name, weapon);
+            WeaponBalance.Apply(spec.Name, weapon);
             string fire = spec.Name == "AK47" ? "AK47_Fire" : spec.Name == "Pistol" ? "Pistol_Fire" : "Sniper_Fire";
             // Echte schoten (Crunchy's Gun Sound Pack) in Audio/Weapons/Fire: <naam>_1..n. Anders het oude geluid.
             List<AudioClip> variants = new List<AudioClip>();
