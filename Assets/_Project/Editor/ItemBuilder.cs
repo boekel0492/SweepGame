@@ -978,6 +978,19 @@ namespace Sweep.EditorTools
             recipes.Add(Recipe(items, "visfilet", 2, 3f, "Eten", "mes", ("vis", 1)));
             recipes.Add(Recipe(items, "gebakken_visfilet", 1, 8f, "Eten", "aansteker", ("visfilet", 1), ("hout", 1)));
             recipes.Add(Recipe(items, "rugzak", 1, 20f, "Kleding", null, ("slaapzak", 1), ("ducttape", 2), ("karabiner", 2)));
+            // Wapens (WCrafting): metaal uit ertsrotsen omsmelten; wapens vragen hoogwaardig metaal.
+            recipes.Add(Recipe(items, "wapenonderhoud", 1, 8f, "Wapens", null, ("metaalfragmenten", 20), ("ducttape", 1)));
+            recipes.Add(Recipe(items, "munitie_9mm", 12, 6f, "Wapens", null, ("metaalfragmenten", 10)));
+            recipes.Add(Recipe(items, "munitie_762", 10, 8f, "Wapens", null, ("metaalfragmenten", 20)));
+            recipes.Add(Recipe(items, "munitie_308", 5, 8f, "Wapens", null, ("metaalfragmenten", 20)));
+            recipes.Add(Recipe(items, "m9_magazijn", 1, 10f, "Wapens", null, ("metaalfragmenten", 40)));
+            recipes.Add(Recipe(items, "ak_magazijn", 1, 12f, "Wapens", null, ("metaalfragmenten", 75)));
+            recipes.Add(Recipe(items, "pistol", 1, 30f, "Wapens", null, ("metaalfragmenten", 150), ("hout", 50)));
+            recipes.Add(Recipe(items, "ak47", 1, 45f, "Wapens", null, ("hoogwaardig_metaal", 20), ("metaalfragmenten", 250), ("hout", 100)));
+            recipes.Add(Recipe(items, "sniper", 1, 50f, "Wapens", null, ("hoogwaardig_metaal", 30), ("metaalfragmenten", 200), ("hout", 150)));
+            recipes.Add(Recipe(items, "demper", 1, 20f, "Wapens", null, ("metaalfragmenten", 60), ("ducttape", 1)));
+            recipes.Add(Recipe(items, "red_dot", 1, 20f, "Wapens", null, ("hoogwaardig_metaal", 5), ("metaalfragmenten", 40)));
+            recipes.Add(Recipe(items, "scope_4x", 1, 25f, "Wapens", null, ("hoogwaardig_metaal", 10), ("metaalfragmenten", 60)));
             recipes.RemoveAll(r => r == null);
             return recipes;
         }
