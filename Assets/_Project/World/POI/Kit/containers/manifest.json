@@ -1,0 +1,31 @@
+{
+ "pack": "containers",
+ "pieces": [
+  {
+   "name": "containers",
+   "file": "containers.fbx",
+   "size": [
+    24.81,
+    3.12,
+    27.41
+   ],
+   "polys": 660
+  }
+ ],
+ "materials": [
+  {
+   "name": "standardSurface2SG",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "containers_standardsurface2sg_d.jpg",
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

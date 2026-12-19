@@ -207,6 +207,7 @@ namespace Sweep.WorldGen
             CreateDeadwood();
             CreateNodes();
             CreateProps();
+            CreatePois();
             CreateWater();
             CreateBridges();
             CreateBounds();
@@ -622,6 +623,43 @@ namespace Sweep.WorldGen
             }
 
             CreateWires(root, placed);
+        }
+
+        // POIs: elk stuk uit de kit op zijn plek (statisch, met mesh-colliders uit de prefab).
+        private void CreatePois()
+        {
+            if (data.Pois == null || data.Pois.Count == 0 || settings.PoiKit == null)
+            {
+                return;
+            }
+
+            GameObject parent = new GameObject("POIs");
+            parent.transform.SetParent(transform, false);
+            created.Add(parent);
+            int missing = 0;
+            foreach (WorldPoi poi in data.Pois)
+            {
+                GameObject group = new GameObject("POI_" + poi.Kind + "_" + poi.Name);
+                group.transform.SetParent(parent.transform, false);
+                group.transform.position = poi.Center;
+                foreach (PoiPlacement placement in poi.Pieces)
+                {
+                    PoiPiece piece = settings.PoiKit.Find(placement.Piece);
+                    if (piece == null || piece.Prefab == null)
+                    {
+                        missing++;
+                        continue;
+                    }
+
+                    Instantiate(piece.Prefab, placement.Position, placement.Rotation, group.transform);
+                }
+            }
+
+            Debug.Log("[Sweep] " + data.Pois.Count + " POIs geplaatst" + (missing > 0 ? " (" + missing + " stukken niet in de kit)" : "") + ".");
+            foreach (WorldPoi poi in data.Pois)
+            {
+                Debug.Log("[Sweep] POI " + poi.Kind + " '" + poi.Name + "': tp " + Mathf.RoundToInt(poi.Center.x) + " " + Mathf.RoundToInt(poi.Center.y + 3f) + " " + Mathf.RoundToInt(poi.Center.z));
+            }
         }
 
         // Sagging power lines between linked poles: thin tubes along a catenary-like curve, merged into a few meshes.
@@ -1052,7 +1090,48 @@ namespace Sweep.WorldGen
             }
 
             AddWreckLoot(parent, points);
+            AddPoiLoot(parent, points);
             return points;
+        }
+
+        // Loot in de POIs: op de plekken die de indeling aangeeft, uit de tabel met dezelfde naam.
+        private void AddPoiLoot(Transform parent, List<LootSpawnPoint> points)
+        {
+            if (data.Pois == null)
+            {
+                return;
+            }
+
+            Dictionary<string, WorldLootSpot> spots = new Dictionary<string, WorldLootSpot>();
+            foreach (WorldLootSpot spot in settings.Loot)
+            {
+                if (spot != null && spot.Table != null && !string.IsNullOrEmpty(spot.Name))
+                {
+                    spots[spot.Name] = spot;
+                }
+            }
+
+            int count = 0;
+            foreach (WorldPoi poi in data.Pois)
+            {
+                foreach (PoiLoot loot in poi.Loot)
+                {
+                    if (!spots.TryGetValue(loot.Spot, out WorldLootSpot spot))
+                    {
+                        continue;
+                    }
+
+                    GameObject pointObject = new GameObject("Loot_POI_" + poi.Name + "_" + (++count));
+                    pointObject.transform.SetParent(parent, false);
+                    pointObject.transform.SetPositionAndRotation(loot.Position, Quaternion.Euler(0f, loot.Yaw, 0f));
+                    LootSpawnPoint point = pointObject.AddComponent<LootSpawnPoint>();
+                    point.Table = spot.Table;
+                    point.Crate = spot.Crate;
+                    point.CrateRolls = spot.Rolls;
+                    point.RespawnSeconds = spot.RespawnSeconds;
+                    points.Add(point);
+                }
+            }
         }
 
         // Pickup wrecks carry a crate in the bed, filled from the civilian table.

@@ -1,0 +1,179 @@
+{
+ "pack": "crates",
+ "pieces": [
+  {
+   "name": "crates_00_lid",
+   "file": "crates_00_lid.fbx",
+   "size": [
+    1.29,
+    1.19,
+    1.06
+   ],
+   "polys": 516
+  },
+  {
+   "name": "crates_01_box3_by_jungle_jim",
+   "file": "crates_01_box3_by_jungle_jim.fbx",
+   "size": [
+    0.87,
+    0.87,
+    0.87
+   ],
+   "polys": 126
+  },
+  {
+   "name": "crates_02_box1_by_jungle_jim",
+   "file": "crates_02_box1_by_jungle_jim.fbx",
+   "size": [
+    0.91,
+    0.91,
+    0.91
+   ],
+   "polys": 59
+  },
+  {
+   "name": "crates_03_box2_by_jungle_jim",
+   "file": "crates_03_box2_by_jungle_jim.fbx",
+   "size": [
+    1.12,
+    1.12,
+    1.12
+   ],
+   "polys": 55
+  },
+  {
+   "name": "crates_04_box5_by_jungle_jim",
+   "file": "crates_04_box5_by_jungle_jim.fbx",
+   "size": [
+    1.1,
+    1.1,
+    1.1
+   ],
+   "polys": 54
+  },
+  {
+   "name": "crates_05_box6_by_jungle_jim",
+   "file": "crates_05_box6_by_jungle_jim.fbx",
+   "size": [
+    1.76,
+    0.83,
+    1.09
+   ],
+   "polys": 38
+  }
+ ],
+ "materials": [
+  {
+   "name": "Material.005",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.1,
+   "base": "crates_material_005_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.003",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.1,
+   "base": "crates_material_003_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.1,
+   "base": "crates_material_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Empty",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.071,
+   "base": "crates_empty_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Material.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.1,
+   "base": "crates_material_001_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Empty.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.071,
+   "base": "crates_empty_001_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Material.006",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.532,
+   "smoothness": 0.1,
+   "base": "crates_material_006_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.002",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "base": "crates_material_002_d.jpg",
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

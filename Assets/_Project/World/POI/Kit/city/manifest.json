@@ -1,0 +1,101 @@
+{
+ "pack": "city",
+ "pieces": [
+  {
+   "name": "city",
+   "file": "city.fbx",
+   "size": [
+    22.76,
+    5.51,
+    28.0
+   ],
+   "polys": 8582
+  }
+ ],
+ "materials": [
+  {
+   "name": "Material.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.453,
+   "base": "city_material_001_d.jpg",
+   "normal": "city_material_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Material.003",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.236,
+   "base": "city_material_003_d.jpg",
+   "normal": "city_material_003_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Material.002",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.105,
+   "smoothness": 0.436,
+   "base": "city_material_002_d.jpg",
+   "normal": "city_material_002_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Material.006",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "city_material_006_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Material.007",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "city_material_007_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "\u043f\u0440\u043e\u0432\u043e\u0434\u0430",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

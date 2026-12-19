@@ -160,7 +160,8 @@ namespace Sweep.WorldGen
         private List<Vector2> PickJunctions()
         {
             List<Vector2> nodes = new List<Vector2>();
-            const int sectors = 4;
+            // Grotere kaart = meer kruispunten (4x4 bij 4 km, 5x5 bij 6 km).
+            int sectors = Mathf.Clamp(Mathf.RoundToInt(size / 1200f), 4, 6);
             float sector = size / sectors;
             for (int sz = 0; sz < sectors; sz++)
             {

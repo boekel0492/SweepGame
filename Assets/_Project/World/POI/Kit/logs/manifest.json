@@ -1,0 +1,181 @@
+{
+ "pack": "logs",
+ "pieces": [
+  {
+   "name": "logs_00_sm_woodlogs_v15",
+   "file": "logs_00_sm_woodlogs_v15.fbx",
+   "size": [
+    1.45,
+    0.32,
+    0.99
+   ],
+   "polys": 422
+  },
+  {
+   "name": "logs_01_sm_woodlogs_v11",
+   "file": "logs_01_sm_woodlogs_v11.fbx",
+   "size": [
+    0.3,
+    0.07,
+    0.49
+   ],
+   "polys": 41
+  },
+  {
+   "name": "logs_02_sm_woodlogs_v1",
+   "file": "logs_02_sm_woodlogs_v1.fbx",
+   "size": [
+    0.1,
+    0.07,
+    0.56
+   ],
+   "polys": 68
+  },
+  {
+   "name": "logs_03_sm_woodlogs_v2",
+   "file": "logs_03_sm_woodlogs_v2.fbx",
+   "size": [
+    0.13,
+    0.08,
+    0.44
+   ],
+   "polys": 98
+  },
+  {
+   "name": "logs_04_sm_woodlogs_v12",
+   "file": "logs_04_sm_woodlogs_v12.fbx",
+   "size": [
+    0.17,
+    0.04,
+    0.84
+   ],
+   "polys": 32
+  },
+  {
+   "name": "logs_05_sm_woodlogs_v3",
+   "file": "logs_05_sm_woodlogs_v3.fbx",
+   "size": [
+    0.16,
+    0.15,
+    0.48
+   ],
+   "polys": 168
+  },
+  {
+   "name": "logs_06_sm_woodlogs_v13",
+   "file": "logs_06_sm_woodlogs_v13.fbx",
+   "size": [
+    0.27,
+    0.07,
+    0.84
+   ],
+   "polys": 30
+  },
+  {
+   "name": "logs_07_sm_woodlogs_v4",
+   "file": "logs_07_sm_woodlogs_v4.fbx",
+   "size": [
+    0.09,
+    0.1,
+    0.32
+   ],
+   "polys": 203
+  },
+  {
+   "name": "logs_08_sm_woodlogs_v16",
+   "file": "logs_08_sm_woodlogs_v16.fbx",
+   "size": [
+    1.02,
+    0.24,
+    0.89
+   ],
+   "polys": 337
+  },
+  {
+   "name": "logs_09_sm_woodlogs_v5",
+   "file": "logs_09_sm_woodlogs_v5.fbx",
+   "size": [
+    0.09,
+    0.04,
+    0.31
+   ],
+   "polys": 155
+  },
+  {
+   "name": "logs_10_sm_woodlogs_v14",
+   "file": "logs_10_sm_woodlogs_v14.fbx",
+   "size": [
+    0.31,
+    0.21,
+    0.36
+   ],
+   "polys": 62
+  },
+  {
+   "name": "logs_11_sm_woodlogs_v6",
+   "file": "logs_11_sm_woodlogs_v6.fbx",
+   "size": [
+    0.12,
+    0.09,
+    0.82
+   ],
+   "polys": 217
+  },
+  {
+   "name": "logs_12_sm_woodlogs_v7",
+   "file": "logs_12_sm_woodlogs_v7.fbx",
+   "size": [
+    0.16,
+    0.09,
+    0.74
+   ],
+   "polys": 188
+  },
+  {
+   "name": "logs_13_sm_woodlogs_v9",
+   "file": "logs_13_sm_woodlogs_v9.fbx",
+   "size": [
+    0.84,
+    0.33,
+    0.79
+   ],
+   "polys": 255
+  },
+  {
+   "name": "logs_14_sm_woodlogs_v8",
+   "file": "logs_14_sm_woodlogs_v8.fbx",
+   "size": [
+    0.42,
+    0.1,
+    0.43
+   ],
+   "polys": 162
+  },
+  {
+   "name": "logs_15_sm_woodlogs_v10",
+   "file": "logs_15_sm_woodlogs_v10.fbx",
+   "size": [
+    0.74,
+    0.38,
+    0.54
+   ],
+   "polys": 1176
+  }
+ ],
+ "materials": [
+  {
+   "name": "WoodLogs_M",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.447,
+   "base": "logs_woodlogs_m_d.jpg",
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

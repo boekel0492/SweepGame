@@ -262,6 +262,9 @@ namespace Sweep.WorldGen
 
         public List<WorldLootSpot> Loot = new List<WorldLootSpot>();
 
+        [Header("POIs")]
+        public PoiKit PoiKit;
+
         public static WorldSettings Load()
         {
             return Resources.Load<WorldSettings>(ResourcePath);

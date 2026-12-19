@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 644a835827fc24046a24c14085e9a773, type: 3}
   m_Name: WorldSettings
   m_EditorClassIdentifier: Sweep.Runtime::Sweep.WorldGen.WorldSettings
-  Size: 4000
-  HeightmapResolution: 2049
+  Size: 6000
+  HeightmapResolution: 4097
   AlphamapResolution: 2048
   DetailResolution: 2048
   MaxHeight: 320
@@ -271,41 +271,42 @@ MonoBehaviour:
     Table: {fileID: 11400000, guid: d7e0349e73a8b3945980a2e4bc87c0f5, type: 2}
     Crate: 1
     Rolls: 4
-    Count: 14
+    Count: 3
     RespawnSeconds: 240
     ForestOnly: 0
   - Name: Huis
     Table: {fileID: 11400000, guid: 3ce7b42629be064429834b08bddb2b0c, type: 2}
     Crate: 1
     Rolls: 5
-    Count: 45
+    Count: 12
     RespawnSeconds: 180
     ForestOnly: 0
   - Name: Medisch
     Table: {fileID: 11400000, guid: 0c5461882ebd5794a8a34c453ba1891b, type: 2}
     Crate: 1
     Rolls: 3
-    Count: 18
+    Count: 5
     RespawnSeconds: 180
     ForestOnly: 0
   - Name: MilitairLos
     Table: {fileID: 11400000, guid: d7e0349e73a8b3945980a2e4bc87c0f5, type: 2}
     Crate: 0
     Rolls: 1
-    Count: 25
+    Count: 6
     RespawnSeconds: 240
     ForestOnly: 0
   - Name: HuisLos
     Table: {fileID: 11400000, guid: 3ce7b42629be064429834b08bddb2b0c, type: 2}
     Crate: 0
     Rolls: 1
-    Count: 80
+    Count: 30
     RespawnSeconds: 150
     ForestOnly: 0
   - Name: Natuur
     Table: {fileID: 11400000, guid: dc3b56e97bdb11b41b1130da5de39dae, type: 2}
     Crate: 0
     Rolls: 1
-    Count: 180
+    Count: 320
     RespawnSeconds: 120
     ForestOnly: 1
+  PoiKit: {fileID: 11400000, guid: baffa0d45e302de448905bd2f38d8b00, type: 2}

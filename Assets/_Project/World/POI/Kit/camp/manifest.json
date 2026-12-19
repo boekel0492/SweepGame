@@ -1,0 +1,407 @@
+{
+ "pack": "camp",
+ "pieces": [
+  {
+   "name": "camp_01_backpack",
+   "file": "camp_01_backpack.fbx",
+   "size": [
+    0.88,
+    0.8,
+    0.73
+   ],
+   "polys": 148
+  },
+  {
+   "name": "camp_03_farol",
+   "file": "camp_03_farol.fbx",
+   "size": [
+    0.26,
+    0.6,
+    0.31
+   ],
+   "polys": 244
+  },
+  {
+   "name": "camp_07_backpack_001",
+   "file": "camp_07_backpack_001.fbx",
+   "size": [
+    0.61,
+    0.8,
+    0.68
+   ],
+   "polys": 148
+  },
+  {
+   "name": "camp_11_bonfire",
+   "file": "camp_11_bonfire.fbx",
+   "size": [
+    0.88,
+    0.29,
+    0.92
+   ],
+   "polys": 192
+  },
+  {
+   "name": "camp_12_axe",
+   "file": "camp_12_axe.fbx",
+   "size": [
+    0.31,
+    0.76,
+    0.05
+   ],
+   "polys": 51
+  },
+  {
+   "name": "camp_20_can",
+   "file": "camp_20_can.fbx",
+   "size": [
+    0.2,
+    0.22,
+    0.19
+   ],
+   "polys": 9
+  },
+  {
+   "name": "camp_26_casserole",
+   "file": "camp_26_casserole.fbx",
+   "size": [
+    0.44,
+    0.25,
+    0.55
+   ],
+   "polys": 70
+  },
+  {
+   "name": "camp_32_cup",
+   "file": "camp_32_cup.fbx",
+   "size": [
+    0.27,
+    0.2,
+    0.2
+   ],
+   "polys": 86
+  },
+  {
+   "name": "camp_33_branch_01",
+   "file": "camp_33_branch_01.fbx",
+   "size": [
+    0.54,
+    0.05,
+    0.18
+   ],
+   "polys": 17
+  },
+  {
+   "name": "camp_34_branch",
+   "file": "camp_34_branch.fbx",
+   "size": [
+    0.68,
+    0.06,
+    0.36
+   ],
+   "polys": 21
+  },
+  {
+   "name": "camp_35_sleeping_bag",
+   "file": "camp_35_sleeping_bag.fbx",
+   "size": [
+    0.92,
+    0.18,
+    1.96
+   ],
+   "polys": 31
+  },
+  {
+   "name": "camp_36_sleeping_bag_01",
+   "file": "camp_36_sleeping_bag_01.fbx",
+   "size": [
+    0.89,
+    0.35,
+    0.4
+   ],
+   "polys": 49
+  }
+ ],
+ "materials": [
+  {
+   "name": "hunting_rifle",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_hunting_rifle_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Backpack",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_backpack_d.jpg",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "farol",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_farol_d.jpg",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Glass",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.986,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Lantern",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_lantern_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "bonfire",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_bonfire_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Axe",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_axe_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "band",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Torch",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "camp_torch_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "knife",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_knife_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Battery",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_battery_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Bengal",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_bengal_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Can",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_can_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "bengal",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_bengal_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "zippo",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.022,
+   "base": "camp_zippo_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "match",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_match_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Casserole",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_casserole_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Cup",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_cup_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "sleeping_bag",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_sleeping_bag_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "sleeping_bag_01",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "camp_sleeping_bag_01_d.jpg",
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

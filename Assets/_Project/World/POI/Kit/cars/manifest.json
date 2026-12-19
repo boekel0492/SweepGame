@@ -1,0 +1,275 @@
+{
+ "pack": "cars",
+ "pieces": [
+  {
+   "name": "cars_00_car_05",
+   "file": "cars_00_car_05.fbx",
+   "size": [
+    2.71,
+    1.91,
+    5.05
+   ],
+   "polys": 623
+  },
+  {
+   "name": "cars_01_car_03",
+   "file": "cars_01_car_03.fbx",
+   "size": [
+    2.04,
+    1.6,
+    5.11
+   ],
+   "polys": 558
+  },
+  {
+   "name": "cars_02_car_01",
+   "file": "cars_02_car_01.fbx",
+   "size": [
+    1.71,
+    1.63,
+    3.98
+   ],
+   "polys": 740
+  },
+  {
+   "name": "cars_03_car_05_001",
+   "file": "cars_03_car_05_001.fbx",
+   "size": [
+    2.68,
+    1.91,
+    5.05
+   ],
+   "polys": 1859
+  },
+  {
+   "name": "cars_04_car_01_001",
+   "file": "cars_04_car_01_001.fbx",
+   "size": [
+    1.71,
+    1.63,
+    3.98
+   ],
+   "polys": 2149
+  },
+  {
+   "name": "cars_05_car_03_002",
+   "file": "cars_05_car_03_002.fbx",
+   "size": [
+    2.06,
+    1.57,
+    5.11
+   ],
+   "polys": 1621
+  },
+  {
+   "name": "cars_06_car_02",
+   "file": "cars_06_car_02.fbx",
+   "size": [
+    2.66,
+    2.17,
+    5.26
+   ],
+   "polys": 586
+  },
+  {
+   "name": "cars_07_car_04",
+   "file": "cars_07_car_04.fbx",
+   "size": [
+    2.22,
+    1.53,
+    5.23
+   ],
+   "polys": 434
+  },
+  {
+   "name": "cars_08_car_02_002",
+   "file": "cars_08_car_02_002.fbx",
+   "size": [
+    2.66,
+    2.17,
+    5.26
+   ],
+   "polys": 1673
+  },
+  {
+   "name": "cars_09_car_04_001",
+   "file": "cars_09_car_04_001.fbx",
+   "size": [
+    2.23,
+    1.53,
+    5.23
+   ],
+   "polys": 1210
+  }
+ ],
+ "materials": [
+  {
+   "name": "Mirror",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 1.0,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_05",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_05_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_03",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_03_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_01",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_01_d.jpg",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Glass",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_05_Interior",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_05_interior_d.jpg",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Car_Interior_01",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_interior_01_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_03_Interior",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_03_interior_d.jpg",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Car_02",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_02_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_02_Interior",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_02_interior_d.jpg",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Car_04",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_04_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Car_04_Interior",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "cars_car_04_interior_d.jpg",
+   "normal": null,
+   "cutout": true
+  }
+ ]
+}

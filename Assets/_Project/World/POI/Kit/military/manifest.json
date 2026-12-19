@@ -1,0 +1,493 @@
+{
+ "pack": "military",
+ "pieces": [
+  {
+   "name": "military_00_circle_020",
+   "file": "military_00_circle_020.fbx",
+   "size": [
+    7.92,
+    3.9,
+    4.94
+   ],
+   "polys": 1176
+  },
+  {
+   "name": "military_01_circle_022",
+   "file": "military_01_circle_022.fbx",
+   "size": [
+    7.67,
+    3.79,
+    3.92
+   ],
+   "polys": 364
+  },
+  {
+   "name": "military_02_circle_008",
+   "file": "military_02_circle_008.fbx",
+   "size": [
+    7.92,
+    3.9,
+    11.74
+   ],
+   "polys": 2560
+  },
+  {
+   "name": "military_03_plane",
+   "file": "military_03_plane.fbx",
+   "size": [
+    3.8,
+    3.36,
+    10.59
+   ],
+   "polys": 816
+  },
+  {
+   "name": "military_04_circle_029",
+   "file": "military_04_circle_029.fbx",
+   "size": [
+    7.59,
+    3.86,
+    7.9
+   ],
+   "polys": 808
+  },
+  {
+   "name": "military_05_circle_031",
+   "file": "military_05_circle_031.fbx",
+   "size": [
+    7.88,
+    8.36,
+    6.48
+   ],
+   "polys": 4668
+  },
+  {
+   "name": "military_06_plane_004",
+   "file": "military_06_plane_004.fbx",
+   "size": [
+    3.06,
+    0.93,
+    3.33
+   ],
+   "polys": 340
+  },
+  {
+   "name": "military_07_cube",
+   "file": "military_07_cube.fbx",
+   "size": [
+    3.08,
+    1.0,
+    0.75
+   ],
+   "polys": 68
+  },
+  {
+   "name": "military_08_circle_035",
+   "file": "military_08_circle_035.fbx",
+   "size": [
+    1.58,
+    4.78,
+    2.67
+   ],
+   "polys": 1442
+  },
+  {
+   "name": "military_09_circle_041",
+   "file": "military_09_circle_041.fbx",
+   "size": [
+    1.09,
+    0.21,
+    1.09
+   ],
+   "polys": 480
+  },
+  {
+   "name": "military_10_plane_010",
+   "file": "military_10_plane_010.fbx",
+   "size": [
+    6.67,
+    2.96,
+    0.83
+   ],
+   "polys": 622
+  },
+  {
+   "name": "military_11_plane_011",
+   "file": "military_11_plane_011.fbx",
+   "size": [
+    3.06,
+    2.9,
+    0.2
+   ],
+   "polys": 82
+  },
+  {
+   "name": "military_12_plane_013",
+   "file": "military_12_plane_013.fbx",
+   "size": [
+    3.83,
+    8.36,
+    3.52
+   ],
+   "polys": 1252
+  },
+  {
+   "name": "military_13_plane_012",
+   "file": "military_13_plane_012.fbx",
+   "size": [
+    3.06,
+    2.9,
+    0.2
+   ],
+   "polys": 58
+  },
+  {
+   "name": "military_14_plane_015",
+   "file": "military_14_plane_015.fbx",
+   "size": [
+    4.0,
+    3.04,
+    0.03
+   ],
+   "polys": 58
+  }
+ ],
+ "materials": [
+  {
+   "name": "Lightly soiled white metal",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_lightly_soiled_white_metal_d.jpg",
+   "normal": "military_lightly_soiled_white_metal_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "AR3Dmat PBR Glass Clear",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_ar3dmat_pbr_glass_clear_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Concrete.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_concrete_001_d.jpg",
+   "normal": "military_concrete_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Wood",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_wood_d.jpg",
+   "normal": "military_wood_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "metail ",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_metail_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Lightly soiled white metal.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_lightly_soiled_white_metal_001_d.jpg",
+   "normal": "military_lightly_soiled_white_metal_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Concrete",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_concrete_d.jpg",
+   "normal": "military_concrete_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Black Brick Wall",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_black_brick_wall_d.jpg",
+   "normal": "military_black_brick_wall_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Camo fabric",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_camo_fabric_d.jpg",
+   "normal": "military_camo_fabric_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Carpet fabric",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_carpet_fabric_d.jpg",
+   "normal": "military_carpet_fabric_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Corrugated Shipping Container Metal 50",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_corrugated_shipping_container_metal_50_d.jpg",
+   "normal": "military_corrugated_shipping_container_metal_50_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "AR3Dmat PBR Glass Clear.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_ar3dmat_pbr_glass_clear_001_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "metail .001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_metail_001_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "WOOD TOWER",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_wood_tower_d.jpg",
+   "normal": "military_wood_tower_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Wood.002",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_wood_002_d.jpg",
+   "normal": "military_wood_002_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Machine Chipped Paint",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_machine_chipped_paint_d.jpg",
+   "normal": "military_machine_chipped_paint_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Machine Chipped Paint.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_machine_chipped_paint_001_d.jpg",
+   "normal": "military_machine_chipped_paint_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Wood.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_wood_001_d.jpg",
+   "normal": "military_wood_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Tyre",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_tyre_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "metail black",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_metail_black_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "emit",
+   "color": [
+    0.458,
+    0.458,
+    0.458,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Carpet fabric.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_carpet_fabric_001_d.jpg",
+   "normal": "military_carpet_fabric_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "COCRENTE WALL",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_cocrente_wall_d.jpg",
+   "normal": "military_cocrente_wall_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Metal net",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.75,
+   "base": "military_metal_net_d.png",
+   "normal": "military_metal_net_n.jpg",
+   "cutout": true
+  }
+ ]
+}

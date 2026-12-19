@@ -378,6 +378,24 @@ namespace Sweep.UI.PlayTest
                         label.style.color = new Color(0.96f, 0.94f, 0.88f);
                         label.style.unityFontStyleAndWeight = FontStyle.Bold;
                         break;
+                    case WorldLandmarkKind.Place:
+                        // POI: wit, vet, met een klein vierkantje ervoor.
+                        label.style.fontSize = 12;
+                        label.style.paddingLeft = 11;
+                        VisualElement dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                        dot.style.position = Position.Absolute;
+                        dot.style.left = 0;
+                        dot.style.top = Length.Percent(50);
+                        dot.style.width = 7;
+                        dot.style.height = 7;
+                        dot.style.translate = new Translate(0, Length.Percent(-50));
+                        dot.style.backgroundColor = new Color(0.95f, 0.55f, 0.25f);
+                        dot.style.borderTopWidth = dot.style.borderBottomWidth = dot.style.borderLeftWidth = dot.style.borderRightWidth = 1;
+                        dot.style.borderTopColor = dot.style.borderBottomColor = dot.style.borderLeftColor = dot.style.borderRightColor = new Color(0f, 0f, 0f, 0.7f);
+                        label.Add(dot);
+                        label.style.color = new Color(1f, 0.97f, 0.9f);
+                        label.style.unityFontStyleAndWeight = FontStyle.Bold;
+                        break;
                     default:
                         label.style.fontSize = 12;
                         label.style.color = new Color(0.78f, 0.9f, 1f);

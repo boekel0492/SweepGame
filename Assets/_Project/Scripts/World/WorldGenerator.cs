@@ -24,6 +24,7 @@ namespace Sweep.WorldGen
         public List<WorldRiver> Rivers;
         public List<WorldLake> Lakes;
         public List<WorldLandmark> Landmarks;
+        public List<WorldPoi> Pois;
         public int WaterGrid;
         public float[] WaterLevel;
         public byte[] WaterKind;
@@ -134,6 +135,7 @@ namespace Sweep.WorldGen
             GenerateHeights();
             new WorldWater(data, seed).Generate();
             new WorldRoads(data, seed, ForestMask).Generate();
+            WorldPois.Generate(data, seed, ForestMask);
             GenerateAlphas();
             GenerateTrees();
             GenerateRocks();
@@ -142,6 +144,13 @@ namespace Sweep.WorldGen
             WorldProps.Generate(data, settings, seed, ForestMask, SnowMask);
             GenerateDetails();
             data.Landmarks = WorldLandmarks.Generate(data, SnowMask);
+            if (data.Pois != null)
+            {
+                foreach (WorldPoi poi in data.Pois)
+                {
+                    data.Landmarks.Add(new WorldLandmark { Name = poi.Name, Position = poi.Center, Kind = WorldLandmarkKind.Place });
+                }
+            }
             return data;
         }
 

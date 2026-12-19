@@ -1,0 +1,73 @@
+{
+ "pack": "soviet",
+ "pieces": [
+  {
+   "name": "soviet",
+   "file": "soviet.fbx",
+   "size": [
+    7.12,
+    2.75,
+    16.56
+   ],
+   "polys": 6166
+  }
+ ],
+ "materials": [
+  {
+   "name": "garage_n2",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.447,
+   "base": "soviet_garage_n2_d.jpg",
+   "normal": "soviet_garage_n2_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "garage_1",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "soviet_garage_1_d.jpg",
+   "normal": "soviet_garage_1_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "garage_4",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "soviet_garage_4_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Test",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "soviet_test_d.jpg",
+   "normal": "soviet_test_n.jpg",
+   "cutout": false
+  }
+ ]
+}

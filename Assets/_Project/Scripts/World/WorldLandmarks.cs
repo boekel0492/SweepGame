@@ -8,7 +8,8 @@ namespace Sweep.WorldGen
         Region,
         Peak,
         Lake,
-        River
+        River,
+        Place
     }
 
     public struct WorldLandmark

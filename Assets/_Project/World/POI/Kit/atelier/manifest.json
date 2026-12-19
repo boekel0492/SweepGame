@@ -1,0 +1,241 @@
+{
+ "pack": "atelier",
+ "pieces": [
+  {
+   "name": "atelier",
+   "file": "atelier.fbx",
+   "size": [
+    13.64,
+    8.64,
+    11.69
+   ],
+   "polys": 59998
+  }
+ ],
+ "materials": [
+  {
+   "name": "Basalt_Stone",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.431,
+   "base": "atelier_basalt_stone_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Mortar",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.098,
+   "base": "atelier_mortar_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_01",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_01_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_02",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_02_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_03",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_03_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_04",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_04_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_05",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_05_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_06",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_06_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Limestone_07",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_07_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Dark_Bronze_Metal",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.749,
+   "smoothness": 0.722,
+   "base": "atelier_dark_bronze_metal_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Ivory_Lettering",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "base": "atelier_ivory_lettering_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Paving_Stone",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.569,
+   "base": "atelier_paving_stone_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Window_Glass",
+   "color": [
+    0.8,
+    0.9,
+    0.88,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "base": null,
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Oak_Wood",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "base": "atelier_oak_wood_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Terracotta_Pot",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "atelier_terracotta_pot_d.jpg",
+   "normal": "atelier_terracotta_pot_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Plant_Leaves",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "atelier_plant_leaves_d.jpg",
+   "normal": "atelier_plant_leaves_n.jpg",
+   "cutout": true
+  }
+ ]
+}

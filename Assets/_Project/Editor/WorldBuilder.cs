@@ -39,8 +39,9 @@ namespace Sweep.EditorTools
                 AssetDatabase.CreateAsset(settings, SettingsPath);
             }
 
-            settings.Size = 4000f;
-            settings.HeightmapResolution = 2049;
+            // 6 km eiland (was 4 km): meer ruimte voor POIs. Hoogte-raster blijft ~1,5 m per punt.
+            settings.Size = 6000f;
+            settings.HeightmapResolution = 4097;
             settings.AlphamapResolution = 2048;
             settings.DetailResolution = 2048;
             settings.DetailDistance = 80f;
@@ -111,12 +112,14 @@ namespace Sweep.EditorTools
             settings.FogEnd = 1550f;
 
             settings.Loot = new List<WorldLootSpot>();
-            AddLoot(settings, items, "militair", "Militair", true, 4, 14, 240f, false);
-            AddLoot(settings, items, "huis", "Huis", true, 5, 45, 180f, false);
-            AddLoot(settings, items, "medisch", "Medisch", true, 3, 18, 180f, false);
-            AddLoot(settings, items, "militair", "MilitairLos", false, 1, 25, 240f, false);
-            AddLoot(settings, items, "huis", "HuisLos", false, 1, 80, 150f, false);
-            AddLoot(settings, items, "natuur", "Natuur", false, 1, 180, 120f, true);
+            // Count = losse plekken in het wild; de meeste loot staat in de POIs (WorldPois), met dezelfde namen.
+            AddLoot(settings, items, "militair", "Militair", true, 4, 3, 240f, false);
+            AddLoot(settings, items, "huis", "Huis", true, 5, 12, 180f, false);
+            AddLoot(settings, items, "medisch", "Medisch", true, 3, 5, 180f, false);
+            AddLoot(settings, items, "militair", "MilitairLos", false, 1, 6, 240f, false);
+            AddLoot(settings, items, "huis", "HuisLos", false, 1, 30, 150f, false);
+            AddLoot(settings, items, "natuur", "Natuur", false, 1, 320, 120f, true);
+            settings.PoiKit = PoiKitBuilder.Build();
 
             EditorUtility.SetDirty(settings);
             AssetDatabase.SaveAssets();

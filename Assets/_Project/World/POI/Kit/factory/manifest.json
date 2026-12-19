@@ -1,0 +1,171 @@
+{
+ "pack": "factory",
+ "pieces": [
+  {
+   "name": "factory",
+   "file": "factory.fbx",
+   "size": [
+    20.7,
+    8.97,
+    32.62
+   ],
+   "polys": 77405
+  }
+ ],
+ "materials": [
+  {
+   "name": "Material.002",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_002_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.009",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_009_d.jpg",
+   "normal": "factory_material_009_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Material.008",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_008_d.jpg",
+   "normal": "factory_material_008_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Material.010",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_010_d.jpg",
+   "normal": "factory_material_010_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Material.003",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_003_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material",
+   "color": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": null,
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.006",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_006_d.png",
+   "normal": null,
+   "cutout": true
+  },
+  {
+   "name": "Material.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_001_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.004",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_004_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.005",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_005_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "Material.007",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "factory_material_007_d.jpg",
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

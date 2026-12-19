@@ -1,0 +1,127 @@
+{
+ "pack": "garages",
+ "pieces": [
+  {
+   "name": "garages_00_garage_1_009",
+   "file": "garages_00_garage_1_009.fbx",
+   "size": [
+    4.38,
+    2.4,
+    2.86
+   ],
+   "polys": 40
+  },
+  {
+   "name": "garages_01_garage_1_008",
+   "file": "garages_01_garage_1_008.fbx",
+   "size": [
+    4.33,
+    2.46,
+    2.8
+   ],
+   "polys": 28
+  },
+  {
+   "name": "garages_02_garage_1_006",
+   "file": "garages_02_garage_1_006.fbx",
+   "size": [
+    4.36,
+    2.4,
+    2.8
+   ],
+   "polys": 34
+  },
+  {
+   "name": "garages_03_garage_1_007",
+   "file": "garages_03_garage_1_007.fbx",
+   "size": [
+    4.41,
+    2.46,
+    2.73
+   ],
+   "polys": 52
+  },
+  {
+   "name": "garages_04_garage_1_010",
+   "file": "garages_04_garage_1_010.fbx",
+   "size": [
+    4.3,
+    2.4,
+    2.95
+   ],
+   "polys": 40
+  }
+ ],
+ "materials": [
+  {
+   "name": "garage_4",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_4_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "garage_3",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_3_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "garage_1",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_1_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "garage_2",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_2_d.jpg",
+   "normal": null,
+   "cutout": false
+  },
+  {
+   "name": "garage_5",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_5_d.jpg",
+   "normal": null,
+   "cutout": false
+  }
+ ]
+}

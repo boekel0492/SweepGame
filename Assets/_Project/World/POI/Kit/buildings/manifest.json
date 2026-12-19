@@ -1,0 +1,149 @@
+{
+ "pack": "buildings",
+ "pieces": [
+  {
+   "name": "buildings_00_schoolhouse_n7",
+   "file": "buildings_00_schoolhouse_n7.fbx",
+   "size": [
+    13.3,
+    5.54,
+    8.11
+   ],
+   "polys": 3081
+  },
+  {
+   "name": "buildings_01_small_gas_station",
+   "file": "buildings_01_small_gas_station.fbx",
+   "size": [
+    11.19,
+    3.74,
+    5.3
+   ],
+   "polys": 2326
+  },
+  {
+   "name": "buildings_02_townnet_garage",
+   "file": "buildings_02_townnet_garage.fbx",
+   "size": [
+    12.38,
+    4.82,
+    6.24
+   ],
+   "polys": 1915
+  }
+ ],
+ "materials": [
+  {
+   "name": "schoolhouse_pt1",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_schoolhouse_pt1_d.jpg",
+   "normal": "buildings_schoolhouse_pt1_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "schoolhouse_pt2",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_schoolhouse_pt2_d.jpg",
+   "normal": "buildings_schoolhouse_pt2_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "small_gs_bool",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "base": "buildings_small_gs_bool_d.jpg",
+   "normal": "buildings_small_gs_bool_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "small_gs_props",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "base": "buildings_small_gs_props_d.jpg",
+   "normal": "buildings_small_gs_props_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "small_gs_building",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "base": "buildings_small_gs_building_d.jpg",
+   "normal": "buildings_small_gs_building_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "townnet_pt2",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_townnet_pt2_d.jpg",
+   "normal": "buildings_townnet_pt2_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "townnet_pt1",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_townnet_pt1_d.jpg",
+   "normal": "buildings_townnet_pt1_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "conditioner_gen",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_conditioner_gen_d.jpg",
+   "normal": "buildings_conditioner_gen_n.jpg",
+   "cutout": true
+  }
+ ]
+}

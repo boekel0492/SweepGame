@@ -1,0 +1,231 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b20d93e5174f0da42ba543e670c6a9dd, type: 3}
+  m_Name: PoiKit
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.WorldGen.PoiKit
+  Pieces:
+  - Name: atelier
+    Prefab: {fileID: 5107132820333888569, guid: cd155fce74e3fcd41a7caa7393b7c247, type: 3}
+    Size: {x: 13.643499, y: 8.64, z: 11.687}
+  - Name: buildings_00_schoolhouse_n7
+    Prefab: {fileID: 7410354386266960171, guid: 6dcea3223b9902f44ac245085f2e6dc1, type: 3}
+    Size: {x: 13.30183, y: 5.5432734, z: 8.106209}
+  - Name: buildings_01_small_gas_station
+    Prefab: {fileID: 6609840833606596927, guid: d8cd7fa24afdfa14194102063e5b9e2e, type: 3}
+    Size: {x: 11.186693, y: 3.7381895, z: 5.303096}
+  - Name: buildings_02_townnet_garage
+    Prefab: {fileID: 2003352204500187750, guid: fa8df919e565684479722bd310535028, type: 3}
+    Size: {x: 12.384193, y: 4.8193674, z: 6.2356052}
+  - Name: camp_01_backpack
+    Prefab: {fileID: 7470039020073608930, guid: 7ac542fb7869e1f40a85b95833728694, type: 3}
+    Size: {x: 0.8821279, y: 0.7995529, z: 0.73295313}
+  - Name: camp_03_farol
+    Prefab: {fileID: 3476706221034643921, guid: c69746f94c309b94d95969ecd0331419, type: 3}
+    Size: {x: 0.2620049, y: 0.59593374, z: 0.3097788}
+  - Name: camp_07_backpack_001
+    Prefab: {fileID: 1838064908942293472, guid: 9ed1ed1b62e37794a9d0a939ea75b7d9, type: 3}
+    Size: {x: 0.6083454, y: 0.7995529, z: 0.6822026}
+  - Name: camp_11_bonfire
+    Prefab: {fileID: 2261699546296087691, guid: 4babfa3c67e510245b59a3b7758498df, type: 3}
+    Size: {x: 0.88050354, y: 0.28936803, z: 0.9181118}
+  - Name: camp_12_axe
+    Prefab: {fileID: 8689521636332392783, guid: 0207208f1f75acd42bdfbf0fbcf4075b, type: 3}
+    Size: {x: 0.30975315, y: 0.76462626, z: 0.05263245}
+  - Name: camp_20_can
+    Prefab: {fileID: 7543430039116622598, guid: 6bb3c2dc8b38d61488cf37516eb7ce79, type: 3}
+    Size: {x: 0.19597876, y: 0.21551785, z: 0.19106519}
+  - Name: camp_26_casserole
+    Prefab: {fileID: 108440873144081986, guid: 7f37f0d088d916b40a8a19cc4c74721e, type: 3}
+    Size: {x: 0.44055098, y: 0.25171745, z: 0.54718804}
+  - Name: camp_32_cup
+    Prefab: {fileID: 7425055602137803128, guid: f62b0e4f0f04d244fa9a2af38425a7a4, type: 3}
+    Size: {x: 0.26570505, y: 0.19714591, z: 0.20360014}
+  - Name: camp_33_branch_01
+    Prefab: {fileID: 5507747062448060229, guid: e826dcad170d27b4b93a5d3ef14bbe6a, type: 3}
+    Size: {x: 0.5421906, y: 0.04838804, z: 0.17665768}
+  - Name: camp_34_branch
+    Prefab: {fileID: 2288390446407537458, guid: d3b17a1fdf1d455458578affd92ec844, type: 3}
+    Size: {x: 0.677067, y: 0.055653155, z: 0.35568762}
+  - Name: camp_35_sleeping_bag
+    Prefab: {fileID: 5690682047891333082, guid: fdac817e534d88a4d85bd76b1954af18, type: 3}
+    Size: {x: 0.9202924, y: 0.18127489, z: 1.9572172}
+  - Name: camp_36_sleeping_bag_01
+    Prefab: {fileID: 6162534632372953996, guid: 0b5facd24784b7845b91c0c926bfb34d, type: 3}
+    Size: {x: 0.8917402, y: 0.3524117, z: 0.40094817}
+  - Name: cars_00_car_05
+    Prefab: {fileID: 4258804636044836871, guid: 048246b99bcc70e4d95ce2d959785eaa, type: 3}
+    Size: {x: 2.71201, y: 1.9105338, z: 5.050085}
+  - Name: cars_01_car_03
+    Prefab: {fileID: 4165747675389235156, guid: 01fb911c559dce649bc6ae3aeab4bb1b, type: 3}
+    Size: {x: 2.0383015, y: 1.6002812, z: 5.1141453}
+  - Name: cars_02_car_01
+    Prefab: {fileID: 2378225578960453690, guid: 1500d91cdd94ff449a590904f9c3b82c, type: 3}
+    Size: {x: 1.7131805, y: 1.6301343, z: 3.9824138}
+  - Name: cars_03_car_05_001
+    Prefab: {fileID: 6164151634123412281, guid: a8fa2ea36f4da8747b34426d03e07c48, type: 3}
+    Size: {x: 2.6807573, y: 1.910541, z: 5.0500927}
+  - Name: cars_04_car_01_001
+    Prefab: {fileID: 4718772431978996951, guid: 09663d9f3022fab45bf55bd816790e10, type: 3}
+    Size: {x: 1.7131805, y: 1.6301482, z: 3.9824138}
+  - Name: cars_05_car_03_002
+    Prefab: {fileID: 3207166344880323561, guid: 784ab50bd5ca222418aa805a2ded8e31, type: 3}
+    Size: {x: 2.0623546, y: 1.5712652, z: 5.1141453}
+  - Name: cars_06_car_02
+    Prefab: {fileID: 2066083399417939370, guid: 8e51fd55e61eff8459ee035d468fa66f, type: 3}
+    Size: {x: 2.6632156, y: 2.1653066, z: 5.256974}
+  - Name: cars_07_car_04
+    Prefab: {fileID: 2468888979522146599, guid: 830db876791c85f418a6dffdd9ef607e, type: 3}
+    Size: {x: 2.219047, y: 1.5328093, z: 5.230445}
+  - Name: cars_08_car_02_002
+    Prefab: {fileID: 2485788906859670002, guid: 34327fb114791e447b1e201d2bd2070f, type: 3}
+    Size: {x: 2.6551847, y: 2.1653218, z: 5.2569895}
+  - Name: cars_09_car_04_001
+    Prefab: {fileID: 2977808135630790700, guid: 19d5940c353764c4480f4ceb68a620ad, type: 3}
+    Size: {x: 2.2269154, y: 1.5328248, z: 5.2304444}
+  - Name: city
+    Prefab: {fileID: 3917273635104640765, guid: e009bfed05bbed847a25997586a34260, type: 3}
+    Size: {x: 22.7568, y: 5.51415, z: 27.99931}
+  - Name: containers
+    Prefab: {fileID: 8169502137069252379, guid: 147f326df1b3651419285c0cb170c601, type: 3}
+    Size: {x: 24.80769, y: 3.1160784, z: 27.41433}
+  - Name: crates_00_lid
+    Prefab: {fileID: 149310249031571938, guid: 213ebea3411004e4f95f65f3347e9b44, type: 3}
+    Size: {x: 1.2933362, y: 1.1885408, z: 0.8093451}
+  - Name: crates_01_box3_by_jungle_jim
+    Prefab: {fileID: 4264567948679098290, guid: 300682380b162174b85b611f185ebf83, type: 3}
+    Size: {x: 0.8684272, y: 0.8684273, z: 0.8684273}
+  - Name: crates_02_box1_by_jungle_jim
+    Prefab: {fileID: 34784395007285728, guid: bab1c7046970cce4dbba24f731c677bf, type: 3}
+    Size: {x: 0.9080748, y: 0.90807486, z: 0.90807486}
+  - Name: crates_03_box2_by_jungle_jim
+    Prefab: {fileID: 2767663300296019141, guid: 03e50d317d34c7c4ca9ac39e6fd9700d, type: 3}
+    Size: {x: 1.1157362, y: 1.1157364, z: 1.1157365}
+  - Name: crates_04_box5_by_jungle_jim
+    Prefab: {fileID: 1224587116656369920, guid: c0eb681ee3c0e4c4db00797aa490aca1, type: 3}
+    Size: {x: 1.0974226, y: 1.0974225, z: 1.0974226}
+  - Name: crates_05_box6_by_jungle_jim
+    Prefab: {fileID: 8872651064005387012, guid: 8446a5a921a673643ac6e14766e858b4, type: 3}
+    Size: {x: 1.7641611, y: 0.828195, z: 1.0908134}
+  - Name: factory
+    Prefab: {fileID: 6087249435860235602, guid: 30a6b5325eb298343883715e119e444f, type: 3}
+    Size: {x: 20.695469, y: 10.370067, z: 32.61548}
+  - Name: garages_00_garage_1_009
+    Prefab: {fileID: 8771046587183400220, guid: 8f69be27e665b8d4abea06cb52784424, type: 3}
+    Size: {x: 4.380043, y: 2.4000003, z: 2.8595154}
+  - Name: garages_01_garage_1_008
+    Prefab: {fileID: 5226524841189550805, guid: ba11a6581f64734449cbfb3ae7a637fd, type: 3}
+    Size: {x: 4.329284, y: 2.4555635, z: 2.8000002}
+  - Name: garages_02_garage_1_006
+    Prefab: {fileID: 1745021973658147408, guid: 1075d04bbb1b6e14195d313ac632d4dc, type: 3}
+    Size: {x: 4.356927, y: 2.4000003, z: 2.8000002}
+  - Name: garages_03_garage_1_007
+    Prefab: {fileID: 3750511190474861643, guid: cb39f0b45238bc9419406b2242fcb1ce, type: 3}
+    Size: {x: 4.412996, y: 2.4592953, z: 2.7265508}
+  - Name: garages_04_garage_1_010
+    Prefab: {fileID: 1849797394415532047, guid: 9f36caae08ddb23419253e8b1da3a9b0, type: 3}
+    Size: {x: 4.3013797, y: 2.4000003, z: 2.9540777}
+  - Name: logs_00_sm_woodlogs_v15
+    Prefab: {fileID: 7257169320134395919, guid: bb77a6a3f0864bd449a154d3e51ef422, type: 3}
+    Size: {x: 1.4541377, y: 0.32161954, z: 0.99146414}
+  - Name: logs_01_sm_woodlogs_v11
+    Prefab: {fileID: 7115190322131169158, guid: e172567c5624fbf41894dd4b5998ce8f, type: 3}
+    Size: {x: 0.29669237, y: 0.06859187, z: 0.49122465}
+  - Name: logs_02_sm_woodlogs_v1
+    Prefab: {fileID: 794032177843600415, guid: c3984f28749f630478eeb7944c2bb9f3, type: 3}
+    Size: {x: 0.09731513, y: 0.07498153, z: 0.56223243}
+  - Name: logs_03_sm_woodlogs_v2
+    Prefab: {fileID: 5689886387204312087, guid: b73021a05ced826408271e96a883fdd0, type: 3}
+    Size: {x: 0.13420337, y: 0.077825695, z: 0.4406953}
+  - Name: logs_04_sm_woodlogs_v12
+    Prefab: {fileID: 7575811769237137265, guid: b84218a361da9fb48b3f48852b057e8b, type: 3}
+    Size: {x: 0.16775614, y: 0.043878622, z: 0.83653545}
+  - Name: logs_05_sm_woodlogs_v3
+    Prefab: {fileID: 5316592943723226115, guid: bff5bf797ed25ef4d85c3d20598244ff, type: 3}
+    Size: {x: 0.1558772, y: 0.15466127, z: 0.4794377}
+  - Name: logs_06_sm_woodlogs_v13
+    Prefab: {fileID: 404996190075264825, guid: 1613d0105d73aac44b85fbdf59aa4ef5, type: 3}
+    Size: {x: 0.26845777, y: 0.074708946, z: 0.83653545}
+  - Name: logs_07_sm_woodlogs_v4
+    Prefab: {fileID: 4958498007985209789, guid: 91db0779037f42e4a9926184e9f5b44c, type: 3}
+    Size: {x: 0.090534166, y: 0.09630332, z: 0.3168515}
+  - Name: logs_08_sm_woodlogs_v16
+    Prefab: {fileID: 7033140069717155570, guid: 34016bc35328e7c4c8c6c402ee36cca8, type: 3}
+    Size: {x: 1.0165758, y: 0.24287756, z: 0.8866995}
+  - Name: logs_09_sm_woodlogs_v5
+    Prefab: {fileID: 3491876867455780409, guid: 44d995de220135949ae1b23a54718be9, type: 3}
+    Size: {x: 0.091059856, y: 0.040312845, z: 0.31320482}
+  - Name: logs_10_sm_woodlogs_v14
+    Prefab: {fileID: 1476055017995741404, guid: 2e09627a4b383df419ed4dfb36d3912a, type: 3}
+    Size: {x: 0.30714583, y: 0.2067893, z: 0.35908}
+  - Name: logs_11_sm_woodlogs_v6
+    Prefab: {fileID: 5540321117261222505, guid: ddb7f60767d338c47bd4fd796b6300b5, type: 3}
+    Size: {x: 0.11945929, y: 0.08902474, z: 0.8227243}
+  - Name: logs_12_sm_woodlogs_v7
+    Prefab: {fileID: 917463391380189670, guid: 36bdac889fd43194aa061bbde57a72c4, type: 3}
+    Size: {x: 0.15646613, y: 0.092870496, z: 0.7417072}
+  - Name: logs_13_sm_woodlogs_v9
+    Prefab: {fileID: 6575029978936006901, guid: 4e1cb66d70e80804c9b9148cbbe87024, type: 3}
+    Size: {x: 0.84205556, y: 0.33076718, z: 0.7875458}
+  - Name: logs_14_sm_woodlogs_v8
+    Prefab: {fileID: 4441046124921981669, guid: 61ab37f8abc8ff64e89394622a2f71a6, type: 3}
+    Size: {x: 0.42336553, y: 0.10149748, z: 0.43131083}
+  - Name: logs_15_sm_woodlogs_v10
+    Prefab: {fileID: 7560015479877234387, guid: 4a3523a6c85771849ba5fc391f6555c7, type: 3}
+    Size: {x: 0.7413208, y: 0.37883323, z: 0.53669655}
+  - Name: military_00_circle_020
+    Prefab: {fileID: 1398601115198393371, guid: 32ba1e7e5820c9640bfa0b599e10abee, type: 3}
+    Size: {x: 7.9235306, y: 3.8991094, z: 4.9431353}
+  - Name: military_01_circle_022
+    Prefab: {fileID: 7480454849464360956, guid: 7ba6f6bede1837840a061fa07212e7f1, type: 3}
+    Size: {x: 7.6746054, y: 3.792741, z: 3.9160693}
+  - Name: military_02_circle_008
+    Prefab: {fileID: 4004135488714142068, guid: 2b2d3dd6adce0be4f8318a11e9d1347f, type: 3}
+    Size: {x: 7.923529, y: 3.8991125, z: 11.737562}
+  - Name: military_03_plane
+    Prefab: {fileID: 7129741021667897183, guid: fb4d9a3e23dae554a9736a08e3d1e2df, type: 3}
+    Size: {x: 3.7976198, y: 3.358437, z: 10.590275}
+  - Name: military_04_circle_029
+    Prefab: {fileID: 8526488372816843755, guid: 259895904d7371b4894adf581c4e137e, type: 3}
+    Size: {x: 7.5854836, y: 3.8555927, z: 7.89877}
+  - Name: military_05_circle_031
+    Prefab: {fileID: 1475393152388639743, guid: b4cdececa01a68c43aae7d2ee63da47e, type: 3}
+    Size: {x: 7.877037, y: 8.362137, z: 6.475352}
+  - Name: military_06_plane_004
+    Prefab: {fileID: 2509153523714004624, guid: dffe8cad8c5f3a54e8fec6febf518077, type: 3}
+    Size: {x: 3.0552406, y: 0.92859936, z: 3.3335338}
+  - Name: military_07_cube
+    Prefab: {fileID: 6221010542630712901, guid: 519e41bba6051474197af81b67870c25, type: 3}
+    Size: {x: 3.078909, y: 1.0046977, z: 0.75144863}
+  - Name: military_08_circle_035
+    Prefab: {fileID: 3455881572331158910, guid: 5e4a18f7e339efd419a2b877f8c1165f, type: 3}
+    Size: {x: 1.5797119, y: 4.7836823, z: 2.66705}
+  - Name: military_09_circle_041
+    Prefab: {fileID: 8887470785592305019, guid: 7a79308bd28e91d4cbec9b5d3a930143, type: 3}
+    Size: {x: 1.0899658, y: 0.21107236, z: 1.089966}
+  - Name: military_10_plane_010
+    Prefab: {fileID: 3343292771989363283, guid: 867f135a19ed81e409933e76cb9b7251, type: 3}
+    Size: {x: 6.670059, y: 2.9581456, z: 0.82510215}
+  - Name: military_11_plane_011
+    Prefab: {fileID: 6662235592825958959, guid: bbaca56655ab42740a9133ba4baae723, type: 3}
+    Size: {x: 3.056469, y: 2.9011688, z: 0.19966388}
+  - Name: military_12_plane_013
+    Prefab: {fileID: 4316765052716177322, guid: 8c3e9f76897171b4a8a7358a565fbbd2, type: 3}
+    Size: {x: 3.832222, y: 8.361614, z: 3.5246515}
+  - Name: military_13_plane_012
+    Prefab: {fileID: 1547002308683654766, guid: 9f39c8f83a32db64ebfb2e564d596854, type: 3}
+    Size: {x: 3.056469, y: 2.9011686, z: 0.19966388}
+  - Name: military_14_plane_015
+    Prefab: {fileID: 6942076248375294375, guid: cd41e6ccd0acd734ba3fdffd9f8ad750, type: 3}
+    Size: {x: 4, y: 3.0376227, z: 0.03181146}
+  - Name: soviet
+    Prefab: {fileID: 5602819368001100894, guid: be63ecbafde14624aa9b70cae6bdb156, type: 3}
+    Size: {x: 7.1196, y: 2.7508888, z: 16.559086}
