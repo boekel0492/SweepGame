@@ -49,7 +49,8 @@ namespace Sweep.EditorTools
             Material skin = Lit("FP_SkinArm", "Hand_D.jpg", "Hand_N.png", Color.white);
             Material sleeve = Lit("FP_Sleeve", null, "Hand_N.png", new Color(0.3f, 0.33f, 0.25f));
             Material glove = Lit("FP_Glove", "Glove_D.png", "Glove_N.png", Color.white);
-            Material bare = Lit("FP_BareHand", null, null, new Color(0.83f, 0.62f, 0.5f));
+            // Blote hand: huidkleur, maar de horlogeband/-kast van het handschoen-model zwart (anders lijkt het vlees).
+            Material bare = Lit("FP_BareHand", "BareHand_D.png", null, Color.white);
 
             GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath));
             PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
