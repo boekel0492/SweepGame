@@ -307,7 +307,7 @@ namespace Sweep.Combat
             Vector3 leftElbow = leftLower.position;
 
             // 2. Wat ViewmodelWeapon met de armen deed t.o.v. de rust (terugslag, reload-lift): dat krijgt het pistool ook.
-            Matrix4x4 rest = Matrix4x4.TRS(rootInCameraPosition + pistolDef.PistolArmsOffset, rootInCameraRotation, transform.localScale);
+            Matrix4x4 rest = Matrix4x4.TRS(rootInCameraPosition + pistolDef.PistolArmsOffset + pistolDef.PistolAimArmsShift * pistolAim, rootInCameraRotation, transform.localScale);
             Matrix4x4 now = Matrix4x4.TRS(transform.localPosition, transform.localRotation, transform.localScale);
             Matrix4x4 delta = now * rest.inverse;
             Quaternion deltaRotation = delta.rotation;
@@ -371,6 +371,13 @@ namespace Sweep.Combat
             Quaternion rightRotation = weaponBone.rotation * rightRotInWeapon;
             Solve(rightUpper, rightLower, rightHand, rightGoal, rightElbow - view.up * 0.08f);
             rightHand.rotation = rightRotation;
+
+            // Het pistool zit VAST in de hand: kan de arm het doel niet halen, dan gaat het pistool mee met de hand
+            // in plaats van los in de lucht te blijven hangen.
+            weaponBone.rotation = rightHand.rotation * Quaternion.Inverse(rightRotInWeapon);
+            weaponBone.position += rightHand.position - weaponBone.TransformPoint(rightInWeapon);
+            rightGoal = rightHand.position;
+            worldRotation = pistolVisual.transform.rotation;
 
             // 7. Linkerhand: om de rechterhand heen (PistolLeftOffset/Rotation, wapen-ruimte); bij de reload naar het magazijn.
             Quaternion leftTurn = worldRotation * Quaternion.Euler(pistolDef.PistolLeftRotation) * Quaternion.Inverse(worldRotation);

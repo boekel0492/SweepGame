@@ -627,6 +627,7 @@ namespace Sweep.EditorTools
                 weapon.PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
                 weapon.PistolLeftRotation = new Vector3(0f, 0f, -90f);
                 weapon.PistolArmsOffset = new Vector3(0.1f, -0.11f, 0.14f);
+                weapon.PistolAimArmsShift = new Vector3(-0.13f, 0.14f, 0.03f);
             }
             else if (name == "Sniper")
             {

@@ -118,6 +118,8 @@ namespace Sweep.Combat
         public Vector3 PistolLeftRotation;
         [Tooltip("Pistool: armen (schouders) naar voren/omlaag schuiven zodat de handen het pistool op armlengte halen (camera-ruimte).")]
         public Vector3 PistolArmsOffset = new Vector3(0.02f, -0.1f, 0.08f);
+        [Tooltip("Pistool: armen extra verschuiven bij richten (naar het midden), zodat de hand het pistool tot de zichtlijn kan brengen.")]
+        public Vector3 PistolAimArmsShift = new Vector3(-0.1f, 0.06f, 0f);
         public Vector3 PoseGripOffset;
         public Vector3 PoseRotationOffset;
         public bool PoseFromRightHand;

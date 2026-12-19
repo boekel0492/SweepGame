@@ -16,8 +16,10 @@ namespace Sweep.Player
         [SerializeField] private float moveTilt = 2.5f;
 
         [Header("Poses")]
-        [SerializeField] private Vector3 sprintPosition = new Vector3(0.02f, -0.07f, -0.02f);
-        [SerializeField] private Vector3 sprintRotation = new Vector3(18f, -35f, 18f);
+        [SerializeField] private Vector3 sprintPosition = new Vector3(0.02f, -0.03f, -0.02f);
+        [SerializeField] private Vector3 sprintRotation = new Vector3(15f, -28f, 16f);
+        [Tooltip("Punt (t.o.v. de camera) waar het wapen omheen draait bij sprinten. Ligt bij het wapen, anders zwaait het uit beeld.")]
+        [SerializeField] private Vector3 sprintPivot = new Vector3(0.1f, -0.12f, 0.35f);
         [SerializeField] private Vector3 crouchPosition = new Vector3(-0.01f, 0.01f, 0f);
         [SerializeField] private float poseSpeed = 7f;
 
@@ -40,6 +42,13 @@ namespace Sweep.Player
 
         public float AimBlend { get; set; }
 
+        /// <summary>Dev: -1 = normaal, 0..1 = sprint-houding vastzetten (om af te stellen met 'vm sprint').</summary>
+        public static float ForceSprint = -1f;
+
+        public Vector3 SprintPosition { get => sprintPosition; set => sprintPosition = value; }
+        public Vector3 SprintRotation { get => sprintRotation; set => sprintRotation = value; }
+        public Vector3 SprintPivot { get => sprintPivot; set => sprintPivot = value; }
+
         private void Awake()
         {
             restPosition = transform.localPosition;
@@ -59,6 +68,7 @@ namespace Sweep.Player
             bobPhase += speed / strideLength * Mathf.PI * deltaTime;
 
             sprintBlend = Mathf.MoveTowards(sprintBlend, sprinting ? 1f : 0f, deltaTime * poseSpeed);
+            float sprintPose = ForceSprint >= 0f ? ForceSprint : Mathf.SmoothStep(0f, 1f, sprintBlend);
             float amount = Mathf.Lerp(walkBobAmount, sprintBobAmount, sprintBlend) * Mathf.Lerp(1f, 0.5f, crouchBlend);
             Vector3 bob = new Vector3(Mathf.Sin(bobPhase) * amount, -Mathf.Abs(Mathf.Cos(bobPhase)) * amount, 0f) * bobWeight;
 
@@ -74,13 +84,17 @@ namespace Sweep.Player
             Vector3 breath = new Vector3(Mathf.Sin(breathPhase * 0.5f) * 0.0015f, Mathf.Sin(breathPhase) * 0.003f, 0f) * (1f - bobWeight) * steady;
             Vector3 position = restPosition
                 + bob * steady
-                + sprintPosition * sprintBlend
+                + sprintPosition * sprintPose
                 + crouchPosition * crouchBlend * steady
                 + Vector3.up * kickOffset * steady
                 + breath;
 
+            // Sprint-draaiing rond een punt bij het wapen, niet rond de camera.
+            Quaternion sprintTurn = Quaternion.Euler(sprintRotation * sprintPose);
+            position += restRotation * (sprintPivot - sprintTurn * sprintPivot);
+
             Quaternion rotation = restRotation
-                * Quaternion.Euler(sprintRotation * sprintBlend)
+                * sprintTurn
                 * Quaternion.Euler(sway.y * steady, sway.x * steady, (tilt + sway.x * 0.5f) * steady);
 
             transform.localPosition = position;

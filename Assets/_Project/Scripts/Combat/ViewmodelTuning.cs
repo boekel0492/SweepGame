@@ -22,7 +22,8 @@ namespace Sweep.Combat
         {
             ForceAim = -1f;
             ForcePhase = -1f;
-            DevConsole.Register("vm", "vm [hip|rot|aimoff|rl|rr|lh|lr|arms x y z] [dump] [dist d] [aim 0-1|off] [phase 0-1|off [empty]]", "Dev: houding van het wapen in beeld afstellen.", Run);
+            Sweep.Player.ViewmodelAnimator.ForceSprint = -1f;
+            DevConsole.Register("vm", "vm [hip|rot|aimoff|rl|rr|lh|lr|arms x y z] [dump] [dist d] [aim 0-1|off] [phase 0-1|off [empty]] [sprint 0-1|off] [spos|srot|spiv x y z]", "Dev: houding van het wapen in beeld afstellen.", Run);
         }
 
         private static void Run(string[] args)
@@ -30,6 +31,7 @@ namespace Sweep.Combat
             PlayerController local = PlayerController.Local;
             PlayerWeapons weapons = local != null ? local.GetComponent<PlayerWeapons>() : null;
             WeaponDefinition weapon = weapons != null ? weapons.ActiveWeapon : null;
+            Sweep.Player.ViewmodelAnimator anim = local != null ? local.GetComponentInChildren<Sweep.Player.ViewmodelAnimator>(true) : null;
             if (weapon == null)
             {
                 DevConsole.Print("Geen wapen in je hand.");
@@ -54,6 +56,10 @@ namespace Sweep.Combat
                     ForcePhase = args[1] == "off" ? -1f : Mathf.Clamp01(F(args[1]));
                     PreviewEmpty = args.Length >= 3 && args[2] == "empty";
                 }
+                else if (what == "sprint" && args.Length >= 2)
+                {
+                    Sweep.Player.ViewmodelAnimator.ForceSprint = args[1] == "off" ? -1f : Mathf.Clamp01(F(args[1]));
+                }
                 else if (what == "dist" && args.Length >= 2)
                 {
                     weapon.AimDistance = F(args[1]);
@@ -71,6 +77,10 @@ namespace Sweep.Combat
                         case "lh": weapon.PistolLeftOffset = value; break;
                         case "lr": weapon.PistolLeftRotation = value; break;
                         case "arms": weapon.PistolArmsOffset = value; break;
+                        case "aimarms": weapon.PistolAimArmsShift = value; break;
+                        case "spos": if (anim != null) anim.SprintPosition = value; break;
+                        case "srot": if (anim != null) anim.SprintRotation = value; break;
+                        case "spiv": if (anim != null) anim.SprintPivot = value; break;
                         default: DevConsole.Print("Onbekend: " + what); return;
                     }
                 }
@@ -79,6 +89,7 @@ namespace Sweep.Combat
             DevConsole.Print(weapon.name + "  hip " + V(weapon.PoseHipOffset) + "  rot " + V(weapon.PoseHipRotation)
                 + "  aimoff " + V(weapon.AimOffset) + "  rl " + V(weapon.ReloadPoseOffset) + "  rr " + V(weapon.ReloadPoseRotation) + "  dist " + weapon.AimDistance.ToString("0.###", CultureInfo.InvariantCulture)
                 + (weapon.PistolStance ? "  lh " + V(weapon.PistolLeftOffset) + "  lr " + V(weapon.PistolLeftRotation) + "  arms " + V(weapon.PistolArmsOffset) : "")
+                + (anim != null ? "  spos " + V(anim.SprintPosition) + "  srot " + V(anim.SprintRotation) + "  spiv " + V(anim.SprintPivot) : "")
                 + "  aim " + (ForceAim < 0f ? "muis" : ForceAim.ToString("0.##", CultureInfo.InvariantCulture)));
         }
 

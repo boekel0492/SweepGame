@@ -268,7 +268,7 @@ namespace Sweep.Combat
             {
                 // Pistool: de armen blijven in rust; FpsArms zet het pistool zelf (heup/richten).
                 hipRotation = fpsArms.RootInCameraRotation;
-                hipPosition = fpsArms.RootInCameraPosition + current.PistolArmsOffset;
+                hipPosition = fpsArms.RootInCameraPosition + current.PistolArmsOffset + current.PistolAimArmsShift * aim;
                 position = hipPosition;
                 rotation = hipRotation;
                 fpsArms.SetPistolAim(aim);
