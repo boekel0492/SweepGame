@@ -331,6 +331,13 @@ namespace Sweep.Core
             Add("Grondstoffen", "Resources");
             Add("Kleding", "Clothing");
             Add("Gereedschap", "Tool");
+            Add("Wapens", "Weapons");
+            Add("Kapot", "Broken");
+            Add(" (klemt soms)", " (may jam)");
+            Add("Je wapen klemt! Druk op R.", "Your weapon jammed! Press R.");
+            Add("Dit wapen is al in topstaat", "This weapon is already in top condition");
+            Add("Wapenonderhoud", "Weapon repair kit");
+            Add("Olie, borstels en reserveveertjes. Sleep het op een wapen: +50% staat. Een versleten wapen klemt vaker.", "Oil, brushes and spare springs. Drag it onto a weapon: +50% condition. A worn weapon jams more often.");
 
             AddItems();
             AddConsole();

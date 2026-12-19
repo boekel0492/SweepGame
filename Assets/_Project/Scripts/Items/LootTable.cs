@@ -46,7 +46,14 @@ namespace Sweep.Items
                 pick -= entry.Weight;
                 if (pick < 0)
                 {
-                    return entry.Item.Create(UnityEngine.Random.Range(entry.Min, entry.Max + 1));
+                    ItemStack stack = entry.Item.Create(UnityEngine.Random.Range(entry.Min, entry.Max + 1));
+                    if (entry.Item.IsWeapon)
+                    {
+                        // Gevonden wapens zijn gebruikt: 25-90% staat.
+                        stack.Fresh = (ushort)UnityEngine.Random.Range(ItemStack.FullFresh / 4, ItemStack.FullFresh * 9 / 10 + 1);
+                    }
+
+                    return stack;
                 }
             }
 
