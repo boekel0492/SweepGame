@@ -386,7 +386,7 @@ namespace Sweep.Combat
 
             bool pistol = current.PistolStance;
             float swap = Seg(t, 0.42f, 0.62f);
-            Vector3 sideA = pistol ? new Vector3(-6f, 14f, -45f) : new Vector3(-4f, 10f, -40f);
+            Vector3 sideA = pistol ? new Vector3(-8f, -14f, -20f) : new Vector3(-4f, 10f, -40f);
             Vector3 sideB = pistol ? new Vector3(-14f, -10f, 35f) : new Vector3(-10f, -6f, 28f);
             Vector3 moveA = pistol ? new Vector3(-0.04f, 0.035f, 0f) : new Vector3(-0.04f, 0.03f, 0f);
             Vector3 moveB = pistol ? new Vector3(-0.05f, 0.04f, 0f) : new Vector3(-0.03f, 0.035f, 0f);
@@ -399,7 +399,8 @@ namespace Sweep.Combat
             // Draaien rond de rechterhand: de arm blijft waar hij is, het wapen kantelt in de hand.
             Vector3 pivot = currentVisual != null && currentVisual.GripRight != null ? currentVisual.GripRight.position : rig.position;
             // Kantelen om de loop (as van het wapen), plus een beetje op/neer en opzij in camera-ruimte.
-            Vector3 barrel = currentVisual != null ? currentVisual.transform.forward : view.forward;
+            // Pistool: het model staat anders in de hand, dus gewoon om de kijkrichting kantelen (kort wapen, blijft in beeld).
+            Vector3 barrel = currentVisual != null && !pistol ? currentVisual.transform.forward : view.forward;
             Quaternion turn = view.rotation * Quaternion.Euler(euler.x, euler.y, 0f) * Quaternion.Inverse(view.rotation)
                 * Quaternion.AngleAxis(-euler.z, barrel);
             rig.SetPositionAndRotation(pivot + turn * (rig.position - pivot), turn * rig.rotation);
