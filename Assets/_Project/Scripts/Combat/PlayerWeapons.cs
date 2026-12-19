@@ -320,6 +320,13 @@ namespace Sweep.Combat
                         TryReload(weapon);
                     }
                 }
+
+                // Wapen bekijken (T, in te stellen als "Inspect weapon").
+                if (weapon != null && viewmodel != null && !IsReloading && !mouse.rightButton.isPressed
+                    && keyboard[Keybinds.Get("Inspect weapon", Key.T)].wasPressedThisFrame)
+                {
+                    viewmodel.StartInspect();
+                }
             }
 
             bool sprinting = controller.Motor.IsSprinting;
@@ -335,6 +342,10 @@ namespace Sweep.Combat
             }
             IsAiming = !blocked && weapon != null && mouse.rightButton.isPressed && !IsReloading && !sprinting;
             aimBlend = Mathf.MoveTowards(aimBlend, IsAiming ? 1f : 0f, Time.deltaTime * 6f);
+            if (viewmodel != null && (IsAiming || IsReloading || sprinting || (!blocked && mouse.leftButton.wasPressedThisFrame)))
+            {
+                viewmodel.CancelInspect();
+            }
 
             if (blocked || weapon == null || IsReloading || sprinting)
             {

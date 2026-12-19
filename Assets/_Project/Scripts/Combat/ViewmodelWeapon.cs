@@ -21,6 +21,10 @@ namespace Sweep.Combat
         private float kickRoll;
         private float reloadStart;
         private float reloadDuration;
+        private float inspectStart = -1f;
+
+        /// <summary>Hoe lang het wapen bekijken (T) duurt.</summary>
+        public const float InspectDuration = 3.2f;
         private bool reloadEmpty;
         private int reloadRounds;
         private int reloadCue;
@@ -41,6 +45,8 @@ namespace Sweep.Combat
             {
                 return;
             }
+
+            inspectStart = -1f;
 
             initialized = true;
             current = weapon;
@@ -136,6 +142,32 @@ namespace Sweep.Combat
             if (fpsArms != null)
             {
                 fpsArms.SetClothing(top, topColor, gloves);
+            }
+        }
+
+        public bool IsInspecting => inspectStart >= 0f && Time.time - inspectStart < InspectDuration;
+
+        /// <summary>Wapen bekijken: draait het wapen naar je toe, eerst de linkerkant, dan de rechterkant.</summary>
+        public void StartInspect()
+        {
+            if (current == null || IsInspecting)
+            {
+                return;
+            }
+
+            inspectStart = Time.time;
+            if (PlaySound != null && current.CycleSound != null)
+            {
+                PlaySound(current.CycleSound, 0.35f);
+            }
+        }
+
+        public void CancelInspect()
+        {
+            // Niet hard afbreken maar snel terug: zet de tijd naar het terugkeer-stuk.
+            if (IsInspecting && Time.time - inspectStart < InspectDuration * 0.82f)
+            {
+                inspectStart = Time.time - InspectDuration * 0.9f;
             }
         }
 
@@ -295,6 +327,11 @@ namespace Sweep.Combat
             rig.localPosition = position;
             rig.localRotation = rotation;
 
+            if (IsInspecting && !reloading)
+            {
+                ApplyInspect(rig, Mathf.Clamp01((Time.time - inspectStart) / InspectDuration));
+            }
+
             // Terugslag in beeld: het wapen schopt naar achter en de loop klapt omhoog, draaiend om de greep.
             if (kickPitch > 0.01f || kickBack > 0.0001f)
             {
@@ -333,6 +370,40 @@ namespace Sweep.Combat
             {
                 rig.gameObject.SetActive(!hide);
             }
+        }
+
+        /// <summary>
+        /// Inspecteren: omhoog en naar het midden, linkerkant laten zien, dan kantelen naar de rechterkant, en terug.
+        /// Draait rond de rechterhand zodat het wapen in beeld blijft.
+        /// </summary>
+        private void ApplyInspect(Transform rig, float t)
+        {
+            float weight = Seg(t, 0f, 0.16f) * (1f - Seg(t, 0.82f, 1f));
+            if (weight <= 0.0001f)
+            {
+                return;
+            }
+
+            bool pistol = current.PistolStance;
+            float swap = Seg(t, 0.42f, 0.62f);
+            Vector3 sideA = pistol ? new Vector3(-6f, 14f, -45f) : new Vector3(-4f, 10f, -40f);
+            Vector3 sideB = pistol ? new Vector3(-14f, -10f, 35f) : new Vector3(-10f, -6f, 28f);
+            Vector3 moveA = pistol ? new Vector3(-0.04f, 0.035f, 0f) : new Vector3(-0.04f, 0.03f, 0f);
+            Vector3 moveB = pistol ? new Vector3(-0.05f, 0.04f, 0f) : new Vector3(-0.03f, 0.035f, 0f);
+            // Klein beetje 'leven' erin, alsof je hem in je handen houdt.
+            float wobble = Mathf.Sin(t * Mathf.PI * 5f) * 2f * weight;
+            Vector3 euler = Vector3.Lerp(sideA, sideB, swap) * weight + new Vector3(wobble, 0f, wobble * 0.5f);
+            Vector3 move = Vector3.Lerp(moveA, moveB, swap) * weight;
+
+            Transform view = rig.parent;
+            // Draaien rond de rechterhand: de arm blijft waar hij is, het wapen kantelt in de hand.
+            Vector3 pivot = currentVisual != null && currentVisual.GripRight != null ? currentVisual.GripRight.position : rig.position;
+            // Kantelen om de loop (as van het wapen), plus een beetje op/neer en opzij in camera-ruimte.
+            Vector3 barrel = currentVisual != null ? currentVisual.transform.forward : view.forward;
+            Quaternion turn = view.rotation * Quaternion.Euler(euler.x, euler.y, 0f) * Quaternion.Inverse(view.rotation)
+                * Quaternion.AngleAxis(-euler.z, barrel);
+            rig.SetPositionAndRotation(pivot + turn * (rig.position - pivot), turn * rig.rotation);
+            rig.position += view.TransformDirection(move);
         }
 
         // ---------------------------------------------------------------- reload
