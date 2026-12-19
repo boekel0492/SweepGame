@@ -1,5 +1,6 @@
 using Sweep.Items;
 using Sweep.Player;
+using Sweep.UI;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -36,6 +37,53 @@ namespace Sweep.Combat
         private PlayerVitals vitals;
         private uint shotSequence;
         private float nextFireTime;
+        // Slijtage: geklemd wapen. Server beslist (serverJammed), de eigenaar krijgt het door via JamRpc.
+        private bool serverJammed;
+        private bool localJammed;
+
+        /// <summary>Staat van het wapen in je hand, 0..1 (1 = nieuw). -1 als je geen wapen vasthoudt.</summary>
+        public float ActiveCondition
+        {
+            get
+            {
+                WeaponState current = loadout.Value;
+                if (current.Slot == 0 || inventory == null)
+                {
+                    return -1f;
+                }
+
+                ItemStack stack = inventory.GetSlot(current.Slot - 1);
+                return stack.Definition != null && stack.Definition.IsWeapon ? WeaponCondition(stack) : -1f;
+            }
+        }
+
+        public bool IsJammed => localJammed;
+
+        /// <summary>Dev (alleen als host): staat van het wapen in je hand zetten, 0..100%.</summary>
+        public void DevSetCondition(float percent)
+        {
+            WeaponState current = loadout.Value;
+            if (!IsServer || current.Slot == 0)
+            {
+                DevConsole.Print("Alleen als host, met een wapen in je hand.");
+                return;
+            }
+
+            ItemStack stack = inventory.GetSlot(current.Slot - 1);
+            if (stack.Definition == null || !stack.Definition.IsWeapon)
+            {
+                return;
+            }
+
+            stack.Fresh = (ushort)Mathf.Clamp(Mathf.RoundToInt(percent * 10f), 0, ItemStack.FullFresh);
+            inventory.SetSlot(current.Slot - 1, stack);
+            DevConsole.Print(stack.Definition.DisplayName + ": staat " + Mathf.RoundToInt(percent) + "%");
+        }
+
+        public static float WeaponCondition(ItemStack stack)
+        {
+            return Mathf.Clamp01(stack.Fresh / (float)ItemStack.FullFresh);
+        }
         private float localReloadEnd;
         private float aimBlend;
         private float fireCredits = 2f;
@@ -295,7 +343,20 @@ namespace Sweep.Combat
                     }
                 }
 
-                if (keyboard[Keybinds.Get("Reload", Key.R)].wasPressedThisFrame)
+                if (localJammed && weapon != null && keyboard[Keybinds.Get("Reload", Key.R)].wasPressedThisFrame)
+                {
+                    // Klemmend wapen: R = grendel naar achter en de patroon eruit, daarna kun je weer schieten.
+                    localJammed = false;
+                    nextFireTime = Time.time + 0.9f;
+                    PlayOwnerSound(weapon.BoltPullSound != null ? weapon.BoltPullSound : weapon.CycleSound, 0.9f);
+                    if (viewmodel != null)
+                    {
+                        viewmodel.Kick(weapon);
+                    }
+
+                    ClearJamRpc();
+                }
+                else if (keyboard[Keybinds.Get("Reload", Key.R)].wasPressedThisFrame)
                 {
                     if (IsFilling)
                     {
@@ -367,7 +428,16 @@ namespace Sweep.Combat
                 return;
             }
 
-            if (DisplayedMagazine > 0)
+            if (localJammed || ActiveCondition == 0f)
+            {
+                // Geklemd of kapot: alleen een droge klik.
+                if (pressed)
+                {
+                    nextFireTime = Time.time + 0.25f;
+                    PlayOwnerSound(weapon.DrySound, 0.8f);
+                }
+            }
+            else if (DisplayedMagazine > 0)
             {
                 Fire(weapon);
             }
@@ -691,10 +761,35 @@ namespace Sweep.Combat
                 && Vector3.Distance(origin, controller.ServerEyePosition) <= OriginTolerance
                 && Vector3.Angle(direction, controller.ServerLookDirection) <= AngleTolerance;
 
+            if (valid && serverJammed)
+            {
+                valid = false;
+            }
+
+            if (valid)
+            {
+                // Slijtage: kapot = niet schieten; versleten = kans dat hij klemt (de kogel blijft zitten).
+                ItemStack weaponStack = inventory.GetSlot(current.Slot - 1);
+                float condition = WeaponCondition(weaponStack);
+                if (condition <= 0f)
+                {
+                    valid = false;
+                    inventory.ServerMessage("Je " + weapon.DisplayName + " is kapot. Sleep wapenonderhoud erop.");
+                }
+                else if (condition < 0.5f && Random.value < weapon.JamChanceWorn * (0.5f - condition) / 0.5f)
+                {
+                    valid = false;
+                    serverJammed = true;
+                    inventory.ServerMessage("Je wapen klemt! Druk op R.");
+                    JamRpc();
+                }
+            }
+
             if (valid)
             {
                 ServerStopFill();
                 fireCredits -= 1f;
+                ServerWear(current.Slot - 1, weapon);
                 current.Magazine--;
                 WriteMagazine(current.Slot - 1, current.Magazine);
                 float rewind = 0f;
@@ -876,6 +971,8 @@ namespace Sweep.Combat
 
         private void ServerSelect(int slot)
         {
+            serverJammed = false;
+            ClearJamOwnerRpc();
             WeaponState current = loadout.Value;
             current.Slot = (byte)slot;
             current.Reloading = false;
@@ -883,6 +980,74 @@ namespace Sweep.Combat
             current.Magazine = 0;
             loadout.Value = current;
             ServerSync();
+        }
+
+        private void ServerWear(int slot, WeaponDefinition weapon)
+        {
+            ItemStack stack = inventory.GetSlot(slot);
+            if (stack.Definition == null || !stack.Definition.IsWeapon || stack.Fresh == 0)
+            {
+                return;
+            }
+
+            stack.Fresh = (ushort)Mathf.Max(0, stack.Fresh - Mathf.Max(1, weapon.WearPerShot));
+            inventory.SetSlot(slot, stack);
+            if (stack.Fresh == 0)
+            {
+                inventory.ServerMessage("Je " + weapon.DisplayName + " is kapot gegaan.");
+            }
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void JamRpc()
+        {
+            localJammed = true;
+            WeaponDefinition weapon = ActiveWeapon;
+            if (weapon != null)
+            {
+                PlayOwnerSound(weapon.DrySound, 1f);
+            }
+        }
+
+        [Rpc(SendTo.Server)]
+        private void ClearJamRpc(RpcParams rpcParams = default)
+        {
+            if (rpcParams.Receive.SenderClientId == OwnerClientId)
+            {
+                serverJammed = false;
+            }
+        }
+
+        /// <summary>Wapenonderhoud op een wapen slepen: staat omhoog, klemmen opgeheven.</summary>
+        private void ServerRepair(int kitSlot, int weaponSlot)
+        {
+            ItemStack kit = inventory.GetSlot(kitSlot);
+            ItemStack weaponStack = inventory.GetSlot(weaponSlot);
+            ItemDefinition kitDefinition = kit.Definition;
+            if (kitDefinition == null || weaponStack.Definition == null || !weaponStack.Definition.IsWeapon)
+            {
+                return;
+            }
+
+            if (weaponStack.Fresh >= ItemStack.FullFresh)
+            {
+                inventory.ServerMessage("Dit wapen is al in topstaat");
+                return;
+            }
+
+            weaponStack.Fresh = (ushort)Mathf.Min(ItemStack.FullFresh, weaponStack.Fresh + Mathf.RoundToInt(kitDefinition.WeaponRepair * ItemStack.FullFresh));
+            inventory.SetSlot(weaponSlot, weaponStack);
+            inventory.SetSlot(kitSlot, kit.WithAmount(kit.Amount - 1));
+            serverJammed = false;
+            ClearJamOwnerRpc();
+            inventory.ServerMessage(weaponStack.Definition.DisplayName + " onderhouden: " + Mathf.RoundToInt(WeaponCondition(weaponStack) * 100f) + "%");
+            PickupFeedbackRpc();
+        }
+
+        [Rpc(SendTo.Owner)]
+        private void ClearJamOwnerRpc()
+        {
+            localJammed = false;
         }
 
         private void WriteMagazine(int slot, int magazine)
@@ -1124,6 +1289,12 @@ namespace Sweep.Combat
             if (fromDefinition.IsMagazine && toDefinition.Category == ItemCategory.Munitie && !toDefinition.IsMagazine && toDefinition.Ammo == fromDefinition.MagazineAmmo)
             {
                 ServerUnload(fromSlot, toSlot);
+                return true;
+            }
+
+            if (fromDefinition.WeaponRepair > 0f && toDefinition.IsWeapon)
+            {
+                ServerRepair(fromSlot, toSlot);
                 return true;
             }
 

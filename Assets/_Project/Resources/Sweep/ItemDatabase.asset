@@ -66,6 +66,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8af1c6864edde67489926fe7754fac36, type: 2}
   - {fileID: 11400000, guid: 9ddb8cf6bf07893439b1ca24b69d376a, type: 2}
   - {fileID: 11400000, guid: d7b544e15f654c04b8be4810e9fd729d, type: 2}
+  - {fileID: 11400000, guid: 50167aa05a74df248b009d705b17a1c7, type: 2}
   Recipes:
   - Key: verband
     Category: Medisch

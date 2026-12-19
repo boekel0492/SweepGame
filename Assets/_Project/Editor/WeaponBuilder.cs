@@ -614,6 +614,9 @@ namespace Sweep.EditorTools
             weapon.AllowSuppressor = true;
             weapon.AllowRedDot = name == "AK47";
             weapon.AllowScope = name == "AK47";
+            // Slijtage: elk schot kost staat; de sniper slijt sneller per schot (schiet ook veel minder).
+            weapon.WearPerShot = name == "Sniper" ? 3 : 1;
+            weapon.JamChanceWorn = 0.12f;
             if (pistol)
             {
                 // Pistool-houding op de M4-armen: beide handen om het pistool, eigen draw/reload.

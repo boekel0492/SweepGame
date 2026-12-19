@@ -34,6 +34,8 @@ MonoBehaviour:
   AllowSuppressor: 1
   AllowRedDot: 0
   AllowScope: 0
+  WearPerShot: 1
+  JamChanceWorn: 0.12
   HipSpread: 2
   AimSpread: 0.6
   MoveSpreadBonus: 1.5

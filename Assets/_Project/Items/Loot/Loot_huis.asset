@@ -114,3 +114,7 @@ MonoBehaviour:
     Weight: 3
     Min: 1
     Max: 1
+  - Item: {fileID: 11400000, guid: 50167aa05a74df248b009d705b17a1c7, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1

@@ -23,7 +23,7 @@ namespace Sweep.Combat
             ForceAim = -1f;
             ForcePhase = -1f;
             Sweep.Player.ViewmodelAnimator.ForceSprint = -1f;
-            DevConsole.Register("vm", "vm [hip|rot|aimoff|rl|rr|lh|lr|arms x y z] [dump] [dist d] [aim 0-1|off] [phase 0-1|off [empty]] [sprint 0-1|off] [spos|srot|spiv x y z]", "Dev: houding van het wapen in beeld afstellen.", Run);
+            DevConsole.Register("vm", "vm [hip|rot|aimoff|rl|rr|lh|lr|arms x y z] [dump] [dist d] [aim 0-1|off] [phase 0-1|off [empty]] [sprint 0-1|off] [staat 0-100] [spos|srot|spiv x y z]", "Dev: houding van het wapen in beeld afstellen.", Run);
         }
 
         private static void Run(string[] args)
@@ -59,6 +59,11 @@ namespace Sweep.Combat
                 else if (what == "sprint" && args.Length >= 2)
                 {
                     Sweep.Player.ViewmodelAnimator.ForceSprint = args[1] == "off" ? -1f : Mathf.Clamp01(F(args[1]));
+                }
+                else if (what == "staat" && args.Length >= 2)
+                {
+                    weapons.DevSetCondition(F(args[1]));
+                    return;
                 }
                 else if (what == "dist" && args.Length >= 2)
                 {

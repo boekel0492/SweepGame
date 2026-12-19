@@ -85,6 +85,12 @@ namespace Sweep.Combat
         [Tooltip("Kan er een 4x scope op?")]
         public bool AllowScope;
 
+        [Header("Slijtage")]
+        [Tooltip("Hoeveel staat (van 1000) een schot kost. 1 = na 1000 schoten kapot.")]
+        public int WearPerShot = 1;
+        [Tooltip("Kans per schot dat het wapen klemt als het helemaal versleten is (onder 50% loopt het op).")]
+        public float JamChanceWorn = 0.12f;
+
         [Header("Nauwkeurigheid (graden)")]
         public float HipSpread = 2.5f;
         public float AimSpread = 0.3f;

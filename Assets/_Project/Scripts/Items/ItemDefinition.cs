@@ -78,6 +78,8 @@ namespace Sweep.Items
         public AttachmentKind Attachment = AttachmentKind.None;
         [Tooltip("Camo: welk patroon (1-4).")]
         public int CamoIndex;
+        /// <summary>Wapenonderhoud: hoeveel staat (0..1) dit item teruggeeft als je het op een wapen sleept.</summary>
+        public float WeaponRepair;
         [Tooltip("Model op echte grootte dat op het wapen komt (demper, red dot, scope).")]
         public GameObject MountModel;
 

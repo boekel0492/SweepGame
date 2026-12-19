@@ -28,6 +28,7 @@ MonoBehaviour:
   MagazineAmmo: 0
   Attachment: 4
   CamoIndex: 0
+  WeaponRepair: 0
   MountModel: {fileID: 950478185764163488, guid: 14f14e38c57dfdc46ae033512cb20885, type: 3}
   Uses: 1
   UseTime: 2

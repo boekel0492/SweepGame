@@ -28,6 +28,7 @@ MonoBehaviour:
   MagazineAmmo: 0
   Attachment: 3
   CamoIndex: 1
+  WeaponRepair: 0
   MountModel: {fileID: 0}
   Uses: 1
   UseTime: 2

@@ -78,6 +78,7 @@ namespace Sweep.EditorTools
             /// <summary>Wapen-onderdeel (demper/red dot/camo) en welk camo-patroon.</summary>
             public AttachmentKind Attachment = AttachmentKind.None;
             public int Camo;
+            public float WeaponRepair;
         }
 
         private const string DemperModel = "__demper";
@@ -267,6 +268,11 @@ namespace Sweep.EditorTools
             specs.Add(Part("camo_winter", "Camo: Winter", "Sneeuw-camo voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 3, 0.2f, new Vector3(20f, -35f, 0f)));
             specs.Add(Part("camo_zwart", "Camo: Zwart", "Matzwarte afwerking voor een wapen. Sleep het op het wapen (verbruikt).", CamoModel, AttachmentKind.Camo, 4, 0.2f, new Vector3(20f, -35f, 0f)));
             specs.Add(Part("scope_4x", "4x scope", "Richtkijker voor de AK: 4x inzoomen bij richten. Sleep hem op het wapen (niet samen met een red dot).", ScopeModel, AttachmentKind.Scope, 0, 0.4f, new Vector3(10f, -55f, 0f)));
+            Spec kit = Tool("wapenonderhoud", "Wapenonderhoud", "Olie, borstels en reserveveertjes. Sleep het op een wapen: +50% staat. Een versleten wapen klemt vaker.", "FirstAid", 0.25f, 0.5f);
+            kit.Tint = new Color(0.32f, 0.36f, 0.26f);
+            kit.WeaponRepair = 0.5f;
+            kit.Stack = 3;
+            specs.Add(kit);
             return specs;
         }
 
@@ -394,6 +400,7 @@ namespace Sweep.EditorTools
             item.HoldRotation = spec.HoldRotation;
             item.Attachment = spec.Attachment;
             item.CamoIndex = spec.Camo;
+            item.WeaponRepair = spec.WeaponRepair;
             item.MountModel = BuildMountPrefab(spec);
             if (spec.Wear == WearSlot.Rug)
             {
@@ -1005,14 +1012,14 @@ namespace Sweep.EditorTools
                 ("ak47", 4, 1, 1), ("pistol", 6, 1, 1), ("sniper", 2, 1, 1),
                 ("munitie_762", 14, 15, 45), ("munitie_9mm", 14, 12, 36), ("munitie_308", 6, 5, 15),
                 ("ak_magazijn", 10, 1, 2), ("ak_magazijn_groot", 2, 1, 1), ("m9_magazijn", 9, 1, 2),
-                ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("scope_4x", 2, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1),
+                ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("scope_4x", 2, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1), ("wapenonderhoud", 5, 1, 1),
                 ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
             result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
                 ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 8, 1, 2), ("frisdrank", 8, 1, 2), ("fles_water", 8, 1, 1),
                 ("veldfles", 4, 1, 1), ("vis", 5, 1, 1), ("rauw_vlees", 5, 1, 2), ("paddenstoel", 6, 1, 4), ("giftige_paddenstoel", 3, 1, 3),
                 ("ducttape", 8, 1, 2), ("slaapzak", 6, 1, 1), ("karabiner", 6, 1, 3), ("tak", 8, 2, 6), ("steen", 6, 1, 4), ("hout", 6, 2, 6),
                 ("mes", 4, 1, 1), ("aansteker", 4, 1, 1), ("zaklamp", 3, 1, 1), ("bijl", 2, 1, 1), ("rugzak", 3, 1, 1), ("voedseltas", 2, 1, 1),
-                ("laarzen", 3, 1, 1), ("munitie_9mm", 4, 6, 18), ("m9_magazijn", 3, 1, 1));
+                ("laarzen", 3, 1, 1), ("munitie_9mm", 4, 6, 18), ("m9_magazijn", 3, 1, 1), ("wapenonderhoud", 2, 1, 1));
             result.Tables["natuur"] = Table(result.Items, "natuur", "Wilde natuur",
                 ("tak", 12, 1, 4), ("steen", 10, 1, 3), ("paddenstoel", 8, 1, 3), ("giftige_paddenstoel", 4, 1, 2),
                 ("appel", 6, 1, 2), ("groene_appel", 5, 1, 2), ("hout", 4, 1, 3));
