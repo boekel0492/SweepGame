@@ -1,0 +1,169 @@
+{
+ "pack": "houses",
+ "pieces": [
+  {
+   "name": "schoolhouse_intact",
+   "file": "schoolhouse_intact.fbx",
+   "size": [
+    13.3,
+    5.54,
+    8.11
+   ],
+   "polys": 3092
+  },
+  {
+   "name": "schoolhouse_door_front",
+   "file": "schoolhouse_door_front.fbx",
+   "size": [
+    0.13,
+    2.2,
+    0.86
+   ],
+   "polys": 234,
+   "keepOrigin": true
+  },
+  {
+   "name": "schoolhouse_door_side",
+   "file": "schoolhouse_door_side.fbx",
+   "size": [
+    0.85,
+    2.18,
+    0.14
+   ],
+   "polys": 253,
+   "keepOrigin": true
+  },
+  {
+   "name": "schoolhouse_damaged",
+   "file": "schoolhouse_damaged.fbx",
+   "size": [
+    13.3,
+    5.54,
+    8.11
+   ],
+   "polys": 3020
+  }
+ ],
+ "materials": [
+  {
+   "name": "SH_Wall",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "base": "schoolhouse_pt1_d.jpg",
+   "normal": "schoolhouse_pt1_n.jpg",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_WallDirty",
+   "color": [
+    0.72,
+    0.72,
+    0.66,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "base": "schoolhouse_pt1_d.jpg",
+   "normal": "schoolhouse_pt1_n.jpg",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Trim",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "base": "schoolhouse_pt2_d.jpg",
+   "normal": "schoolhouse_pt2_n.jpg",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Glass",
+   "color": [
+    0.55,
+    0.62,
+    0.66,
+    0.28
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.9,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "SH_InWall",
+   "color": [
+    1.0,
+    0.9,
+    0.76,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "wall_boards_d.png",
+   "normal": "wall_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Floor",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "floor_planks_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Ceiling",
+   "color": [
+    1.0,
+    0.93,
+    0.82,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "base": "ceiling_boards_d.png",
+   "normal": "ceiling_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Plank",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "base": "rough_plank_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  }
+ ]
+}

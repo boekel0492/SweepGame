@@ -48,6 +48,7 @@ namespace Sweep.EditorTools
         private const string ViewmodelControllerPath = CharacterDir + "/ViewmodelArms.controller";
         private const string CorpsePath = Root + "/Prefabs/Network/Corpse.prefab";
         private const string CratePath = Root + "/Prefabs/Network/LootCrate.prefab";
+        private const string WorldDoorPath = Root + "/Prefabs/Network/WorldDoor.prefab";
         private static ItemBuilder.Result items;
         private static RuntimeAnimatorController viewmodelController;
         private const float CharacterHeight = 1.8f;
@@ -1229,6 +1230,17 @@ namespace Sweep.EditorTools
             return prefab;
         }
 
+        // Wereld-deur (POI-gebouwen): alleen een NetworkObject; het deurblad komt bij het spawnen uit de POI-kit.
+        private static GameObject BuildWorldDoorPrefab()
+        {
+            GameObject root = new GameObject("WorldDoor");
+            root.AddComponent<NetworkObject>();
+            root.AddComponent<Sweep.Building.WorldDoor>();
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, WorldDoorPath);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
         private static GameObject BuildCratePrefab(int interactLayer)
         {
             GameObject root = new GameObject("LootCrate");
@@ -1413,7 +1425,9 @@ namespace Sweep.EditorTools
             PlayTestNetwork playTestNetwork = networkObject.AddComponent<PlayTestNetwork>();
             SetReference(playTestNetwork, "networkManager", networkManager);
             SetReference(playTestNetwork, "playerPrefab", playerPrefab);
-            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab, AssetDatabase.LoadAssetAtPath<GameObject>(BuildingBuilder.LogicPrefabPath) });
+            GameObject worldDoorPrefab = BuildWorldDoorPrefab();
+            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab, AssetDatabase.LoadAssetAtPath<GameObject>(BuildingBuilder.LogicPrefabPath), worldDoorPrefab });
+            SetReference(playTestNetwork, "worldDoorPrefab", worldDoorPrefab);
 
             GameObject hudObject = new GameObject("HUD");
             UIDocument document = hudObject.AddComponent<UIDocument>();

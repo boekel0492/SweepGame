@@ -391,7 +391,8 @@ namespace Sweep.WorldGen
 
         private static void Village(Builder b)
         {
-            b.Piece("buildings_00_schoolhouse_n7", -15f, 12f, 180f);
+            // Proefhuis: het schoolhuis is betreedbaar (deuren via WorldDoor). Per dorp heel of beschadigd.
+            b.Piece(b.Random.Next(2) == 0 ? "schoolhouse_intact" : "schoolhouse_damaged", -15f, 12f, 180f);
             b.Piece("buildings_02_townnet_garage", 14f, 12f, 180f);
             b.Piece("atelier", 0f, -10f, 180f);
             b.Piece("soviet", -24f, -14f, 90f);
@@ -405,7 +406,8 @@ namespace Sweep.WorldGen
             b.Piece(b.Pick(Cars), 25f, -2f, b.Range(0f, 360f), 0.25f);
             b.Piece(b.Pick(Crates), -8f, 15f, b.Range(0f, 90f));
             b.Piece(b.Pick(LogPiles), 30f, 8f, b.Range(0f, 360f));
-            b.Loot("Huis", -15f, 5f);
+            b.Loot("Huis", -15f, 12f);      // binnen in het schoolhuis (grote kamer)
+            b.Loot("HuisLos", -14f, 12f);
             b.Loot("Huis", 14f, 5f);
             b.Loot("Huis", 4f, -1f);
             b.Loot("Huis", 22f, -10f);

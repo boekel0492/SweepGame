@@ -1,4 +1,5 @@
 using System;
+using Sweep.Building;
 using Sweep.Combat;
 using Sweep.Core;
 using Sweep.Networking;
@@ -18,6 +19,7 @@ namespace Sweep.Player
         [SerializeField] private GameObject playerPrefab;
         [SerializeField] private GameObject[] networkPrefabs;
         [SerializeField] private Transform[] spawnPoints;
+        [SerializeField] private GameObject worldDoorPrefab;
 
         public static PlayTestNetwork Instance { get; private set; }
 
@@ -124,6 +126,11 @@ namespace Sweep.Player
                         if (WorldLoot.Instance != null)
                         {
                             WorldLoot.Instance.ServerStart();
+                        }
+
+                        if (SweepWorld.Instance != null)
+                        {
+                            WorldDoor.ServerSpawnAll(worldDoorPrefab, SweepWorld.Instance.PoiRoot);
                         }
                     }
 

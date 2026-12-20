@@ -133,6 +133,18 @@ MonoBehaviour:
   - Name: garages_04_garage_1_010
     Prefab: {fileID: 1849797394415532047, guid: 9f36caae08ddb23419253e8b1da3a9b0, type: 3}
     Size: {x: 4.3013797, y: 2.4000003, z: 2.9540777}
+  - Name: schoolhouse_intact
+    Prefab: {fileID: 3176576308975797799, guid: dfdce076825b0b149be6371c9d012f33, type: 3}
+    Size: {x: 13.30183, y: 5.543274, z: 8.106209}
+  - Name: schoolhouse_door_front
+    Prefab: {fileID: 8291393844842769125, guid: 49c009c42327d9142b75911c8d1c6fec, type: 3}
+    Size: {x: 0.1298294, y: 2.2, z: 0.8600004}
+  - Name: schoolhouse_door_side
+    Prefab: {fileID: 2667068848182668818, guid: 556594de8c54cf640a8a19fc97cd46a5, type: 3}
+    Size: {x: 0.85000014, y: 2.18, z: 0.13966084}
+  - Name: schoolhouse_damaged
+    Prefab: {fileID: 8155779950357528337, guid: 444be3c5f834be94c8760e6e0a771a48, type: 3}
+    Size: {x: 13.30183, y: 5.543274, z: 8.106209}
   - Name: logs_00_sm_woodlogs_v15
     Prefab: {fileID: 7257169320134395919, guid: bb77a6a3f0864bd449a154d3e51ef422, type: 3}
     Size: {x: 1.4541377, y: 0.32161954, z: 0.99146414}

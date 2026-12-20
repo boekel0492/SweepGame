@@ -333,6 +333,8 @@ namespace Sweep.Core
             Add("Gereedschap", "Tool");
             Add("Wapens", "Weapons");
             Add("Kapot", "Broken");
+            Add("Deur openen", "Open door");
+            Add("Deur sluiten", "Close door");
             Add(" (klemt soms)", " (may jam)");
             Add("Je wapen klemt! Druk op R.", "Your weapon jammed! Press R.");
             Add("Dit wapen is al in topstaat", "This weapon is already in top condition");

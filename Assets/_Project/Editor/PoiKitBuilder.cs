@@ -32,6 +32,7 @@ namespace Sweep.EditorTools
             public string name;
             public string file;
             public float[] size;
+            public bool keepOrigin;   // deurblad: oorsprong = scharnier, box-collider, niet statisch
         }
 
         [Serializable]
@@ -44,6 +45,7 @@ namespace Sweep.EditorTools
             public string @base;
             public string normal;
             public bool cutout;
+            public bool transparent;  // glas
         }
 
         public static PoiKit Build()
@@ -158,6 +160,28 @@ namespace Sweep.EditorTools
                     material.SetFloat("_AlphaClip", 0f);
                     material.DisableKeyword("_ALPHATEST_ON");
                     material.renderQueue = -1;
+                }
+
+                if (info.transparent)
+                {
+                    float alpha = info.color != null && info.color.Length >= 4 ? info.color[3] : 0.3f;
+                    material.SetColor("_BaseColor", new Color(color.r, color.g, color.b, alpha));
+                    material.SetFloat("_Surface", 1f);
+                    material.SetFloat("_Blend", 0f);
+                    material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+                    material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                    material.SetFloat("_ZWrite", 0f);
+                    material.SetFloat("_Cull", 0f);
+                    material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                    material.SetOverrideTag("RenderType", "Transparent");
+                    material.renderQueue = (int)RenderQueue.Transparent;
+                }
+                else
+                {
+                    material.SetFloat("_Surface", 0f);
+                    material.SetFloat("_ZWrite", 1f);
+                    material.DisableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                    material.SetOverrideTag("RenderType", info.cutout ? "TransparentCutout" : "Opaque");
                 }
 
                 material.enableInstancing = true;
@@ -275,6 +299,24 @@ namespace Sweep.EditorTools
                 instance.transform.localScale *= expected / actual;
                 bounds = WorldBounds(instance);
                 Debug.Log("[Sweep] POI-stuk " + piece.name + " geschaald x" + (expected / actual).ToString("0.###"));
+            }
+
+            if (piece.keepOrigin)
+            {
+                // Deurblad: oorsprong blijft op het scharnier; één box-collider om het blad, en niet statisch (hij draait).
+                size = bounds.size;
+                BoxCollider box = root.AddComponent<BoxCollider>();
+                box.center = root.transform.InverseTransformPoint(bounds.center);
+                box.size = new Vector3(Mathf.Max(bounds.size.x, 0.05f), bounds.size.y, Mathf.Max(bounds.size.z, 0.05f));
+                foreach (Renderer leafRenderer in instance.GetComponentsInChildren<Renderer>(true))
+                {
+                    leafRenderer.shadowCastingMode = ShadowCastingMode.On;
+                }
+
+                string leafPath = folder + "/Prefabs/" + piece.name + ".prefab";
+                GameObject leafPrefab = PrefabUtility.SaveAsPrefabAsset(root, leafPath);
+                UnityEngine.Object.DestroyImmediate(root);
+                return leafPrefab;
             }
 
             // Oorsprong = midden onderkant.

@@ -40,6 +40,9 @@ namespace Sweep.WorldGen
         public WorldData Data => data;
         public Terrain Terrain => terrain;
         public WorldSettings Settings => settings;
+
+        /// <summary>De map met alle POI-stukken (de server zoekt hier de deurpunten).</summary>
+        public Transform PoiRoot { get; private set; }
         public TreeRenderer Trees => treeRenderer;
 
         private void Awake()
@@ -636,6 +639,7 @@ namespace Sweep.WorldGen
             GameObject parent = new GameObject("POIs");
             parent.transform.SetParent(transform, false);
             created.Add(parent);
+            PoiRoot = parent.transform;
             int missing = 0;
             foreach (WorldPoi poi in data.Pois)
             {
@@ -651,7 +655,8 @@ namespace Sweep.WorldGen
                         continue;
                     }
 
-                    Instantiate(piece.Prefab, placement.Position, placement.Rotation, group.transform);
+                    GameObject placed = Instantiate(piece.Prefab, placement.Position, placement.Rotation, group.transform);
+                    TintFacade(placed, placement.Position);
                 }
             }
 
@@ -659,6 +664,46 @@ namespace Sweep.WorldGen
             foreach (WorldPoi poi in data.Pois)
             {
                 Debug.Log("[Sweep] POI " + poi.Kind + " '" + poi.Name + "': tp " + Mathf.RoundToInt(poi.Center.x) + " " + Mathf.RoundToInt(poi.Center.y + 3f) + " " + Mathf.RoundToInt(poi.Center.z));
+            }
+        }
+
+        // Gevelkleuren voor huizen uit de kit: elk huis een eigen (verweerde) verfkleur, vast per plek.
+        private static readonly Color[] FacadeColors =
+        {
+            new Color(1f, 1f, 1f),          // wit
+            new Color(0.96f, 0.90f, 0.74f), // crème
+            new Color(0.80f, 0.86f, 0.76f), // saliegroen
+            new Color(0.74f, 0.80f, 0.86f), // grijsblauw
+            new Color(0.93f, 0.80f, 0.62f), // oker
+            new Color(0.84f, 0.66f, 0.60f), // verbleekt rood
+        };
+
+        private static MaterialPropertyBlock facadeBlock;
+
+        private static void TintFacade(GameObject placed, Vector3 position)
+        {
+            int hash = Mathf.Abs(Mathf.RoundToInt(position.x * 7.3f) * 73856093 ^ Mathf.RoundToInt(position.z * 5.1f) * 19349663);
+            Color color = FacadeColors[hash % FacadeColors.Length];
+            foreach (Renderer renderer in placed.GetComponentsInChildren<Renderer>(true))
+            {
+                Material[] materials = renderer.sharedMaterials;
+                for (int i = 0; i < materials.Length; i++)
+                {
+                    if (materials[i] == null || !materials[i].name.StartsWith("shwall"))
+                    {
+                        continue;
+                    }
+
+                    if (facadeBlock == null)
+                    {
+                        facadeBlock = new MaterialPropertyBlock();
+                    }
+
+                    renderer.GetPropertyBlock(facadeBlock, i);
+                    Color baseColor = materials[i].GetColor("_BaseColor");
+                    facadeBlock.SetColor("_BaseColor", baseColor * color);
+                    renderer.SetPropertyBlock(facadeBlock, i);
+                }
             }
         }
 
