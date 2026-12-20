@@ -105,7 +105,9 @@ namespace Sweep.WorldGen
             "cars_00_car_05", "cars_01_car_03", "cars_02_car_01", "cars_03_car_05_001", "cars_04_car_01_001",
             "cars_05_car_03_002", "cars_06_car_02", "cars_07_car_04", "cars_08_car_02_002", "cars_09_car_04_001"
         };
-        private static readonly string[] Garages = { "garages_00_garage_1_009", "garages_01_garage_1_008", "garages_02_garage_1_006", "garages_03_garage_1_007", "garages_04_garage_1_010" };
+        // Garageboxen: betreedbaar (dubbele deur, betonvloer, inrichting), 5,5 x 3,7 m. Yaw 90 = deuren naar +z (de weg).
+        private static readonly string[] Garages = { "garage00", "garage01", "garage02", "garage03", "garage04" };
+        private const float GarageStep = 3.9f;
         private static readonly string[] Crates = { "crates_01_box3_by_jungle_jim", "crates_02_box1_by_jungle_jim", "crates_03_box2_by_jungle_jim", "crates_04_box5_by_jungle_jim", "crates_05_box6_by_jungle_jim", "crates_00_lid" };
         private static readonly string[] LogPiles = { "logs_00_sm_woodlogs_v15", "logs_15_sm_woodlogs_v10", "logs_08_sm_woodlogs_v16", "logs_13_sm_woodlogs_v9" };
 
@@ -398,7 +400,7 @@ namespace Sweep.WorldGen
             b.Piece("soviet", -24f, -14f, 90f);
             for (int i = 0; i < 3; i++)
             {
-                b.Piece(Garages[b.Random.Next(Garages.Length)], 16f + i * 4.7f, -14f, 180f);
+                b.Piece(Garages[b.Random.Next(Garages.Length)], 14f + i * GarageStep, -17f, 90f);
             }
 
             b.Piece(b.Pick(Cars), 4f, 26f, b.Range(60f, 120f), 0.25f);
@@ -514,15 +516,17 @@ namespace Sweep.WorldGen
         private static void GarageBlock(Builder b)
         {
             b.Piece("soviet", -8f, -4f, 90f);
+            int first = b.Random.Next(Garages.Length);
             for (int i = 0; i < 4; i++)
             {
-                b.Piece(Garages[(i + b.Random.Next(5)) % Garages.Length], 2f + i * 4.6f, -6f, 180f);
+                b.Piece(Garages[(first + i) % Garages.Length], 2f + i * GarageStep, -9f, 90f);
             }
 
             b.Piece(b.Pick(Cars), 6f, 6f, b.Range(60f, 120f), 0.25f);
             b.Piece(b.Pick(Cars), -12f, 10f, b.Range(0f, 360f), 0.25f);
             b.Piece(b.Pick(Crates), 14f, 2f, b.Range(0f, 90f));
-            b.Loot("Huis", 4f, -1f);
+            b.Loot("Huis", 2f, -9f);                       // in de eerste garagebox
+            b.Loot("Huis", 2f + 2f * GarageStep, -9f);     // in de derde
             b.Loot("Huis", -8f, 6f);
             b.Loot("HuisLos", 12f, -1f);
             b.Loot("HuisLos", -3f, 4f);
@@ -561,7 +565,7 @@ namespace Sweep.WorldGen
 
         private static void LumberCamp(Builder b)
         {
-            b.Piece(b.Pick(Garages), -6f, -6f, 180f);
+            b.Piece(b.Pick(Garages), -6f, -7f, 90f);
             b.Piece("camp_11_bonfire", 1f, 1f, 0f, 0f);
             b.Piece("camp_35_sleeping_bag", 3f, 3f, b.Range(0f, 360f), 0f);
             b.Piece("camp_36_sleeping_bag_01", -1.5f, 3.5f, b.Range(0f, 360f), 0f);

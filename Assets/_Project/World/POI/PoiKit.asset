@@ -160,6 +160,51 @@ MonoBehaviour:
   - Name: townnet_garage_door_1
     Prefab: {fileID: 3400357390774171983, guid: 8fb665195b0df684491c84a54217e073, type: 3}
     Size: {x: 1.1, y: 2.26, z: 0.24995697}
+  - Name: garage00
+    Prefab: {fileID: 8204137550524683395, guid: 703e56a53c4c0d9428669e5c7dadc48a, type: 3}
+    Size: {x: 5.6940556, y: 3.1200006, z: 3.71737}
+  - Name: garage00_door_0
+    Prefab: {fileID: 8405578836096259169, guid: 066389a522c4cd04aa8c1ed8d32b3773, type: 3}
+    Size: {x: 0.10402131, y: 1.9850001, z: 1.7370005}
+  - Name: garage00_door_1
+    Prefab: {fileID: 4897656862678746588, guid: e078efb08b045634ebebab701c5db358, type: 3}
+    Size: {x: 0.10402131, y: 1.9850001, z: 1.673}
+  - Name: garage01
+    Prefab: {fileID: 6587665324238423986, guid: ce6d634259136f1489dcbd5a2ac9f71f, type: 3}
+    Size: {x: 5.6280694, y: 3.1922328, z: 3.6400003}
+  - Name: garage01_door_0
+    Prefab: {fileID: 8110636161978698934, guid: 4a25bb695c317584396df5b57a27fe6b, type: 3}
+    Size: {x: 0.104931116, y: 2.024, z: 1.7290001}
+  - Name: garage01_door_1
+    Prefab: {fileID: 968198905779487574, guid: fe64e5c1e00d7494da300416c05f2b51, type: 3}
+    Size: {x: 0.104931116, y: 2.0247498, z: 1.729}
+  - Name: garage02
+    Prefab: {fileID: 6254634738888700632, guid: 8334e3002d577a149b4292d39a46eb4b, type: 3}
+    Size: {x: 5.664005, y: 3.1200006, z: 3.6400003}
+  - Name: garage02_door_0
+    Prefab: {fileID: 3468393043716918298, guid: 2e7ae949759ef0d4e8e0f6f5201db021, type: 3}
+    Size: {x: 0.2598815, y: 2.219, z: 1.6220001}
+  - Name: garage02_door_1
+    Prefab: {fileID: 4539540983875897207, guid: abe4bc0bd57969f4e9d67fc0c4d772d2, type: 3}
+    Size: {x: 0.21084642, y: 2.219, z: 1.7060001}
+  - Name: garage03
+    Prefab: {fileID: 2340722008225558786, guid: 8ace5310a603b5c4f92884de8e057634, type: 3}
+    Size: {x: 5.736894, y: 3.197084, z: 3.544516}
+  - Name: garage03_door_0
+    Prefab: {fileID: 3366258785585928631, guid: 65578fcd06952c243ad57c0abb3aaf44, type: 3}
+    Size: {x: 0.10410595, y: 2.2450001, z: 1.383}
+  - Name: garage03_door_1
+    Prefab: {fileID: 2341839357690984627, guid: e354c9ed01c42d24992ea9d1fa58c3c7, type: 3}
+    Size: {x: 0.10410595, y: 2.2450001, z: 1.743}
+  - Name: garage04
+    Prefab: {fileID: 614592418361329770, guid: 73df7c6c907d78e41b92d0e2de986b25, type: 3}
+    Size: {x: 5.607897, y: 3.1200006, z: 3.840301}
+  - Name: garage04_door_0
+    Prefab: {fileID: 1271320397467167848, guid: 2e2b934fbc49c2c4c9b584c650c9e405, type: 3}
+    Size: {x: 0.10520697, y: 2.193, z: 1.582}
+  - Name: garage04_door_1
+    Prefab: {fileID: 7244265097316587038, guid: a854f23f43e3d5a45a388ae0d0bcb9a4, type: 3}
+    Size: {x: 0.10520697, y: 2.193, z: 1.8759999}
   - Name: logs_00_sm_woodlogs_v15
     Prefab: {fileID: 7257169320134395919, guid: bb77a6a3f0864bd449a154d3e51ef422, type: 3}
     Size: {x: 1.4541377, y: 0.32161954, z: 0.99146414}

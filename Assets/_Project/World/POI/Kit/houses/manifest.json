@@ -95,6 +95,166 @@
    ],
    "polys": 202,
    "keepOrigin": true
+  },
+  {
+   "name": "garage00",
+   "file": "garage00.fbx",
+   "size": [
+    5.69,
+    3.12,
+    3.72
+   ],
+   "polys": 373
+  },
+  {
+   "name": "garage00_door_0",
+   "file": "garage00_door_0.fbx",
+   "size": [
+    0.1,
+    1.99,
+    1.74
+   ],
+   "polys": 10,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage00_door_1",
+   "file": "garage00_door_1.fbx",
+   "size": [
+    0.1,
+    1.99,
+    1.67
+   ],
+   "polys": 18,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage01",
+   "file": "garage01.fbx",
+   "size": [
+    5.63,
+    3.19,
+    3.64
+   ],
+   "polys": 318
+  },
+  {
+   "name": "garage01_door_0",
+   "file": "garage01_door_0.fbx",
+   "size": [
+    0.1,
+    2.02,
+    1.73
+   ],
+   "polys": 10,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage01_door_1",
+   "file": "garage01_door_1.fbx",
+   "size": [
+    0.1,
+    2.02,
+    1.73
+   ],
+   "polys": 20,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage02",
+   "file": "garage02.fbx",
+   "size": [
+    5.66,
+    3.12,
+    3.64
+   ],
+   "polys": 311
+  },
+  {
+   "name": "garage02_door_0",
+   "file": "garage02_door_0.fbx",
+   "size": [
+    0.26,
+    2.22,
+    1.62
+   ],
+   "polys": 6,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage02_door_1",
+   "file": "garage02_door_1.fbx",
+   "size": [
+    0.21,
+    2.22,
+    1.71
+   ],
+   "polys": 16,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage03",
+   "file": "garage03.fbx",
+   "size": [
+    5.74,
+    3.2,
+    3.54
+   ],
+   "polys": 490
+  },
+  {
+   "name": "garage03_door_0",
+   "file": "garage03_door_0.fbx",
+   "size": [
+    0.1,
+    2.25,
+    1.38
+   ],
+   "polys": 8,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage03_door_1",
+   "file": "garage03_door_1.fbx",
+   "size": [
+    0.1,
+    2.25,
+    1.74
+   ],
+   "polys": 20,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage04",
+   "file": "garage04.fbx",
+   "size": [
+    5.61,
+    3.12,
+    3.84
+   ],
+   "polys": 226
+  },
+  {
+   "name": "garage04_door_0",
+   "file": "garage04_door_0.fbx",
+   "size": [
+    0.11,
+    2.19,
+    1.58
+   ],
+   "polys": 8,
+   "keepOrigin": true
+  },
+  {
+   "name": "garage04_door_1",
+   "file": "garage04_door_1.fbx",
+   "size": [
+    0.11,
+    2.19,
+    1.88
+   ],
+   "polys": 16,
+   "keepOrigin": true
   }
  ],
  "materials": [
@@ -494,6 +654,751 @@
    "smoothness": 0.15,
    "base": "ceiling_boards_d.png",
    "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "garage_4",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_4_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "GA00_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "GA00_InWall",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "concrete_d.png",
+   "normal": "concrete_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Ceiling",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Casing",
+   "color": [
+    0.3499999940395355,
+    0.3700000047683716,
+    0.36000001430511475,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA00_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "garage_3",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_3_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "GA01_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "GA01_InWall",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "concrete_d.png",
+   "normal": "concrete_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Ceiling",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Casing",
+   "color": [
+    0.3499999940395355,
+    0.3700000047683716,
+    0.36000001430511475,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA01_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "garage_1",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_1_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "GA02_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "GA02_InWall",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "concrete_d.png",
+   "normal": "concrete_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Ceiling",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Casing",
+   "color": [
+    0.3499999940395355,
+    0.3700000047683716,
+    0.36000001430511475,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA02_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "garage_2",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_2_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "GA03_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "GA03_InWall",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "concrete_d.png",
+   "normal": "concrete_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Ceiling",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Casing",
+   "color": [
+    0.3499999940395355,
+    0.3700000047683716,
+    0.36000001430511475,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA03_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "garage_5",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.0,
+   "base": "garages_garage_5_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "GA04_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "GA04_InWall",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "concrete_d.png",
+   "normal": "concrete_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Ceiling",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Casing",
+   "color": [
+    0.3499999940395355,
+    0.3700000047683716,
+    0.36000001430511475,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GA04_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
    "cutout": false,
    "transparent": false
   }
