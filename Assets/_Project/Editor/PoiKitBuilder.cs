@@ -33,6 +33,7 @@ namespace Sweep.EditorTools
             public string file;
             public float[] size;
             public bool keepOrigin;   // deurblad: oorsprong = scharnier, box-collider, niet statisch
+            public bool keepPivot;    // gebouw/stuk met betekenisvolle oorsprong (vloer, palen of treden lopen onder 0 door): niet hercentreren
         }
 
         [Serializable]
@@ -319,8 +320,13 @@ namespace Sweep.EditorTools
                 return leafPrefab;
             }
 
-            // Oorsprong = midden onderkant.
-            instance.transform.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            // Oorsprong = midden onderkant (behalve bij stukken die hun eigen oorsprong houden: daar kloppen
+            // de coördinaten voor loot en de grondhoogte met het model; palen/treden steken de grond in).
+            if (!piece.keepPivot)
+            {
+                instance.transform.position -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            }
+
             bounds = WorldBounds(instance);
             size = bounds.size;
 

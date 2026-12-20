@@ -81,6 +81,16 @@ namespace Sweep.WorldGen
                 Poi.Pieces.Add(new PoiPlacement { Piece = piece, Position = world, Rotation = Frame * Quaternion.Euler(0f, yaw, 0f) });
             }
 
+            /// <summary>Loot op een verdieping: <paramref name="height"/> meter boven de voet van het gebouw dat op
+            /// (<paramref name="baseX"/>, <paramref name="baseZ"/>) staat (daar is het terrein gemeten bij het plaatsen).</summary>
+            public void LootAt(string spot, float x, float z, float height, float baseX, float baseZ)
+            {
+                Vector3 world = Poi.Center + Frame * new Vector3(x, 0f, z);
+                Vector3 basePoint = Poi.Center + Frame * new Vector3(baseX, 0f, baseZ);
+                world.y = WorldGenerator.SampleHeight(Data, basePoint.x, basePoint.z) - 0.05f + height;
+                Poi.Loot.Add(new PoiLoot { Spot = spot, Position = world, Yaw = Poi.Yaw });
+            }
+
             public void Loot(string spot, float x, float z, float yaw = 0f)
             {
                 Vector3 world = Poi.Center + Frame * new Vector3(x, 0f, z);
@@ -396,7 +406,12 @@ namespace Sweep.WorldGen
             // Proefhuis: het schoolhuis is betreedbaar (deuren via WorldDoor). Per dorp heel of beschadigd.
             b.Piece(b.Random.Next(2) == 0 ? "schoolhouse_intact" : "schoolhouse_damaged", -15f, 12f, 180f);
             b.Piece("townnet_garage", 14f, 12f, 180f);
-            b.Piece("atelier", 0f, -10f, 180f);
+            // Atelier: betreedbaar (trap naar het plateau, glazen deuren, twee verdiepingen ingericht).
+            b.Piece("atelier_open", 0f, -10f, 180f);
+            b.LootAt("Huis", 0.6f, -6.5f, 1.6f, 0f, -10f);        // op de toonbank
+            b.LootAt("HuisLos", 1.0f, -10.5f, 1.6f, 0f, -10f);    // winkelvloer
+            b.LootAt("Huis", -0.6f, -8.0f, 5.3f, 0f, -10f);       // werktafel boven
+            b.LootAt("Medisch", 3.0f, -7.0f, 5.3f, 0f, -10f);     // boven bij de kast
             // (het 'soviet'-stuk was een plat, niet betreedbaar blok garages: vervangen door echte garageboxen)
             b.Piece(Garages[b.Random.Next(Garages.Length)], -26f, -14f, 90f);
             b.Piece(Garages[b.Random.Next(Garages.Length)], -26f + GarageStep, -14f, 90f);
@@ -412,10 +427,43 @@ namespace Sweep.WorldGen
             b.Piece(b.Pick(Cars), 25f, -2f, b.Range(0f, 360f), 0.25f);
             b.Piece(b.Pick(Crates), -8f, 15f, b.Range(0f, 90f));
             b.Piece(b.Pick(LogPiles), 30f, 8f, b.Range(0f, 360f));
-            b.Loot("Huis", -15f, 12f);      // binnen in het schoolhuis (grote kamer)
-            b.Loot("HuisLos", -14f, 12f);
+            b.LootAt("Huis", -17f, 12f, 0.85f, -15f, 12f);      // schoolhuis: klaslokaal (vloer 0,52 m hoog)
+            b.LootAt("HuisLos", -11.5f, 10.5f, 0.85f, -15f, 12f); // schoolhuis: keuken
+            b.LootAt("Huis", -11.5f, 13.8f, 0.85f, -15f, 12f);  // schoolhuis: slaapkamer
+            b.LootAt("Werkplaats", 14f, 11f, 0.45f, 14f, 12f);  // werkplaats in de bakstenen garage
+            b.LootAt("HuisLos", 10f, 11.5f, 0.45f, 14f, 12f);   // kantoortje
+
+            // ---- dorpsleven: achtertuin met hek, schuurtje en moestuin achter het schoolhuis
+            for (int i = 0; i < 6; i++)
+            {
+                b.Piece(b.Random.Next(5) == 0 ? "fence_wood_broken" : "fence_wood", -20f + i * 2f, 1.5f, 0f, 0.02f);
+            }
+
+            for (int i = 0; i < 3; i++)
+            {
+                b.Piece("fence_wood", -21f, 2.5f + i * 2f, 90f, 0.02f);
+                if (i != 1)
+                {
+                    b.Piece(b.Random.Next(4) == 0 ? "fence_wood_broken" : "fence_wood", -9f, 2.5f + i * 2f, 90f, 0.02f);   // midden: hekopening
+                }
+            }
+
+            b.Piece("garden_shed", -19.6f, 4.5f, 270f, 0.02f);
+            b.Loot("Werkplaats", -19.6f, 4.5f);
+            b.Piece("garden_bed", -14.5f, 3.2f, 0f, 0.02f);
+            b.Piece("garden_bed", -14.5f, 5.6f, 0f, 0.02f);
+
+            // ---- werkplaatserf voor de bakstenen garage (roldeur blijft vrij), rommel bij het atelier en de garages
+            b.Piece("pallets", 10.5f, 7f, b.Range(-10f, 10f), 0.02f);
+            b.Piece("tyre_stack", 18.5f, 7.5f, b.Range(0f, 360f), 0.02f);
+            b.Piece("trash_bags", 9.2f, 8.6f, b.Range(0f, 360f), 0.02f);
+            b.Piece("debris_pile", 17.5f, 4.5f, b.Range(0f, 360f), 0.02f);
+            b.Piece("debris_pile", -8.5f, -9f, b.Range(0f, 360f), 0.02f);
+            b.Piece("trash_bags", 7.5f, -4f, b.Range(0f, 360f), 0.02f);
+            b.Piece("trash_bags", 12f, -14.5f, b.Range(0f, 360f), 0.02f);
+            b.Piece("pallets", 22.5f, -13.5f, b.Range(0f, 360f), 0.02f);
             b.Loot("Huis", 14f, 5f);
-            b.Loot("Huis", 4f, -1f);
+            b.Loot("Huis", 6.5f, -1f);
             b.Loot("Huis", 22f, -10f);
             b.Loot("Medisch", -9f, -6f);
             b.Loot("HuisLos", -20f, 18f);
@@ -502,7 +550,9 @@ namespace Sweep.WorldGen
 
         private static void Factory(Builder b)
         {
-            b.Piece("factory", 0f, -2f, 90f);
+            // De fabrieksvloer ligt in het model 2,2 m boven de oorsprong (alleen leidingpoten eronder): zakken tot
+            // de vloer op het (vlakke) POI-terrein ligt, anders zweeft de hal en kom je er niet in. Open kant = +x.
+            b.Piece("factory", 0f, -2f, 90f, 2.17f);
             b.Piece(b.Pick(Cars), 20f, 14f, b.Range(0f, 360f), 0.25f);
             b.Piece(b.Pick(Cars), -22f, 16f, b.Range(0f, 360f), 0.25f);
             for (int i = 0; i < 4; i++)
@@ -511,9 +561,10 @@ namespace Sweep.WorldGen
             }
 
             b.Piece(b.Pick(LogPiles), -20f, -14f, b.Range(0f, 360f));
-            b.Loot("Huis", 0f, 0f);
-            b.Loot("Huis", 8f, -4f);
+            b.Loot("Werkplaats", 0f, 0f);       // in de hal
+            b.Loot("Werkplaats", 8f, -4f);
             b.Loot("MilitairLos", -8f, 2f);
+            b.Loot("Werkplaats", 12f, -1f);
             b.Loot("HuisLos", 3f, 6f);
             b.Loot("HuisLos", -4f, -6f);
             b.Loot("HuisLos", 20f, -6f);

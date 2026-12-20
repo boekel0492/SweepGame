@@ -169,7 +169,8 @@
     2.6,
     2.45
    ],
-   "polys": 748
+   "polys": 748,
+   "keepPivot": true
   },
   {
    "name": "container20_door_0",
@@ -296,7 +297,8 @@
     3.9,
     11.74
    ],
-   "polys": 2113
+   "polys": 2113,
+   "keepPivot": true
   },
   {
    "name": "quonset_long_door_0",
@@ -318,6 +320,182 @@
     0.11
    ],
    "polys": 184,
+   "keepOrigin": true
+  },
+  {
+   "name": "fence_wood",
+   "file": "fence_wood.fbx",
+   "size": [
+    2.03,
+    1.45,
+    0.15
+   ],
+   "polys": 1188,
+   "keepPivot": true
+  },
+  {
+   "name": "fence_wood_broken",
+   "file": "fence_wood_broken.fbx",
+   "size": [
+    2.03,
+    1.45,
+    0.44
+   ],
+   "polys": 918,
+   "keepPivot": true
+  },
+  {
+   "name": "garden_bed",
+   "file": "garden_bed.fbx",
+   "size": [
+    2.4,
+    0.52,
+    1.2
+   ],
+   "polys": 2302,
+   "keepPivot": true
+  },
+  {
+   "name": "trash_bags",
+   "file": "trash_bags.fbx",
+   "size": [
+    1.09,
+    0.83,
+    0.92
+   ],
+   "polys": 670,
+   "keepPivot": true
+  },
+  {
+   "name": "debris_pile",
+   "file": "debris_pile.fbx",
+   "size": [
+    2.47,
+    0.72,
+    2.43
+   ],
+   "polys": 1296,
+   "keepPivot": true
+  },
+  {
+   "name": "tyre_stack",
+   "file": "tyre_stack.fbx",
+   "size": [
+    1.45,
+    0.79,
+    0.75
+   ],
+   "polys": 360,
+   "keepPivot": true
+  },
+  {
+   "name": "pallets",
+   "file": "pallets.fbx",
+   "size": [
+    1.25,
+    0.41,
+    0.96
+   ],
+   "polys": 1620,
+   "keepPivot": true
+  },
+  {
+   "name": "garden_shed",
+   "file": "garden_shed.fbx",
+   "size": [
+    2.92,
+    2.84,
+    2.44
+   ],
+   "polys": 5826,
+   "keepPivot": true
+  },
+  {
+   "name": "garden_shed_door_0",
+   "file": "garden_shed_door_0.fbx",
+   "size": [
+    0.88,
+    1.87,
+    0.11
+   ],
+   "polys": 594,
+   "keepOrigin": true
+  },
+  {
+   "name": "atelier_open",
+   "file": "atelier_open.fbx",
+   "size": [
+    13.64,
+    8.94,
+    15.88
+   ],
+   "polys": 70345,
+   "keepPivot": true
+  },
+  {
+   "name": "atelier_open_back_0",
+   "file": "atelier_open_back_0.fbx",
+   "size": [
+    0.5,
+    2.16,
+    0.18
+   ],
+   "polys": 74,
+   "keepOrigin": true
+  },
+  {
+   "name": "atelier_open_back_1",
+   "file": "atelier_open_back_1.fbx",
+   "size": [
+    0.45,
+    2.15,
+    0.12
+   ],
+   "polys": 16,
+   "keepOrigin": true
+  },
+  {
+   "name": "atelier_open_corner_0",
+   "file": "atelier_open_corner_0.fbx",
+   "size": [
+    0.65,
+    2.71,
+    0.61
+   ],
+   "polys": 75,
+   "keepOrigin": true
+  },
+  {
+   "name": "atelier_open_corner_1",
+   "file": "atelier_open_corner_1.fbx",
+   "size": [
+    0.58,
+    2.7,
+    0.58
+   ],
+   "polys": 16,
+   "keepOrigin": true
+  },
+  {
+   "name": "atelier_open_balcony_0",
+   "file": "atelier_open_balcony_0.fbx",
+   "size": [
+    0.18,
+    2.51,
+    0.88
+   ],
+   "polys": 72,
+   "keepOrigin": true
+  },
+  {
+   "name": "atelier_open_balcony_1",
+   "file": "atelier_open_balcony_1.fbx",
+   "size": [
+    0.12,
+    2.5,
+    0.83
+   ],
+   "polys": 16,
    "keepOrigin": true
   }
  ],
@@ -1935,6 +2113,365 @@
    "metallic": 0.0,
    "smoothness": 0.3,
    "base": "concrete_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "VP_Plastic",
+   "color": [
+    0.07000000029802322,
+    0.10000000149011612,
+    0.07000000029802322,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "VP_OldWood",
+   "color": [
+    0.7799999713897705,
+    0.7200000286102295,
+    0.6399999856948853,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "VP_Soil",
+   "color": [
+    0.41999998688697815,
+    0.30000001192092896,
+    0.20000000298023224,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "concrete_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "VP_Rubber",
+   "color": [
+    0.03999999910593033,
+    0.03999999910593033,
+    0.03999999910593033,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "VP_Leaf",
+   "color": [
+    0.2199999988079071,
+    0.36000001430511475,
+    0.11999999731779099,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "fabric_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "Basalt_Stone",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.431,
+   "base": "atelier_basalt_stone_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Mortar",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.098,
+   "base": "atelier_mortar_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_01",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_01_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_02",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_02_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_03",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_03_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_04",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_04_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_05",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_05_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_06",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_06_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Limestone_07",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.322,
+   "base": "atelier_limestone_07_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Dark_Bronze_Metal",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.749,
+   "smoothness": 0.722,
+   "base": "atelier_dark_bronze_metal_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Ivory_Lettering",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.4,
+   "base": "atelier_ivory_lettering_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Paving_Stone",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.569,
+   "base": "atelier_paving_stone_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Window_Glass",
+   "color": [
+    0.8,
+    0.9,
+    0.88,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.92,
+   "base": "",
+   "normal": "",
+   "cutout": true
+  },
+  {
+   "name": "Oak_Wood",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "base": "atelier_oak_wood_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Terracotta_Pot",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "atelier_terracotta_pot_d.jpg",
+   "normal": "atelier_terracotta_pot_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Plant_Leaves",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "atelier_plant_leaves_d.jpg",
+   "normal": "atelier_plant_leaves_n.jpg",
+   "cutout": true
+  },
+  {
+   "name": "AT_FWood",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "furn_wood_d.png",
+   "normal": "furn_wood_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "AT_Fabric",
+   "color": [
+    0.30000001192092896,
+    0.33000001311302185,
+    0.4000000059604645,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "fabric_d.png",
+   "normal": "fabric_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "AT_FMetal",
+   "color": [
+    0.18000000715255737,
+    0.18000000715255737,
+    0.18000000715255737,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "AT_FPaint",
+   "color": [
+    0.6200000047683716,
+    0.6399999856948853,
+    0.6600000262260437,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ctpaint_d.png",
    "normal": "",
    "cutout": false,
    "transparent": false

@@ -30,6 +30,10 @@ namespace Sweep.Building
         private string pendingStyle;
         private float pendingAngle = 95f;
         private bool pendingRoll;
+        private bool pendingPair;
+
+        // Server: dubbele deur (spotnaam eindigt op "__pair"): de andere helft gaat altijd mee open en dicht.
+        private WorldDoor partner;
 
         public string Prompt => "[E] " + Loc.T(open.Value ? "Deur sluiten" : "Deur openen");
 
@@ -45,6 +49,10 @@ namespace Sweep.Building
             if (IsServer)
             {
                 open.Value = value;
+                if (partner != null && partner.open.Value != value)
+                {
+                    partner.open.Value = value;
+                }
             }
         }
 
@@ -131,7 +139,7 @@ namespace Sweep.Building
                 return;
             }
 
-            open.Value = !open.Value;
+            ServerSetOpen(!open.Value);
         }
 
         private void CreateLeaf()
@@ -172,6 +180,7 @@ namespace Sweep.Building
             }
 
             int count = 0;
+            List<WorldDoor> pairs = new List<WorldDoor>();
             foreach (Transform spot in FindSpots(root))
             {
                 string[] parts = spot.name.Substring(SpotPrefix.Length).Split(new[] { "__" }, System.StringSplitOptions.None);
@@ -191,6 +200,14 @@ namespace Sweep.Building
                     {
                         isRoll = true;
                     }
+                    else if (token.StartsWith("in") || token.StartsWith("out"))
+                    {
+                        // "in90" / "out95": de richting wordt hier bepaald (naar het midden van het gebouw toe of ervan af),
+                        // zodat er geen tekenafspraak tussen Blender en Unity nodig is.
+                        bool inward = token.StartsWith("in");
+                        float.TryParse(token.Substring(inward ? 2 : 3), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float magnitude);
+                        angle = ResolveSwing(spot, pieceName, magnitude, inward);
+                    }
                     else
                     {
                         float.TryParse(token.Replace('m', '-'), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out angle);
@@ -202,12 +219,85 @@ namespace Sweep.Building
                 door.pendingStyle = pieceName;
                 door.pendingAngle = angle;
                 door.pendingRoll = isRoll;
+                door.pendingPair = parts.Length > 2 && parts[2].Split(' ', '.')[0] == "pair";
                 instance.GetComponent<NetworkObject>().Spawn(true);
+                if (door.pendingPair)
+                {
+                    pairs.Add(door);
+                }
+
                 count++;
+            }
+
+            // Dubbele deuren koppelen: elke helft aan de dichtstbijzijnde andere helft (binnen 2 m).
+            foreach (WorldDoor door in pairs)
+            {
+                if (door.partner != null)
+                {
+                    continue;
+                }
+
+                WorldDoor best = null;
+                float bestDistance = 4f;
+                foreach (WorldDoor other in pairs)
+                {
+                    float distance = (other.transform.position - door.transform.position).sqrMagnitude;
+                    if (other != door && other.partner == null && distance < bestDistance)
+                    {
+                        best = other;
+                        bestDistance = distance;
+                    }
+                }
+
+                if (best != null)
+                {
+                    door.partner = best;
+                    best.partner = door;
+                }
             }
 
             Debug.Log("[Sweep] " + count + " wereld-deuren geplaatst.");
             return count;
+        }
+
+        /// <summary>Kiest het teken van de openingshoek zodat het blad naar binnen (of naar buiten) draait.</summary>
+        private static float ResolveSwing(Transform spot, string leafPiece, float magnitude, bool inward)
+        {
+            SweepWorld world = SweepWorld.Instance;
+            PoiPiece piece = world != null && world.Settings != null && world.Settings.PoiKit != null ? world.Settings.PoiKit.Find(leafPiece) : null;
+            BoxCollider box = piece != null && piece.Prefab != null ? piece.Prefab.GetComponentInChildren<BoxCollider>() : null;
+
+            // Midden van het gebouw: de renderers van het geplaatste stuk waar het deurpunt in zit.
+            Transform building = spot;
+            while (building.parent != null && (world == null || building.parent.parent != world.PoiRoot))
+            {
+                building = building.parent;
+            }
+
+            Bounds bounds = new Bounds(building.position, Vector3.zero);
+            bool any = false;
+            foreach (Renderer renderer in building.GetComponentsInChildren<Renderer>())
+            {
+                if (!any)
+                {
+                    bounds = renderer.bounds;
+                    any = true;
+                }
+                else
+                {
+                    bounds.Encapsulate(renderer.bounds);
+                }
+            }
+
+            Vector3 leafCentre = spot.position + spot.rotation * (box != null ? box.center : Vector3.right * 0.4f);
+            Vector3 offset = leafCentre - spot.position;
+            Vector3 plus = spot.position + Quaternion.AngleAxis(magnitude, spot.up) * offset;
+            Vector3 minus = spot.position + Quaternion.AngleAxis(-magnitude, spot.up) * offset;
+            Vector3 centre = bounds.center;
+            float dPlus = new Vector2(plus.x - centre.x, plus.z - centre.z).sqrMagnitude;
+            float dMinus = new Vector2(minus.x - centre.x, minus.z - centre.z).sqrMagnitude;
+            bool plusIsInward = dPlus < dMinus;
+            return (plusIsInward == inward) ? magnitude : -magnitude;
         }
 
         private static IEnumerable<Transform> FindSpots(Transform root)

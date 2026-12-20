@@ -223,6 +223,54 @@ MonoBehaviour:
   - Name: quonset_long_door_1
     Prefab: {fileID: 556220751931388456, guid: 2b81235bd5ac60f40b5716e23c9f6c7b, type: 3}
     Size: {x: 1.2543716, y: 2.3108249, z: 0.10898781}
+  - Name: fence_wood
+    Prefab: {fileID: 2870425100947233271, guid: 0571c5c725d270f41a26841730e2457b, type: 3}
+    Size: {x: 2.03, y: 1.45, z: 0.15}
+  - Name: fence_wood_broken
+    Prefab: {fileID: 5099091073800582160, guid: 75ee3a0f8f1b09d4aa17e7c250f54eca, type: 3}
+    Size: {x: 2.03, y: 1.45, z: 0.435}
+  - Name: garden_bed
+    Prefab: {fileID: 3346207876278234073, guid: 8c9037ec52724a94f8d1bda2ac606a48, type: 3}
+    Size: {x: 2.4, y: 0.52337456, z: 1.2}
+  - Name: trash_bags
+    Prefab: {fileID: 3082574510958621241, guid: 480f87337f02af946bab4393267c8618, type: 3}
+    Size: {x: 1.0913137, y: 0.8276115, z: 0.9203737}
+  - Name: debris_pile
+    Prefab: {fileID: 8139416863847011558, guid: ae858314ff13612408c1017ef5d250ec, type: 3}
+    Size: {x: 2.4670818, y: 0.7206272, z: 2.426866}
+  - Name: tyre_stack
+    Prefab: {fileID: 2427972167421501918, guid: 94ca5ae32bef072458fea35d4d1dfc83, type: 3}
+    Size: {x: 1.4476796, y: 0.79, z: 0.75272334}
+  - Name: pallets
+    Prefab: {fileID: 2086526559880256896, guid: a82e8153b85de7248a9aaa4573a55fc3, type: 3}
+    Size: {x: 1.2509687, y: 0.412, z: 0.9601154}
+  - Name: garden_shed
+    Prefab: {fileID: 1952334519721357652, guid: 4947b3b59ee9d8049a57caec098fdde5, type: 3}
+    Size: {x: 2.92, y: 2.8408554, z: 2.4440079}
+  - Name: garden_shed_door_0
+    Prefab: {fileID: 2348108179132236862, guid: 5a4ae2d7897d9b045be1b1e5e61ba42c, type: 3}
+    Size: {x: 0.88, y: 1.87, z: 0.109999955}
+  - Name: atelier_open
+    Prefab: {fileID: 3641014442385055659, guid: 1ca0f892fd6556544a9f81bb4cddfe42, type: 3}
+    Size: {x: 13.643499, y: 8.940001, z: 15.88}
+  - Name: atelier_open_back_0
+    Prefab: {fileID: 5472510878436834773, guid: 707e337a9b93e8e45a134b343a4e5eae, type: 3}
+    Size: {x: 0.50250006, y: 2.16, z: 0.17899966}
+  - Name: atelier_open_back_1
+    Prefab: {fileID: 7982008771022901931, guid: d598b92b31230c441b4c682b83d2be71, type: 3}
+    Size: {x: 0.45349956, y: 2.1540003, z: 0.11800051}
+  - Name: atelier_open_corner_0
+    Prefab: {fileID: 6017766932211616145, guid: dcc674fd4fa874b4fb115009d0b1288b, type: 3}
+    Size: {x: 0.64912486, y: 2.7115326, z: 0.6134157}
+  - Name: atelier_open_corner_1
+    Prefab: {fileID: 465922979614657776, guid: 90fa88163c7f16c4a9d34928cdb5b698, type: 3}
+    Size: {x: 0.5808897, y: 2.7039995, z: 0.580889}
+  - Name: atelier_open_balcony_0
+    Prefab: {fileID: 3912302418661928744, guid: 0b12b58762671bc4d9b8d2b404384d63, type: 3}
+    Size: {x: 0.1789999, y: 2.5059996, z: 0.87750006}
+  - Name: atelier_open_balcony_1
+    Prefab: {fileID: 235251833160548250, guid: 6aa01590af98f6044b125ef96479013c, type: 3}
+    Size: {x: 0.11800003, y: 2.5039997, z: 0.8284999}
   - Name: logs_00_sm_woodlogs_v15
     Prefab: {fileID: 7257169320134395919, guid: bb77a6a3f0864bd449a154d3e51ef422, type: 3}
     Size: {x: 1.4541377, y: 0.32161954, z: 0.99146414}

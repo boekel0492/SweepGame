@@ -454,6 +454,31 @@ namespace Sweep.Networking
                 return;
             }
 
+            if (args[0] == "zoek" && args.Length > 1)
+            {
+                // Nummers van de deuren waarvan de soort de tekst bevat, gesorteerd op afstand tot de speler.
+                List<int> found = new List<int>();
+                for (int i = 0; i < doors.Count; i++)
+                {
+                    if (doors[i].Style.Contains(args[1]))
+                    {
+                        found.Add(i);
+                    }
+                }
+
+                found.Sort((a, c) => (doors[a].transform.position - self.transform.position).sqrMagnitude.CompareTo((doors[c].transform.position - self.transform.position).sqrMagnitude));
+                StringBuilder list = new StringBuilder(found.Count + " deuren met '" + args[1] + "':");
+                for (int k = 0; k < Mathf.Min(found.Count, 12); k++)
+                {
+                    int i = found[k];
+                    list.Append("\n  ").Append(i + 1).Append(" ").Append(doors[i].Style).Append(" (")
+                        .Append(Mathf.RoundToInt(Vector3.Distance(doors[i].transform.position, self.transform.position))).Append(" m)");
+                }
+
+                Reply(sender, list.ToString());
+                return;
+            }
+
             if (args[0] == "test")
             {
                 DoorTest(sender, self, doors, args);
@@ -524,17 +549,20 @@ namespace Sweep.Networking
         private static System.Collections.IEnumerator RunAllDoorTests(ServerPlayer sender, PlayerController self, List<Sweep.Building.WorldDoor> doors)
         {
             List<string> failures = new List<string>();
+            List<int> skipped = new List<int>();
             Reply(sender, "Alle " + doors.Count + " deuren testen (open + dicht met speler in de weg)...");
             for (int i = 0; i < doors.Count; i++)
             {
                 // De test duurt minuten: speler gezond houden (honger/dorst), anders telt een dode speler mee.
                 self.GetComponent<PlayerVitals>()?.ServerReset(PlayerVitals.Max, PlayerVitals.Max);
-                yield return RunDoorTest(sender, self, doors[i], i + 1, false, true, failures);
-                yield return RunDoorTest(sender, self, doors[i], i + 1, true, true, failures);
+                yield return RunDoorTest(sender, self, doors[i], i + 1, false, true, failures, skipped);
+                yield return RunDoorTest(sender, self, doors[i], i + 1, true, true, failures, skipped);
                 doors[i].ServerSetOpen(false);
             }
 
-            Reply(sender, "Deurtest klaar: " + (doors.Count * 2 - failures.Count) + "/" + (doors.Count * 2) + " OK" + (failures.Count > 0 ? "\n" + string.Join("\n", failures) : ""));
+            int tested = doors.Count * 2 - skipped.Count;
+            Reply(sender, "Deurtest klaar: " + (tested - failures.Count) + "/" + tested + " OK, " + skipped.Count + " niet staand bereikbaar (overgeslagen)"
+                + (failures.Count > 0 ? "\n" + string.Join("\n", failures) : ""));
         }
 
         /// <summary>
@@ -542,7 +570,7 @@ namespace Sweep.Networking
         /// ("open": speler staat waar het blad naartoe draait; "dicht": speler staat in de deuropening
         /// terwijl de deur dichtgaat). OK = de speler wordt niet verschoven (de deur wacht).
         /// </summary>
-        private static System.Collections.IEnumerator RunDoorTest(ServerPlayer sender, PlayerController self, Sweep.Building.WorldDoor door, int index, bool closing, bool quiet, List<string> failures)
+        private static System.Collections.IEnumerator RunDoorTest(ServerPlayer sender, PlayerController self, Sweep.Building.WorldDoor door, int index, bool closing, bool quiet, List<string> failures, List<int> skipped = null)
         {
             Sweep.Building.DoorLeaf leaf = door.Leaf;
             BoxCollider box = leaf != null ? leaf.GetComponentInChildren<BoxCollider>() : null;
@@ -581,7 +609,8 @@ namespace Sweep.Networking
                 Vector3 c = openCentre - hinge.position;
                 a.y = 0f;
                 c.y = 0f;
-                target = hinge.position + (a + c).normalized * a.magnitude;
+                // 80% van de bladbreedte vanaf het scharnier: niet tegen de stijl/hoek van het gebouw aan.
+                target = hinge.position + (a + c).normalized * a.magnitude * 1.6f;
                 target.y = closedCentre.y;
             }
 
@@ -591,6 +620,13 @@ namespace Sweep.Networking
             if (roll && !closing)
             {
                 // Roldeur opendoen raakt niemand; alleen dichtdoen testen.
+                yield break;
+            }
+
+            // Een deur die je niet staand kunt bereiken (bovenste container van een stapel) is hier niet te testen.
+            if (!Physics.Raycast(target + Vector3.up * 0.5f, Vector3.down, out RaycastHit floor, 3f, ~0, QueryTriggerInteraction.Ignore) || floor.point.y < target.y - 0.6f)
+            {
+                skipped?.Add(index);
                 yield break;
             }
 
