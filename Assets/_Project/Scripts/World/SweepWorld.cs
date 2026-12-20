@@ -680,16 +680,76 @@ namespace Sweep.WorldGen
 
         private static MaterialPropertyBlock facadeBlock;
 
+        // Containerkleuren (verweerde scheepvaartverf); de verf in de kit is lichtgrijs en wordt hiermee getint.
+        private static readonly Color[] ContainerColors =
+        {
+            new Color(0.62f, 0.22f, 0.17f), // roestrood
+            new Color(0.22f, 0.32f, 0.50f), // marineblauw
+            new Color(0.26f, 0.42f, 0.29f), // groen
+            new Color(0.80f, 0.45f, 0.16f), // oranje
+            new Color(0.64f, 0.65f, 0.64f), // grijs
+            new Color(0.46f, 0.31f, 0.21f), // bruin
+            new Color(0.18f, 0.42f, 0.45f), // petrol
+        };
+
+        private static int PlaceHash(Vector3 position)
+        {
+            return Mathf.Abs(Mathf.RoundToInt(position.x * 7.3f) * 73856093 ^ Mathf.RoundToInt(position.z * 5.1f) * 19349663);
+        }
+
+        private static bool IsContainerPaint(Material material)
+        {
+            // Kit-materialen heten naar PoiKitBuilder.Key: kleine letters zonder '_' (CT_Paint -> ctpaint).
+            return material != null && material.name.StartsWith("ctpaint") && !material.name.StartsWith("ctpaintin");
+        }
+
+        /// <summary>
+        /// Deurbladen worden los gespawnd (WorldDoor); geef ze dezelfde verf als het stuk waar hun deurpunt in zit
+        /// (een groene container krijgt groene deuren).
+        /// </summary>
+        public static void TintDoorLeaf(GameObject leaf, Vector3 spotPosition)
+        {
+            SweepWorld world = Instance;
+            if (world == null || world.PoiRoot == null)
+            {
+                return;
+            }
+
+            foreach (Transform t in world.PoiRoot.GetComponentsInChildren<Transform>(true))
+            {
+                if (!t.name.StartsWith("DoorSpot__") || (t.position - spotPosition).sqrMagnitude > 0.01f)
+                {
+                    continue;
+                }
+
+                // Het geplaatste stuk is het kind van de POI-groep.
+                Transform piece = t;
+                while (piece.parent != null && piece.parent.parent != world.PoiRoot)
+                {
+                    piece = piece.parent;
+                }
+
+                Tint(leaf, piece.position, IsContainerPaint, ContainerColors);
+                Tint(leaf, piece.position, m => m != null && m.name.StartsWith("shwall"), FacadeColors);
+                return;
+            }
+        }
+
         private static void TintFacade(GameObject placed, Vector3 position)
         {
-            int hash = Mathf.Abs(Mathf.RoundToInt(position.x * 7.3f) * 73856093 ^ Mathf.RoundToInt(position.z * 5.1f) * 19349663);
-            Color color = FacadeColors[hash % FacadeColors.Length];
+            Tint(placed, position, m => m != null && m.name.StartsWith("shwall"), FacadeColors);
+            Tint(placed, position, IsContainerPaint, ContainerColors);
+        }
+
+        private static void Tint(GameObject placed, Vector3 position, System.Func<Material, bool> match, Color[] palette)
+        {
+            Color color = palette[PlaceHash(position) % palette.Length];
             foreach (Renderer renderer in placed.GetComponentsInChildren<Renderer>(true))
             {
                 Material[] materials = renderer.sharedMaterials;
                 for (int i = 0; i < materials.Length; i++)
                 {
-                    if (materials[i] == null || !materials[i].name.StartsWith("shwall"))
+                    if (!match(materials[i]))
                     {
                         continue;
                     }

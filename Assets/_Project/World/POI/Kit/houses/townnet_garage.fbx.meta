@@ -17,6 +17,26 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: TN_FMetal
+    second: {fileID: 2100000, guid: 3ff03d14f10798340838bf1c55959b18, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TN_FPaint
+    second: {fileID: 2100000, guid: 6006241f96cbade4f948002e3cefa0e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TN_FWood
+    second: {fileID: 2100000, guid: e9706e53e89e03345b815d03334f9495, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TN_Fabric
+    second: {fileID: 2100000, guid: aa08c994d8813014186a350343ba686f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: TN_Floor
     second: {fileID: 2100000, guid: 4cdef5688e9c669449f1ca8eff05e474, type: 2}
   - first:
@@ -29,6 +49,21 @@ ModelImporter:
       assembly: UnityEngine.CoreModule
       name: TN_InWall
     second: {fileID: 2100000, guid: 9500981f44129ff4e96b4e4b8fbdad71, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TN_Metal
+    second: {fileID: 2100000, guid: 76cbdeb487c5b894a83651df1841b550, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TN_Rubber
+    second: {fileID: 2100000, guid: be8f9486a136f684abea833da5ea884c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: TN_Wood
+    second: {fileID: 2100000, guid: 106422d70caa8c94086575b54e2c5d1c, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule

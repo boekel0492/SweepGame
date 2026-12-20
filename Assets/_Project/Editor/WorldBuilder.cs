@@ -119,6 +119,7 @@ namespace Sweep.EditorTools
             AddLoot(settings, items, "militair", "MilitairLos", false, 1, 6, 240f, false);
             AddLoot(settings, items, "huis", "HuisLos", false, 1, 30, 150f, false);
             AddLoot(settings, items, "natuur", "Natuur", false, 1, 320, 120f, true);
+            AddLoot(settings, items, "werkplaats", "Werkplaats", false, 1, 0, 180f, false);   // alleen in garages/schuren (WorldPois)
             settings.PoiKit = PoiKitBuilder.Build();
 
             EditorUtility.SetDirty(settings);

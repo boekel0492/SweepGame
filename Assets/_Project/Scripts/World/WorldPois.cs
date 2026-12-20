@@ -25,7 +25,7 @@ namespace Sweep.WorldGen
         public Quaternion Rotation;
     }
 
-    /// <summary>Plek voor loot in een POI; Spot = naam van de WorldLootSpot (Militair, Huis, Medisch, MilitairLos, HuisLos, Natuur).</summary>
+    /// <summary>Plek voor loot in een POI; Spot = naam van de WorldLootSpot (Militair, Huis, Medisch, MilitairLos, HuisLos, Natuur, Werkplaats).</summary>
     public struct PoiLoot
     {
         public string Spot;
@@ -397,11 +397,15 @@ namespace Sweep.WorldGen
             b.Piece(b.Random.Next(2) == 0 ? "schoolhouse_intact" : "schoolhouse_damaged", -15f, 12f, 180f);
             b.Piece("townnet_garage", 14f, 12f, 180f);
             b.Piece("atelier", 0f, -10f, 180f);
-            b.Piece("soviet", -24f, -14f, 90f);
+            // (het 'soviet'-stuk was een plat, niet betreedbaar blok garages: vervangen door echte garageboxen)
+            b.Piece(Garages[b.Random.Next(Garages.Length)], -26f, -14f, 90f);
+            b.Piece(Garages[b.Random.Next(Garages.Length)], -26f + GarageStep, -14f, 90f);
             for (int i = 0; i < 3; i++)
             {
                 b.Piece(Garages[b.Random.Next(Garages.Length)], 14f + i * GarageStep, -17f, 90f);
             }
+
+            b.Loot("Werkplaats", 14f + GarageStep, -17.5f);
 
             b.Piece(b.Pick(Cars), 4f, 26f, b.Range(60f, 120f), 0.25f);
             b.Piece(b.Pick(Cars), -6f, 4f, b.Range(-20f, 20f), 0.25f);
@@ -453,7 +457,7 @@ namespace Sweep.WorldGen
 
         private static void MilitaryBase(Builder b)
         {
-            b.Piece("military_02_circle_008", -12f, -6f, 90f);
+            b.Piece("quonset_long", -12f, -6f, 90f);       // betreedbare Nissenhut (deuren aan beide kopse kanten)
             b.Piece("military_04_circle_029", 4f, -10f, 180f);
             b.Piece("military_00_circle_020", 18f, -8f, 180f);
             b.Piece("military_01_circle_022", 18f, -18f, 0f);
@@ -483,7 +487,9 @@ namespace Sweep.WorldGen
 
             b.Piece("military_07_cube", -3f, 32f, 0f, 0f);
             b.Piece("military_07_cube", 3f, 34f, 0f, 0f);
-            b.Loot("Militair", -12f, 2f);
+            b.Loot("Militair", -12f, -6f);                 // in de Nissenhut
+            b.Loot("MilitairLos", -12f, -4f);
+            b.Loot("Medisch", -12f, -8f);
             b.Loot("Militair", 4f, -3f);
             b.Loot("Militair", -16f, 20f);
             b.Loot("Militair", 22f, 6f);
@@ -515,18 +521,20 @@ namespace Sweep.WorldGen
 
         private static void GarageBlock(Builder b)
         {
-            b.Piece("soviet", -8f, -4f, 90f);
+            // Eén lange rij van zes garageboxen (vroeger: het platte 'soviet'-blok + vier boxen).
             int first = b.Random.Next(Garages.Length);
-            for (int i = 0; i < 4; i++)
+            for (int i = -2; i < 4; i++)
             {
-                b.Piece(Garages[(first + i) % Garages.Length], 2f + i * GarageStep, -9f, 90f);
+                b.Piece(Garages[(first + i + 5) % Garages.Length], 2f + i * GarageStep, -9f, 90f);
             }
 
             b.Piece(b.Pick(Cars), 6f, 6f, b.Range(60f, 120f), 0.25f);
             b.Piece(b.Pick(Cars), -12f, 10f, b.Range(0f, 360f), 0.25f);
             b.Piece(b.Pick(Crates), 14f, 2f, b.Range(0f, 90f));
-            b.Loot("Huis", 2f, -9f);                       // in de eerste garagebox
-            b.Loot("Huis", 2f + 2f * GarageStep, -9f);     // in de derde
+            for (int i = -2; i < 4; i++)
+            {
+                b.Loot("Werkplaats", 2f + i * GarageStep, -9.5f);   // in elke garagebox (gereedschap, materiaal)
+            }
             b.Loot("Huis", -8f, 6f);
             b.Loot("HuisLos", 12f, -1f);
             b.Loot("HuisLos", -3f, 4f);
@@ -546,9 +554,42 @@ namespace Sweep.WorldGen
             b.Loot("MilitairLos", 0f, -2f);
         }
 
+        // Containerterrein: twee rijen echte 20ft-containers (betreedbaar, twee deuren) met de deuren naar een
+        // middenpad, hier en daar een tweede laag erbovenop. Kleur per container (SweepWorld.TintFacade).
+        private const float ContainerHeight = 2.59f;
+
         private static void ContainerYard(Builder b)
         {
-            b.Piece("containers", 0f, -2f, b.Random.Next(2) * 180f);
+            int loot = 0;
+            for (int row = 0; row < 2; row++)
+            {
+                float z = row == 0 ? 4.6f : -4.6f;
+                float yaw = row == 0 ? 270f : 90f;          // deuren naar het middenpad (z = 0)
+                float x = -13f;
+                for (int i = 0; i < 6; i++)
+                {
+                    if (b.Random.Next(5) == 0)
+                    {
+                        x += 2.9f;                          // af en toe een gat in de rij
+                        continue;
+                    }
+
+                    b.Piece("container20", x, z, yaw + (b.Random.Next(2) == 0 ? 0f : b.Range(-2f, 2f)));
+                    if (b.Random.Next(3) == 0)
+                    {
+                        b.Piece("container20", x, z, yaw + b.Range(-3f, 3f), 0.05f - ContainerHeight);   // tweede laag
+                    }
+
+                    if (b.Random.Next(2) == 0)
+                    {
+                        b.Loot(loot % 3 == 2 ? "MilitairLos" : (loot % 3 == 1 ? "Huis" : "Werkplaats"), x, z + (row == 0 ? 1.2f : -1.2f));
+                        loot++;
+                    }
+
+                    x += 2.9f;
+                }
+            }
+
             b.Piece("military_03_plane", 16f, 8f, 0f);
             b.Piece(b.Pick(Cars), -16f, 14f, b.Range(0f, 360f), 0.25f);
             for (int i = 0; i < 3; i++)
@@ -556,16 +597,14 @@ namespace Sweep.WorldGen
                 b.Piece(b.Pick(Crates), -14f + i * 1.4f, -15f, b.Range(0f, 90f));
             }
 
-            b.Loot("Huis", 4f, 0f);
-            b.Loot("Huis", -6f, -6f);
             b.Loot("MilitairLos", 16f, 2f);
-            b.Loot("MilitairLos", -10f, 8f);
             b.Loot("HuisLos", 8f, -12f);
         }
 
         private static void LumberCamp(Builder b)
         {
             b.Piece(b.Pick(Garages), -6f, -7f, 90f);
+            b.Loot("Werkplaats", -6f, -7.5f);
             b.Piece("camp_11_bonfire", 1f, 1f, 0f, 0f);
             b.Piece("camp_35_sleeping_bag", 3f, 3f, b.Range(0f, 360f), 0f);
             b.Piece("camp_36_sleeping_bag_01", -1.5f, 3.5f, b.Range(0f, 360f), 0f);

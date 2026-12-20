@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632de2a1fe9998b428f110074ff00f73, type: 3}
+  m_Name: Loot_werkplaats
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.LootTable
+  DisplayName: Gereedschapskist
+  Entries:
+  - Item: {fileID: 11400000, guid: b0f97bb5e521ba842b8049a63ee478d1, type: 2}
+    Weight: 14
+    Min: 5
+    Max: 20
+  - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
+    Weight: 10
+    Min: 1
+    Max: 2
+  - Item: {fileID: 11400000, guid: 758ab22a67db46042a42f25c14061594, type: 2}
+    Weight: 7
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 1e1db991d9e86d346ad472859cff57a7, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 2e728c55ad395154da91ce3a3b135a78, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 3
+  - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
+    Weight: 6
+    Min: 2
+    Max: 6
+  - Item: {fileID: 11400000, guid: 5c93440d8680fa54ab25874be2305a30, type: 2}
+    Weight: 5
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 1825d2454651a144faba93cd20ba742e, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: f350f88f66928224f81d05d62d1c912d, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 0e7a7769794d31947836647bc75e1233, type: 2}
+    Weight: 5
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: f0ec084457023974dbe895eae071caea, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 5bcc7011b4b68054fb73b9d85b8ca15a, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: e27a1fd8d0045a641bcd9f3e1a0e293e, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 48576ffbe0f26bc4caf2b3da757c4cd3, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 3
+  - Item: {fileID: 11400000, guid: 50167aa05a74df248b009d705b17a1c7, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: a062bec86972eb842907a90196ec27da, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: ceb433a9575cef24fa27b33dbb82f88a, type: 2}
+    Weight: 2
+    Min: 1
+    Max: 1

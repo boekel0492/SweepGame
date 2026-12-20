@@ -1027,15 +1027,22 @@ namespace Sweep.EditorTools
                 ("ak_magazijn", 10, 1, 2), ("ak_magazijn_groot", 2, 1, 1), ("m9_magazijn", 9, 1, 2),
                 ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("scope_4x", 2, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1), ("wapenonderhoud", 5, 1, 1),
                 ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
+            // Huishouden: eten, drinken en spullen die in een huis liggen (geen takken, stenen of rauw vlees).
             result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
-                ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 8, 1, 2), ("frisdrank", 8, 1, 2), ("fles_water", 8, 1, 1),
-                ("veldfles", 4, 1, 1), ("vis", 5, 1, 1), ("rauw_vlees", 5, 1, 2), ("paddenstoel", 6, 1, 4), ("giftige_paddenstoel", 3, 1, 3),
-                ("ducttape", 8, 1, 2), ("slaapzak", 6, 1, 1), ("karabiner", 6, 1, 3), ("tak", 8, 2, 6), ("steen", 6, 1, 4), ("hout", 6, 2, 6),
+                ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 12, 1, 2), ("frisdrank", 10, 1, 2), ("fles_water", 10, 1, 1),
+                ("veldfles", 4, 1, 1), ("lege_fles", 6, 1, 1),
+                ("ducttape", 6, 1, 2), ("slaapzak", 6, 1, 1), ("karabiner", 4, 1, 3), ("verband", 6, 1, 2), ("fakkel", 3, 1, 1),
                 ("mes", 4, 1, 1), ("aansteker", 4, 1, 1), ("zaklamp", 3, 1, 1), ("bijl", 2, 1, 1), ("rugzak", 3, 1, 1), ("voedseltas", 2, 1, 1),
                 ("laarzen", 3, 1, 1), ("munitie_9mm", 4, 6, 18), ("m9_magazijn", 3, 1, 1), ("wapenonderhoud", 2, 1, 1));
             result.Tables["natuur"] = Table(result.Items, "natuur", "Wilde natuur",
                 ("tak", 12, 1, 4), ("steen", 10, 1, 3), ("paddenstoel", 8, 1, 3), ("giftige_paddenstoel", 4, 1, 2),
                 ("appel", 6, 1, 2), ("groene_appel", 5, 1, 2), ("hout", 4, 1, 3));
+            // Garages en werkplaatsen: gereedschap, materiaal en wat er in een schuur blijft liggen.
+            result.Tables["werkplaats"] = Table(result.Items, "werkplaats", "Gereedschapskist",
+                ("metaalfragmenten", 14, 5, 20), ("ducttape", 10, 1, 2), ("hamer", 7, 1, 1), ("zaklamp", 6, 1, 1), ("karabiner", 6, 1, 3),
+                ("hout", 6, 2, 6), ("aansteker", 5, 1, 1), ("fakkel", 4, 1, 1), ("bouwplan", 4, 1, 1), ("lege_fles", 5, 1, 1),
+                ("houweel", 3, 1, 1), ("bijl", 3, 1, 1), ("mes", 3, 1, 1), ("hoogwaardig_metaal", 2, 1, 3), ("wapenonderhoud", 2, 1, 1),
+                ("frisdrank", 3, 1, 1), ("blik_voedsel", 2, 1, 1));
             result.Tables["medisch"] = Table(result.Items, "medisch", "Medische kist",
                 ("verband", 20, 1, 4), ("verbanddoos", 6, 1, 1), ("fles_water", 8, 1, 1), ("blik_voedsel", 5, 1, 1), ("slaapzak", 4, 1, 1));
         }

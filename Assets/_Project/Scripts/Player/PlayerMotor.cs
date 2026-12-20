@@ -110,8 +110,12 @@ namespace Sweep.Player
                 verticalVelocity = 0f;
             }
 
+            // Neem de werkelijke snelheid over (muren remmen af), maar nooit sneller dan wat de speler
+            // zelf wilde: als de controller uit een overlap wordt gedrukt (bewegend object, deur)
+            // telt die sprong anders als tientallen m/s en wordt de speler weggeschoten.
             Vector3 actual = controller.velocity;
-            horizontalVelocity = new Vector3(actual.x, 0f, actual.z);
+            Vector3 actualHorizontal = new Vector3(actual.x, 0f, actual.z);
+            horizontalVelocity = Vector3.ClampMagnitude(actualHorizontal, horizontalVelocity.magnitude);
 
             bool nowGrounded = controller.isGrounded;
             if (EventsEnabled && nowGrounded && !grounded && fallSpeed > settings.SoftLandingSpeed)

@@ -17,6 +17,26 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: GS_FMetal
+    second: {fileID: 2100000, guid: 44f612ef47b9c3644a483d463baab296, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GS_FPaint
+    second: {fileID: 2100000, guid: 6ab481647aeef5b46a0d0f6ae8145fa0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GS_FWood
+    second: {fileID: 2100000, guid: e9dcc599158799449a3f1be8043f563c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GS_Fabric
+    second: {fileID: 2100000, guid: 9536b5b28f7ffb04fb1dcdcd7e3aca4d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: GS_Floor
     second: {fileID: 2100000, guid: 87a973e96ffbbc543bd51379782f8513, type: 2}
   - first:

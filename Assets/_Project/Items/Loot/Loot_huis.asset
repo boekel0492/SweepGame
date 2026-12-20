@@ -23,39 +23,27 @@ MonoBehaviour:
     Min: 1
     Max: 3
   - Item: {fileID: 11400000, guid: ceb433a9575cef24fa27b33dbb82f88a, type: 2}
-    Weight: 8
+    Weight: 12
     Min: 1
     Max: 2
   - Item: {fileID: 11400000, guid: a062bec86972eb842907a90196ec27da, type: 2}
-    Weight: 8
+    Weight: 10
     Min: 1
     Max: 2
   - Item: {fileID: 11400000, guid: 848a88b51751a384bab6791587c8c538, type: 2}
-    Weight: 8
+    Weight: 10
     Min: 1
     Max: 1
   - Item: {fileID: 11400000, guid: 1b67686bf470ac04e9c16d29d63905ff, type: 2}
     Weight: 4
     Min: 1
     Max: 1
-  - Item: {fileID: 11400000, guid: 1caae73e0d8823345be2997554d132b8, type: 2}
-    Weight: 5
-    Min: 1
-    Max: 1
-  - Item: {fileID: 11400000, guid: 6a5c51802572b0f4e9328452739d572b, type: 2}
-    Weight: 5
-    Min: 1
-    Max: 2
-  - Item: {fileID: 11400000, guid: 0f437c4da4e92ed4da94fdfce580c31c, type: 2}
+  - Item: {fileID: 11400000, guid: 0e7a7769794d31947836647bc75e1233, type: 2}
     Weight: 6
     Min: 1
-    Max: 4
-  - Item: {fileID: 11400000, guid: 74380d6b7769d604091970d0a93d1cd0, type: 2}
-    Weight: 3
-    Min: 1
-    Max: 3
+    Max: 1
   - Item: {fileID: 11400000, guid: 0cf576328697bb0408c204add761bda6, type: 2}
-    Weight: 8
+    Weight: 6
     Min: 1
     Max: 2
   - Item: {fileID: 11400000, guid: a93bafc3099fbf1468cb5d49df308033, type: 2}
@@ -63,21 +51,17 @@ MonoBehaviour:
     Min: 1
     Max: 1
   - Item: {fileID: 11400000, guid: 2e728c55ad395154da91ce3a3b135a78, type: 2}
-    Weight: 6
+    Weight: 4
     Min: 1
     Max: 3
-  - Item: {fileID: 11400000, guid: dbc7802364fb867419e814351d6a98ad, type: 2}
-    Weight: 8
-    Min: 2
-    Max: 6
-  - Item: {fileID: 11400000, guid: 0e53a70c9551b684291e46a2f8f12f2f, type: 2}
+  - Item: {fileID: 11400000, guid: 749e51dca2f2d1a41919125fe4c3da73, type: 2}
     Weight: 6
     Min: 1
-    Max: 4
-  - Item: {fileID: 11400000, guid: 67f0e27622d6f024a89d3e475c25c5c6, type: 2}
-    Weight: 6
-    Min: 2
-    Max: 6
+    Max: 2
+  - Item: {fileID: 11400000, guid: 1825d2454651a144faba93cd20ba742e, type: 2}
+    Weight: 3
+    Min: 1
+    Max: 1
   - Item: {fileID: 11400000, guid: e27a1fd8d0045a641bcd9f3e1a0e293e, type: 2}
     Weight: 4
     Min: 1

@@ -450,7 +450,13 @@ namespace Sweep.Networking
                     builder.Append("\n  ").Append(pair.Key).Append(": ").Append(pair.Value);
                 }
 
-                Reply(sender, builder.Append("\nGebruik: deur <nummer> | deur open | deur dicht").ToString());
+                Reply(sender, builder.Append("\nGebruik: deur <nummer> | deur open | deur dicht | deur test <nummer> [open|dicht]").ToString());
+                return;
+            }
+
+            if (args[0] == "test")
+            {
+                DoorTest(sender, self, doors, args);
                 return;
             }
 
@@ -485,6 +491,149 @@ namespace Sweep.Networking
 
             self.ServerTeleport(stand);
             Reply(sender, "Deur " + index + "/" + doors.Count + " (" + target.Style + "). Kijk ernaar: look 5 " + yaw.ToString("0", CultureInfo.InvariantCulture));
+        }
+
+        /// <summary>
+        /// Automatische deurtest: zet de speler in de baan van het blad en laat de deur bewegen
+        /// ("open": speler staat waar het blad naartoe draait; "dicht": speler staat in de deuropening
+        /// terwijl de deur dichtgaat). Meldt hoe ver en hoe snel de speler verschoven werd.
+        /// </summary>
+        private static void DoorTest(ServerPlayer sender, PlayerController self, List<Sweep.Building.WorldDoor> doors, string[] args)
+        {
+            if (args.Length >= 2 && args[1] == "alle")
+            {
+                if (doors.Count > 0)
+                {
+                    doors[0].StartCoroutine(RunAllDoorTests(sender, self, doors));
+                }
+
+                return;
+            }
+
+            if (args.Length < 2 || !int.TryParse(args[1], out int index) || index < 1 || index > doors.Count)
+            {
+                Reply(sender, "Gebruik: deur test <1-" + doors.Count + "> [open|dicht] | deur test alle");
+                return;
+            }
+
+            Sweep.Building.WorldDoor door = doors[index - 1];
+            bool closing = args.Length > 2 && args[2] == "dicht";
+            door.StartCoroutine(RunDoorTest(sender, self, door, index, closing, false, null));
+        }
+
+        private static System.Collections.IEnumerator RunAllDoorTests(ServerPlayer sender, PlayerController self, List<Sweep.Building.WorldDoor> doors)
+        {
+            List<string> failures = new List<string>();
+            Reply(sender, "Alle " + doors.Count + " deuren testen (open + dicht met speler in de weg)...");
+            for (int i = 0; i < doors.Count; i++)
+            {
+                // De test duurt minuten: speler gezond houden (honger/dorst), anders telt een dode speler mee.
+                self.GetComponent<PlayerVitals>()?.ServerReset(PlayerVitals.Max, PlayerVitals.Max);
+                yield return RunDoorTest(sender, self, doors[i], i + 1, false, true, failures);
+                yield return RunDoorTest(sender, self, doors[i], i + 1, true, true, failures);
+                doors[i].ServerSetOpen(false);
+            }
+
+            Reply(sender, "Deurtest klaar: " + (doors.Count * 2 - failures.Count) + "/" + (doors.Count * 2) + " OK" + (failures.Count > 0 ? "\n" + string.Join("\n", failures) : ""));
+        }
+
+        /// <summary>
+        /// Automatische deurtest: zet de speler in de baan van het blad en laat de deur bewegen
+        /// ("open": speler staat waar het blad naartoe draait; "dicht": speler staat in de deuropening
+        /// terwijl de deur dichtgaat). OK = de speler wordt niet verschoven (de deur wacht).
+        /// </summary>
+        private static System.Collections.IEnumerator RunDoorTest(ServerPlayer sender, PlayerController self, Sweep.Building.WorldDoor door, int index, bool closing, bool quiet, List<string> failures)
+        {
+            Sweep.Building.DoorLeaf leaf = door.Leaf;
+            BoxCollider box = leaf != null ? leaf.GetComponentInChildren<BoxCollider>() : null;
+            if (box == null)
+            {
+                failures?.Add("  " + index + " " + door.Style + ": geen blad/collider");
+                yield break;
+            }
+
+            Transform hinge = leaf.transform;
+            bool roll = leaf.Mode == Sweep.Building.DoorLeaf.Motion.Roll;
+
+            // Middelpunt van het blad in gesloten stand vastleggen.
+            door.ServerSetOpen(false);
+            yield return new WaitForSeconds(quiet ? 0.8f : 1.5f);
+            Vector3 closedCentre = box.transform.TransformPoint(box.center);
+            door.ServerSetOpen(true);
+            yield return new WaitForSeconds(quiet ? 0.8f : 1.5f);
+            Vector3 openCentre = box.transform.TransformPoint(box.center);
+            if (!closing)
+            {
+                door.ServerSetOpen(false);
+                yield return new WaitForSeconds(quiet ? 0.8f : 1.5f);
+            }
+
+            Vector3 target;
+            if (roll)
+            {
+                // Roldeur: in de opening, waar hij naar beneden komt.
+                target = closedCentre;
+            }
+            else
+            {
+                // Halverwege de zwaai (bissectrice van dicht en open): daar komt het blad bij openen én sluiten langs.
+                Vector3 a = closedCentre - hinge.position;
+                Vector3 c = openCentre - hinge.position;
+                a.y = 0f;
+                c.y = 0f;
+                target = hinge.position + (a + c).normalized * a.magnitude;
+                target.y = closedCentre.y;
+            }
+
+            // Voeten op de onderkant van het (gesloten) blad = de drempel (bij een roldeur zit het scharnier bovenin).
+            Vector3 extents = box.transform.TransformVector(box.size * 0.5f);
+            target.y = closedCentre.y - Mathf.Abs(extents.y) + 0.05f;
+            if (roll && !closing)
+            {
+                // Roldeur opendoen raakt niemand; alleen dichtdoen testen.
+                yield break;
+            }
+
+            self.ServerTeleport(target);
+            yield return new WaitForSeconds(0.3f);
+            Vector3 settle = self.transform.position;
+            yield return new WaitForSeconds(quiet ? 0.4f : 1.2f);
+            Vector3 drift = self.transform.position - settle;
+            drift.y = 0f;
+
+            Vector3 start = self.transform.position;
+            Vector3 previous = start;
+            float maxSpeed = 0f;
+            door.ServerSetOpen(!closing);
+            float until = Time.time + (quiet ? 1.2f : 2.5f);
+            bool blocked = false;
+            while (Time.time < until)
+            {
+                yield return null;
+                Vector3 now = self.transform.position;
+                Vector3 step = now - previous;
+                step.y = 0f;
+                maxSpeed = Mathf.Max(maxSpeed, step.magnitude / Mathf.Max(Time.deltaTime, 0.001f));
+                previous = now;
+                blocked |= leaf.IsBlocked;
+            }
+
+            Vector3 moved = self.transform.position - start;
+            moved.y = 0f;
+            bool ok = moved.magnitude < 0.15f && maxSpeed < 2f && blocked;
+            string line = "Deurtest " + index + " (" + door.Style + ", " + (closing ? "dicht, speler in de opening" : "open, speler in de baan") + "): "
+                + "verschoven " + moved.magnitude.ToString("0.00", CultureInfo.InvariantCulture) + " m, max " + maxSpeed.ToString("0.0", CultureInfo.InvariantCulture) + " m/s, "
+                + (blocked ? "blad wachtte op de speler" : "blad werd niet tegengehouden") + ", stand " + leaf.Progress.ToString("0.00", CultureInfo.InvariantCulture)
+                + " (zonder deur al " + drift.magnitude.ToString("0.00", CultureInfo.InvariantCulture) + " m) => " + (ok ? "OK" : "FOUT");
+            if (!ok)
+            {
+                failures?.Add("  " + line);
+            }
+
+            if (!quiet)
+            {
+                Reply(sender, line);
+            }
         }
 
         private static void Harvest(ServerPlayer sender, string[] args)

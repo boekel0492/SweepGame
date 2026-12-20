@@ -37,6 +37,9 @@ namespace Sweep.Building
 
         public string Style => style.Value.ToString();
 
+        /// <summary>Het zichtbare blad (met collider), of null zolang het nog niet gemaakt is.</summary>
+        public DoorLeaf Leaf => leaf;
+
         public void ServerSetOpen(bool value)
         {
             if (IsServer)
@@ -48,7 +51,7 @@ namespace Sweep.Building
         /// <summary>Server: alle wereld-deuren, op vaste volgorde (positie), voor het testcommando 'deur'.</summary>
         public static List<WorldDoor> ServerAll()
         {
-            List<WorldDoor> list = new List<WorldDoor>(FindObjectsByType<WorldDoor>(FindObjectsSortMode.None));
+            List<WorldDoor> list = new List<WorldDoor>(FindObjectsByType<WorldDoor>(FindObjectsInactive.Exclude));
             list.Sort((a, b) =>
             {
                 int c = a.transform.position.x.CompareTo(b.transform.position.x);
@@ -149,6 +152,7 @@ namespace Sweep.Building
 
             GameObject visual = Instantiate(piece.Prefab, transform, false);
             visual.name = "Leaf";
+            SweepWorld.TintDoorLeaf(visual, transform.position);
             leaf = visual.GetComponent<DoorLeaf>();
             if (leaf == null)
             {

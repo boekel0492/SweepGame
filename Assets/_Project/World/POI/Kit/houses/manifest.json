@@ -2,101 +2,6 @@
  "pack": "houses",
  "pieces": [
   {
-   "name": "schoolhouse_intact",
-   "file": "schoolhouse_intact.fbx",
-   "size": [
-    13.3,
-    5.54,
-    8.11
-   ],
-   "polys": 3459
-  },
-  {
-   "name": "schoolhouse_door_front",
-   "file": "schoolhouse_door_front.fbx",
-   "size": [
-    0.19,
-    2.2,
-    0.86
-   ],
-   "polys": 464,
-   "keepOrigin": true
-  },
-  {
-   "name": "schoolhouse_door_side",
-   "file": "schoolhouse_door_side.fbx",
-   "size": [
-    0.85,
-    2.18,
-    0.21
-   ],
-   "polys": 502,
-   "keepOrigin": true
-  },
-  {
-   "name": "schoolhouse_damaged",
-   "file": "schoolhouse_damaged.fbx",
-   "size": [
-    13.3,
-    5.54,
-    8.11
-   ],
-   "polys": 3344
-  },
-  {
-   "name": "gasstation_shop",
-   "file": "gasstation_shop.fbx",
-   "size": [
-    11.19,
-    3.74,
-    5.3
-   ],
-   "polys": 2443
-  },
-  {
-   "name": "gasstation_shop_door_0",
-   "file": "gasstation_shop_door_0.fbx",
-   "size": [
-    0.12,
-    1.94,
-    0.89
-   ],
-   "polys": 352,
-   "keepOrigin": true
-  },
-  {
-   "name": "townnet_garage",
-   "file": "townnet_garage.fbx",
-   "size": [
-    12.38,
-    4.82,
-    6.24
-   ],
-   "polys": 2242
-  },
-  {
-   "name": "townnet_garage_door_0",
-   "file": "townnet_garage_door_0.fbx",
-   "size": [
-    1.93,
-    2.68,
-    0.14
-   ],
-   "polys": 562,
-   "keepOrigin": true
-  },
-  {
-   "name": "townnet_garage_door_1",
-   "file": "townnet_garage_door_1.fbx",
-   "size": [
-    1.1,
-    2.26,
-    0.25
-   ],
-   "polys": 202,
-   "keepOrigin": true
-  },
-  {
    "name": "garage00",
    "file": "garage00.fbx",
    "size": [
@@ -255,408 +160,168 @@
    ],
    "polys": 16,
    "keepOrigin": true
+  },
+  {
+   "name": "container20",
+   "file": "container20.fbx",
+   "size": [
+    6.07,
+    2.6,
+    2.45
+   ],
+   "polys": 748
+  },
+  {
+   "name": "container20_door_0",
+   "file": "container20_door_0.fbx",
+   "size": [
+    0.13,
+    2.32,
+    1.05
+   ],
+   "polys": 164,
+   "keepOrigin": true
+  },
+  {
+   "name": "container20_door_1",
+   "file": "container20_door_1.fbx",
+   "size": [
+    0.13,
+    2.32,
+    1.07
+   ],
+   "polys": 164,
+   "keepOrigin": true
+  },
+  {
+   "name": "schoolhouse_intact",
+   "file": "schoolhouse_intact.fbx",
+   "size": [
+    13.3,
+    5.54,
+    8.11
+   ],
+   "polys": 18611
+  },
+  {
+   "name": "schoolhouse_door_front",
+   "file": "schoolhouse_door_front.fbx",
+   "size": [
+    0.19,
+    2.2,
+    0.86
+   ],
+   "polys": 464,
+   "keepOrigin": true
+  },
+  {
+   "name": "schoolhouse_door_side",
+   "file": "schoolhouse_door_side.fbx",
+   "size": [
+    0.85,
+    2.18,
+    0.21
+   ],
+   "polys": 502,
+   "keepOrigin": true
+  },
+  {
+   "name": "schoolhouse_damaged",
+   "file": "schoolhouse_damaged.fbx",
+   "size": [
+    13.3,
+    5.54,
+    8.11
+   ],
+   "polys": 18496
+  },
+  {
+   "name": "townnet_garage",
+   "file": "townnet_garage.fbx",
+   "size": [
+    12.38,
+    4.91,
+    6.24
+   ],
+   "polys": 9868
+  },
+  {
+   "name": "townnet_garage_door_0",
+   "file": "townnet_garage_door_0.fbx",
+   "size": [
+    1.93,
+    2.68,
+    0.14
+   ],
+   "polys": 562,
+   "keepOrigin": true
+  },
+  {
+   "name": "townnet_garage_door_1",
+   "file": "townnet_garage_door_1.fbx",
+   "size": [
+    1.1,
+    2.26,
+    0.25
+   ],
+   "polys": 202,
+   "keepOrigin": true
+  },
+  {
+   "name": "gasstation_shop",
+   "file": "gasstation_shop.fbx",
+   "size": [
+    11.19,
+    3.89,
+    5.3
+   ],
+   "polys": 10247
+  },
+  {
+   "name": "gasstation_shop_door_0",
+   "file": "gasstation_shop_door_0.fbx",
+   "size": [
+    0.12,
+    1.94,
+    0.89
+   ],
+   "polys": 352,
+   "keepOrigin": true
+  },
+  {
+   "name": "quonset_long",
+   "file": "quonset_long.fbx",
+   "size": [
+    7.92,
+    3.9,
+    11.74
+   ],
+   "polys": 2113
+  },
+  {
+   "name": "quonset_long_door_0",
+   "file": "quonset_long_door_0.fbx",
+   "size": [
+    1.25,
+    2.31,
+    0.11
+   ],
+   "polys": 184,
+   "keepOrigin": true
+  },
+  {
+   "name": "quonset_long_door_1",
+   "file": "quonset_long_door_1.fbx",
+   "size": [
+    1.25,
+    2.31,
+    0.11
+   ],
+   "polys": 184,
+   "keepOrigin": true
   }
  ],
  "materials": [
-  {
-   "name": "SH_Wall",
-   "color": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.25,
-   "base": "schoolhouse_pt1_d.jpg",
-   "normal": "schoolhouse_pt1_n.jpg",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_WallDirty",
-   "color": [
-    0.72,
-    0.72,
-    0.66,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.25,
-   "base": "schoolhouse_pt1_d.jpg",
-   "normal": "schoolhouse_pt1_n.jpg",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_Trim",
-   "color": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.25,
-   "base": "schoolhouse_pt2_d.jpg",
-   "normal": "schoolhouse_pt2_n.jpg",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_Glass",
-   "color": [
-    0.3,
-    0.37,
-    0.4,
-    0.14
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.95,
-   "base": "",
-   "normal": "",
-   "cutout": false,
-   "transparent": true
-  },
-  {
-   "name": "SH_InWall",
-   "color": [
-    1.0,
-    0.93,
-    0.82,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "wall_boards_d.png",
-   "normal": "wall_boards_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_Casing",
-   "color": [
-    0.97,
-    0.96,
-    0.93,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.3,
-   "base": "ceiling_boards_d.png",
-   "normal": "",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_Floor",
-   "color": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.3,
-   "base": "floor_planks_d.png",
-   "normal": "floor_planks_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_Ceiling",
-   "color": [
-    1.0,
-    0.96,
-    0.9,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.1,
-   "base": "ceiling_boards_d.png",
-   "normal": "ceiling_boards_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "SH_Plank",
-   "color": [
-    1,
-    1,
-    1,
-    1
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.05,
-   "base": "rough_plank_d.png",
-   "normal": "",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "small_gs_bool",
-   "color": [
-    1,
-    1,
-    1,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 1.0,
-   "base": "buildings_small_gs_bool_d.jpg",
-   "normal": "buildings_small_gs_bool_n.jpg",
-   "cutout": false
-  },
-  {
-   "name": "small_gs_props",
-   "color": [
-    1,
-    1,
-    1,
-    1.0
-   ],
-   "metallic": 1.0,
-   "smoothness": 0.0,
-   "base": "buildings_small_gs_props_d.jpg",
-   "normal": "buildings_small_gs_props_n.jpg",
-   "cutout": false
-  },
-  {
-   "name": "small_gs_building",
-   "color": [
-    1,
-    1,
-    1,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 1.0,
-   "base": "buildings_small_gs_building_d.jpg",
-   "normal": "buildings_small_gs_building_n.jpg",
-   "cutout": false
-  },
-  {
-   "name": "GS_Glass",
-   "color": [
-    0.30000001192092896,
-    0.3700000047683716,
-    0.4000000059604645,
-    0.14
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.95,
-   "base": "",
-   "normal": "",
-   "cutout": false,
-   "transparent": true
-  },
-  {
-   "name": "GS_InWall",
-   "color": [
-    1.0,
-    0.9300000071525574,
-    0.8199999928474426,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "wall_boards_d.png",
-   "normal": "wall_boards_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "GS_Floor",
-   "color": [
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.3,
-   "base": "floor_planks_d.png",
-   "normal": "floor_planks_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "GS_Ceiling",
-   "color": [
-    1.0,
-    0.9599999785423279,
-    0.8999999761581421,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "ceiling_boards_d.png",
-   "normal": "ceiling_boards_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "GS_Casing",
-   "color": [
-    0.9700000286102295,
-    0.9599999785423279,
-    0.9300000071525574,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "ceiling_boards_d.png",
-   "normal": "",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "GS_Frame",
-   "color": [
-    0.20000000298023224,
-    0.20999999344348907,
-    0.2199999988079071,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "ceiling_boards_d.png",
-   "normal": "",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "townnet_pt2",
-   "color": [
-    1,
-    1,
-    1,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.5,
-   "base": "buildings_townnet_pt2_d.jpg",
-   "normal": "buildings_townnet_pt2_n.jpg",
-   "cutout": false
-  },
-  {
-   "name": "townnet_pt1",
-   "color": [
-    1,
-    1,
-    1,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.5,
-   "base": "buildings_townnet_pt1_d.jpg",
-   "normal": "buildings_townnet_pt1_n.jpg",
-   "cutout": false
-  },
-  {
-   "name": "conditioner_gen",
-   "color": [
-    1,
-    1,
-    1,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.5,
-   "base": "buildings_conditioner_gen_d.jpg",
-   "normal": "buildings_conditioner_gen_n.jpg",
-   "cutout": true
-  },
-  {
-   "name": "TN_Glass",
-   "color": [
-    0.30000001192092896,
-    0.3700000047683716,
-    0.4000000059604645,
-    0.14
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.95,
-   "base": "",
-   "normal": "",
-   "cutout": false,
-   "transparent": true
-  },
-  {
-   "name": "TN_InWall",
-   "color": [
-    1.0,
-    0.9300000071525574,
-    0.8199999928474426,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "wall_boards_d.png",
-   "normal": "wall_boards_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "TN_Floor",
-   "color": [
-    1.0,
-    1.0,
-    1.0,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.3,
-   "base": "floor_planks_d.png",
-   "normal": "floor_planks_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "TN_Ceiling",
-   "color": [
-    1.0,
-    0.9599999785423279,
-    0.8999999761581421,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "ceiling_boards_d.png",
-   "normal": "ceiling_boards_n.png",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "TN_Casing",
-   "color": [
-    0.9700000286102295,
-    0.9599999785423279,
-    0.9300000071525574,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "ceiling_boards_d.png",
-   "normal": "",
-   "cutout": false,
-   "transparent": false
-  },
-  {
-   "name": "TN_Frame",
-   "color": [
-    0.20000000298023224,
-    0.20999999344348907,
-    0.2199999988079071,
-    1.0
-   ],
-   "metallic": 0.0,
-   "smoothness": 0.15,
-   "base": "ceiling_boards_d.png",
-   "normal": "",
-   "cutout": false,
-   "transparent": false
-  },
   {
    "name": "garage_4",
    "color": [
@@ -1399,6 +1064,878 @@
    "smoothness": 0.15,
    "base": "steel_d.png",
    "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "CT_Paint",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ctpaint_d.png",
+   "normal": "ctpaint_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "CT_PaintIn",
+   "color": [
+    0.7200000286102295,
+    0.7200000286102295,
+    0.699999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ctpaint_d.png",
+   "normal": "ctpaint_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "CT_Frame",
+   "color": [
+    0.41999998688697815,
+    0.41999998688697815,
+    0.41999998688697815,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "CT_Floor",
+   "color": [
+    0.7799999713897705,
+    0.6200000047683716,
+    0.44999998807907104,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "floor_planks_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "CT_Bar",
+   "color": [
+    0.25,
+    0.25,
+    0.23999999463558197,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "CT_Rubber",
+   "color": [
+    0.029999999329447746,
+    0.029999999329447746,
+    0.029999999329447746,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Wall",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "base": "schoolhouse_pt1_d.jpg",
+   "normal": "schoolhouse_pt1_n.jpg",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_WallDirty",
+   "color": [
+    0.72,
+    0.72,
+    0.66,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "base": "schoolhouse_pt1_d.jpg",
+   "normal": "schoolhouse_pt1_n.jpg",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Trim",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.25,
+   "base": "schoolhouse_pt2_d.jpg",
+   "normal": "schoolhouse_pt2_n.jpg",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Glass",
+   "color": [
+    0.3,
+    0.37,
+    0.4,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "SH_InWall",
+   "color": [
+    0.97,
+    0.94,
+    0.88,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "wall_boards_d.png",
+   "normal": "wall_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Casing",
+   "color": [
+    0.97,
+    0.96,
+    0.93,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Floor",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "floor_planks_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Ceiling",
+   "color": [
+    1.0,
+    0.96,
+    0.9,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.1,
+   "base": "ceiling_boards_d.png",
+   "normal": "ceiling_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Plank",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "base": "rough_plank_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_FWood",
+   "color": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.45,
+   "base": "furn_wood_d.png",
+   "normal": "furn_wood_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_Fabric",
+   "color": [
+    0.36,
+    0.4,
+    0.3,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.05,
+   "base": "fabric_d.png",
+   "normal": "fabric_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_FMetal",
+   "color": [
+    0.18,
+    0.18,
+    0.18,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.6,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "SH_FPaint",
+   "color": [
+    0.7,
+    0.74,
+    0.7,
+    1
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "ctpaint_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "townnet_pt2",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_townnet_pt2_d.jpg",
+   "normal": "buildings_townnet_pt2_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "townnet_pt1",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_townnet_pt1_d.jpg",
+   "normal": "buildings_townnet_pt1_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "conditioner_gen",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "buildings_conditioner_gen_d.jpg",
+   "normal": "buildings_conditioner_gen_n.jpg",
+   "cutout": true
+  },
+  {
+   "name": "TN_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "TN_InWall",
+   "color": [
+    1.0,
+    0.9300000071525574,
+    0.8199999928474426,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "wall_boards_d.png",
+   "normal": "wall_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "floor_planks_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Ceiling",
+   "color": [
+    1.0,
+    0.9599999785423279,
+    0.8999999761581421,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "ceiling_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Casing",
+   "color": [
+    0.9700000286102295,
+    0.9599999785423279,
+    0.9300000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_FWood",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "furn_wood_d.png",
+   "normal": "furn_wood_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_Fabric",
+   "color": [
+    0.550000011920929,
+    0.3199999928474426,
+    0.2800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "fabric_d.png",
+   "normal": "fabric_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_FMetal",
+   "color": [
+    0.18000000715255737,
+    0.18000000715255737,
+    0.18000000715255737,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "TN_FPaint",
+   "color": [
+    0.75,
+    0.7300000190734863,
+    0.6600000262260437,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ctpaint_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "small_gs_bool",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "base": "buildings_small_gs_bool_d.jpg",
+   "normal": "buildings_small_gs_bool_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "small_gs_props",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 1.0,
+   "smoothness": 0.0,
+   "base": "buildings_small_gs_props_d.jpg",
+   "normal": "buildings_small_gs_props_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "small_gs_building",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 1.0,
+   "base": "buildings_small_gs_building_d.jpg",
+   "normal": "buildings_small_gs_building_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "GS_Glass",
+   "color": [
+    0.30000001192092896,
+    0.3700000047683716,
+    0.4000000059604645,
+    0.14
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.95,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": true
+  },
+  {
+   "name": "GS_InWall",
+   "color": [
+    1.0,
+    0.9300000071525574,
+    0.8199999928474426,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "wall_boards_d.png",
+   "normal": "wall_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Floor",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "floor_planks_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Ceiling",
+   "color": [
+    1.0,
+    0.9599999785423279,
+    0.8999999761581421,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "ceiling_boards_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Casing",
+   "color": [
+    0.9700000286102295,
+    0.9599999785423279,
+    0.9300000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Frame",
+   "color": [
+    0.20000000298023224,
+    0.20999999344348907,
+    0.2199999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ceiling_boards_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Wood",
+   "color": [
+    0.8500000238418579,
+    0.7799999713897705,
+    0.6800000071525574,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "rough_plank_d.png",
+   "normal": "floor_planks_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Rubber",
+   "color": [
+    0.03500000014901161,
+    0.03500000014901161,
+    0.03500000014901161,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Metal",
+   "color": [
+    0.550000011920929,
+    0.550000011920929,
+    0.550000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "steel_d.png",
+   "normal": "steel_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_FWood",
+   "color": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "furn_wood_d.png",
+   "normal": "furn_wood_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_Fabric",
+   "color": [
+    0.550000011920929,
+    0.3199999928474426,
+    0.2800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "fabric_d.png",
+   "normal": "fabric_n.png",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_FMetal",
+   "color": [
+    0.18000000715255737,
+    0.18000000715255737,
+    0.18000000715255737,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "GS_FPaint",
+   "color": [
+    0.6200000047683716,
+    0.6600000262260437,
+    0.699999988079071,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.15,
+   "base": "ctpaint_d.png",
+   "normal": "",
+   "cutout": false,
+   "transparent": false
+  },
+  {
+   "name": "Wood",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_wood_d.jpg",
+   "normal": "military_wood_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "AR3Dmat PBR Glass Clear",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_ar3dmat_pbr_glass_clear_d.png",
+   "normal": "",
+   "cutout": true
+  },
+  {
+   "name": "metail ",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_metail_d.jpg",
+   "normal": "",
+   "cutout": false
+  },
+  {
+   "name": "Concrete",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_concrete_d.jpg",
+   "normal": "military_concrete_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Black Brick Wall",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_black_brick_wall_d.jpg",
+   "normal": "military_black_brick_wall_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Lightly soiled white metal",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_lightly_soiled_white_metal_d.jpg",
+   "normal": "military_lightly_soiled_white_metal_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "Concrete.001",
+   "color": [
+    1,
+    1,
+    1,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.5,
+   "base": "military_concrete_001_d.jpg",
+   "normal": "military_concrete_001_n.jpg",
+   "cutout": false
+  },
+  {
+   "name": "QN_Floor",
+   "color": [
+    0.800000011920929,
+    0.800000011920929,
+    0.800000011920929,
+    1.0
+   ],
+   "metallic": 0.0,
+   "smoothness": 0.3,
+   "base": "concrete_d.png",
+   "normal": "",
    "cutout": false,
    "transparent": false
   }

@@ -309,4 +309,11 @@ MonoBehaviour:
     Count: 320
     RespawnSeconds: 120
     ForestOnly: 1
+  - Name: Werkplaats
+    Table: {fileID: 11400000, guid: 85303a3c0464dab4687292b021c52ccc, type: 2}
+    Crate: 0
+    Rolls: 1
+    Count: 0
+    RespawnSeconds: 180
+    ForestOnly: 0
   PoiKit: {fileID: 11400000, guid: baffa0d45e302de448905bd2f38d8b00, type: 2}
