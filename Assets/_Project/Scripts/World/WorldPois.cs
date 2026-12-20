@@ -393,7 +393,7 @@ namespace Sweep.WorldGen
         {
             // Proefhuis: het schoolhuis is betreedbaar (deuren via WorldDoor). Per dorp heel of beschadigd.
             b.Piece(b.Random.Next(2) == 0 ? "schoolhouse_intact" : "schoolhouse_damaged", -15f, 12f, 180f);
-            b.Piece("buildings_02_townnet_garage", 14f, 12f, 180f);
+            b.Piece("townnet_garage", 14f, 12f, 180f);
             b.Piece("atelier", 0f, -10f, 180f);
             b.Piece("soviet", -24f, -14f, 90f);
             for (int i = 0; i < 3; i++)
@@ -420,7 +420,7 @@ namespace Sweep.WorldGen
 
         private static void GasStation(Builder b)
         {
-            b.Piece("buildings_01_small_gas_station", 0f, -4f, 180f);
+            b.Piece("gasstation_shop", 0f, -4f, 180f);
             b.Piece(b.Pick(Cars), 7f, 6f, b.Range(-30f, 30f), 0.25f);
             b.Piece(b.Pick(Cars), -8f, 8f, b.Range(150f, 210f), 0.25f);
             b.Piece(b.Pick(Crates), 9f, -6f, b.Range(0f, 90f));

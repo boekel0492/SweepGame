@@ -138,13 +138,28 @@ MonoBehaviour:
     Size: {x: 13.30183, y: 5.543274, z: 8.106209}
   - Name: schoolhouse_door_front
     Prefab: {fileID: 8291393844842769125, guid: 49c009c42327d9142b75911c8d1c6fec, type: 3}
-    Size: {x: 0.1298294, y: 2.2, z: 0.8600004}
+    Size: {x: 0.19038582, y: 2.2, z: 0.8600004}
   - Name: schoolhouse_door_side
     Prefab: {fileID: 2667068848182668818, guid: 556594de8c54cf640a8a19fc97cd46a5, type: 3}
-    Size: {x: 0.85000014, y: 2.18, z: 0.13966084}
+    Size: {x: 0.85000014, y: 2.18, z: 0.20762682}
   - Name: schoolhouse_damaged
     Prefab: {fileID: 8155779950357528337, guid: 444be3c5f834be94c8760e6e0a771a48, type: 3}
     Size: {x: 13.30183, y: 5.543274, z: 8.106209}
+  - Name: gasstation_shop
+    Prefab: {fileID: 1968780288700009647, guid: 7d08a5ece7585ba45aca1923ccc54a5a, type: 3}
+    Size: {x: 11.186693, y: 3.7381897, z: 5.303096}
+  - Name: gasstation_shop_door_0
+    Prefab: {fileID: 6115769426764157744, guid: 7e58f99d3f5a12c42a6e475f4abc5f5c, type: 3}
+    Size: {x: 0.11970496, y: 1.9400017, z: 0.89}
+  - Name: townnet_garage
+    Prefab: {fileID: 3183040702091357312, guid: 964571e089b423448b4c0b5de2f5753e, type: 3}
+    Size: {x: 12.384193, y: 4.8193674, z: 6.2356052}
+  - Name: townnet_garage_door_0
+    Prefab: {fileID: 3521091131553506130, guid: e409be812a5e26949a6dabcd07e1e8e0, type: 3}
+    Size: {x: 1.9302208, y: 2.680002, z: 0.14499855}
+  - Name: townnet_garage_door_1
+    Prefab: {fileID: 3400357390774171983, guid: 8fb665195b0df684491c84a54217e073, type: 3}
+    Size: {x: 1.1, y: 2.26, z: 0.24995697}
   - Name: logs_00_sm_woodlogs_v15
     Prefab: {fileID: 7257169320134395919, guid: bb77a6a3f0864bd449a154d3e51ef422, type: 3}
     Size: {x: 1.4541377, y: 0.32161954, z: 0.99146414}

@@ -12,7 +12,7 @@ namespace Sweep.Networking
 {
     public static class ServerCommands
     {
-        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time", "harvest" };
+        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time", "harvest", "deur" };
 
         public static void Execute(ServerGate gate, ServerPlayer sender, string line)
         {
@@ -58,6 +58,7 @@ namespace Sweep.Networking
                 case "save": PlayerSaveSystem.ServerSaveAll(); Reply(sender, "Alle spelers opgeslagen."); break;
                 case "time": SetTime(sender, args); break;
                 case "harvest": Harvest(sender, args); break;
+                case "deur": Door(sender, args); break;
             }
         }
 
@@ -424,6 +425,68 @@ namespace Sweep.Networking
         }
 
         // Test aid: go to the nearest stone/ore rock or tree, or let everything grow back.
+        // Test: wereld-deuren tellen, ernaartoe teleporteren, of in de buurt allemaal open/dicht zetten.
+        private static void Door(ServerPlayer sender, string[] args)
+        {
+            PlayerController self = ControllerOf(sender);
+            List<Sweep.Building.WorldDoor> doors = Sweep.Building.WorldDoor.ServerAll();
+            if (self == null)
+            {
+                return;
+            }
+
+            if (args.Length == 0)
+            {
+                Dictionary<string, int> counts = new Dictionary<string, int>();
+                foreach (Sweep.Building.WorldDoor door in doors)
+                {
+                    counts.TryGetValue(door.Style, out int n);
+                    counts[door.Style] = n + 1;
+                }
+
+                StringBuilder builder = new StringBuilder(doors.Count + " wereld-deuren:");
+                foreach (KeyValuePair<string, int> pair in counts)
+                {
+                    builder.Append("\n  ").Append(pair.Key).Append(": ").Append(pair.Value);
+                }
+
+                Reply(sender, builder.Append("\nGebruik: deur <nummer> | deur open | deur dicht").ToString());
+                return;
+            }
+
+            if (args[0] == "open" || args[0] == "dicht")
+            {
+                int changed = 0;
+                foreach (Sweep.Building.WorldDoor door in doors)
+                {
+                    if ((door.transform.position - self.transform.position).sqrMagnitude < 40f * 40f)
+                    {
+                        door.ServerSetOpen(args[0] == "open");
+                        changed++;
+                    }
+                }
+
+                Reply(sender, changed + " deuren " + args[0] + ".");
+                return;
+            }
+
+            if (!int.TryParse(args[0], out int index) || index < 1 || index > doors.Count)
+            {
+                Reply(sender, "Gebruik: deur <1-" + doors.Count + ">");
+                return;
+            }
+
+            Sweep.Building.WorldDoor target = doors[index - 1];
+            if (!target.TryGetOutsideSpot(out Vector3 stand, out float yaw))
+            {
+                Reply(sender, "Geen vrije plek voor deur " + index + ".");
+                return;
+            }
+
+            self.ServerTeleport(stand);
+            Reply(sender, "Deur " + index + "/" + doors.Count + " (" + target.Style + "). Kijk ernaar: look 5 " + yaw.ToString("0", CultureInfo.InvariantCulture));
+        }
+
         private static void Harvest(ServerPlayer sender, string[] args)
         {
             Sweep.WorldGen.WorldHarvest harvest = Sweep.WorldGen.WorldHarvest.Instance;

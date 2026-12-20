@@ -554,6 +554,7 @@ namespace Sweep.UI
             RegisterServerCommand("seed", "seed [getal|random]", "Admin: wereld-seed bekijken of instellen (na herstart).");
             RegisterServerCommand("time", "time [uur]", "Admin: tijd van de dag bekijken of zetten (0-24).");
             RegisterServerCommand("harvest", "harvest stone|ore|tree|regrow", "Admin: naar de dichtstbijzijnde rots/boom, of alles laten teruggroeien.");
+            RegisterServerCommand("deur", "deur [nummer|open|dicht]", "Admin: wereld-deuren tellen, naar deur <nummer> gaan, of deuren in de buurt open/dicht zetten.");
             RegisterServerCommand("save", "save", "Admin: alle spelers nu opslaan.");
             RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen, eten en drinken vol.");
             RegisterServerCommand("kill", "kill [speler]", "Admin: speler doden.");

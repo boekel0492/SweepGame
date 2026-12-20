@@ -7,6 +7,11 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
+      name: SH_Casing
+    second: {fileID: 2100000, guid: efa9bef940fe08b4c85d16d728e28937, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
       name: SH_Ceiling
     second: {fileID: 2100000, guid: d3d4508629d065f40b41259199889429, type: 2}
   - first:
