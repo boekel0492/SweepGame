@@ -1381,6 +1381,13 @@ namespace Sweep.UI.PlayTest
                 return;
             }
 
+            if (selectedSide == PlayerInventory.SideSelf && definition.Wear != WearSlot.None && selectedSlot < PlayerInventory.WearStart)
+            {
+                // Rechtstreeks aantrekken: snel verplaatsen legt het in het lichaam of de kist die openstaat.
+                inventory.RequestMove(PlayerInventory.SideSelf, selectedSlot, PlayerInventory.SideSelf, PlayerInventory.WearIndex(definition.Wear), 1);
+                return;
+            }
+
             inventory.RequestQuickMove(selectedSide, selectedSlot);
         }
 

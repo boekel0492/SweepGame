@@ -439,7 +439,8 @@ namespace Sweep.Items
             }
 
             IItemSlots container = Side(SideContainer);
-            if (container != null)
+            // Wat je aanhebt gaat naar je eigen inventory, niet in het lichaam of de kist die toevallig openstaat.
+            if (container != null && slot < WearStart)
             {
                 int left = ItemTransfer.Add(container, stack, 0, container.SlotCount);
                 SetSlot(slot, stack.WithAmount(left));

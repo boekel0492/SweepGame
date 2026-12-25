@@ -206,6 +206,7 @@ namespace Sweep.Core
             Add("Je bent doodgebloed.", "You bled out.");
             Add("Je bent uitgedroogd.", "You died of thirst.");
             Add("Je bent verhongerd.", "You starved to death.");
+            Add("Je bent neergeschoten door een bewaker.", "You were shot by a guard.");
             Add("Gedood door {0} met {1} ({2} m, headshot)", "Killed by {0} with {1} ({2} m, headshot)");
             Add("Gedood door {0} met {1} ({2} m)", "Killed by {0} with {1} ({2} m)");
             Add("{0} heeft {1} gedood met {2} ({3} m, headshot)", "{0} killed {1} with {2} ({3} m, headshot)");
@@ -214,6 +215,7 @@ namespace Sweep.Core
             Add("{0} is doodgebloed.", "{0} bled out.");
             Add("{0} is uitgedroogd.", "{0} died of thirst.");
             Add("{0} is verhongerd.", "{0} starved to death.");
+            Add("{0} is neergeschoten door een bewaker.", "{0} was shot by a guard.");
 
             Add("Speler", "Player");
             Add("speler", "player");

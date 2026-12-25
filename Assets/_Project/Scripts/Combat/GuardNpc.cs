@@ -51,6 +51,11 @@ namespace Sweep.Combat
         /// <summary>Testhulp: bewakers zien en horen niemand.</summary>
         public static bool Blind;
 
+        /// <summary>Testhulp: doe alsof er niemand in de buurt is.</summary>
+        public static bool ForceSleep;
+
+        private bool asleep;
+
         [SerializeField] private WeaponDefinition weapon;
         [SerializeField] private Transform bodyRoot;
         [SerializeField] private CharacterBodyAnimator bodyAnimator;
@@ -534,11 +539,19 @@ namespace Sweep.Combat
                 nextThink = Time.time + 0.1f;
                 if (Sleep())
                 {
+                    asleep = true;
                     agent.isStopped = true;
                     nextThink = Time.time + 1f;
                 }
                 else
                 {
+                    if (asleep)
+                    {
+                        // Wakker: verder met de route (tenzij hij nog op een deur stond te wachten).
+                        asleep = false;
+                        agent.isStopped = waitingFor != null;
+                    }
+
                     Look(0.1f);
                     Doors();
                     Decide();
@@ -557,6 +570,11 @@ namespace Sweep.Combat
             if (mood != Mood.Patrol)
             {
                 return false;
+            }
+
+            if (ForceSleep)
+            {
+                return true;
             }
 
             foreach (PlayerHealth player in PlayerHealth.All)

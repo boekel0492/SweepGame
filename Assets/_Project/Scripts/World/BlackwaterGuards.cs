@@ -72,6 +72,10 @@ namespace Sweep.WorldGen
                 return;
             }
 
+            // Statisch: zonder dit neemt een nieuwe server de testinstelling van de vorige mee.
+            GuardNpc.Blind = false;
+            GuardNpc.ForceSleep = false;
+            GuardNpc.ForgetAll();
             GameObject host = new GameObject("BlackwaterGuards");
             BlackwaterGuards guards = host.AddComponent<BlackwaterGuards>();
             guards.prefab = guardPrefab;
@@ -302,6 +306,12 @@ namespace Sweep.WorldGen
             }
 
             Check(alive + " van " + Layout.Length + " bewakers staan er", alive == Layout.Length);
+
+            // Zo tref je ze in het echt aan: ze sliepen tot er iemand in de buurt kwam. Midden op hun route in slaap en weer wakker.
+            yield return new WaitForSeconds(9f);
+            GuardNpc.ForceSleep = true;
+            yield return new WaitForSeconds(2.5f);
+            GuardNpc.ForceSleep = false;
 
             // Lopen ze echt hun route, ook door deuren?
             Dictionary<Post, Vector3> before = new Dictionary<Post, Vector3>();
