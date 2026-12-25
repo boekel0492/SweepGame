@@ -13,7 +13,9 @@ namespace Sweep.Combat
 
         private sealed class Projectile
         {
-            public PlayerWeapons Shooter;
+            public PlayerWeapons Shooter;   // null = geschoten door een bewaker
+            public GuardNpc Guard;
+            public float DamageScale = 1f;
             public WeaponDefinition Weapon;
             public Vector3 Origin;
             public Vector3 Position;
@@ -80,6 +82,20 @@ namespace Sweep.Combat
                 Position = origin,
                 Velocity = direction * weapon.MuzzleVelocity,
                 Rewind = rewind
+            });
+        }
+
+        /// <summary>Kogel van een bewaker: raakt alleen spelers, geen andere bewakers.</summary>
+        public void Fire(GuardNpc guard, WeaponDefinition weapon, Vector3 origin, Vector3 direction, float damageScale)
+        {
+            projectiles.Add(new Projectile
+            {
+                Guard = guard,
+                DamageScale = damageScale,
+                Weapon = weapon,
+                Origin = origin,
+                Position = origin,
+                Velocity = direction * weapon.MuzzleVelocity
             });
         }
 
@@ -154,7 +170,7 @@ namespace Sweep.Combat
         private bool Step(Projectile projectile, float deltaTime)
         {
             projectile.Age += deltaTime;
-            if (projectile.Age > projectile.Weapon.MaxLifetime || projectile.Shooter == null)
+            if (projectile.Age > projectile.Weapon.MaxLifetime || (projectile.Shooter == null && projectile.Guard == null))
             {
                 return true;
             }
@@ -183,7 +199,7 @@ namespace Sweep.Combat
 
             foreach (PlayerHealth player in players)
             {
-                if (player == null || player.IsDead || player.gameObject == projectile.Shooter.gameObject)
+                if (player == null || player.IsDead || (projectile.Shooter != null && player.gameObject == projectile.Shooter.gameObject))
                 {
                     continue;
                 }
@@ -203,6 +219,30 @@ namespace Sweep.Combat
                         victimDistance = distance;
                     }
                 }
+            }
+
+            GuardNpc guardHit = null;
+            if (projectile.Shooter != null)
+            {
+                foreach (GuardNpc guard in GuardNpc.All)
+                {
+                    if (guard != null && guard.ServerIntersect(start, end, sampleTime, out float fraction, out HitZone zone) && fraction * length < victimDistance)
+                    {
+                        guardHit = guard;
+                        victimZone = zone;
+                        victimDistance = fraction * length;
+                    }
+                }
+            }
+
+            if (guardHit != null)
+            {
+                Vector3 point = start + segment / length * victimDistance;
+                float damage = projectile.Weapon.Damage * projectile.Weapon.ZoneMultiplier(victimZone);
+                bool killed = guardHit.ServerDamage(damage, projectile.Shooter.Health);
+                projectile.Shooter.HitConfirmRpc(killed, victimZone == HitZone.Head, point, damage, (byte)victimZone);
+                projectile.Shooter.BloodRpc(point, segment / length);
+                return true;
             }
 
             if (victim != null)
@@ -225,10 +265,22 @@ namespace Sweep.Combat
         {
             WeaponDefinition weapon = projectile.Weapon;
             float distance = Vector3.Distance(projectile.Origin, point);
-            float damage = weapon.Damage * weapon.ZoneMultiplier(zone);
+            float damage = weapon.Damage * weapon.ZoneMultiplier(zone) * projectile.DamageScale;
+            if (projectile.Shooter == null)
+            {
+                victim.ServerDamage(damage, null, weapon, zone, distance, GuardNpc.DeathCause);
+                WeaponsOf(victim)?.BloodRpc(point, direction);
+                return;
+            }
+
             bool killed = victim.ServerDamage(damage, projectile.Shooter, weapon, zone, distance);
             projectile.Shooter.HitConfirmRpc(killed, zone == HitZone.Head, point, damage, (byte)zone);
             projectile.Shooter.BloodRpc(point, direction);
+        }
+
+        private static PlayerWeapons WeaponsOf(PlayerHealth player)
+        {
+            return player.TryGetComponent(out PlayerWeapons weapons) ? weapons : null;
         }
 
         private bool TrySample(PlayerHealth player, float time, out Sample result)

@@ -57,6 +57,7 @@ namespace Sweep.EditorTools
             public float Fresh;
             public WearSlot Wear = WearSlot.None;
             public int Extra;
+            public bool Outfit;
             /// <summary>Magazijn: het wapen waar het model (losse Mag uit het Weapons Pack) vandaan komt.</summary>
             public WeaponDefinition MagazineOf;
             public int MagazineCapacity;
@@ -85,6 +86,7 @@ namespace Sweep.EditorTools
         private const string RedDotModel = "__reddot";
         private const string CamoModel = "__camo";
         private const string ScopeModel = "__scope";
+        private const string CardModel = "__kaart";
         private const string AttachmentModelDir = "Assets/_Project/Items/Models/Attachments";
 
         private static Material pallet;
@@ -273,6 +275,8 @@ namespace Sweep.EditorTools
             kit.WeaponRepair = 0.5f;
             kit.Stack = 3;
             specs.Add(kit);
+            specs.Add(new Spec { Key = "sleutelkaart", Name = "Sleutelkaart", Description = "Pas van Blackwater. Opent één beveiligde deur, als er stroom is. Daarna is hij op.", Category = ItemCategory.Gereedschap, Model = CardModel, Size = 0.15f, Stack = 1, Weight = 0.02f, Rotation = new Vector3(60f, -20f, 0f) });
+            specs.Add(new Spec { Key = "uniform", Name = "Bewakersuniform", Description = "Van een bewaker van Blackwater. Bewakers herkennen je pas van dichtbij, tot je schiet.", Category = ItemCategory.Kleding, Model = UniformModel, Size = 0.36f, Weight = 4f, Wear = WearSlot.Bovenlijf, Outfit = true });
             return specs;
         }
 
@@ -390,6 +394,12 @@ namespace Sweep.EditorTools
             item.FreshMinutes = spec.Fresh > 0f ? spec.Fresh : 30f;
             item.Wear = spec.Wear;
             item.ExtraSlots = spec.Extra;
+            item.FullOutfit = spec.Outfit;
+            if (spec.Outfit)
+            {
+                item.WearColor = new Color(0.27f, 0.275f, 0.195f);
+            }
+
             item.GatherPower = spec.GatherPower;
             item.WoodEfficiency = spec.WoodEfficiency;
             item.StoneEfficiency = spec.StoneEfficiency;
@@ -438,6 +448,16 @@ namespace Sweep.EditorTools
             if (spec.Model == DemperModel || spec.Model == RedDotModel || spec.Model == CamoModel || spec.Model == ScopeModel)
             {
                 return BuildPartPrefab(spec);
+            }
+
+            if (spec.Model == UniformModel)
+            {
+                return BuildUniformPrefab(spec);
+            }
+
+            if (spec.Model == CardModel)
+            {
+                return BuildCardPrefab(spec);
             }
 
             if (spec.Model == ToolMeshBuilder.PickaxeModel)
@@ -728,6 +748,70 @@ namespace Sweep.EditorTools
 
             string path = PrefabDir + "/" + spec.Key + ".prefab";
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, path);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        /// <summary>Sleutelkaart: blauwe pas met streep, chip, pasfoto en een keycord.</summary>
+        private const string UniformModel = "Uniform";
+
+        // Opgevouwen jas en broek met de helm en het koppel erbovenop.
+        private static GameObject BuildUniformPrefab(Spec spec)
+        {
+            GameObject root = new GameObject("Item_" + spec.Key);
+            Material cloth = GuardOutfit.PartMaterial("stof");
+            Material vest = GuardOutfit.PartMaterial("vest");
+            Material leather = GuardOutfit.PartMaterial("leer");
+            Material helmet = GuardOutfit.PartMaterial("helm");
+            void Part(PrimitiveType type, Vector3 position, Vector3 size, Material material, float yaw = 0f)
+            {
+                AddPrimitive(root, type, position, Quaternion.Euler(0f, yaw, 0f), size, material);
+            }
+
+            Part(PrimitiveType.Cube, new Vector3(0f, 0.022f, 0f), new Vector3(0.36f, 0.044f, 0.27f), cloth, 2f);
+            Part(PrimitiveType.Cube, new Vector3(0.005f, 0.062f, 0.004f), new Vector3(0.345f, 0.036f, 0.26f), cloth, -3f);
+            Part(PrimitiveType.Cube, new Vector3(-0.004f, 0.095f, 0f), new Vector3(0.33f, 0.03f, 0.25f), vest, 1f);
+            Part(PrimitiveType.Cube, new Vector3(-0.115f, 0.118f, -0.02f), new Vector3(0.07f, 0.03f, 0.13f), vest, 4f);
+            Part(PrimitiveType.Cube, new Vector3(0f, 0.06f, 0f), new Vector3(0.045f, 0.105f, 0.274f), leather, 0f);
+            Part(PrimitiveType.Sphere, new Vector3(0.055f, 0.135f, 0.01f), new Vector3(0.22f, 0.21f, 0.25f), helmet, 15f);
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabDir + "/" + spec.Key + ".prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        private static GameObject BuildCardPrefab(Spec spec)
+        {
+            GameObject root = new GameObject("Item_" + spec.Key);
+            Material blue = PartMaterial("Kaart_Blauw", new Color(0.05f, 0.22f, 0.5f), 0f, 0.55f);
+            Material white = PartMaterial("Kaart_Wit", new Color(0.82f, 0.84f, 0.82f), 0f, 0.45f);
+            Material dark = PartMaterial("Kaart_Zwart", new Color(0.03f, 0.03f, 0.035f), 0f, 0.35f);
+            Material gold = PartMaterial("Kaart_Chip", new Color(0.85f, 0.62f, 0.25f), 0.9f, 0.7f);
+            Material cord = PartMaterial("Kaart_Koord", new Color(0.55f, 0.08f, 0.06f), 0f, 0.15f);
+            void Part(Vector3 position, Vector3 size, Material material, float yaw = 0f)
+            {
+                AddPrimitive(root, PrimitiveType.Cube, position, Quaternion.Euler(0f, yaw, 0f), size, material);
+            }
+
+            Part(new Vector3(0f, 0.004f, 0f), new Vector3(0.15f, 0.004f, 0.095f), blue);
+            Part(new Vector3(0f, 0.0063f, 0.032f), new Vector3(0.15f, 0.001f, 0.018f), dark);
+            Part(new Vector3(-0.045f, 0.0063f, -0.012f), new Vector3(0.034f, 0.001f, 0.042f), white);
+            Part(new Vector3(-0.045f, 0.0069f, -0.018f), new Vector3(0.02f, 0.001f, 0.022f), dark);
+            Part(new Vector3(0.05f, 0.0063f, 0.004f), new Vector3(0.02f, 0.001f, 0.016f), gold);
+            Part(new Vector3(0.018f, 0.0063f, -0.02f), new Vector3(0.05f, 0.001f, 0.005f), white);
+            Part(new Vector3(0.012f, 0.0063f, -0.032f), new Vector3(0.038f, 0.001f, 0.005f), white);
+            Part(new Vector3(-0.078f, 0.006f, 0f), new Vector3(0.014f, 0.006f, 0.02f), gold);
+            float angle = 0f;
+            Vector3 at = new Vector3(-0.084f, 0.004f, 0f);
+            for (int i = 0; i < 16; i++)
+            {
+                float turn = 200f + i * 21f;
+                Vector3 step = Quaternion.Euler(0f, turn, 0f) * Vector3.forward * 0.024f;
+                angle = turn;
+                Part(at + step * 0.5f, new Vector3(0.007f, 0.002f, 0.026f), cord, angle);
+                at += step;
+            }
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabDir + "/" + spec.Key + ".prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -1028,6 +1112,12 @@ namespace Sweep.EditorTools
                 ("demper", 3, 1, 1), ("red_dot", 3, 1, 1), ("scope_4x", 2, 1, 1), ("camo_woodland", 2, 1, 1), ("camo_woestijn", 2, 1, 1), ("camo_winter", 1, 1, 1), ("camo_zwart", 2, 1, 1), ("wapenonderhoud", 5, 1, 1),
                 ("verband", 10, 1, 3), ("blik_voedsel", 8, 1, 2), ("fles_water", 8, 1, 1), ("grote_rugzak", 3, 1, 1), ("laarzen", 4, 1, 1));
             // Huishouden: eten, drinken en spullen die in een huis liggen (geen takken, stenen of rauw vlees).
+            // Achter de kaartdeuren van Blackwater: weinig rommel, veel wapens en onderdelen. De titel bevat "Militaire" (kistmodel).
+            result.Tables["kluis"] = Table(result.Items, "kluis", "Militaire kluiskist",
+                ("ak47", 14, 1, 1), ("sniper", 9, 1, 1), ("munitie_762", 14, 45, 60), ("munitie_308", 10, 15, 30), ("ak_magazijn_groot", 9, 1, 2),
+                ("demper", 8, 1, 1), ("scope_4x", 8, 1, 1), ("red_dot", 7, 1, 1), ("camo_zwart", 4, 1, 1), ("hoogwaardig_metaal", 12, 8, 20),
+                ("verbanddoos", 9, 1, 1), ("grote_rugzak", 6, 1, 1), ("wapenonderhoud", 6, 1, 1));
+            result.Tables["sleutelkaart"] = Table(result.Items, "sleutelkaart", "Sleutelkaart", ("sleutelkaart", 1, 1, 1));
             result.Tables["huis"] = Table(result.Items, "huis", "Houten kist",
                 ("appel", 10, 1, 3), ("groene_appel", 8, 1, 3), ("blik_voedsel", 12, 1, 2), ("frisdrank", 10, 1, 2), ("fles_water", 10, 1, 1),
                 ("veldfles", 4, 1, 1), ("lege_fles", 6, 1, 1),

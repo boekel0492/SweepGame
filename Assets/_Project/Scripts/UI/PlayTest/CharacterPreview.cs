@@ -58,6 +58,11 @@ namespace Sweep.UI.PlayTest
             clone.transform.localScale = source.transform.localScale;
             foreach (MonoBehaviour behaviour in clone.GetComponentsInChildren<MonoBehaviour>(true))
             {
+                if (behaviour is OutfitSwitch)
+                {
+                    continue;
+                }
+
                 Object.DestroyImmediate(behaviour);
             }
 
@@ -190,6 +195,19 @@ namespace Sweep.UI.PlayTest
 
             wearKey = key;
             WearVisuals.Clear(wearVisuals);
+            OutfitSwitch outfit = cloneAnimator.GetComponent<OutfitSwitch>();
+            if (outfit != null)
+            {
+                bool uniform = false;
+                for (int i = 0; i < PlayerInventory.WearSize; i++)
+                {
+                    ItemDefinition item = inventory.GetSlot(PlayerInventory.WearStart + i).Definition;
+                    uniform |= item != null && item.FullOutfit;
+                }
+
+                outfit.Set(uniform);
+            }
+
             for (int i = 0; i < PlayerInventory.WearSize; i++)
             {
                 GameObject visual = WearVisuals.Attach(cloneAnimator, inventory.GetSlot(PlayerInventory.WearStart + i).Definition, ShadowCastingMode.Off);

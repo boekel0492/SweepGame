@@ -627,10 +627,10 @@ namespace Sweep.EditorTools
                 weapon.PoseHipRotation = new Vector3(2f, -3f, -8f);
                 weapon.AimOffset = Vector3.zero;
                 weapon.ReloadPoseOffset = Vector3.zero;
-                weapon.PistolLeftOffset = new Vector3(-0.035f, -0.03f, 0f);
-                weapon.PistolLeftRotation = new Vector3(0f, 0f, -90f);
+                weapon.PistolLeftOffset = new Vector3(-0.06f, 0.03f, 0.02f);
+                weapon.PistolLeftRotation = Vector3.zero;
                 weapon.PistolArmsOffset = new Vector3(0.1f, -0.11f, 0.14f);
-                weapon.PistolAimArmsShift = new Vector3(-0.13f, 0.14f, 0.03f);
+                weapon.PistolAimArmsShift = new Vector3(-0.1f, -0.07f, 0.3f);
             }
             else if (name == "Sniper")
             {
@@ -655,7 +655,7 @@ namespace Sweep.EditorTools
             {
                 case "Pistol":
                     weapon.HipPosition = new Vector3(0.1f, -0.13f, 0.42f);
-                    weapon.AimDistance = 0.44f;
+                    weapon.AimDistance = 0.52f;
                     weapon.RightWristOffset = new Vector3(0.035f, -0.015f, -0.065f);
                     weapon.RightFingers = new Vector3(-0.3f, -0.15f, 0.95f);
                     weapon.RightThumbSide = new Vector3(0f, 1f, 0.15f);

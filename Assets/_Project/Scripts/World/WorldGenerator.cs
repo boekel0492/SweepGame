@@ -4,6 +4,17 @@ using UnityEngine;
 
 namespace Sweep.WorldGen
 {
+    /// <summary>A strip of open sea surface to leave out: from Z0 to Z1, with its left and right edge at both ends.</summary>
+    public struct SeaHole
+    {
+        public float Z0;
+        public float Z1;
+        public float Left0;
+        public float Right0;
+        public float Left1;
+        public float Right1;
+    }
+
     public sealed class WorldData
     {
         public int Seed;
@@ -25,6 +36,10 @@ namespace Sweep.WorldGen
         public List<WorldLake> Lakes;
         public List<WorldLandmark> Landmarks;
         public List<WorldPoi> Pois;
+        public List<Rect> TerrainHoles; // openings in the terrain (x, z in world metres): cellars and stairs under POIs
+        public HarbourSite Harbour;     // where Blackwater lies (null when there is no suitable coast)
+        public List<SeaHole> SeaHoles;  // where the sea surface is left out: cellars below sea level and the inside of a ship
+        public List<Rect> Basements;    // where a floor lies below the terrain (x, z in world metres)
         public int WaterGrid;
         public float[] WaterLevel;
         public byte[] WaterKind;
@@ -377,7 +392,7 @@ namespace Sweep.WorldGen
         public float ForestMask(float x, float z)
         {
             float forest = SmoothStep(0.47f, 0.6f, forestNoise.Fbm(x / 420f, z / 420f, 4));
-            return forest * (1f - SmoothStep(0.3f, 0.8f, MountainMask(x, z)) * 0.3f);
+            return Mathf.Max(forest * (1f - SmoothStep(0.3f, 0.8f, MountainMask(x, z)) * 0.3f), WorldHarbour.Wild(data, x, z));
         }
 
         private void GenerateAlphas()
@@ -412,16 +427,24 @@ namespace Sweep.WorldGen
             float variation = groundNoise.Fbm(x / 35f, z / 35f, 3) - 0.5f;
 
             float sand = 1f - SmoothStep(1.8f, 3.8f, above + variation * 1.5f);
+            float wild = WorldHarbour.Rocky(data, x, z);
+            float shoreRock = sand * wild; // the coast around Blackwater is rock and gravel instead of a beach
+            sand *= 1f - wild;
             // Mountains expose rock sooner; high ground is rock on anything but gentle slopes. Below steep rock,
             // a band of scree (dirt/gravel) separates it from the grass.
             float mountain = MountainMask(x, z);
             float rockSlope = Mathf.Lerp(36f, 29f, mountain);
             float rock = Mathf.Max(SmoothStep(rockSlope, rockSlope + 9f, slope + variation * 8f), SmoothStep(150f, 200f, above + variation * 30f) * SmoothStep(18f, 28f, slope));
+            rock = Mathf.Max(rock, shoreRock * Mathf.Clamp01(0.6f + variation * 1.8f));
             float scree = SmoothStep(rockSlope - 10f, rockSlope - 2f, slope + variation * 6f) * (1f - rock) * Mathf.Max(mountain, SmoothStep(60f, 120f, above));
             float forest = ForestMask(x, z);
             float dirt = Mathf.Max(SmoothStep(0.67f, 0.76f, groundNoise.Fbm(x / 60f + 40f, z / 60f + 40f, 3)), scree * 0.85f);
+            dirt = Mathf.Max(dirt, shoreRock * 0.7f);
             float dry = Mathf.Clamp01(SmoothStep(0.55f, 0.7f, groundNoise.Fbm(x / 220f - 70f, z / 220f - 70f, 3)) + SmoothStep(70f, 130f, above) * 0.5f + SmoothStep(22f, 34f, slope) * 0.45f);
             float leaves = SmoothStep(0.56f, 0.68f, groundNoise.Fbm(x / 70f + 120f, z / 70f - 60f, 3)) * SmoothStep(0.6f, 0.95f, forest);
+
+            // Dark needle floor instead of bright moss under the forest around Blackwater.
+            leaves = Mathf.Max(leaves, WorldHarbour.Wild(data, x, z) * Mathf.Clamp01(0.75f + variation * 1.4f));
 
             // River banks and lake shores: mud and sand just above the water line.
             float bank = WorldWater.BankWeight(data, x, z, height, variation * 1.2f);
@@ -508,7 +531,8 @@ namespace Sweep.WorldGen
                     float z = (iz + 0.15f + WorldNoise.Hash01(ix, iz, seed + 12) * 0.7f) * spacing - half;
                     float height = HeightAt(x, z);
                     float above = height - sea;
-                    if (above < 3.5f || above > f.TreelineEnd + 10f || SlopeAt(x, z) > f.MaxSlope)
+                    float wild = WorldHarbour.Wild(data, x, z);
+                    if (above < (wild > 0.2f ? 1.7f : 3.5f) || above > f.TreelineEnd + 10f || SlopeAt(x, z) > f.MaxSlope)
                     {
                         continue;
                     }
@@ -540,6 +564,22 @@ namespace Sweep.WorldGen
                     float cold = Mathf.Clamp01(SmoothStep(0.15f, 0.7f, SnowMask(x, z)) + SmoothStep(60f, 120f, above) * 0.6f
                         + SmoothStep(0.3f, 0.7f, MountainMask(x, z)) * 0.35f
                         + (SmoothStep(0.5f, 0.75f, detailNoise.Fbm(x / f.StandScale - 500f, z / f.StandScale + 700f, 3)) - 0.15f) * 0.5f);
+                    // Around Blackwater: dark, dense spruce forest.
+                    // with open spots and stands of different age, so it doesn't read as one even wall.
+                    float stand = 0f;
+                    if (wild > 0.05f)
+                    {
+                        stand = Mathf.PerlinNoise(x * 0.031f + 31f, z * 0.031f + 87f);
+                        float open2 = SmoothStep(0.3f, 0.42f, Mathf.PerlinNoise(x * 0.045f + 211f, z * 0.045f + 19f));
+                        density = Mathf.Max(density * (1f - wild), wild * (0.68f + 0.27f * cluster) * Mathf.Lerp(0.3f, 1f, open2));
+                        cold = Mathf.Max(cold, wild * 0.93f);
+                    }
+
+                    if (wild > 0.3f)
+                    {
+                        AddSapling(trees, ix, iz, x, z, spacing, wild);
+                    }
+
                     if (WorldNoise.Hash01(ix, iz, seed + 13) >= density)
                     {
                         continue;
@@ -568,11 +608,19 @@ namespace Sweep.WorldGen
                     // Younger, smaller trees along edges, in open woodland and near the treeline.
                     float young = Mathf.Max(forest * (1f - core), woodland * forest * 0.6f, SmoothStep(f.TreelineStart - 20f, f.TreelineEnd, above));
                     scale *= Mathf.Lerp(1f, f.YoungEdgeScale + 0.3f * WorldNoise.Hash01(ix, iz, seed + 17), young);
+                    float girth = 1f;
+                    if (wild > 0.05f)
+                    {
+                        float age = Mathf.Clamp01(stand * 0.75f + (WorldNoise.Hash01(ix, iz, seed + 18) - 0.35f) * 0.75f);
+                        scale = Mathf.Lerp(scale, Mathf.Lerp(definition.MinScale * 0.45f, definition.MaxScale * 1.18f, age), wild);
+                        girth = Mathf.Lerp(1f, Mathf.Lerp(1f, 1.45f, WorldNoise.Hash01(ix, iz, seed + 19)), wild);
+                    }
+
                     trees.Add(new TreeInstance
                     {
                         position = new Vector3(x / size + 0.5f, height / settings.MaxHeight, z / size + 0.5f),
                         prototypeIndex = prototype,
-                        widthScale = scale,
+                        widthScale = scale * girth,
                         heightScale = scale,
                         rotation = WorldNoise.Hash01(ix, iz, seed + 16) * Mathf.PI * 2f,
                         color = Color.white,
@@ -580,6 +628,50 @@ namespace Sweep.WorldGen
                     });
                 }
             }
+        }
+
+        // Undergrowth around Blackwater: a young spruce between the big trees, so you can't look straight through the trunks.
+        private void AddSapling(List<TreeInstance> trees, int ix, int iz, float x, float z, float spacing, float wild)
+        {
+            if (WorldNoise.Hash01(ix, iz, seed + 60) >= 0.6f * wild)
+            {
+                return;
+            }
+
+            int prototype = -1;
+            for (int i = 0; i < settings.Trees.Count; i++)
+            {
+                if (settings.Trees[i].Conifer && (prototype < 0 || WorldNoise.Hash01(ix * 5 + i, iz, seed + 61) < 0.4f))
+                {
+                    prototype = i;
+                }
+            }
+
+            if (prototype < 0)
+            {
+                return;
+            }
+
+            float angle = WorldNoise.Hash01(ix, iz, seed + 62) * Mathf.PI * 2f;
+            float sx = x + Mathf.Cos(angle) * spacing * 0.45f;
+            float sz = z + Mathf.Sin(angle) * spacing * 0.45f;
+            float height = HeightAt(sx, sz);
+            if (Mathf.Abs(sx) >= half || Mathf.Abs(sz) >= half || height - sea < 1.8f || WorldRoads.EdgeDistance(data, sx, sz) < 2.5f || WorldWater.InWater(data, sx, sz, 1f))
+            {
+                return;
+            }
+
+            float scale = settings.Trees[prototype].MinScale * Mathf.Lerp(0.18f, 0.5f, WorldNoise.Hash01(ix, iz, seed + 63));
+            trees.Add(new TreeInstance
+            {
+                position = new Vector3(sx / size + 0.5f, height / settings.MaxHeight, sz / size + 0.5f),
+                prototypeIndex = prototype,
+                widthScale = scale * 1.5f,
+                heightScale = scale,
+                rotation = WorldNoise.Hash01(ix, iz, seed + 64) * Mathf.PI * 2f,
+                color = Color.white,
+                lightmapColor = Color.white
+            });
         }
 
         // Rust-style rocks: outcrops on steep slopes and mountains, boulders on the coast,
@@ -649,6 +741,14 @@ namespace Sweep.WorldGen
                         {
                             chance *= 0.8f;
                         }
+                    }
+
+                    float wild = WorldHarbour.Wild(data, x, z);
+                    if (wild > 0.1f)
+                    {
+                        chance += wild * (above < 3.5f ? 0.3f : 0.05f);
+                        minSize = Mathf.Max(minSize, 1.1f * wild);
+                        maxSize = Mathf.Max(maxSize, (above < 3.5f ? 5.5f : 4f) * wild);
                     }
 
                     if (WorldNoise.Hash01(ix, iz, seed + 43) >= chance)

@@ -335,6 +335,38 @@ namespace Sweep.Core
             Add("Kapot", "Broken");
             Add("Deur openen", "Open door");
             Add("Deur sluiten", "Close door");
+
+            // Blackwater
+            Add("Van binnenuit vergrendeld", "Locked from the inside");
+            Add("Sleutelkaart gebruiken", "Use keycard");
+            Add("Kaartlezer heeft geen stroom", "Card reader has no power");
+            Add("Deze deur is van binnenuit vergrendeld.", "This door is locked from the inside.");
+            Add("De kaartlezer heeft geen stroom. Start de generator in de bunker.", "The card reader has no power. Start the generator in the bunker.");
+            Add("Je hebt een sleutelkaart nodig.", "You need a keycard.");
+            Add("Toegang verleend. De kaart is verbruikt.", "Access granted. The card is used up.");
+            Add("Generator slaat aan...", "Generator is starting...");
+            Add("Generator draait nog {0}", "Generator running: {0} left");
+            Add("Generator moet afkoelen: {0}", "Generator cooling down: {0}");
+            Add("Generator starten", "Start generator");
+            Add("De generator is oververhit. Even wachten.", "The generator is overheated. Wait a bit.");
+            Add("Blackwater heeft weer stroom. Dat heeft iedereen gehoord.", "Blackwater has power again. Everyone heard that.");
+            Add("Geen stroom", "No power");
+            Add("Geen stroom. Start de generator in de bunker.", "No power. Start the generator in the bunker.");
+            Add("Lift is onderweg", "Elevator is moving");
+            Add("De lift is onderweg.", "The elevator is moving.");
+            Add("Lift is hier", "Elevator is here");
+            Add("Lift roepen", "Call elevator");
+            Add("Je bent hier: {0}", "You are here: {0}");
+            Add("Naar {0}", "To {0}");
+            Add("kelder", "basement");
+            Add("begane grond", "ground floor");
+            Add("verdieping 1", "floor 1");
+            Add("verdieping 2", "floor 2");
+            Add("controlecentrum", "control centre");
+            Add("bovenste verdieping", "top floor");
+            Add("Militaire kluiskist", "Military vault crate");
+            Add("Sleutelkaart", "Keycard");
+            Add("Pas van Blackwater. Opent één beveiligde deur, als er stroom is. Daarna is hij op.", "Blackwater pass. Opens one secured door while there is power. Then it is used up.");
             Add(" (klemt soms)", " (may jam)");
             Add("Je wapen klemt! Druk op R.", "Your weapon jammed! Press R.");
             Add("Dit wapen is al in topstaat", "This weapon is already in top condition");
@@ -422,6 +454,9 @@ namespace Sweep.Core
             Add("Kampvuur", "Campfire");
             Add("Een set om een kampvuur te bouwen.", "A kit to build a campfire.");
             Add("Laarzen", "Boots");
+            Add("Bewakersuniform", "Guard uniform");
+            Add("Van een bewaker van Blackwater. Bewakers herkennen je pas van dichtbij, tot je schiet.", "Taken from a Blackwater guard. Guards only recognise you up close, until you shoot.");
+            Add("Lichaam van bewaker", "Guard's body");
             Add("Stevige wandelschoenen.", "Sturdy hiking boots.");
             Add("Rugzak", "Backpack");
             Add("Kleine rugzak. Geeft 6 extra vakken.", "Small backpack. Adds 6 slots.");

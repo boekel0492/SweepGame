@@ -161,7 +161,8 @@ Shader "Sweep/Water"
                 color = lerp(color, _FoamColor.rgb * (ambient + light.color * 0.6), foam);
 
                 float alpha = saturate(thickness / max(0.01, _ShoreFade));
-                color = MixFog(color, input.fogFactor);
+                // Per pixel: the sea is made of triangles kilometres long, so fog per vertex shows as hard bands.
+                color = MixFog(color, ComputeFogFactorZ0ToFar(max(surfaceDepth - _ProjectionParams.y, 0.0)));
                 return half4(color, alpha);
             }
             ENDHLSL

@@ -555,6 +555,7 @@ namespace Sweep.UI
             RegisterServerCommand("time", "time [uur]", "Admin: tijd van de dag bekijken of zetten (0-24).");
             RegisterServerCommand("harvest", "harvest stone|ore|tree|regrow", "Admin: naar de dichtstbijzijnde rots/boom, of alles laten teruggroeien.");
             RegisterServerCommand("deur", "deur [nummer|open|dicht]", "Admin: wereld-deuren tellen, naar deur <nummer> gaan, of deuren in de buurt open/dicht zetten.");
+            RegisterServerCommand("bw", "bw [aan|uit|lift <0-5>|test]", "Admin: Blackwater - stroom, lift en de automatische test.");
             RegisterServerCommand("save", "save", "Admin: alle spelers nu opslaan.");
             RegisterServerCommand("heal", "heal [speler]", "Admin: volledig genezen, eten en drinken vol.");
             RegisterServerCommand("kill", "kill [speler]", "Admin: speler doden.");
@@ -623,6 +624,17 @@ namespace Sweep.UI
             Register("fps", "fps", "Laat de huidige fps zien.", args =>
             {
                 Print("FPS: " + Mathf.RoundToInt(1f / Mathf.Max(Time.smoothDeltaTime, 0.0001f)));
+            });
+
+            Register("fpslimit", "fpslimit <n>", "Frame limit until the next settings change (0 = none, for measuring).", args =>
+            {
+                if (args.Length > 0 && int.TryParse(args[0], out int limit))
+                {
+                    QualitySettings.vSyncCount = 0;
+                    Application.targetFrameRate = limit > 0 ? limit : -1;
+                }
+
+                Print("Frame limit: " + (Application.targetFrameRate > 0 ? Application.targetFrameRate.ToString() : "none"));
             });
 
             Register("perf", "perf", "Lists visible renderers and draws per world group (performance check).", args =>

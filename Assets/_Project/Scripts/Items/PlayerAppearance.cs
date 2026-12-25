@@ -87,6 +87,25 @@ namespace Sweep.Items
             WearVisuals.Clear(visuals);
         }
 
+        /// <summary>Draagt deze speler een volledig uniform?</summary>
+        public bool WearsUniform
+        {
+            get
+            {
+                WearIds ids = wear.Value;
+                for (int i = 0; i < PlayerInventory.WearSize; i++)
+                {
+                    ItemDefinition item = ItemDatabase.Get(ids[i]);
+                    if (item != null && item.FullOutfit)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
         private void ServerSync()
         {
             WearIds ids = default;
@@ -127,6 +146,12 @@ namespace Sweep.Items
             if (IsOwner)
             {
                 shadows = ShadowCastingMode.ShadowsOnly;
+            }
+
+            OutfitSwitch outfit = animator.GetComponent<OutfitSwitch>();
+            if (outfit != null)
+            {
+                outfit.Set(WearsUniform);
             }
 
             WearIds ids = wear.Value;

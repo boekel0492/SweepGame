@@ -14,7 +14,8 @@ namespace Sweep.WorldGen
         Ruins,
         Containers,
         LumberCamp,
-        CrashSite
+        CrashSite,
+        PowerPlant
     }
 
     /// <summary>Eén stuk van een POI (gebouw, wrak, kist...) op zijn plek in de wereld.</summary>
@@ -61,6 +62,7 @@ namespace Sweep.WorldGen
             public float Radius;
             public bool OnRoad;     // midden op de weg (checkpoint), anders naast de weg
             public bool Forest;     // in/bij het bos, langs paden
+            public bool Unique;     // één per wereld, met kelder: hoger boven zee en recht op het terreinraster
             public int PerKm2x100;  // hoeveel per 100 km²
             public string[] Names;
             public System.Action<Builder> Build;
@@ -73,6 +75,7 @@ namespace Sweep.WorldGen
             public WorldPoi Poi;
             public System.Random Random;
             public Quaternion Frame;
+            public bool Harbour;   // Blackwater aan zee: hele terrein, haven en schip
 
             public void Piece(string piece, float x, float z, float yaw = 0f, float sink = 0.05f)
             {
@@ -103,6 +106,42 @@ namespace Sweep.WorldGen
                 return min + (float)Random.NextDouble() * (max - min);
             }
 
+            /// <summary>Rechthoek in lokale meters naar de wereld (de POI staat recht, dus blijft het een rechthoek).</summary>
+            private Rect Area(float x0, float z0, float x1, float z1)
+            {
+                Vector3 a = Poi.Center + Frame * new Vector3(x0, 0f, z0);
+                Vector3 b = Poi.Center + Frame * new Vector3(x1, 0f, z1);
+                return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.z, b.z), Mathf.Max(a.x, b.x), Mathf.Max(a.z, b.z));
+            }
+
+            public void Hole(float x0, float z0, float x1, float z1)
+            {
+                if (Data.TerrainHoles == null) { Data.TerrainHoles = new List<Rect>(); }
+                Data.TerrainHoles.Add(Area(x0, z0, x1, z1));
+            }
+
+            public void Basement(float x0, float z0, float x1, float z1)
+            {
+                if (Data.Basements == null) { Data.Basements = new List<Rect>(); }
+                Data.Basements.Add(Area(x0, z0, x1, z1));
+            }
+
+            /// <summary>Hier geen zeewater: strook in lokale meters (alleen bij yaw 0 of 180).</summary>
+            public void Dry(float z0, float z1, float left0, float right0, float left1, float right1)
+            {
+                if (Data.SeaHoles == null) { Data.SeaHoles = new List<SeaHole>(); }
+                Rect a = Area(left0, z0, right0, z0);
+                Rect b = Area(left1, z1, right1, z1);
+                if (a.yMin > b.yMin)
+                {
+                    Rect swap = a;
+                    a = b;
+                    b = swap;
+                }
+
+                Data.SeaHoles.Add(new SeaHole { Z0 = a.yMin, Z1 = b.yMin, Left0 = a.xMin, Right0 = a.xMax, Left1 = b.xMin, Right1 = b.xMax });
+            }
+
             public string Pick(params string[] options)
             {
                 return options[Random.Next(options.Length)];
@@ -123,6 +162,7 @@ namespace Sweep.WorldGen
 
         private static readonly Template[] Templates =
         {
+            new Template { Kind = PoiKind.PowerPlant, Radius = 54f, Unique = true, Names = new[] { "Blackwater" }, Build = PowerPlant },
             new Template { Kind = PoiKind.Village, Radius = 42f, PerKm2x100 = 9, Names = new[] { "Ravensdal", "Oldwick", "Velden", "Holmbrook", "Marsk", "Grijsveld", "Kreekdorp", "Aldenburg" }, Build = Village },
             new Template { Kind = PoiKind.GasStation, Radius = 18f, PerKm2x100 = 10, Names = new[] { "Tankstation Noord", "Tankstation Zuid", "Pompstation", "Wegrestaurant", "Tankstation Oost", "Tankstation West" }, Build = GasStation },
             new Template { Kind = PoiKind.Checkpoint, Radius = 22f, OnRoad = true, PerKm2x100 = 9, Names = new[] { "Checkpoint Alfa", "Checkpoint Bravo", "Checkpoint Charlie", "Checkpoint Delta", "Checkpoint Echo", "Checkpoint Fox" }, Build = Checkpoint },
@@ -166,12 +206,24 @@ namespace Sweep.WorldGen
             }
 
             // Eerst de grote POIs, dan de kleine (die passen er tussen).
+            System.Random sharedRandom = random;
             foreach (Template template in Templates)
             {
-                int wanted = Mathf.Max(1, Mathf.RoundToInt(template.PerKm2x100 * areaFactor));
+                // De centrale heeft een eigen reeks, zodat hij de keuzes voor de andere POIs niet opschuift.
+                if (template.Unique && WorldHarbour.TryPlace(data, out WorldPoi harbour))
+                {
+                    Builder site = new Builder { Data = data, Poi = harbour, Random = new System.Random(seed * 17), Frame = Quaternion.Euler(0f, harbour.Yaw, 0f), Harbour = true };
+                    template.Build(site);
+                    harbour.Name = template.Names[0];
+                    data.Pois.Add(harbour);
+                    continue;
+                }
+
+                random = template.Unique ? new System.Random(seed * 53 + 4099) : sharedRandom;
+                int wanted = template.Unique ? 1 : Mathf.Max(1, Mathf.RoundToInt(template.PerKm2x100 * areaFactor));
                 List<string> names = new List<string>(template.Names);
                 int placed = 0;
-                for (int attempt = 0; attempt < wanted * 60 && placed < wanted; attempt++)
+                for (int attempt = 0; attempt < (template.Unique ? 1500 : wanted * 60) && placed < wanted; attempt++)
                 {
                     bool useTrail = template.Forest && trails.Count > 0;
                     List<Vector3> points = useTrail ? trails : paved;
@@ -203,6 +255,11 @@ namespace Sweep.WorldGen
                         center = roadPoint + side * offset;
                         // +z van de POI wijst naar de weg.
                         yaw = Quaternion.LookRotation(-side).eulerAngles.y;
+                    }
+
+                    if (template.Unique)
+                    {
+                        yaw = Mathf.Round(yaw / 90f) * 90f;   // recht op het raster: de keldergaten zijn rechthoeken
                     }
 
                     if (!SiteOk(data, template, center, forestMask))
@@ -257,7 +314,7 @@ namespace Sweep.WorldGen
 
             // Plat genoeg, droog en boven zee op een ring van punten.
             float baseHeight = WorldGenerator.SampleHeight(data, center.x, center.z);
-            if (baseHeight - data.SeaLevel < 4f)
+            if (baseHeight - data.SeaLevel < (template.Unique ? 9f : 4f))
             {
                 return false;
             }
@@ -277,7 +334,7 @@ namespace Sweep.WorldGen
                     }
 
                     float height = WorldGenerator.SampleHeight(data, x, z);
-                    if (height - data.SeaLevel < 3f || Mathf.Abs(height - baseHeight) > (template.OnRoad ? 4f : 9f))
+                    if (height - data.SeaLevel < 3f || Mathf.Abs(height - baseHeight) > (template.OnRoad ? 4f : template.Unique ? 14f : 9f))
                     {
                         return false;
                     }
@@ -400,6 +457,123 @@ namespace Sweep.WorldGen
         }
 
         // ------------------------------------------------------------------ indelingen (lokaal, +z = naar de weg)
+
+        /// <summary>
+        /// Blackwater, stap 1: het hoofdgebouw met kelder en bunker. Alle maten hieronder zijn die van het Blender-model
+        /// (oorsprong = zuidwesthoek, x = oost, y = noord); X en Y zetten ze om naar de POI. De hoofdingang wijst naar de weg.
+        /// </summary>
+        private static void PowerPlant(Builder b)
+        {
+            float X(float modelX) => (b.Harbour ? WorldHarbour.CentreX : 29f) - modelX;
+            float Y(float modelY) => (b.Harbour ? WorldHarbour.CentreY : 1.5f) - modelY;
+            float sink = b.Harbour ? -WorldHarbour.GroundGap : 0f;
+            b.Piece("bw_hoofdgebouw", X(0f), Y(0f), 0f, sink);
+            b.Piece("bw_inrichting", X(0f), Y(0f), 0f, sink);
+            b.Piece("bw_inrichting2", X(0f), Y(0f), 0f, sink);  // magazijn, onderhoud en schip
+
+            b.Hole(X(-0.2f), Y(-0.2f), X(60.2f), Y(36.2f));       // kelder en trappenhuizen
+            b.Hole(X(60f), Y(29.8f), X(69.2f), Y(32.2f));         // keldertrap buiten
+            b.Hole(X(-9.7f), Y(-26.8f), X(-0.4f), Y(-24.2f));     // trap van de bunker
+            b.Basement(X(-0.4f), Y(-0.4f), X(70f), Y(36.4f));
+            b.Basement(X(-10.5f), Y(-36.5f), X(45.5f), Y(0f));
+
+            void Spot(string spot, float x, float y, float floor)
+            {
+                b.LootAt(spot, X(x), Y(y), floor + 0.45f, X(30f), Y(18f));
+            }
+
+            const float b1 = -4.5f;
+            const float f2 = 5f;
+            const float f3 = 9.5f;
+            const float f4 = 14f;
+            const float f5 = 18.5f;
+            // Bunker en kelder: het beste spul ligt onder de grond.
+            Spot("Kluis", 31.5f, -20f, b1);       // wapenkamer (kaartdeur)
+            Spot("MilitairLos", 33.5f, -18.5f, b1);
+            Spot("Medisch", 18.5f, -20f, b1);
+            Spot("HuisLos", 7f, -20f, b1);
+            Spot("Werkplaats", 8f, -31f, b1);
+            Spot("Kluis", 54.5f, 25.5f, b1);      // kluis (kaartdeur)
+            Spot("Kluis", 51.6f, 25.6f, b1);
+            Spot("MilitairLos", 56f, 21.5f, b1);
+            Spot("Werkplaats", 5f, 19f, b1);
+            // Begane grond en onderhoud
+            Spot("Werkplaats", 15f, 6f, 0f);
+            Spot("Werkplaats", 53f, 23.5f, 0f);
+            Spot("HuisLos", 4f, 6f, 0f);
+            Spot("Werkplaats", 30f, 20f, 0f);
+            Spot("HuisLos", 6f, 18f, 0f);
+            Spot("Werkplaats", 24f, 6.5f, f2);
+            Spot("Werkplaats", 53f, 6f, f2);
+            Spot("Huis", 7f, 7f, f2);
+            // Elektra, controlecentrum, techniek
+            Spot("Werkplaats", 11f, 5.3f, f3);
+            Spot("Werkplaats", 54.5f, 28f, f3);
+            Spot("Kluis", 56f, 6.5f, f4);         // beveiliging (kaartdeur)
+            Spot("Sleutelkaart", 14.5f, 3.5f, f4); // kantoor van de directeur
+            Spot("Huis", 13f, 7.5f, f4);
+            Spot("Medisch", 6f, 31f, f4);
+            Spot("HuisLos", 30f, 7.5f, f4);
+            Spot("Werkplaats", 9f, 6f, f5);
+
+            if (!b.Harbour)
+            {
+                return;
+            }
+
+            b.Piece("bw_terrein", X(0f), Y(0f), 0f, sink);
+            b.Piece("bw_haven", X(0f), Y(0f), 0f, sink);
+            b.Piece("bw_schip", X(0f), Y(0f), 0f, sink);
+
+            // De kelder, de bunker en het ruim liggen onder zeeniveau: daar geen wateroppervlak.
+            b.Dry(Y(36.4f), Y(-0.4f), X(70f), X(-0.4f), X(70f), X(-0.4f));
+            b.Dry(Y(-0.4f), Y(-36.5f), X(45.5f), X(-10.5f), X(45.5f), X(-10.5f));
+            for (int i = 0; i + 1 < WorldHarbour.Hull.Length; i++)
+            {
+                Vector2 p = WorldHarbour.Hull[i];
+                Vector2 q = WorldHarbour.Hull[i + 1];
+                float half0 = Mathf.Max(0.02f, p.y - 0.05f);
+                float half1 = Mathf.Max(0.02f, q.y - 0.05f);
+                float middle = X(WorldHarbour.ShipX);
+                b.Dry(Y(p.x), Y(q.x), middle - half0, middle + half0, middle - half1, middle + half1);
+            }
+
+            // Achtergelaten auto's
+            void Wreck(int car, float mx, float my, float yaw) => b.Piece(Cars[car], X(mx), Y(my), yaw, -0.07f);
+            Wreck(0, 38.5f, -16.5f, 78f);
+            Wreck(3, 41.5f, -20.5f, 200f);
+            Wreck(5, 66f, -29f, 4f);
+            Wreck(7, 69.3f, 9f, 183f);
+            Wreck(2, -17.5f, -11f, 12f);
+            Wreck(8, 90f, -6.5f, 95f);
+            Wreck(1, 50f, -41.8f, 84f);
+            Wreck(6, -7f, -39.4f, 262f);
+            Wreck(4, 26f, -39f, 100f);
+            Wreck(9, -26f, 60f, 20f);
+            Wreck(0, 93f, 52f, 310f);
+
+            // Hallen, kade en schip
+            Spot("Werkplaats", 8.0f, -64.0f, 0.03f); // magazijn
+            Spot("Werkplaats", 24.1f, -56.4f, 0.03f); // magazijn2
+            Spot("Militair", 5.0f, -72.6f, 0.03f); // magazijn3
+            Spot("Werkplaats", 52.0f, -56.0f, 0.03f); // onderhoud
+            Spot("Werkplaats", 67.0f, -54.0f, 0.03f); // onderhoud2
+            Spot("Werkplaats", 64.0f, -70.0f, 4.05f); // entresol
+            Spot("HuisLos", 88.0f, -41.0f, 0.00f); // containers
+            Spot("MilitairLos", 104.0f, -30.0f, 0.02f); // kade
+            Spot("Militair", 128.8f, -36.0f, -6.50f); // ruim achter
+            Spot("MilitairLos", 129.8f, -28.5f, -6.50f); // ruim achter2
+            Spot("Militair", 127.8f, -8.0f, -6.50f); // ruim voor
+            Spot("Werkplaats", 125.8f, -52.0f, -6.50f); // machinekamer
+            Spot("Werkplaats", 126.7f, -63.3f, 0.60f); // werkplaats schip
+            Spot("Huis", 125.8f, -69.0f, 3.51f); // kombuis
+            Spot("HuisLos", 130.8f, -60.0f, 3.51f); // mess
+            Spot("Huis", 131.4f, -69.0f, 6.20f); // hut
+            Spot("Medisch", 126.2f, -60.0f, 8.90f); // hut2
+            Spot("Militair", 131.3f, -60.0f, 11.60f); // kapitein
+            Spot("Militair", 130.8f, -64.0f, 14.31f); // brug
+            Spot("Sleutelkaart", 127.6f, -66.0f, 14.31f); // brug: de kapitein had er ook een
+        }
 
         private static void Village(Builder b)
         {

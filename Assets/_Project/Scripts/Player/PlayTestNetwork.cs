@@ -20,6 +20,10 @@ namespace Sweep.Player
         [SerializeField] private GameObject[] networkPrefabs;
         [SerializeField] private Transform[] spawnPoints;
         [SerializeField] private GameObject worldDoorPrefab;
+        [SerializeField] private GameObject blackwaterSitePrefab;
+        [SerializeField] private GameObject blackwaterDevicePrefab;
+        [SerializeField] private GameObject guardPrefab;
+        [SerializeField] private UnityEngine.AI.NavMeshData blackwaterNavMesh;
 
         public static PlayTestNetwork Instance { get; private set; }
 
@@ -131,6 +135,8 @@ namespace Sweep.Player
                         if (SweepWorld.Instance != null)
                         {
                             WorldDoor.ServerSpawnAll(worldDoorPrefab, SweepWorld.Instance.PoiRoot);
+                            BlackwaterSite.ServerSpawn(blackwaterSitePrefab, blackwaterDevicePrefab, SweepWorld.Instance.PoiRoot);
+                            BlackwaterGuards.ServerStart(guardPrefab, blackwaterNavMesh);
                         }
                     }
 

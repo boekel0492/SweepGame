@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 632de2a1fe9998b428f110074ff00f73, type: 3}
+  m_Name: Loot_kluis
+  m_EditorClassIdentifier: Sweep.Runtime::Sweep.Items.LootTable
+  DisplayName: Militaire kluiskist
+  Entries:
+  - Item: {fileID: 11400000, guid: 024cf607d953d33468fd5301e48bdd54, type: 2}
+    Weight: 14
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 6a7277fce14913a47aca62bff8f142ea, type: 2}
+    Weight: 9
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 4b29130fb86f46345ab724215d4288e0, type: 2}
+    Weight: 14
+    Min: 45
+    Max: 60
+  - Item: {fileID: 11400000, guid: 4bfcb4f35cd542540a0491251ec9df7c, type: 2}
+    Weight: 10
+    Min: 15
+    Max: 30
+  - Item: {fileID: 11400000, guid: 1051529621298bb45a09d92e0378e6a5, type: 2}
+    Weight: 9
+    Min: 1
+    Max: 2
+  - Item: {fileID: 11400000, guid: 7b7ad096f4815ce4da8e0b4d4f17c0bf, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: d7b544e15f654c04b8be4810e9fd729d, type: 2}
+    Weight: 8
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 6a5747a88dae75744b3c6321e47acb10, type: 2}
+    Weight: 7
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 9ddb8cf6bf07893439b1ca24b69d376a, type: 2}
+    Weight: 4
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 48576ffbe0f26bc4caf2b3da757c4cd3, type: 2}
+    Weight: 12
+    Min: 8
+    Max: 20
+  - Item: {fileID: 11400000, guid: 37ffafe6c7c438c4eaaea460d958432c, type: 2}
+    Weight: 9
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 4c02f7564d9f012488e24fd1ac4d9c19, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 1
+  - Item: {fileID: 11400000, guid: 50167aa05a74df248b009d705b17a1c7, type: 2}
+    Weight: 6
+    Min: 1
+    Max: 1

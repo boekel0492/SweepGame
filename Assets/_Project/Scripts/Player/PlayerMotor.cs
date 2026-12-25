@@ -98,6 +98,11 @@ namespace Sweep.Player
             }
 
             UpdateStance(input, deltaTime);
+            if (TickLadder(input, deltaTime))
+            {
+                return;
+            }
+
             UpdateHorizontal(input, deltaTime);
             UpdateVertical(input, deltaTime);
 
@@ -124,6 +129,49 @@ namespace Sweep.Player
             }
 
             grounded = nowGrounded;
+        }
+
+        private const float LadderSpeed = 2.4f;
+
+        /// <summary>
+        /// Ladders: naar de sporten kijken en vooruit = omhoog, achteruit = omlaag, niets = blijven hangen. Wie in het
+        /// klimgat stapt pakt de ladder vanzelf vast. Onderaan loop je er gewoon vanaf.
+        /// </summary>
+        private bool TickLadder(PlayerInputState input, float deltaTime)
+        {
+            Ladder ladder = Ladder.Find(transform.position, out Vector3 local);
+            if (ladder == null)
+            {
+                return false;
+            }
+
+            float facing = Vector3.Dot(transform.forward, ladder.transform.forward);
+            float climb = Mathf.Abs(facing) > 0.35f ? Mathf.Clamp(input.Move.y, -1f, 1f) * Mathf.Sign(facing) : 0f;
+            bool atBottom = local.y < 0.15f;
+            bool atTop = local.y > ladder.Height + 0.05f;
+            if (atTop && !grounded && climb > 0.1f)
+            {
+                // Bovenaan: over de rand stappen tot er weer vloer onder de voeten is (bij de kade zit daar een halve meter tussen).
+                horizontalVelocity = Vector3.zero;
+                verticalVelocity = 0f;
+                controller.Move(ladder.transform.forward * (LadderSpeed * deltaTime));
+                grounded = controller.isGrounded;
+                return true;
+            }
+
+            if ((atBottom && climb < 0.1f) || (atTop && climb > -0.1f) || (atTop && grounded))
+            {
+                return false;
+            }
+
+            // Naar het midden van de ladder trekken, zodat je niet aan de rand van het gat blijft haken.
+            Vector3 pull = ladder.transform.rotation * new Vector3(Mathf.Clamp(-local.x * 4f, -1.2f, 1.2f), 0f, Mathf.Clamp((0.08f - local.z) * 4f, -1.2f, 1.2f));
+            horizontalVelocity = Vector3.zero;
+            verticalVelocity = 0f;
+            IsSprinting = false;
+            controller.Move((pull + Vector3.up * (climb * LadderSpeed)) * deltaTime);
+            grounded = controller.isGrounded;
+            return true;
         }
 
         private void UpdateStance(PlayerInputState input, float deltaTime)

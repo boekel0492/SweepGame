@@ -12,7 +12,7 @@ namespace Sweep.Networking
 {
     public static class ServerCommands
     {
-        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time", "harvest", "deur" };
+        public static readonly string[] Names = { "players", "kick", "ban", "unban", "bans", "tp", "noclip", "whitelist", "admin", "give", "heal", "kill", "items", "world", "seed", "save", "time", "harvest", "deur", "bw" };
 
         public static void Execute(ServerGate gate, ServerPlayer sender, string line)
         {
@@ -59,6 +59,7 @@ namespace Sweep.Networking
                 case "time": SetTime(sender, args); break;
                 case "harvest": Harvest(sender, args); break;
                 case "deur": Door(sender, args); break;
+                case "bw": Blackwater(sender, args); break;
             }
         }
 
@@ -424,6 +425,19 @@ namespace Sweep.Networking
             Reply(sender, "Wereld is nu '" + gate.Config.Data.worldId + "'. Geldt voor spelers die opnieuw verbinden.");
         }
 
+        private static void Blackwater(ServerPlayer sender, string[] args)
+        {
+            PlayerController self = ControllerOf(sender);
+            Sweep.WorldGen.BlackwaterSite site = Sweep.WorldGen.BlackwaterSite.Instance;
+            if (self == null || site == null)
+            {
+                Reply(sender, "Blackwater staat niet in deze wereld.");
+                return;
+            }
+
+            Reply(sender, site.ServerCommand(self, args, text => Reply(sender, text)));
+        }
+
         // Test aid: go to the nearest stone/ore rock or tree, or let everything grow back.
         // Test: wereld-deuren tellen, ernaartoe teleporteren, of in de buurt allemaal open/dicht zetten.
         private static void Door(ServerPlayer sender, string[] args)
@@ -529,7 +543,7 @@ namespace Sweep.Networking
             {
                 if (doors.Count > 0)
                 {
-                    doors[0].StartCoroutine(RunAllDoorTests(sender, self, doors));
+                    doors[0].StartCoroutine(RunAllDoorTests(sender, self, doors, args.Length > 2 ? args[2] : null));
                 }
 
                 return;
@@ -537,7 +551,7 @@ namespace Sweep.Networking
 
             if (args.Length < 2 || !int.TryParse(args[1], out int index) || index < 1 || index > doors.Count)
             {
-                Reply(sender, "Gebruik: deur test <1-" + doors.Count + "> [open|dicht] | deur test alle");
+                Reply(sender, "Gebruik: deur test <1-" + doors.Count + "> [open|dicht] | deur test alle [soort]");
                 return;
             }
 
@@ -546,13 +560,24 @@ namespace Sweep.Networking
             door.StartCoroutine(RunDoorTest(sender, self, door, index, closing, false, null));
         }
 
-        private static System.Collections.IEnumerator RunAllDoorTests(ServerPlayer sender, PlayerController self, List<Sweep.Building.WorldDoor> doors)
+        private static System.Collections.IEnumerator RunAllDoorTests(ServerPlayer sender, PlayerController self, List<Sweep.Building.WorldDoor> doors, string filter)
         {
             List<string> failures = new List<string>();
             List<int> skipped = new List<int>();
-            Reply(sender, "Alle " + doors.Count + " deuren testen (open + dicht met speler in de weg)...");
+            int count = 0;
+            foreach (Sweep.Building.WorldDoor door in doors)
+            {
+                count += filter == null || door.Style.Contains(filter) ? 1 : 0;
+            }
+
+            Reply(sender, count + " deuren testen (open + dicht met speler in de weg)...");
             for (int i = 0; i < doors.Count; i++)
             {
+                if (filter != null && !doors[i].Style.Contains(filter))
+                {
+                    continue;
+                }
+
                 // De test duurt minuten: speler gezond houden (honger/dorst), anders telt een dode speler mee.
                 self.GetComponent<PlayerVitals>()?.ServerReset(PlayerVitals.Max, PlayerVitals.Max);
                 yield return RunDoorTest(sender, self, doors[i], i + 1, false, true, failures, skipped);
@@ -560,9 +585,35 @@ namespace Sweep.Networking
                 doors[i].ServerSetOpen(false);
             }
 
-            int tested = doors.Count * 2 - skipped.Count;
+            int tested = count * 2 - skipped.Count;
             Reply(sender, "Deurtest klaar: " + (tested - failures.Count) + "/" + tested + " OK, " + skipped.Count + " niet staand bereikbaar (overgeslagen)"
                 + (failures.Count > 0 ? "\n" + string.Join("\n", failures) : ""));
+        }
+
+        // Vrije plek met vloer rond een deur, buiten het bereik van het blad (ook binnenshuis).
+        private static bool TryStandAside(Vector3 hinge, BoxCollider leafBox, out Vector3 spot)
+        {
+            float floorLevel = leafBox.bounds.min.y;
+            foreach (float distance in new[] { 2.4f, 3.2f, 1.9f })
+            {
+                for (int i = 0; i < 12; i++)
+                {
+                    float angle = i * 30f * Mathf.Deg2Rad;
+                    spot = new Vector3(hinge.x + Mathf.Cos(angle) * distance, floorLevel + 0.1f, hinge.z + Mathf.Sin(angle) * distance);
+                    if (Physics.CheckCapsule(spot + Vector3.up * 0.5f, spot + Vector3.up * 1.5f, 0.4f, ~0, QueryTriggerInteraction.Ignore))
+                    {
+                        continue;
+                    }
+
+                    if (Physics.Raycast(spot + Vector3.up * 0.5f, Vector3.down, 1.2f, ~0, QueryTriggerInteraction.Ignore))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            spot = hinge;
+            return false;
         }
 
         /// <summary>
@@ -582,6 +633,14 @@ namespace Sweep.Networking
 
             Transform hinge = leaf.transform;
             bool roll = leaf.Mode == Sweep.Building.DoorLeaf.Motion.Roll;
+
+            // Eerst de speler uit de baan: staat hij er nog van de vorige test, dan blijft het blad halverwege steken
+            // en klopt de gemeten open of gesloten stand niet.
+            if (TryStandAside(hinge.position, box, out Vector3 aside))
+            {
+                self.ServerTeleport(aside);
+                yield return new WaitForSeconds(0.3f);
+            }
 
             // Middelpunt van het blad in gesloten stand vastleggen.
             door.ServerSetOpen(false);

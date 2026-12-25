@@ -119,7 +119,14 @@ namespace Sweep.Settings
         {
             QualitySettings.vSyncCount = s.VSync ? 1 : 0;
             Application.targetFrameRate = s.VSync || s.FrameRateLimit <= 0 ? -1 : s.FrameRateLimit;
-#if !UNITY_EDITOR
+#if UNITY_EDITOR
+            // The Game view ignores vSyncCount, so without a limit the editor always runs the GPU at 100%.
+            if (s.VSync)
+            {
+                int refresh = Mathf.RoundToInt((float)Screen.currentResolution.refreshRateRatio.value);
+                Application.targetFrameRate = refresh > 0 ? Mathf.Min(refresh, 120) : 120;
+            }
+#else
             var mode = s.DisplayMode switch
             {
                 DisplayModeOption.Fullscreen => FullScreenMode.ExclusiveFullScreen,

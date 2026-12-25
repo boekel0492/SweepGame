@@ -1,0 +1,9567 @@
+{
+ "pack": "blackwater",
+ "pieces": [
+  {
+   "name": "bw_hoofdgebouw",
+   "file": "bw_hoofdgebouw.fbx",
+   "size": [
+    143.99,
+    42.35,
+    104.42
+   ],
+   "keepPivot": true,
+   "lod": true
+  },
+  {
+   "name": "bw_inrichting",
+   "file": "bw_inrichting.fbx",
+   "size": [
+    152.0,
+    27.16,
+    164.0
+   ],
+   "keepPivot": true,
+   "lod": true
+  },
+  {
+   "name": "bw_deur_groen_92x257",
+   "file": "bw_deur_groen_92x257.fbx",
+   "size": [
+    0.94,
+    2.57,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_rood_123x222",
+   "file": "bw_deur_rood_123x222.fbx",
+   "size": [
+    1.25,
+    2.22,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_groen_103x222",
+   "file": "bw_deur_groen_103x222.fbx",
+   "size": [
+    1.05,
+    2.22,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_blauw_103x222",
+   "file": "bw_deur_blauw_103x222.fbx",
+   "size": [
+    1.05,
+    2.22,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_blauw_143x222",
+   "file": "bw_deur_blauw_143x222.fbx",
+   "size": [
+    1.45,
+    2.22,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_groen_143x222",
+   "file": "bw_deur_groen_143x222.fbx",
+   "size": [
+    1.45,
+    2.22,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_groen_192x257",
+   "file": "bw_deur_groen_192x257.fbx",
+   "size": [
+    1.94,
+    2.57,
+    0.13
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_rol_484x418",
+   "file": "bw_deur_rol_484x418.fbx",
+   "size": [
+    4.84,
+    4.18,
+    0.1
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_rol_284x418",
+   "file": "bw_deur_rol_284x418.fbx",
+   "size": [
+    2.84,
+    4.18,
+    0.1
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_deur_rol_284x298",
+   "file": "bw_deur_rol_284x298.fbx",
+   "size": [
+    2.84,
+    2.98,
+    0.1
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_loot_militair",
+   "file": "bw_loot_militair.fbx",
+   "size": [
+    1.04,
+    0.6,
+    0.63
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_loot_medisch",
+   "file": "bw_loot_medisch.fbx",
+   "size": [
+    1.04,
+    0.61,
+    0.63
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_loot_hout",
+   "file": "bw_loot_hout.fbx",
+   "size": [
+    1.01,
+    0.61,
+    0.61
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftkooi",
+   "file": "bw_liftkooi.fbx",
+   "size": [
+    4.34,
+    3.2,
+    4.4
+   ],
+   "keepPivot": true
+  },
+  {
+   "name": "bw_liftknop_0",
+   "file": "bw_liftknop_0.fbx",
+   "size": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftknop_1",
+   "file": "bw_liftknop_1.fbx",
+   "size": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftknop_2",
+   "file": "bw_liftknop_2.fbx",
+   "size": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftknop_3",
+   "file": "bw_liftknop_3.fbx",
+   "size": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftknop_4",
+   "file": "bw_liftknop_4.fbx",
+   "size": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftknop_5",
+   "file": "bw_liftknop_5.fbx",
+   "size": [
+    0.15,
+    0.15,
+    0.03
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_liftpaneel",
+   "file": "bw_liftpaneel.fbx",
+   "size": [
+    0.24,
+    0.38,
+    0.05
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_schakelkast",
+   "file": "bw_schakelkast.fbx",
+   "size": [
+    0.8,
+    1.9,
+    0.45
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_kaartlezer",
+   "file": "bw_kaartlezer.fbx",
+   "size": [
+    0.15,
+    0.24,
+    0.05
+   ],
+   "keepOrigin": true
+  },
+  {
+   "name": "bw_inrichting2",
+   "file": "bw_inrichting2.fbx",
+   "size": [
+    143.62,
+    23.36,
+    80.18
+   ],
+   "keepPivot": true,
+   "lod": true
+  },
+  {
+   "name": "bw_terrein",
+   "file": "bw_terrein.fbx",
+   "size": [
+    151.17,
+    60.9,
+    160.99
+   ],
+   "keepPivot": true,
+   "lod": true
+  },
+  {
+   "name": "bw_haven",
+   "file": "bw_haven.fbx",
+   "size": [
+    80.15,
+    46.69,
+    165.2
+   ],
+   "keepPivot": true,
+   "lod": true
+  },
+  {
+   "name": "bw_schip",
+   "file": "bw_schip.fbx",
+   "size": [
+    25.7,
+    34.89,
+    120.23
+   ],
+   "keepPivot": true,
+   "lod": true
+  }
+ ],
+ "materials": [
+  {
+   "name": "bw_affiche",
+   "shader": "industrie",
+   "base": "affiche_d.jpg",
+   "normal": "affiche_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.25,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.08,
+   "dirt": 0.25,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_alarm",
+   "shader": "gloei",
+   "color": [
+    1,
+    0.12,
+    0.06,
+    1
+   ],
+   "emission": 3
+  },
+  {
+   "name": "bw_asfalt",
+   "shader": "industrie",
+   "base": "grd_d.jpg",
+   "normal": "grd_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.185,
+    0.21
+   ],
+   "paint": 0,
+   "lum": 0.3,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.24,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_baksteen",
+   "shader": "industrie",
+   "base": "bak_d.jpg",
+   "normal": "bak_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.46,
+    0.46,
+    0.47
+   ],
+   "paint": 0,
+   "lum": 0.17,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.55,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.3,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_beige",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.42,
+    0.38,
+    0.29
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_beton",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.02,
+    1,
+    0.93
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.72,
+   "macro": 0.32,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_betonIn",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.25,
+    1.22,
+    1.12
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.22,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_betondonker",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.1,
+    1.12,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.1,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.5,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_betonkolom",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.22,
+    1.18,
+    1.08
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.6,
+   "macro": 0.28,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_blauwlicht",
+   "shader": "gloei",
+   "color": [
+    0.12,
+    0.32,
+    1,
+    1
+   ],
+   "emission": 4
+  },
+  {
+   "name": "bw_buis",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.185,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_buisdonker",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.092,
+    0.095
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.5,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_cblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.045,
+    0.09,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_coranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.1,
+    0.045
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_crede",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.2,
+    0.052,
+    0.038
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_creme",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.42,
+    0.4,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1.2,
+    1.15,
+    1.05
+   ],
+   "smoothness": 0.35,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.45,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_cwit",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.3,
+    0.275
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_d_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_galv",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.8,
+   "amount": 0.02,
+   "streak": 0.3,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.5,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_geel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.23,
+    0.185,
+    0.085
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_groen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.125,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_kast",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.245,
+    0.225
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_kastblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.055,
+    0.08,
+    0.1
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_kist",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.35,
+    1.75,
+    2.0
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_leger",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.082,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_letter",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.02,
+    0.018,
+    0.014
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.2,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_lootlat",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.9,
+    2.25,
+    2.4
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.35,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_medgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.02,
+    0.22,
+    0.075
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_medwit",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.35,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_meter",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.58,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_rood",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.05,
+    0.04
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_rooster",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.37,
+    0.37
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.5,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 2.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_staal",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.1,
+    0.103
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_traanplaat",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.42,
+    0.36,
+    0.3
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.3,
+   "amount": 0.16,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.8,
+   "wet": 0.0,
+   "bump": 2.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_d_zwart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    1
+   ]
+  },
+  {
+   "name": "bw_dak",
+   "shader": "industrie",
+   "base": "grd_d.jpg",
+   "normal": "grd_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.34,
+    0.35,
+    0.38
+   ],
+   "paint": 0,
+   "lum": 0.3,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.28,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_deken",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.13,
+    0.095
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_galv",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.8,
+   "amount": 0.02,
+   "streak": 0.3,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.5,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_geel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.23,
+    0.185,
+    0.085
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_geelkoper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.22,
+    0.1
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_giet",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.09,
+    0.085,
+    0.08
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.4,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_glas",
+   "color": [
+    0.13,
+    0.155,
+    0.14,
+    0.5
+   ],
+   "smoothness": 0.6,
+   "metallic": 0,
+   "transparent": true
+  },
+  {
+   "name": "bw_glasver",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.05,
+    0.06,
+    0.06
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_golf",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.2,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.55,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_golfroest",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.25,
+    0.235
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.13,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_groen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.125,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_grond",
+   "shader": "industrie",
+   "base": "plaat_d.jpg",
+   "normal": "plaat_n.jpg",
+   "under": "grd_d.jpg",
+   "tint": [
+    0.5,
+    0.485,
+    0.43
+   ],
+   "paint": 0,
+   "lum": 0.42,
+   "underTint": [
+    0.6,
+    0.55,
+    0.46
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.1,
+   "streak": 0.0,
+   "macro": 0.4,
+   "dirt": 0.7,
+   "wet": 0.3,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_hout",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_houtdonker",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.75,
+    0.62,
+    0.5
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_isolatie",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.85,
+   "amount": 0.015,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 0.7,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_isolator",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.035,
+    0.025
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.2,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_kabel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.03,
+    0.029,
+    0.028
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_kade",
+   "shader": "industrie",
+   "base": "plaat_d.jpg",
+   "normal": "plaat_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.62,
+    0.61,
+    0.56
+   ],
+   "paint": 0,
+   "lum": 0.42,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.4,
+   "dirt": 0.6,
+   "wet": 0.27,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_karton_",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.2,
+    0.105
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_kast",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.245,
+    0.225
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_kist",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.35,
+    1.75,
+    2.0
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_klepverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.14,
+    0.145
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_koper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.12,
+    0.065
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_laag",
+   "shader": "gloei",
+   "color": [
+    1,
+    0.55,
+    0.2,
+    1
+   ],
+   "emission": 8
+  },
+  {
+   "name": "bw_laken",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.35,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lam_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.075,
+    0.125,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    1.1,
+    1.05,
+    0.95
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "amount": 0.08,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lam_grijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.12,
+    0.13,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    1.1,
+    1.05,
+    0.95
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.08,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lam_groen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.115,
+    0.165,
+    0.115
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    1.1,
+    1.05,
+    0.95
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "amount": 0.075,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lam_oker",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.27,
+    0.19,
+    0.075
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    1.1,
+    1.05,
+    0.95
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.075,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lam_rood",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.18,
+    0.055,
+    0.04
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    1.1,
+    1.05,
+    0.95
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.075,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lamp",
+   "shader": "gloei",
+   "color": [
+    1,
+    0.86,
+    0.66,
+    1
+   ],
+   "emission": 5
+  },
+  {
+   "name": "bw_leger",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.082,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_linoleum",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.12,
+    0.135,
+    0.125
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.3,
+   "dirt": 0.75,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_lockerverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.2,
+    0.215
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_matras",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.225,
+    0.185
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.3,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_meter",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.58,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_motorblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.105,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.02,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_motorgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.165,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.52,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_motorgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.165,
+    0.14
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.015,
+   "streak": 0.3,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_munitie",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "hout_d.jpg",
+   "tint": [
+    0.088,
+    0.092,
+    0.05
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.8,
+    0.7,
+    0.5
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.2,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_oranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.135,
+    0.062,
+    0.042
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_papier_",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.57,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_pijp",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.27,
+    0.255
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_plafondglas",
+   "shader": "gloei",
+   "color": [
+    0.62,
+    0.7,
+    0.64,
+    1
+   ],
+   "emission": 0.7
+  },
+  {
+   "name": "bw_plafondplaat",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.4,
+    0.38,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0,
+   "macro": 0.5,
+   "dirt": 0.9,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_pompverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.115,
+    0.135
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_porselein",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.55,
+    0.56,
+    0.52
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_printgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.05,
+    0.12,
+    0.05
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_rekblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.07,
+    0.14,
+    0.215
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_roest",
+   "shader": "industrie",
+   "base": "roest_d.jpg",
+   "normal": "roest_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.9,
+    0.76,
+    0.68
+   ],
+   "paint": 0,
+   "lum": 0.07,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.12,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_roestbruin",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.105,
+    0.05,
+    0.034
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.09,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_rood",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.05,
+    0.04
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_rooster",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.37,
+    0.37
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.5,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 2.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_rvs",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.9,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 0.3,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_scherm",
+   "shader": "gloei",
+   "color": [
+    0.22,
+    0.42,
+    0.4,
+    1
+   ],
+   "emission": 0.8
+  },
+  {
+   "name": "bw_staal",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.1,
+    0.103
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_stof",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.055,
+    0.06,
+    0.075
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_tapijt",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.16,
+    0.035,
+    0.03
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_teal",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.2,
+    0.27,
+    0.235
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1.35,
+    1.3,
+    1.2
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "amount": 0.1,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_tegelvloer",
+   "shader": "industrie",
+   "base": "tegel_d.jpg",
+   "normal": "tegel_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.5,
+    0.47,
+    0.4
+   ],
+   "paint": 0,
+   "lum": 0.25,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.3,
+   "dirt": 0.9,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_tegelwand",
+   "shader": "industrie",
+   "base": "tegel_d.jpg",
+   "normal": "tegel_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.25,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.3,
+   "macro": 0.18,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_traanplaat",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.42,
+    0.36,
+    0.3
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.3,
+   "amount": 0.16,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.8,
+   "wet": 0.0,
+   "bump": 2.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_turb",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.135,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_vloer",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.9,
+    1.85,
+    1.7
+   ],
+   "paint": 0,
+   "lum": 0.1,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_water",
+   "color": [
+    0.035,
+    0.05,
+    0.045,
+    1
+   ],
+   "smoothness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "bw_witroest",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.33,
+    0.305
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.085,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_zwart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -60,
+    0,
+    -36,
+    0,
+    22.9,
+    0
+   ]
+  },
+  {
+   "name": "bw_h_affiche",
+   "shader": "industrie",
+   "base": "affiche_d.jpg",
+   "normal": "affiche_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.25,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.08,
+   "dirt": 0.25,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_baksteen",
+   "shader": "industrie",
+   "base": "bak_d.jpg",
+   "normal": "bak_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.46,
+    0.46,
+    0.47
+   ],
+   "paint": 0,
+   "lum": 0.17,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.55,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.3,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_beige",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.42,
+    0.38,
+    0.29
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_beton",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.02,
+    1,
+    0.93
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.72,
+   "macro": 0.32,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_betonIn",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.25,
+    1.22,
+    1.12
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.22,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_betondonker",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.1,
+    1.12,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.1,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.5,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_betonkolom",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.22,
+    1.18,
+    1.08
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.6,
+   "macro": 0.28,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_buis",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.185,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_buisdonker",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.092,
+    0.095
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.5,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_cblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.045,
+    0.09,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_coranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.1,
+    0.045
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_crede",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.2,
+    0.052,
+    0.038
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_galv",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.8,
+   "amount": 0.02,
+   "streak": 0.3,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.5,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_geel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.23,
+    0.185,
+    0.085
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_geelkoper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.22,
+    0.1
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_golf",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.2,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.55,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_golfroest",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.25,
+    0.235
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.13,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_groen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.125,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_hout",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_houtdonker",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.75,
+    0.62,
+    0.5
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_kabel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.03,
+    0.029,
+    0.028
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_karton_",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.2,
+    0.105
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_kast",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.245,
+    0.225
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_kist",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.35,
+    1.75,
+    2.0
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_koper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.12,
+    0.065
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_lam_groen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.115,
+    0.165,
+    0.115
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    1.1,
+    1.05,
+    0.95
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.0,
+   "amount": 0.075,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_leger",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.082,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_linoleum",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.12,
+    0.135,
+    0.125
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.3,
+   "dirt": 0.75,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_lockerverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.2,
+    0.215
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_meter",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.58,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_motorblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.105,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.02,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_motorgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.165,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.52,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_motorgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.165,
+    0.14
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.015,
+   "streak": 0.3,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_oranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.135,
+    0.062,
+    0.042
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_papier_",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.57,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_pijp",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.27,
+    0.255
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_pompverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.115,
+    0.135
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_roest",
+   "shader": "industrie",
+   "base": "roest_d.jpg",
+   "normal": "roest_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.9,
+    0.76,
+    0.68
+   ],
+   "paint": 0,
+   "lum": 0.07,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.12,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_rood",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.05,
+    0.04
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_rvs",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.9,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 0.3,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_staal",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.1,
+    0.103
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_stof",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.055,
+    0.06,
+    0.075
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_witroest",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.33,
+    0.305
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.085,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_h_zwart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -34,
+    0,
+    48,
+    8,
+    8.4,
+    76
+   ]
+  },
+  {
+   "name": "bw_o_beton",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.02,
+    1,
+    0.93
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.72,
+   "macro": 0.32,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_betonIn",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.25,
+    1.22,
+    1.12
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.22,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_betondonker",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.1,
+    1.12,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.1,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.5,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_betonkolom",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.22,
+    1.18,
+    1.08
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.6,
+   "macro": 0.28,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_crede",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.2,
+    0.052,
+    0.038
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_dak",
+   "shader": "industrie",
+   "base": "grd_d.jpg",
+   "normal": "grd_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.34,
+    0.35,
+    0.38
+   ],
+   "paint": 0,
+   "lum": 0.3,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.28,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_galv",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.8,
+   "amount": 0.02,
+   "streak": 0.3,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.5,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_geel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.23,
+    0.185,
+    0.085
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_golf",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.2,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.55,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_golfroest",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.25,
+    0.235
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.13,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_hout",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_kast",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.245,
+    0.225
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_kist",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.35,
+    1.75,
+    2.0
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_leger",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.082,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_oranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.135,
+    0.062,
+    0.042
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_roest",
+   "shader": "industrie",
+   "base": "roest_d.jpg",
+   "normal": "roest_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.9,
+    0.76,
+    0.68
+   ],
+   "paint": 0,
+   "lum": 0.07,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.12,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_rooster",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.37,
+    0.37
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.5,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 2.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_staal",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.1,
+    0.103
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_turb",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.135,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_witroest",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.33,
+    0.305
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.085,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_o_zwart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -72,
+    0,
+    50,
+    -44,
+    8.4,
+    74
+   ]
+  },
+  {
+   "name": "bw_s_affiche",
+   "shader": "industrie",
+   "base": "affiche_d.jpg",
+   "normal": "affiche_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1,
+    1,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.25,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.08,
+   "dirt": 0.25,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_betonIn",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.25,
+    1.22,
+    1.12
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.22,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_betondonker",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.1,
+    1.12,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.1,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.5,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_buis",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.185,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_buisdonker",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.092,
+    0.095
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.5,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_cblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.045,
+    0.09,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_cgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.155,
+    0.155
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_cgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.05,
+    0.095,
+    0.07
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_coranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.1,
+    0.045
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_crede",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.2,
+    0.052,
+    0.038
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_creme",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.42,
+    0.4,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1.2,
+    1.15,
+    1.05
+   ],
+   "smoothness": 0.35,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.45,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_cwit",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.3,
+    0.275
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_deken",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.13,
+    0.095
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_dekgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.13,
+    0.128
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.075,
+   "streak": 0.5,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_galv",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.8,
+   "amount": 0.02,
+   "streak": 0.3,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.5,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_geel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.23,
+    0.185,
+    0.085
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_groen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.125,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_hout",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_houtdonker",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.75,
+    0.62,
+    0.5
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_isolatie",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.85,
+   "amount": 0.015,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 0.7,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_kaart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.42,
+    0.43,
+    0.36
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.1,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_kabel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.03,
+    0.029,
+    0.028
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_karton_",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.2,
+    0.105
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_kast",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.245,
+    0.225
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_kist",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.35,
+    1.75,
+    2.0
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_koper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.12,
+    0.065
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_laken",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.35,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_leger",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.082,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_linoleum",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.12,
+    0.135,
+    0.125
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1,
+    1,
+    1
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.3,
+   "dirt": 0.75,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_lockerverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.2,
+    0.215
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_matras",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.225,
+    0.185
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.3,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_medwit",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.35,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_meter",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.58,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_motorblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.105,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.02,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_motorgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.165,
+    0.14
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.015,
+   "streak": 0.3,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_oranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.135,
+    0.062,
+    0.042
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_papier_",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.57,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_pijp",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.27,
+    0.255
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_pompverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.115,
+    0.135
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_porselein",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.55,
+    0.56,
+    0.52
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_roest",
+   "shader": "industrie",
+   "base": "roest_d.jpg",
+   "normal": "roest_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.9,
+    0.76,
+    0.68
+   ],
+   "paint": 0,
+   "lum": 0.07,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.12,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_rood",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.05,
+    0.04
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_rooster",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.37,
+    0.37
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.5,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 2.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_ruimvloer",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.11,
+    0.1,
+    0.09
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.16,
+   "streak": 0,
+   "macro": 0.25,
+   "dirt": 0.8,
+   "wet": 0.12,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_ruimwand",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.115,
+    0.1
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.12,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_rvs",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.9,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 0.3,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_scheepsgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.16,
+    0.17,
+    0.168
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_scheepsreling",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.355,
+    0.33
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_scheepswand",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.34,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.4,
+   "macro": 0.2,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_staal",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.1,
+    0.103
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_stof",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.055,
+    0.06,
+    0.075
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_tapijt",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.16,
+    0.035,
+    0.03
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_witroest",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.33,
+    0.305
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.085,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_s_zwart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0,
+   "inside": [
+    -136.20000000000002,
+    -9,
+    -5,
+    -121.4,
+    17.2,
+    71.2
+   ]
+  },
+  {
+   "name": "bw_scheepsglas",
+   "color": [
+    0.13,
+    0.155,
+    0.14,
+    0.5
+   ],
+   "smoothness": 0.6,
+   "metallic": 0,
+   "transparent": true
+  },
+  {
+   "name": "bw_water2",
+   "color": [
+    0.03,
+    0.045,
+    0.035,
+    1
+   ],
+   "smoothness": 0.6,
+   "metallic": 0
+  },
+  {
+   "name": "bw_x_asfalt",
+   "shader": "industrie",
+   "base": "grd_d.jpg",
+   "normal": "grd_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.185,
+    0.21
+   ],
+   "paint": 0,
+   "lum": 0.3,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.24,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_baksteen",
+   "shader": "industrie",
+   "base": "bak_d.jpg",
+   "normal": "bak_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.46,
+    0.46,
+    0.47
+   ],
+   "paint": 0,
+   "lum": 0.17,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.55,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.3
+  },
+  {
+   "name": "bw_x_beton",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.02,
+    1,
+    0.93
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.72,
+   "macro": 0.32,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2
+  },
+  {
+   "name": "bw_x_betonIn",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.25,
+    1.22,
+    1.12
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.22,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_betonbinnen",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.72,
+    0.74,
+    0.68
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.95,
+   "macro": 0.4,
+   "dirt": 0.8,
+   "wet": 0.0,
+   "bump": 1.2
+  },
+  {
+   "name": "bw_x_betondonker",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.1,
+    1.12,
+    1
+   ],
+   "paint": 0,
+   "lum": 0.1,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.5,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_betonkolom",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.22,
+    1.18,
+    1.08
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.6,
+   "macro": 0.28,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.2
+  },
+  {
+   "name": "bw_x_betontoren",
+   "shader": "industrie",
+   "base": "bet_d.jpg",
+   "normal": "bet_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.3,
+    1.26,
+    1.16
+   ],
+   "paint": 0,
+   "lum": 0.24,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.62,
+   "macro": 0.3,
+   "dirt": 0.35,
+   "wet": 0.0,
+   "bump": 1.1
+  },
+  {
+   "name": "bw_x_blauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.06,
+    0.085,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_buis",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.185,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_buisalu",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.95,
+    0.95,
+    0.94
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.56,
+   "metallic": 0.75,
+   "amount": 0.0,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.65,
+   "wet": 0.0,
+   "bump": 0.7
+  },
+  {
+   "name": "bw_x_buisdonker",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.092,
+    0.095
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.5,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_cblauw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.045,
+    0.09,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_cgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.155,
+    0.155
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_cgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.05,
+    0.095,
+    0.07
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_coranje",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.27,
+    0.1,
+    0.045
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_crede",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.2,
+    0.052,
+    0.038
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_creme",
+   "shader": "industrie",
+   "base": "vlr_d.jpg",
+   "normal": "vlr_n.jpg",
+   "under": "bet_d.jpg",
+   "tint": [
+    0.42,
+    0.4,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.1,
+   "underTint": [
+    1.2,
+    1.15,
+    1.05
+   ],
+   "smoothness": 0.35,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.45,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_cwit",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.3,
+    0.275
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.055,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_dak",
+   "shader": "industrie",
+   "base": "grd_d.jpg",
+   "normal": "grd_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.34,
+    0.35,
+    0.38
+   ],
+   "paint": 0,
+   "lum": 0.3,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.28,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_dek",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.105,
+    0.115,
+    0.11
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.28,
+   "metallic": 0.0,
+   "amount": 0.11,
+   "streak": 0,
+   "macro": 0.4,
+   "dirt": 0.7,
+   "wet": 0.25,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_dekgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.13,
+    0.128
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.075,
+   "streak": 0.5,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_filtergrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.2,
+    0.205,
+    0.195
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.0,
+   "amount": 0.09,
+   "streak": 0.7,
+   "macro": 0.35,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_galv",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.8,
+    0.8,
+    0.82
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.8,
+   "amount": 0.02,
+   "streak": 0.3,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.5
+  },
+  {
+   "name": "bw_x_geel",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.23,
+    0.185,
+    0.085
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_geelkoper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.22,
+    0.1
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_giet",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.09,
+    0.085,
+    0.08
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.38,
+   "metallic": 0.4,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_golf",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.2,
+    0.19
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.55,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5
+  },
+  {
+   "name": "bw_x_golfroest",
+   "shader": "industrie",
+   "base": "golf_d.jpg",
+   "normal": "golf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.25,
+    0.235
+   ],
+   "paint": 1,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.4,
+   "metallic": 0.0,
+   "amount": 0.13,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.5
+  },
+  {
+   "name": "bw_x_grind",
+   "shader": "industrie",
+   "base": "grd_d.jpg",
+   "normal": "grd_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.5,
+    0.5,
+    0.5
+   ],
+   "paint": 0,
+   "lum": 0.3,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_hout",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.6,
+    1.6,
+    1.6
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_isolatie",
+   "shader": "industrie",
+   "base": "galv_d.jpg",
+   "normal": "galv_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "paint": 0,
+   "lum": 0.2,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.85,
+   "amount": 0.015,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 0.7
+  },
+  {
+   "name": "bw_x_isolator",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.035,
+    0.025
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.62,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 0.2
+  },
+  {
+   "name": "bw_x_kade",
+   "shader": "industrie",
+   "base": "plaat_d.jpg",
+   "normal": "plaat_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.62,
+    0.61,
+    0.56
+   ],
+   "paint": 0,
+   "lum": 0.42,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.18,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.4,
+   "dirt": 0.6,
+   "wet": 0.27,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_kast",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.245,
+    0.225
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_kist",
+   "shader": "industrie",
+   "base": "hout_d.jpg",
+   "normal": "",
+   "under": "roest_d.jpg",
+   "tint": [
+    1.35,
+    1.75,
+    2.0
+   ],
+   "paint": 0,
+   "lum": 0.09,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.25,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_klepverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.12,
+    0.14,
+    0.145
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.07,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_koper",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.12,
+    0.065
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.55,
+   "metallic": 0.8,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.5,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_kraan1",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.105,
+    0.135,
+    0.155
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.44,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.6,
+   "macro": 0.3,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_kraan2",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.235,
+    0.2,
+    0.13
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "amount": 0.06,
+   "streak": 0.65,
+   "macro": 0.3,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_kraanschip",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.3,
+    0.285,
+    0.235
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_leger",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.075,
+    0.082,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_luikverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.105,
+    0.085,
+    0.07
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.3,
+   "metallic": 0.0,
+   "amount": 0.1,
+   "streak": 0.0,
+   "macro": 0.25,
+   "dirt": 0.7,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_meter",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.6,
+    0.58,
+    0.48
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.6,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_motorgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.165,
+    0.165
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.52,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_motorgroen",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.13,
+    0.165,
+    0.14
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.58,
+   "metallic": 0.0,
+   "amount": 0.015,
+   "streak": 0.3,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_onder",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.19,
+    0.046,
+    0.034
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.2,
+   "metallic": 0.0,
+   "amount": 0.09,
+   "streak": 0.6,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_opbouw",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.42,
+    0.415,
+    0.385
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.62,
+   "macro": 0.2,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_pompverf",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.085,
+    0.115,
+    0.135
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_roest",
+   "shader": "industrie",
+   "base": "roest_d.jpg",
+   "normal": "roest_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.9,
+    0.76,
+    0.68
+   ],
+   "paint": 0,
+   "lum": 0.07,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.12,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.4,
+   "macro": 0.35,
+   "dirt": 0.4,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_romp",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.026,
+    0.031,
+    0.038
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.42,
+   "metallic": 0.0,
+   "amount": 0.035,
+   "streak": 0.62,
+   "macro": 0.3,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_rooster",
+   "shader": "industrie",
+   "base": "plaat2_d.jpg",
+   "normal": "plaat2_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.37,
+    0.37
+   ],
+   "paint": 0,
+   "lum": 0.23,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.5,
+   "amount": 0.05,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 2.6
+  },
+  {
+   "name": "bw_x_scheepsgrijs",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.16,
+    0.17,
+    0.168
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_scheepsreling",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.36,
+    0.355,
+    0.33
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.05,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_scheepswand",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.34,
+    0.31
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.03,
+   "streak": 0.4,
+   "macro": 0.2,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_sloep",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.24,
+    0.105,
+    0.055
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.5,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.0
+  },
+  {
+   "name": "bw_x_staal",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.095,
+    0.1,
+    0.103
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_trafo",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.15,
+    0.165,
+    0.16
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.5,
+   "metallic": 0.0,
+   "amount": 0.045,
+   "streak": 0.55,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_tros",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.17,
+    0.15,
+    0.115
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.05,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.35,
+   "dirt": 0.6,
+   "wet": 0.0,
+   "bump": 1.5
+  },
+  {
+   "name": "bw_x_witroest",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.33,
+    0.33,
+    0.305
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.48,
+   "metallic": 0.0,
+   "amount": 0.085,
+   "streak": 0.35,
+   "macro": 0.25,
+   "dirt": 0.45,
+   "wet": 0.0,
+   "bump": 0.6
+  },
+  {
+   "name": "bw_x_zwart",
+   "shader": "industrie",
+   "base": "verf_d.jpg",
+   "normal": "verf_n.jpg",
+   "under": "roest_d.jpg",
+   "tint": [
+    0.018,
+    0.018,
+    0.02
+   ],
+   "paint": 1,
+   "lum": 0.29,
+   "underTint": [
+    0.82,
+    0.72,
+    0.66
+   ],
+   "smoothness": 0.45,
+   "metallic": 0.0,
+   "amount": 0.0,
+   "streak": 0.0,
+   "macro": 0.2,
+   "dirt": 0.3,
+   "wet": 0.0,
+   "bump": 1.0
+  }
+ ]
+}

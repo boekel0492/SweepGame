@@ -660,6 +660,11 @@ namespace Sweep.WorldGen
                 }
             }
 
+            if (data.Harbour != null)
+            {
+                parent.AddComponent<HarbourMood>().Init(data.Harbour.Centre);
+            }
+
             Debug.Log("[Sweep] " + data.Pois.Count + " POIs geplaatst" + (missing > 0 ? " (" + missing + " stukken niet in de kit)" : "") + ".");
             foreach (WorldPoi poi in data.Pois)
             {
@@ -874,6 +879,48 @@ namespace Sweep.WorldGen
             triangles.Clear();
         }
 
+        // Openingen in het terrein voor kelders en keldertrappen. Elke terreincel die de opening raakt gaat weg; het
+        // POI-model legt er een betonplaat omheen die de rand van de cellen afdekt.
+        private void CutTerrainHoles()
+        {
+            if (data.TerrainHoles == null)
+            {
+                return;
+            }
+
+            int cells = terrainData.holesResolution;
+            float cell = data.Size / cells;
+            float half = data.Size * 0.5f;
+            foreach (Rect hole in data.TerrainHoles)
+            {
+                int x0 = Mathf.Clamp(Mathf.FloorToInt((hole.xMin + half) / cell), 0, cells - 1);
+                int x1 = Mathf.Clamp(Mathf.CeilToInt((hole.xMax + half) / cell), x0 + 1, cells);
+                int z0 = Mathf.Clamp(Mathf.FloorToInt((hole.yMin + half) / cell), 0, cells - 1);
+                int z1 = Mathf.Clamp(Mathf.CeilToInt((hole.yMax + half) / cell), z0 + 1, cells);
+                terrainData.SetHoles(x0, z0, new bool[z1 - z0, x1 - x0]); // false = gat
+            }
+        }
+
+        /// <summary>Ligt dit punt in een echte kelder onder een POI (dus terecht onder het terrein)?</summary>
+        public bool InBasement(float x, float y, float z)
+        {
+            if (data == null || data.Basements == null)
+            {
+                return false;
+            }
+
+            foreach (Rect area in data.Basements)
+            {
+                if (area.Contains(new Vector2(x, z)))
+                {
+                    float ground = WorldGenerator.SampleHeight(data, x, z);
+                    return y < ground && y > ground - 6f;
+                }
+            }
+
+            return false;
+        }
+
         private void CreateTerrain()
         {
             terrainData = new TerrainData();
@@ -885,6 +932,7 @@ namespace Sweep.WorldGen
             terrainData.SetDetailScatterMode(DetailScatterMode.InstanceCountMode);
             terrainData.size = new Vector3(data.Size, data.MaxHeight, data.Size);
             terrainData.SetHeights(0, 0, data.Heights);
+            CutTerrainHoles();
             terrainData.terrainLayers = settings.Layers;
             terrainData.SetAlphamaps(0, 0, data.Alphas);
 
@@ -1009,12 +1057,25 @@ namespace Sweep.WorldGen
 
         private void CreateWater()
         {
-            GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
-            water.name = "Sea";
-            Destroy(water.GetComponent<Collider>());
+            GameObject water;
+            if (data.SeaHoles != null)
+            {
+                water = new GameObject("Sea");
+                Mesh sea = SeaMesh(data.Size * 2f);
+                roadMeshes.Add(sea);
+                water.AddComponent<MeshFilter>().sharedMesh = sea;
+                water.AddComponent<MeshRenderer>();
+            }
+            else
+            {
+                water = GameObject.CreatePrimitive(PrimitiveType.Plane);
+                water.name = "Sea";
+                Destroy(water.GetComponent<Collider>());
+                water.transform.localScale = new Vector3(data.Size * 0.4f, 1f, data.Size * 0.4f);
+            }
+
             water.transform.SetParent(transform, false);
             water.transform.position = new Vector3(0f, data.SeaLevel, 0f);
-            water.transform.localScale = new Vector3(data.Size * 0.4f, 1f, data.Size * 0.4f);
             MeshRenderer renderer = water.GetComponent<MeshRenderer>();
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = true;
@@ -1030,6 +1091,85 @@ namespace Sweep.WorldGen
             created.Add(inland);
             AddMeshes(inland.transform, "River", WorldMeshes.Rivers(data), settings.RiverMaterial, false, false);
             AddMeshes(inland.transform, "Lake", WorldMeshes.Lakes(data), settings.LakeMaterial, false, false);
+        }
+
+        /// <summary>Het zeevlak, strook voor strook, met de uitsparingen (kelders onder zeeniveau, de binnenkant van het schip).</summary>
+        private Mesh SeaMesh(float extent)
+        {
+            List<float> cuts = new List<float> { -extent, extent };
+            foreach (SeaHole hole in data.SeaHoles)
+            {
+                cuts.Add(hole.Z0);
+                cuts.Add(hole.Z1);
+            }
+
+            cuts.Sort();
+            List<Vector3> vertices = new List<Vector3>();
+            List<int> triangles = new List<int>();
+            void Quad(float z0, float z1, float left0, float right0, float left1, float right1)
+            {
+                int n = vertices.Count;
+                vertices.Add(new Vector3(left0, 0f, z0));
+                vertices.Add(new Vector3(left1, 0f, z1));
+                vertices.Add(new Vector3(right1, 0f, z1));
+                vertices.Add(new Vector3(right0, 0f, z0));
+                triangles.AddRange(new[] { n, n + 1, n + 2, n, n + 2, n + 3 });
+            }
+
+            List<Vector4> spans = new List<Vector4>();
+            for (int i = 0; i + 1 < cuts.Count; i++)
+            {
+                float z0 = cuts[i];
+                float z1 = cuts[i + 1];
+                if (z1 - z0 < 0.0005f)
+                {
+                    continue;
+                }
+
+                spans.Clear();
+                foreach (SeaHole hole in data.SeaHoles)
+                {
+                    if (hole.Z0 > z0 + 0.0004f || hole.Z1 < z1 - 0.0004f)
+                    {
+                        continue;
+                    }
+
+                    float a = (z0 - hole.Z0) / (hole.Z1 - hole.Z0);
+                    float b = (z1 - hole.Z0) / (hole.Z1 - hole.Z0);
+                    spans.Add(new Vector4(Mathf.Lerp(hole.Left0, hole.Left1, a), Mathf.Lerp(hole.Right0, hole.Right1, a), Mathf.Lerp(hole.Left0, hole.Left1, b), Mathf.Lerp(hole.Right0, hole.Right1, b)));
+                }
+
+                spans.Sort((p, q) => p.x.CompareTo(q.x));
+                float from0 = -extent;
+                float from1 = -extent;
+                foreach (Vector4 span in spans)
+                {
+                    Quad(z0, z1, from0, span.x, from1, span.z);
+                    from0 = span.y;
+                    from1 = span.w;
+                }
+
+                Quad(z0, z1, from0, extent, from1, extent);
+            }
+
+            Vector3[] normals = new Vector3[vertices.Count];
+            Vector4[] tangents = new Vector4[vertices.Count];
+            Vector2[] uvs = new Vector2[vertices.Count];
+            for (int i = 0; i < normals.Length; i++)
+            {
+                normals[i] = Vector3.up;
+                tangents[i] = new Vector4(-1f, 0f, 0f, -1f);
+                uvs[i] = new Vector2(0.5f - vertices[i].x / (extent * 2f), 0.5f - vertices[i].z / (extent * 2f)); // zoals het standaardvlak
+            }
+
+            Mesh mesh = new Mesh { name = "Sea" };
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(triangles, 0);
+            mesh.normals = normals;
+            mesh.tangents = tangents;
+            mesh.uv = uvs;
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         private void CreateBridges()

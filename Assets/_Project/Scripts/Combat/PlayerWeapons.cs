@@ -716,7 +716,7 @@ namespace Sweep.Combat
                     viewmodel.SetWeapon(weapon);
                     ItemDefinition top = inventory.GetSlot(PlayerInventory.WearIndex(WearSlot.Bovenlijf)).Definition;
                     ItemDefinition hands = inventory.GetSlot(PlayerInventory.WearIndex(WearSlot.Handen)).Definition;
-                    viewmodel.SetClothing(top != null, top != null ? top.WearColor : Color.gray, hands != null);
+                    viewmodel.SetClothing(top != null, top != null ? top.WearColor : Color.gray, hands != null || (top != null && top.FullOutfit));
                     viewmodel.SetMods(loadout.Value.Mods);
                     viewmodel.Tick(aimBlend, IsReloading, Time.deltaTime);
                 }
@@ -805,6 +805,7 @@ namespace Sweep.Combat
                 }
 
                 ShotRpc(origin, direction.normalized, weapon.Id);
+                GuardNpc.ServerNoise(origin, WeaponMods.HasSuppressor(loadout.Value.Mods) ? 16f : 90f, health);
             }
 
             loadout.Value = current;

@@ -16,6 +16,93 @@ MonoBehaviour:
   - Name: atelier
     Prefab: {fileID: 5107132820333888569, guid: cd155fce74e3fcd41a7caa7393b7c247, type: 3}
     Size: {x: 13.643499, y: 8.64, z: 11.687}
+  - Name: bw_hoofdgebouw
+    Prefab: {fileID: 7749224066945890812, guid: b880e870b07c64b468ced8a25c7510fb, type: 3}
+    Size: {x: 143.99, y: 42.35, z: 104.420006}
+  - Name: bw_inrichting
+    Prefab: {fileID: 7375182110779120896, guid: 41da612451d724b46ac01b995b497c50, type: 3}
+    Size: {x: 152, y: 27.160002, z: 164}
+  - Name: bw_deur_groen_92x257
+    Prefab: {fileID: 2835955258441670481, guid: 9a52524795045c84fa405c59d85af886, type: 3}
+    Size: {x: 0.936, y: 2.57, z: 0.132}
+  - Name: bw_deur_rood_123x222
+    Prefab: {fileID: 7675066569905535653, guid: e10de51e800eca84b9ab3c1230b98bba, type: 3}
+    Size: {x: 1.25, y: 2.22, z: 0.132}
+  - Name: bw_deur_groen_103x222
+    Prefab: {fileID: 3078758467555027293, guid: e4aae7c10308cc1428e91fb0b3020795, type: 3}
+    Size: {x: 1.05, y: 2.22, z: 0.132}
+  - Name: bw_deur_blauw_103x222
+    Prefab: {fileID: 2696627931543224095, guid: 3929a3915a186c944a0b098b40eee8dd, type: 3}
+    Size: {x: 1.05, y: 2.22, z: 0.132}
+  - Name: bw_deur_blauw_143x222
+    Prefab: {fileID: 2369383616998214333, guid: 21e30d5bea8713342972604af34540ad, type: 3}
+    Size: {x: 1.4499999, y: 2.22, z: 0.132}
+  - Name: bw_deur_groen_143x222
+    Prefab: {fileID: 1949477995662488832, guid: be0d4a6be75f6984aaa74cbc6cb72ce3, type: 3}
+    Size: {x: 1.4499999, y: 2.22, z: 0.132}
+  - Name: bw_deur_groen_192x257
+    Prefab: {fileID: 2645497953988981060, guid: 12685e0b54c2da342baec46a88e9db30, type: 3}
+    Size: {x: 1.936, y: 2.57, z: 0.132}
+  - Name: bw_deur_rol_484x418
+    Prefab: {fileID: 5331008863993386647, guid: 25ca51c476d38de48a2e0e67094a8b45, type: 3}
+    Size: {x: 4.84, y: 4.1759996, z: 0.1}
+  - Name: bw_deur_rol_284x418
+    Prefab: {fileID: 3817141160729245077, guid: 19052a6a590a55d43ae16087b7907d13, type: 3}
+    Size: {x: 2.84, y: 4.1759996, z: 0.1}
+  - Name: bw_deur_rol_284x298
+    Prefab: {fileID: 683328842958432180, guid: 7efd183ac737942499725f5601cc5ade, type: 3}
+    Size: {x: 2.84, y: 2.976, z: 0.1}
+  - Name: bw_loot_militair
+    Prefab: {fileID: 5112031379302959943, guid: bdc96b12403e7b54eb7c34b0edfe7aab, type: 3}
+    Size: {x: 1.044, y: 0.603, z: 0.63}
+  - Name: bw_loot_medisch
+    Prefab: {fileID: 3139654137046328167, guid: c748f40fb61f32a4e88d3c9d6a523c33, type: 3}
+    Size: {x: 1.044, y: 0.6055, z: 0.6315}
+  - Name: bw_loot_hout
+    Prefab: {fileID: 3267666493040609790, guid: 38a1713480dca42438e0f0f77026f642, type: 3}
+    Size: {x: 1.01, y: 0.606, z: 0.60950005}
+  - Name: bw_liftkooi
+    Prefab: {fileID: 2697509224970568430, guid: 89844558468c4334abe0339b1d1c21b1, type: 3}
+    Size: {x: 4.34, y: 3.2, z: 4.4}
+  - Name: bw_liftknop_0
+    Prefab: {fileID: 1535568774252102736, guid: 35ae81db93a9f654b9f7c04da0760de2, type: 3}
+    Size: {x: 0.15, y: 0.15, z: 0.032}
+  - Name: bw_liftknop_1
+    Prefab: {fileID: 6471841118985217555, guid: b9b2a79331bc6d145964b026dc1358d6, type: 3}
+    Size: {x: 0.15, y: 0.15, z: 0.032}
+  - Name: bw_liftknop_2
+    Prefab: {fileID: 4851388397740421473, guid: e0f66892380e18d418cebf0c76ab414a, type: 3}
+    Size: {x: 0.15, y: 0.15, z: 0.032}
+  - Name: bw_liftknop_3
+    Prefab: {fileID: 5641887297367258312, guid: df9da8b5dad3b5b4fbb21268849e80d8, type: 3}
+    Size: {x: 0.15, y: 0.15, z: 0.032}
+  - Name: bw_liftknop_4
+    Prefab: {fileID: 7512960600648215287, guid: f92ace1b4b0374746882e81817197820, type: 3}
+    Size: {x: 0.15, y: 0.15, z: 0.032}
+  - Name: bw_liftknop_5
+    Prefab: {fileID: 1944370944213956528, guid: 0d13d258983482c4a9f1aa46bb4d046e, type: 3}
+    Size: {x: 0.15, y: 0.15, z: 0.032}
+  - Name: bw_liftpaneel
+    Prefab: {fileID: 7097596049858003658, guid: de3fb72828546744ca944d65fdbfb938, type: 3}
+    Size: {x: 0.24, y: 0.38, z: 0.052}
+  - Name: bw_schakelkast
+    Prefab: {fileID: 2098040397195827684, guid: 7736405ce3b51094f982ef2ad1857f2c, type: 3}
+    Size: {x: 0.8, y: 1.9, z: 0.4492478}
+  - Name: bw_kaartlezer
+    Prefab: {fileID: 3360318683761571111, guid: ff205602b91bdfa458b0a9e2d45454e0, type: 3}
+    Size: {x: 0.15, y: 0.24, z: 0.045}
+  - Name: bw_inrichting2
+    Prefab: {fileID: 5106536866977403546, guid: 19a2d1fb9c8d7024a8a4c36e1b9e5e64, type: 3}
+    Size: {x: 143.625, y: 23.362, z: 80.17999}
+  - Name: bw_terrein
+    Prefab: {fileID: 5983191970032188810, guid: 8006ca61abbe72449ae1a763a8067252, type: 3}
+    Size: {x: 151.1701, y: 60.9, z: 160.99234}
+  - Name: bw_haven
+    Prefab: {fileID: 6755558783505527112, guid: ea4497fb351a7d14bbd9c575aa8eb709, type: 3}
+    Size: {x: 80.15001, y: 46.689972, z: 165.2}
+  - Name: bw_schip
+    Prefab: {fileID: 1047008005732200611, guid: dd2cb64ce533ada4aac90153462b0201, type: 3}
+    Size: {x: 25.700012, y: 34.89, z: 120.22868}
   - Name: buildings_00_schoolhouse_n7
     Prefab: {fileID: 7410354386266960171, guid: 6dcea3223b9902f44ac245085f2e6dc1, type: 3}
     Size: {x: 13.30183, y: 5.5432734, z: 8.106209}

@@ -110,7 +110,7 @@ namespace Sweep.Combat
             }
         }
 
-        public bool ServerDamage(float amount, PlayerWeapons attacker, WeaponDefinition weapon, HitZone zone, float distance)
+        public bool ServerDamage(float amount, PlayerWeapons attacker, WeaponDefinition weapon, HitZone zone, float distance, string cause = "")
         {
             if (!IsServer || dead.Value || amount <= 0f)
             {
@@ -130,6 +130,7 @@ namespace Sweep.Combat
                 return false;
             }
 
+            deathCause = cause;
             ServerDie(attacker, weapon, zone == HitZone.Head, distance);
             return true;
         }
@@ -189,6 +190,8 @@ namespace Sweep.Combat
             serverDeathTime = Time.time;
 
             PlayerInventory inventory = GetComponent<PlayerInventory>();
+            PlayerAppearance appearance = GetComponent<PlayerAppearance>();
+            bool uniform = appearance != null && appearance.WearsUniform;
             List<ItemStack> items = inventory != null ? inventory.ServerTakeAll() : new List<ItemStack>();
             PlayerCrafting crafting = GetComponent<PlayerCrafting>();
             if (crafting != null)
@@ -203,7 +206,7 @@ namespace Sweep.Combat
             string victimName = weapons != null ? weapons.DisplayName : "Speler";
             if (WorldLoot.Instance != null)
             {
-                WorldLoot.Instance.SpawnCorpse(transform.position, transform.rotation, victimName, items);
+                WorldLoot.Instance.SpawnCorpse(transform.position, transform.rotation, victimName, items, uniform);
             }
 
             string killerName = attacker != null ? attacker.DisplayName : "";

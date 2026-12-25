@@ -316,4 +316,18 @@ MonoBehaviour:
     Count: 0
     RespawnSeconds: 180
     ForestOnly: 0
+  - Name: Kluis
+    Table: {fileID: 11400000, guid: 1822037367dfeb641b2455076d5689e3, type: 2}
+    Crate: 1
+    Rolls: 6
+    Count: 0
+    RespawnSeconds: 900
+    ForestOnly: 0
+  - Name: Sleutelkaart
+    Table: {fileID: 11400000, guid: f07570bff8d043e48a9eb2c08e15b70f, type: 2}
+    Crate: 0
+    Rolls: 1
+    Count: 0
+    RespawnSeconds: 600
+    ForestOnly: 0
   PoiKit: {fileID: 11400000, guid: baffa0d45e302de448905bd2f38d8b00, type: 2}

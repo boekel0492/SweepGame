@@ -45,6 +45,7 @@ namespace Sweep.WorldGen
         private float daySunGlow;
         private float lastEnvironmentUpdate = -100f;
         private float lastEnvironmentDay = -1f;
+        private bool refreshAgain;
 
         public float DayFactor { get; private set; } = 1f;
 
@@ -152,9 +153,13 @@ namespace Sweep.WorldGen
             Shader.SetGlobalColor(SkyTintId, reflectionTint);
 
             // Reflections and the ambient probe follow the sky, refreshed only when the light really changed.
-            if (Mathf.Abs(dayFactor - lastEnvironmentDay) > 0.04f && Time.unscaledTime - lastEnvironmentUpdate > 2f)
+            // After a jump in time (admin command, joining) one refresh can still pick up the old colours, so a second one follows.
+            float mood = dayFactor + warm * 0.5f;
+            bool changed = Mathf.Abs(mood - lastEnvironmentDay) > 0.04f;
+            if ((changed || refreshAgain) && Time.unscaledTime - lastEnvironmentUpdate > 2f)
             {
-                lastEnvironmentDay = dayFactor;
+                refreshAgain = changed;
+                lastEnvironmentDay = mood;
                 lastEnvironmentUpdate = Time.unscaledTime;
                 DynamicGI.UpdateEnvironment();
             }

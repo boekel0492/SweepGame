@@ -1,0 +1,577 @@
+fileFormatVersion: 2
+guid: ba7bf71dd087cc7449ee1353ea528f16
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_alarm
+    second: {fileID: 2100000, guid: 05d05e3eacee2a849b3e9894203259b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_glas
+    second: {fileID: 2100000, guid: f9aaf66d6ef813c44bf7548090360b1a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_glasver
+    second: {fileID: 2100000, guid: 140f0b742a5c4994f9ec0f4e5c91f86e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_baksteen
+    second: {fileID: 2100000, guid: 140cbbc8db166024582d4dba56d63471, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_beton
+    second: {fileID: 2100000, guid: a65352641a320f3489640b07ee1b1fed, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_betonIn
+    second: {fileID: 2100000, guid: dc712835699a7934dae20dc0b1afa608, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_betondonker
+    second: {fileID: 2100000, guid: 64c2902769255a44fa66dbe0e464461c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_betonkolom
+    second: {fileID: 2100000, guid: 4f7658118f6d1ac46bef49fe4c7e0a80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_cblauw
+    second: {fileID: 2100000, guid: a3cba0baf0a5c9f4dafa044a0912601b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_coranje
+    second: {fileID: 2100000, guid: 40431c0802b5cb047828a92a1b03c28c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_crede
+    second: {fileID: 2100000, guid: f1e1f67ae9e01054dabf3f552ae1ce86, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_galv
+    second: {fileID: 2100000, guid: 90fafcce2290b024dad06730a875a5fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_geel
+    second: {fileID: 2100000, guid: 0c290aa453ad4e745ae0967c477b2288, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_golf
+    second: {fileID: 2100000, guid: aa3c4307cb964904395b0deed912f8a6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_golfroest
+    second: {fileID: 2100000, guid: b7bf5ec0ff0b29b4b8646e3c82638c12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_hout
+    second: {fileID: 2100000, guid: 9eacdc6df27b3af4d8d9670b74262585, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_kast
+    second: {fileID: 2100000, guid: 86bc9384de59bfe41a6174e981a1574b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_kist
+    second: {fileID: 2100000, guid: 51859f0df3480304997e0460f9f4471f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_leger
+    second: {fileID: 2100000, guid: e5c99887a55396245b2900750834bdff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_oranje
+    second: {fileID: 2100000, guid: ad029b65ba6f9a344a3b5fa29e936543, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_roest
+    second: {fileID: 2100000, guid: 0b731c508c497504aa262b5f8b988d00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_staal
+    second: {fileID: 2100000, guid: a0a32e769bfc50843adc7d695a905c5e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_witroest
+    second: {fileID: 2100000, guid: d5dc5e1aa80038249a9f5264845c68c2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_h_zwart
+    second: {fileID: 2100000, guid: 6179031280adfa9458340062f4b5d6a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_laag
+    second: {fileID: 2100000, guid: 39945088b2d2b7e489951c77ff03027e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_lamp
+    second: {fileID: 2100000, guid: b2073ba344b11b349a26b5e64c6f4376, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_beton
+    second: {fileID: 2100000, guid: 03648093a7083f748ac020cd2a87bd8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_betonIn
+    second: {fileID: 2100000, guid: 7942fb15c8b8d6e48a9cea8fbb2b4f98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_betondonker
+    second: {fileID: 2100000, guid: 1ff85602d3c702047a8880c1ecafa5a8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_betonkolom
+    second: {fileID: 2100000, guid: dc027cca1ded5d74781e58e34cdf76f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_blauw
+    second: {fileID: 2100000, guid: 0234480fa057f954f985b80776d6788c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_crede
+    second: {fileID: 2100000, guid: d8f90eb7179e6bf44a18ae9d24e834d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_dak
+    second: {fileID: 2100000, guid: 0a2b18f08cab6594999ef54acd803b9b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_galv
+    second: {fileID: 2100000, guid: f5586f0680841034ba9cd330bd46365b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_geel
+    second: {fileID: 2100000, guid: 280f9b74e263caf4b9875d58dea07ef5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_golf
+    second: {fileID: 2100000, guid: a4fecda0318a61847b371bd40d6efda2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_golfroest
+    second: {fileID: 2100000, guid: a000b06878d558742854d9628178d82c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_hout
+    second: {fileID: 2100000, guid: 7b4ca55632dbd6f429d735a45ad81e97, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_kast
+    second: {fileID: 2100000, guid: 66e95c73e8a847e40a32409a5cac4f77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_kist
+    second: {fileID: 2100000, guid: 3fac55e698e7c2c499e266b79f9b1762, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_leger
+    second: {fileID: 2100000, guid: 7c9cdec9dae93e446b9da1c9815d2dbe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_oranje
+    second: {fileID: 2100000, guid: bccfecd558458814bae0315310f3f480, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_roest
+    second: {fileID: 2100000, guid: 1d233b82bea83524a9aafad033c04bf3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_rooster
+    second: {fileID: 2100000, guid: 52efdf386848d304ab9e7654a3978db5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_staal
+    second: {fileID: 2100000, guid: 13072951d0347fa46993ce767192a135, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_turb
+    second: {fileID: 2100000, guid: cbe816690eb92c24998642b25955d202, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_witroest
+    second: {fileID: 2100000, guid: 3ef42c6d5eb91d64aa66b6c7e4e78dfe, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_o_zwart
+    second: {fileID: 2100000, guid: 80a928461446c0848987791fe5549c84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_water2
+    second: {fileID: 2100000, guid: e05506b7644d1a34b802d51e446b7514, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_asfalt
+    second: {fileID: 2100000, guid: beaf76f9c4443fc4fb7448ea06ff051a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_baksteen
+    second: {fileID: 2100000, guid: 69b1b45a0fa370e45a9d9437045e2951, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_beton
+    second: {fileID: 2100000, guid: 4be959c63a8657b44bb201b7bd328ac7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_betonIn
+    second: {fileID: 2100000, guid: 1492f7c2d0178734eb87316d7a8ebe58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_betonbinnen
+    second: {fileID: 2100000, guid: f02f94be8ab14f7469d47bb034229777, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_betondonker
+    second: {fileID: 2100000, guid: f1d339e801da762499cf3d9da4323d10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_betonkolom
+    second: {fileID: 2100000, guid: 65fca5570d0fbdf4093e7ab7a45651fc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_betontoren
+    second: {fileID: 2100000, guid: cba9d349b6b9ff14e9e81c557ed50f8a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_blauw
+    second: {fileID: 2100000, guid: c1a97ca7058672845b9c3e75c1ac8584, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_buis
+    second: {fileID: 2100000, guid: 06b2a3a94a40d4343a9bde246378da8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_buisalu
+    second: {fileID: 2100000, guid: 895be2283106cf648b556520fe58d701, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_buisdonker
+    second: {fileID: 2100000, guid: 3629cc5b392849a4990f4af1dd619786, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_cblauw
+    second: {fileID: 2100000, guid: 015516c625de8834b936875b9d49dfc2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_cgroen
+    second: {fileID: 2100000, guid: 2d5425eca717a8c4cb969b4e077f84a2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_coranje
+    second: {fileID: 2100000, guid: f3cbf61fe96f8f048bdd3b374531165f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_crede
+    second: {fileID: 2100000, guid: 579e28d10d1e38c4f9d1692f1212e17f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_creme
+    second: {fileID: 2100000, guid: 481615a34dcda8c47a5075215e1caaa8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_cwit
+    second: {fileID: 2100000, guid: 5a4ac4a7e3bd3e54ab58cc34bc5f3ca7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_dak
+    second: {fileID: 2100000, guid: 71bf3ed48746a7b499eb7d90474d65a7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_filtergrijs
+    second: {fileID: 2100000, guid: 1a235f76ec5fc514d8b17950ab39b9ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_galv
+    second: {fileID: 2100000, guid: 53c7d29ad365b9446b0e5fe77d8a5f12, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_geel
+    second: {fileID: 2100000, guid: 2ed01987f5ceb3d41812bcc339667155, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_golf
+    second: {fileID: 2100000, guid: 74c2ad6fb7343f342959a2037c4fce7d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_golfroest
+    second: {fileID: 2100000, guid: b20781f70e77c4b4a88f06f38174e9e3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_grind
+    second: {fileID: 2100000, guid: 0b7e170f62094a84eb737950a4054711, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_hout
+    second: {fileID: 2100000, guid: 8fd66c7b08746b84a949ae02288fbc59, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_isolatie
+    second: {fileID: 2100000, guid: b7dbc2fb86db6c14a876062c1b1a4376, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_isolator
+    second: {fileID: 2100000, guid: 10b5dafefae7e7640bc8250731ba0d82, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_kade
+    second: {fileID: 2100000, guid: 739d088cbdc6ed34982cb95fd93a27f8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_kast
+    second: {fileID: 2100000, guid: 62dab2d3c51a26c4da8354005d270ed2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_kist
+    second: {fileID: 2100000, guid: 7df3226b2f601b749bed5f81bff8b0b8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_klepverf
+    second: {fileID: 2100000, guid: e853c49b579b6aa4db429153a42cea8f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_koper
+    second: {fileID: 2100000, guid: e3e3879e1b3f389418458c2e93b2e227, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_meter
+    second: {fileID: 2100000, guid: aeb420687fcb7894caf1f00f274c0b01, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_motorgrijs
+    second: {fileID: 2100000, guid: 7afc6eade17364946bef44c5e104ac9e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_motorgroen
+    second: {fileID: 2100000, guid: e48bde49a11d5cb4bbaffb45d1b77da4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_pompverf
+    second: {fileID: 2100000, guid: 64ecb960521de7845891ffedeaf3bfce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_roest
+    second: {fileID: 2100000, guid: e8090043d0c1b3f45802aa0e977118b9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_rooster
+    second: {fileID: 2100000, guid: 363bdbd0d782dbf4ab3bc7eeeb9889a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_staal
+    second: {fileID: 2100000, guid: ddcc7ddea94ede64789e2f069a8d7b8e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_trafo
+    second: {fileID: 2100000, guid: 9f77f4dbcc0a5f74bbab16b6415116e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_witroest
+    second: {fileID: 2100000, guid: 5e8d034c25d5c6541beb08874501f37d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: bw_x_zwart
+    second: {fileID: 2100000, guid: ba64a6f6fe3a4e946a33f7263c848e21, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 21018, guid: 0000000000000000e000000000000000, type: 0}

@@ -122,6 +122,9 @@ namespace Sweep.Items
         [Tooltip("Kleur van de mouwen in first-person als dit op je bovenlijf zit.")]
         public Color WearColor = new Color(0.3f, 0.33f, 0.25f);
 
+        [Tooltip("Bedekt het hele lichaam (OutfitSwitch), zoals het uniform van de bewakers.")]
+        public bool FullOutfit;
+
         public bool IsWeapon => Weapon != null;
         public bool IsUsable => Energy != 0f || Water != 0f || Heal != 0f || StopBleeding != 0 || Sickness != 0f;
         public bool IsMagazine => MagazineCapacity > 0;

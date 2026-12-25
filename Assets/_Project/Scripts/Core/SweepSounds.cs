@@ -113,6 +113,16 @@ namespace Sweep.Core
             }
         }
 
+        /// <summary>Volume van effecten uit de instellingen (0-1), voor geluidsbronnen die zelf in de wereld staan.</summary>
+        public static float EffectsLevel
+        {
+            get
+            {
+                Ensure();
+                return effects;
+            }
+        }
+
         public static void Play(string key, float volume = 1f)
         {
             if (string.IsNullOrEmpty(key))

@@ -120,6 +120,8 @@ namespace Sweep.EditorTools
             AddLoot(settings, items, "huis", "HuisLos", false, 1, 30, 150f, false);
             AddLoot(settings, items, "natuur", "Natuur", false, 1, 320, 120f, true);
             AddLoot(settings, items, "werkplaats", "Werkplaats", false, 1, 0, 180f, false);   // alleen in garages/schuren (WorldPois)
+            AddLoot(settings, items, "kluis", "Kluis", true, 6, 0, 900f, false);             // alleen achter de kaartdeuren van Blackwater
+            AddLoot(settings, items, "sleutelkaart", "Sleutelkaart", false, 1, 0, 600f, false);
             settings.PoiKit = PoiKitBuilder.Build();
 
             EditorUtility.SetDirty(settings);

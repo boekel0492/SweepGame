@@ -306,6 +306,12 @@ namespace Sweep.EditorTools
             weaponAudio.playOnAwake = false;
 
             Transform body = BuildBody(root.transform, bodyAnimator, characterController);
+            Animator figure = body.GetComponentInChildren<Animator>(true);
+            if (figure != null)
+            {
+                GuardOutfit.Attach(figure.gameObject);
+            }
+
             BodyWeapon bodyWeapon = BuildBodyWeapon(body, weapons);
 
             Transform pivot = new GameObject("CameraPivot").transform;
@@ -1209,6 +1215,7 @@ namespace Sweep.EditorTools
                     }
                 }
 
+                GuardOutfit.Attach(model);
                 FitModel(model.transform, body);
                 Animator animator = model.GetComponent<Animator>();
                 if (animator == null)
@@ -1230,6 +1237,79 @@ namespace Sweep.EditorTools
             return prefab;
         }
 
+        // Bewaker van Blackwater: zelfde lichaam en wapens als een speler, bestuurd door GuardNpc op de server.
+        private static GameObject BuildGuardPrefab(WeaponBuilder.Result weapons)
+        {
+            GameObject root = new GameObject("Guard");
+            root.layer = LayerMask.NameToLayer("Player");
+            root.AddComponent<NetworkObject>();
+            CapsuleCollider capsule = root.AddComponent<CapsuleCollider>();
+            capsule.height = 1.8f;
+            capsule.radius = 0.28f;
+            capsule.center = new Vector3(0f, 0.9f, 0f);
+
+            AudioSource steps = root.AddComponent<AudioSource>();
+            Spatial(steps, 1.5f, 28f);
+            FootstepAudio footsteps = root.AddComponent<FootstepAudio>();
+            SetReference(footsteps, "library", AssetDatabase.LoadAssetAtPath<FootstepLibrary>(FootstepLibraryPath));
+            CharacterBodyAnimator bodyAnimator = root.AddComponent<CharacterBodyAnimator>();
+            Transform body = BuildBody(root.transform, bodyAnimator, AssetDatabase.LoadAssetAtPath<RuntimeAnimatorController>(CharacterControllerPath));
+            foreach (Animator animator in body.GetComponentsInChildren<Animator>(true))
+            {
+                animator.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
+            }
+
+            // Het uniform: niet als keuze maar altijd aan.
+            Animator figure = body.GetComponentInChildren<Animator>(true);
+            Sweep.Items.OutfitSwitch outfit = figure != null ? GuardOutfit.Attach(figure.gameObject) : null;
+            if (outfit != null)
+            {
+                outfit.Wear();
+            }
+
+            BodyWeapon bodyWeapon = BuildBodyWeapon(body, weapons);
+            GameObject shots = new GameObject("Shots");
+            shots.transform.SetParent(root.transform, false);
+            shots.transform.localPosition = new Vector3(0f, 1.4f, 0f);
+            AudioSource shotSource = shots.AddComponent<AudioSource>();
+            Spatial(shotSource, 15f, 900f);
+            AudioSource voiceSource = shots.AddComponent<AudioSource>();
+            Spatial(voiceSource, 2f, 35f);
+
+            Sweep.Combat.GuardNpc guard = root.AddComponent<Sweep.Combat.GuardNpc>();
+            WeaponDefinition rifle = null;
+            foreach (WeaponDefinition weapon in weapons.Weapons)
+            {
+                if (weapon.Ammo == AmmoType.Rifle762)
+                {
+                    rifle = weapon;
+                    break;
+                }
+            }
+
+            SetReference(guard, "weapon", rifle);
+            SetReference(guard, "bodyRoot", body);
+            SetReference(guard, "bodyAnimator", bodyAnimator);
+            SetReference(guard, "bodyWeapon", bodyWeapon);
+            SetReference(guard, "footsteps", footsteps);
+            SetReference(guard, "shotSource", shotSource);
+            SetReference(guard, "voiceSource", voiceSource);
+
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, Root + "/Prefabs/Network/Guard.prefab");
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        private static void Spatial(AudioSource source, float near, float far)
+        {
+            source.playOnAwake = false;
+            source.spatialBlend = 1f;
+            source.dopplerLevel = 0f;
+            source.rolloffMode = AudioRolloffMode.Logarithmic;
+            source.minDistance = near;
+            source.maxDistance = far;
+        }
+
         // Wereld-deur (POI-gebouwen): alleen een NetworkObject; het deurblad komt bij het spawnen uit de POI-kit.
         private static GameObject BuildWorldDoorPrefab()
         {
@@ -1237,6 +1317,17 @@ namespace Sweep.EditorTools
             root.AddComponent<NetworkObject>();
             root.AddComponent<Sweep.Building.WorldDoor>();
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, WorldDoorPath);
+            Object.DestroyImmediate(root);
+            return prefab;
+        }
+
+        // Blackwater: het object dat stroom, alarm en lift bijhoudt, en een los bedienbaar onderdeel (model komt uit de POI-kit).
+        private static GameObject BuildBlackwaterPrefab<T>(string name) where T : NetworkBehaviour
+        {
+            GameObject root = new GameObject(name);
+            root.AddComponent<NetworkObject>();
+            root.AddComponent<T>();
+            GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, Root + "/Prefabs/Network/" + name + ".prefab");
             Object.DestroyImmediate(root);
             return prefab;
         }
@@ -1256,24 +1347,38 @@ namespace Sweep.EditorTools
             root.AddComponent<ItemContainer>();
             root.AddComponent<LootCrate>();
 
-            Material wood = Materials.ContainsKey("Wood") ? Materials["Wood"] : null;
-            GameObject box = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            box.name = "Box";
-            Object.DestroyImmediate(box.GetComponent<Collider>());
-            box.transform.SetParent(root.transform, false);
-            box.transform.localPosition = new Vector3(0f, 0.27f, 0f);
-            box.transform.localScale = new Vector3(1f, 0.54f, 0.6f);
-            GameObject lid = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            lid.name = "Lid";
-            Object.DestroyImmediate(lid.GetComponent<Collider>());
-            lid.transform.SetParent(root.transform, false);
-            lid.transform.localPosition = new Vector3(0f, 0.57f, 0f);
-            lid.transform.localScale = new Vector3(1.04f, 0.06f, 0.64f);
-            if (wood != null)
+            // Drie echte modellen uit de Blackwater-kit; LootCrate laat het model zien dat bij de titel hoort.
+            const string kit = "Assets/_Project/World/POI/Kit/blackwater/Prefabs/";
+            string[] names = { "bw_loot_militair", "bw_loot_medisch", "bw_loot_hout" };
+            if (AssetDatabase.LoadAssetAtPath<GameObject>(kit + names[2] + ".prefab") == null)
             {
-                box.GetComponent<Renderer>().sharedMaterial = wood;
-                lid.GetComponent<Renderer>().sharedMaterial = wood;
+                PoiKitBuilder.Build();
             }
+
+            GameObject[] looks = new GameObject[names.Length];
+            for (int i = 0; i < names.Length; i++)
+            {
+                GameObject source = AssetDatabase.LoadAssetAtPath<GameObject>(kit + names[i] + ".prefab");
+                if (source == null)
+                {
+                    Debug.LogWarning("[Sweep] Lootkist-model ontbreekt: " + names[i]);
+                    continue;
+                }
+
+                GameObject look = Object.Instantiate(source, root.transform);
+                look.name = names[i];
+                look.transform.localPosition = Vector3.zero;
+                look.transform.localRotation = Quaternion.identity;
+                foreach (Collider part in look.GetComponentsInChildren<Collider>(true))
+                {
+                    Object.DestroyImmediate(part);
+                }
+
+                look.SetActive(i == names.Length - 1);
+                looks[i] = look;
+            }
+
+            root.GetComponent<LootCrate>().SetLooks(looks, new[] { "milit", "medi", "hout" });
 
             GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, CratePath);
             Object.DestroyImmediate(root);
@@ -1426,7 +1531,14 @@ namespace Sweep.EditorTools
             SetReference(playTestNetwork, "networkManager", networkManager);
             SetReference(playTestNetwork, "playerPrefab", playerPrefab);
             GameObject worldDoorPrefab = BuildWorldDoorPrefab();
-            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab, AssetDatabase.LoadAssetAtPath<GameObject>(BuildingBuilder.LogicPrefabPath), worldDoorPrefab });
+            GameObject blackwaterSite = BuildBlackwaterPrefab<Sweep.WorldGen.BlackwaterSite>("BlackwaterSite");
+            GameObject blackwaterDevice = BuildBlackwaterPrefab<Sweep.WorldGen.BlackwaterDevice>("BlackwaterDevice");
+            SetReference(playTestNetwork, "blackwaterSitePrefab", blackwaterSite);
+            SetReference(playTestNetwork, "blackwaterDevicePrefab", blackwaterDevice);
+            GameObject guardPrefab = BuildGuardPrefab(weapons);
+            SetReference(playTestNetwork, "guardPrefab", guardPrefab);
+            SetReference(playTestNetwork, "blackwaterNavMesh", PoiKitBuilder.BuildBlackwaterNavMesh());
+            WeaponBuilder.SetArray(playTestNetwork, "networkPrefabs", new List<Object> { weapons.PickupPrefab, corpsePrefab, cratePrefab, AssetDatabase.LoadAssetAtPath<GameObject>(BuildingBuilder.LogicPrefabPath), worldDoorPrefab, blackwaterSite, blackwaterDevice, guardPrefab });
             SetReference(playTestNetwork, "worldDoorPrefab", worldDoorPrefab);
 
             GameObject hudObject = new GameObject("HUD");

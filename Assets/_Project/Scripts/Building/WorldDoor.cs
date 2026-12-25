@@ -24,6 +24,24 @@ namespace Sweep.Building
         private readonly NetworkVariable<bool> open = new NetworkVariable<bool>(false);
         private readonly NetworkVariable<bool> roll = new NetworkVariable<bool>(false);   // roldeur: rolt omhoog
 
+        private readonly NetworkVariable<byte> lockKind = new NetworkVariable<byte>();
+        private readonly NetworkVariable<Vector3> secureSide = new NetworkVariable<Vector3>(); // wereldrichting naar de beveiligde kant
+
+        /// <summary>Card = opent van buiten met een sleutelkaart en stroom; Bolt = opent alleen van binnenuit.</summary>
+        public enum LockKind : byte
+        {
+            None = 0,
+            Card = 1,
+            Bolt = 2
+        }
+
+        private const float RelockAfter = 30f;
+        private LockKind pendingLock;
+        private Vector3 pendingSide;
+        private float relockAt = float.MaxValue;
+        private Renderer[] lockLamps;
+        private int shownLamp = -1;
+
         private DoorLeaf leaf;
 
         // De server vult deze in vóór het spawnen; in OnNetworkSpawn gaan ze naar de NetworkVariables.
@@ -35,7 +53,64 @@ namespace Sweep.Building
         // Server: dubbele deur (spotnaam eindigt op "__pair"): de andere helft gaat altijd mee open en dicht.
         private WorldDoor partner;
 
-        public string Prompt => "[E] " + Loc.T(open.Value ? "Deur sluiten" : "Deur openen");
+        public string Prompt
+        {
+            get
+            {
+                if (open.Value || Lock == LockKind.None || LocalPlayerInside())
+                {
+                    return "[E] " + Loc.T(open.Value ? "Deur sluiten" : "Deur openen");
+                }
+
+                if (Lock == LockKind.Bolt)
+                {
+                    return Loc.T("Van binnenuit vergrendeld");
+                }
+
+                return SitePowered ? "[E] " + Loc.T("Sleutelkaart gebruiken") : Loc.T("Kaartlezer heeft geen stroom");
+            }
+        }
+
+        public LockKind Lock => (LockKind)lockKind.Value;
+        public bool IsOpen => open.Value;
+
+        private static bool SitePowered => BlackwaterSite.Instance != null && BlackwaterSite.Instance.Powered;
+
+        // Het midden van de deuropening op vloerhoogte.
+        private Vector3 Middle()
+        {
+            BoxCollider box = leaf != null ? leaf.GetComponentInChildren<BoxCollider>() : null;
+            return transform.position + transform.rotation * new Vector3(box != null ? box.center.x : 0f, 0f, 0f);
+        }
+
+        /// <summary>Midden van de deuropening op vloerhoogte.</summary>
+        public Vector3 Centre => Middle();
+
+        private bool IsInside(Vector3 position)
+        {
+            return Vector3.Dot(position - Middle(), secureSide.Value) > 0f;
+        }
+
+        private static bool LocalPlayerInside(WorldDoor door)
+        {
+            Camera view = Camera.main;
+            return view != null && door.IsInside(view.transform.position);
+        }
+
+        private bool LocalPlayerInside()
+        {
+            return LocalPlayerInside(this);
+        }
+
+        public Vector3 OutsideOfLock()
+        {
+            return Middle() - secureSide.Value * 1.1f + Vector3.up * 0.1f;
+        }
+
+        public Vector3 InsideOfLock()
+        {
+            return Middle() + secureSide.Value * 1.1f + Vector3.up * 0.1f;
+        }
 
         public bool CanInteract => leaf != null;
 
@@ -109,9 +184,12 @@ namespace Sweep.Building
                 style.Value = pendingStyle;
                 openAngle.Value = pendingAngle;
                 roll.Value = pendingRoll;
+                lockKind.Value = (byte)pendingLock;
+                secureSide.Value = pendingSide;
             }
 
             CreateLeaf();
+            CreateReaders();
             open.OnValueChanged += OnOpenChanged;
             if (leaf != null)
             {
@@ -139,7 +217,105 @@ namespace Sweep.Building
                 return;
             }
 
+            if (!open.Value && Lock != LockKind.None && user != null && !IsInside(user.transform.position))
+            {
+                if (Lock == LockKind.Bolt)
+                {
+                    user.ServerMessage("Deze deur is van binnenuit vergrendeld.");
+                    BeepRpc(false);
+                    return;
+                }
+
+                if (!SitePowered)
+                {
+                    user.ServerMessage("De kaartlezer heeft geen stroom. Start de generator in de bunker.");
+                    return;
+                }
+
+                ItemDefinition card = ItemDatabase.Find(BlackwaterSite.CardKey);
+                if (card == null || !user.ServerRemove(card.Id, 1))
+                {
+                    user.ServerMessage("Je hebt een sleutelkaart nodig.");
+                    BeepRpc(false);
+                    return;
+                }
+
+                user.ServerMessage("Toegang verleend. De kaart is verbruikt.");
+                BeepRpc(true);
+            }
+
             ServerSetOpen(!open.Value);
+            relockAt = Lock != LockKind.None && open.Value ? Time.time + RelockAfter : float.MaxValue;
+        }
+
+        [Rpc(SendTo.ClientsAndHost)]
+        private void BeepRpc(bool accepted)
+        {
+            if (BlackwaterSite.Instance != null)
+            {
+                BlackwaterSite.Instance.Play(accepted ? "kaart_ok" : "kaart_fout", Middle() + Vector3.up * 1.2f, 0.9f, 25f);
+            }
+        }
+
+        private void Update()
+        {
+            if (!IsSpawned || Lock == LockKind.None)
+            {
+                return;
+            }
+
+            if (IsServer && Time.time > relockAt)
+            {
+                // Een slotdeur valt vanzelf weer dicht (het blad wacht als er iemand in staat).
+                relockAt = float.MaxValue;
+                ServerSetOpen(false);
+            }
+
+            int lamp = Lock == LockKind.Bolt ? -1 : open.Value ? 2 : SitePowered ? 1 : 0;
+            if (lockLamps != null && lamp != shownLamp)
+            {
+                shownLamp = lamp;
+                Material material = lamp == 2 ? BlackwaterSite.Glow(new Color(0.15f, 1f, 0.3f), 6f)
+                    : lamp == 1 ? BlackwaterSite.Glow(new Color(1f, 0.1f, 0.05f), 6f) : BlackwaterSite.Glow(new Color(0.05f, 0.04f, 0.04f), 0.1f);
+                foreach (Renderer lockLamp in lockLamps)
+                {
+                    lockLamp.sharedMaterial = material;
+                }
+            }
+        }
+
+        // Kaartlezers met een lampje, aan de slotkant naast de deur en aan beide kanten van de muur.
+        private void CreateReaders()
+        {
+            if (Lock != LockKind.Card || leaf == null || lockLamps != null)
+            {
+                return;
+            }
+
+            GameObject prefab = BlackwaterSite.KitPiece("bw_kaartlezer");
+            BoxCollider box = leaf.GetComponentInChildren<BoxCollider>();
+            if (prefab == null || box == null)
+            {
+                return;
+            }
+
+            float beside = Mathf.Sign(box.center.x) * (Mathf.Abs(box.center.x) * 2f + 0.32f);
+            lockLamps = new Renderer[2];
+            for (int i = 0; i < 2; i++)
+            {
+                float side = i == 0 ? 1f : -1f;
+                GameObject reader = Instantiate(prefab, transform, false);
+                reader.name = "Kaartlezer";
+                reader.transform.localPosition = new Vector3(beside, 1.25f, side * 0.115f);
+                reader.transform.localRotation = Quaternion.Euler(0f, i == 0 ? 0f : 180f, 0f);
+                GameObject lamp = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                Destroy(lamp.GetComponent<Collider>());
+                lamp.transform.SetParent(reader.transform, false);
+                lamp.transform.localPosition = new Vector3(0f, 0.075f, 0.036f);
+                lamp.transform.localScale = new Vector3(0.05f, 0.016f, 0.01f);
+                lockLamps[i] = lamp.GetComponent<Renderer>();
+                lockLamps[i].shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+            }
         }
 
         private void CreateLeaf()
@@ -219,7 +395,21 @@ namespace Sweep.Building
                 door.pendingStyle = pieceName;
                 door.pendingAngle = angle;
                 door.pendingRoll = isRoll;
-                door.pendingPair = parts.Length > 2 && parts[2].Split(' ', '.')[0] == "pair";
+                string extra = parts.Length > 2 ? parts[2].Split(' ', '.')[0] : "";
+                door.pendingPair = extra == "pair";
+                if (extra.StartsWith("card") || extra.StartsWith("bolt"))
+                {
+                    // cardw / carde / bolts: soort slot plus de beveiligde kant in het model (west, oost, zuid).
+                    door.pendingLock = extra.StartsWith("card") ? LockKind.Card : LockKind.Bolt;
+                    Transform building = spot;
+                    while (building.parent != null && building.GetComponent<LampGroup>() == null)
+                    {
+                        building = building.parent;
+                    }
+
+                    door.pendingSide = building.rotation * (extra.EndsWith("w") ? Vector3.right : extra.EndsWith("e") ? Vector3.left : Vector3.forward);
+                }
+
                 instance.GetComponent<NetworkObject>().Spawn(true);
                 if (door.pendingPair)
                 {

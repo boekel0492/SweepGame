@@ -206,7 +206,8 @@ namespace Sweep.Items
             {
                 // The terrain can change between versions with the same seed: never put a player back under the ground.
                 float y = save.y;
-                if (Sweep.WorldGen.SweepWorld.Instance != null)
+                // (A real basement under a POI is the exception: there the player simply stays where they were.)
+                if (Sweep.WorldGen.SweepWorld.Instance != null && !Sweep.WorldGen.SweepWorld.Instance.InBasement(save.x, save.y, save.z))
                 {
                     y = Mathf.Max(y, Sweep.WorldGen.SweepWorld.Instance.HeightAt(save.x, save.z) + 0.3f);
                 }

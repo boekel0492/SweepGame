@@ -53,3 +53,4 @@ MonoBehaviour:
   WearOffset: {x: 0, y: -0.3, z: -0.15}
   WearRotation: {x: 0, y: 0, z: 0}
   WearColor: {r: 0.3, g: 0.33, b: 0.25, a: 1}
+  FullOutfit: 0

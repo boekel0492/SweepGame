@@ -120,7 +120,7 @@ namespace Sweep.Combat
             return Spawn(stack, Ground(position), Quaternion.Euler(0f, rotation.eulerAngles.y + 90f, 0f), DroppedLifetime);
         }
 
-        public void SpawnCorpse(Vector3 position, Quaternion rotation, string ownerName, List<ItemStack> items)
+        public void SpawnCorpse(Vector3 position, Quaternion rotation, string ownerName, List<ItemStack> items, bool uniform = false)
         {
             if (corpsePrefab == null)
             {
@@ -133,7 +133,7 @@ namespace Sweep.Combat
             }
 
             GameObject instance = Instantiate(corpsePrefab, Ground(position + Vector3.up), Quaternion.Euler(0f, rotation.eulerAngles.y, 0f));
-            instance.GetComponent<Corpse>().ServerSetup(ownerName, items);
+            instance.GetComponent<Corpse>().ServerSetup(ownerName, items, uniform);
             instance.GetComponent<NetworkObject>().Spawn(true);
         }
 
